@@ -7,7 +7,7 @@ const QuotationModal = dynamic(() => import("@/components/modals/QuotationModal"
   ssr: false,
 });
 
-export default function ServiceDetailClient({ serviceName }) {
+export default function ServiceDetailClient({ serviceName, serviceOptions }) {
   const [modalOpen, setModalOpen] = useState(false);
 
   return (
@@ -24,6 +24,7 @@ export default function ServiceDetailClient({ serviceName }) {
         isOpen={modalOpen} 
         onClose={() => setModalOpen(false)} 
         selectedService={serviceName}
+        serviceOptions={serviceOptions}
       />
     </>
   );

@@ -1,0 +1,37 @@
+.wrapper {
+  max-width: 760px;
+}
+
+.updated {
+  font-size: 0.85rem;
+  color: var(--ink-muted);
+  margin-bottom: 2.5rem;
+}
+
+.block {
+  margin-bottom: 2.25rem;
+}
+
+.heading {
+  font-family: var(--font-serif), serif;
+  font-size: clamp(1.15rem, 2.5vw, 1.35rem);
+  font-weight: 500;
+  color: var(--ink);
+  margin-bottom: 0.75rem;
+}
+
+.paragraph {
+  color: var(--ink-muted);
+  line-height: 1.75;
+  margin-bottom: 0.85rem;
+}
+
+.list {
+  color: var(--ink-muted);
+  line-height: 1.7;
+  padding-left: 1.25rem;
+  margin: 0 0 0.85rem;
+  display: flex;
+  flex-direction: column;
+  gap: 0.4rem;
+}

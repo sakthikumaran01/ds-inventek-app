@@ -1,40 +1,84 @@
 .hero {
   position: relative;
   z-index: 1;
-  padding: 8rem 2rem 4rem;
-  margin-top: 60px;
-  border-bottom: 1px solid var(--border-hairline);
+  padding: 9rem 2rem 4.5rem;
+  overflow: hidden;
+}
+
+/* Thin rule under the header */
+.hero::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: var(--border-hairline);
+}
+
+.inner {
+  display: block;
+}
+
+/* Optional visual (e.g. an interactive 3D robot) beside the text */
+.withVisual {
+  display: grid;
+  grid-template-columns: 1fr minmax(0, 0.95fr);
+  gap: clamp(1.5rem, 4vw, 3rem);
+  align-items: center;
+}
+
+.visual {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 1.15;
+  max-width: 600px;
+  justify-self: end;
+}
+
+.text {
+  max-width: 760px;
 }
 
 .heroTitle {
-  font-family: var(--font-serif), serif;
-  font-size: clamp(1.8rem, 4vw, 2.75rem);
-  font-weight: 500;
-  line-height: 1.2;
-  margin-bottom: 1.5rem;
-  letter-spacing: -0.01em;
+  font-family: var(--font-display), sans-serif;
+  font-size: clamp(2.1rem, 5vw, 3.6rem);
+  font-weight: 700;
+  line-height: 1.05;
+  margin-bottom: 1.25rem;
   color: var(--ink);
 }
 
 .heroSub {
-  font-size: 1.05rem;
+  font-size: 1.08rem;
   color: var(--ink-muted);
-  max-width: 600px;
+  max-width: 620px;
   line-height: 1.75;
+}
+
+@media (max-width: 960px) {
+  .withVisual {
+    grid-template-columns: 1fr;
+  }
+
+  .visual {
+    max-width: 460px;
+    justify-self: center;
+  }
 }
 
 @media (max-width: 768px) {
   .hero {
-    padding: 6rem 1.5rem 3rem;
+    padding: 7rem 1.5rem 3rem;
   }
 }
 
 @media (max-width: 480px) {
   .hero {
-    padding: 5rem 1rem 2.5rem;
+    padding: 6.5rem 1rem 2.5rem;
   }
 
   .heroSub {
-    font-size: 0.95rem;
+    font-size: 0.98rem;
   }
 }

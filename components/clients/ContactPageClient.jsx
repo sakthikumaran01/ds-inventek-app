@@ -6,6 +6,7 @@ import PageHero from "@/components/ui/PageHero";
 import ContactForm from "@/components/forms/ContactForm";
 import SocialIcons from "@/components/ui/SocialIcons";
 import styles from "@/app/contact/contact.module.css";
+import Icon from "@/components/ui/Icon";
 
 const staggerContainer = {
   hidden: { opacity: 0 },
@@ -58,7 +59,7 @@ export default function ContactPageClient({ content }) {
               viewport={{ once: true }}
             >
               <motion.div className={styles.contactInfoItem} variants={fadeRight}>
-                <div className={styles.contactIcon} aria-hidden="true">✉️</div>
+                <div className={styles.contactIcon} aria-hidden="true"><Icon name="mail" /></div>
                 <div>
                   <div className={styles.contactLabel}>Email</div>
                   <div className={styles.contactValue}>
@@ -73,7 +74,7 @@ export default function ContactPageClient({ content }) {
               </motion.div>
 
               <motion.div className={styles.contactInfoItem} variants={fadeRight}>
-                <div className={styles.contactIcon} aria-hidden="true">📞</div>
+                <div className={styles.contactIcon} aria-hidden="true"><Icon name="phone" /></div>
                 <div>
                   <div className={styles.contactLabel}>Phone / WhatsApp</div>
                   <div className={styles.contactValue}>
@@ -88,7 +89,7 @@ export default function ContactPageClient({ content }) {
               </motion.div>
 
               <motion.div className={styles.contactInfoItem} variants={fadeRight}>
-                <div className={styles.contactIcon} aria-hidden="true">📍</div>
+                <div className={styles.contactIcon} aria-hidden="true"><Icon name="map-pin" /></div>
                 <div>
                   <div className={styles.contactLabel}>
                     {content.company.addresses.puducherry.label}
@@ -112,7 +113,7 @@ export default function ContactPageClient({ content }) {
 
 
               <motion.div className={styles.contactInfoItem} variants={fadeRight}>
-                <div className={styles.contactIcon} aria-hidden="true">⏱️</div>
+                <div className={styles.contactIcon} aria-hidden="true"><Icon name="clock" /></div>
                 <div>
                   <div className={styles.contactLabel}>Operating Hours</div>
                   <div
@@ -224,7 +225,7 @@ export default function ContactPageClient({ content }) {
                     transition={{ duration: 0.3 }}
                     style={{ height: "100%" }}
                   >
-                    <div className={styles.quickIcon}>{item.icon}</div>
+                    <div className={styles.quickIcon} aria-hidden="true"><Icon name={item.icon} /></div>
                     <h3 className={styles.quickTitle}>{item.title}</h3>
                     <p className={styles.quickDesc}>{item.desc}</p>
                   </motion.div>

@@ -25,7 +25,7 @@ const output = `# ${content.company.name}
 
 > ${content.meta.home.description}
 
-${content.company.name} is a DPIIT-recognized robotics and AI education company based in Chennai and Puducherry, India, founded by combat-robotics World Champions (Games of the Future 2024, Kazan). It offers hands-on robotics courses for students, and turnkey robotics lab setup, curriculum, and faculty certification services for schools and colleges.
+${content.company.name} is a DPIIT-recognized robotics and AI education company based in Puducherry, India, founded by combat-robotics World Champions (Games of the Future 2024, Kazan). It offers hands-on robotics courses for students, and turnkey robotics lab setup and curriculum (with teacher training included) for schools and colleges.
 
 ## Courses
 

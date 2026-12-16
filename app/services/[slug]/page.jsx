@@ -6,6 +6,7 @@ import styles from "./detail.module.css";
 import content from "@/data/content.json";
 import { SITE_URL } from "@/lib/utils";
 import { getServiceJsonLd, getBreadcrumbJsonLd } from "@/lib/structuredData";
+import Icon from "@/components/ui/Icon";
 
 export async function generateStaticParams() {
   return content.services.list.map((service) => ({
@@ -62,13 +63,16 @@ export default function ServiceDetailPage({ params }) {
           <div className={styles.heroContent}>
             <span className={styles.audienceBadge}>{service.audience}</span>
             <h1 className={styles.title}>
-              <span aria-hidden="true" className={styles.titleIcon}>{service.icon}</span> {service.title}
+              <span aria-hidden="true" className={styles.titleIcon}><Icon name={service.icon} /></span> {service.title}
             </h1>
             <p className={styles.priceTag}>{service.priceInfo}</p>
             <p className={styles.introText}>{service.desc}</p>
             
             <div className={styles.ctaWrapper}>
-              <ServiceDetailClient serviceName={service.title} />
+              <ServiceDetailClient
+                serviceName={service.title}
+                serviceOptions={content.services.list.map((s) => s.title)}
+              />
               <Link href="/contact" className="btn-ghost">
                 Ask a question
               </Link>
@@ -87,9 +91,9 @@ export default function ServiceDetailPage({ params }) {
               <div className={`glass-card ${styles.trustCard}`}>
                 <h4>Why partner with DS Inventek?</h4>
                 <ul>
-                  <li>✓ Work directly with World Champions (Kazan 2024 FLL title holders)</li>
-                  <li>✓ Turnkey execution with zero reliance on secondary suppliers</li>
-                  <li>✓ Recognised by DPIIT and Startup India</li>
+                  <li>✓ Work with the team that won the Battle of Robots at Games of the Future 2024, Kazan</li>
+                  <li>✓ One team handles design, equipment, installation and training</li>
+                  <li>✓ DPIIT-recognised startup, registered under Startup India</li>
                 </ul>
               </div>
             </div>

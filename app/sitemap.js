@@ -1,5 +1,6 @@
 import content from "@/data/content.json";
 import { SITE_URL } from "@/lib/utils";
+import { REFUND_POLICY_READY } from "@/data/legal";
 
 const staticRoutes = [
   "",
@@ -9,6 +10,9 @@ const staticRoutes = [
   "/courses/robotics-sports-training",
   "/careers",
   "/contact",
+  "/privacy-policy",
+  "/terms",
+  ...(REFUND_POLICY_READY ? ["/refund-policy"] : []),
 ];
 
 export default function sitemap() {

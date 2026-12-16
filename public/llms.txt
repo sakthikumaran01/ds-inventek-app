@@ -1,23 +1,26 @@
 # DS Inventek
 
-> India's only DPIIT-recognized robotics education company founded by actual World Champions. Turnkey school labs, competition-grade courses, and faculty certification — based in Chennai & Puducherry, serving students pan-India online.
+> Robotics courses for students and robotics labs for schools, from the team that won the Battle of Robots at Games of the Future 2024 in Kazan. Based in Puducherry, working with schools across Tamil Nadu, with online classes across India.
 
-DS Inventek is a DPIIT-recognized robotics and AI education company based in Chennai and Puducherry, India, founded by combat-robotics World Champions (Games of the Future 2024, Kazan). It offers hands-on robotics courses for students, and turnkey robotics lab setup, curriculum, and faculty certification services for schools and colleges.
+DS Inventek is a DPIIT-recognized robotics and AI education company based in Puducherry, India, founded by combat-robotics World Champions (Games of the Future 2024, Kazan). It offers hands-on robotics courses for students, and turnkey robotics lab setup and curriculum (with teacher training included) for schools and colleges.
 
 ## Courses
 
-- [Basic Electronics & Robotics Foundation](https://www.dsinventek.com/courses/basic-electronics): Learn electronics and robotics fundamentals with hands-on circuit building.
-- [Quad Bot – ESP32 Smart Robotics](https://www.dsinventek.com/courses/quad-bot): Build and program a four-legged walking robot using ESP32 with wireless control.
-- [Gyro Bot – STM32 Autonomous Robotics](https://www.dsinventek.com/courses/gyro-bot): Master autonomous self-balancing and navigation using STM32 microcontrollers and gyroscopic sensors.
+- [Stage 1 Explorer: Electronics & Robotics Foundation](https://www.dsinventek.com/courses/basic-electronics): Circuits, components, simple machines, sensors and a first program, ending with a rover each team builds and wires. For Grades 6–9. No experience needed.
+- [Stage 2 Builder: Quad Bot ESP32 Robot](https://www.dsinventek.com/courses/quad-bot): Build one four-wheel-drive ESP32 robot and keep upgrading it: C++ firmware, wireless control, encoders and PID, a gripper and robot soccer. For Grades 6–9, after Explorer.
+- [Stage 3 Competitor: Vision, AI & Autonomous Robots](https://www.dsinventek.com/courses/competitor): Computer vision, ROS 2, path planning, drones in simulation and a full competition season, using the Quad Bot from Stage 2. For Grades 6–9, after Builder.
+- [Balance Bot: STM32 Self-Balancing Robot](https://www.dsinventek.com/courses/balance-bot): Program a two-wheeled self-balancing robot on the STM32: peripherals, sensor fusion, PID and cascade control, and an introduction to LQR. After Stage 2.
+- [Drone Engineering: Crazyflie 2.1+ Aerial Robotics](https://www.dsinventek.com/courses/crazyflie-drone): Program a 29-gram open-source drone: firmware, telemetry, Python missions, indoor positioning and swarms, with MATLAB and Simulink modelling. After Stage 3.
+- [DOGZILLA-Lite: AI Quadruped Robotics](https://www.dsinventek.com/courses/dogzilla): A four-legged robot with a camera and arm: gaits, OpenCV vision, object detection, voice and language-model task planning within safety limits. After Stage 3.
+- [MechDog: ESP32 Quadruped Robotics](https://www.dsinventek.com/courses/mechdog): Program an ESP32 robot dog in Python and Arduino C++: servos, gaits, sensors, ESP32-S3 vision, voice and wireless telemetry. After Stage 2.
 
 ## Services
 
-- [STEM Curriculum Integration](https://www.dsinventek.com/services/edutech-curriculum): NEP 2020-aligned robotics curriculum designed by World Champions. Complete with textbooks, lab kits, and faculty certification.
-- [Turnkey Robotics Lab](https://www.dsinventek.com/services/robotics-lab-setup): From empty classroom to fully operational robotics lab in 30 days. We handle design, procurement, installation, and training.
-- [Interactive Experience Zones](https://www.dsinventek.com/services/experience-zone): Transform footfall into engagement. Combat robot arenas, AI vision games, and interactive exhibits for public venues.
-- [Online Learning Platform](https://www.dsinventek.com/services/online-courses): Learn from World Champions from anywhere in India. Real hardware kits shipped to your door. Live mentorship included.
-- [In-Person Training Centers](https://www.dsinventek.com/services/inperson-training): Direct mentorship from World Champions at our Chennai and Puducherry centers. Professional fabrication tools included.
-- [Faculty Certification Program](https://www.dsinventek.com/services/trainer-certification): Certify your educators with credentials from World Champions. Industry-recognized, NEP 2020-aligned faculty training.
+- [STEM Curriculum Integration](https://www.dsinventek.com/services/edutech-curriculum): A Grade 6–12 robotics curriculum aligned with NEP 2020, with textbooks, lab kits and teacher training.
+- [Turnkey Robotics Lab](https://www.dsinventek.com/services/robotics-lab-setup): We turn an empty classroom into a working robotics lab in about 30 days: layout, equipment, installation and teacher training.
+- [Interactive Experience Zones](https://www.dsinventek.com/services/experience-zone): Combat robot arenas, AI vision games and hands-on exhibits for malls, museums and corporate venues.
+- [Online Learning Platform](https://www.dsinventek.com/services/online-courses): Online classes from anywhere in India, with a hardware kit delivered to your home and a live session with our team every week.
+- [In-Person Training](https://www.dsinventek.com/services/inperson-training): Hands-on classes with our engineers at our Puducherry centre, with fabrication tools to use.
 
 ## Company
 

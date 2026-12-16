@@ -4,10 +4,10 @@ import Link from "next/link";
 import { motion } from "framer-motion";
 import PageHero from "@/components/ui/PageHero";
 import ServiceCard from "@/components/cards/ServiceCard";
-import GovBadges from "@/components/sections/GovBadges";
 import CtaBanner from "@/components/sections/CtaBanner";
 import styles from "@/app/services/services.module.css";
 import { fadeUp, staggerContainer } from "@/lib/animations";
+import Icon from "@/components/ui/Icon";
 
 export default function ServicesPageClient({ content }) {
   const services = content.services.list;
@@ -101,7 +101,8 @@ export default function ServicesPageClient({ content }) {
 
       <div className="divider" />
 
-      {/* Case Study */}
+      {/* Case Study: shown only once a real partner quote is in content.json */}
+      {content.services.caseStudy.quote && (
       <section className="section">
         <div className="container" style={{ textAlign: "center" }}>
           <motion.p
@@ -134,12 +135,17 @@ export default function ServicesPageClient({ content }) {
               <span>{content.services.caseStudy.meta}</span>
             </div>
             <p className={styles.caseStudyQuote}>{content.services.caseStudy.quote}</p>
-            <div className={styles.caseStudyOutcome}>{content.services.caseStudy.outcome}</div>
+            {content.services.caseStudy.outcome && (
+              <div className={styles.caseStudyOutcome}>
+                <Icon name="trending-up" /> {content.services.caseStudy.outcome}
+              </div>
+            )}
           </motion.div>
         </div>
       </section>
+      )}
 
-      <div className="divider" />
+      {content.services.caseStudy.quote && <div className="divider" />}
 
       {/* Why Choose Us */}
       <section className="section">
@@ -175,7 +181,7 @@ export default function ServicesPageClient({ content }) {
                 variants={fadeUp}
                 whileHover={{ y: -4 }}
               >
-                <div className={styles.whyIcon} aria-hidden="true">{item.icon}</div>
+                <div className={styles.whyIcon} aria-hidden="true"><Icon name={item.icon} /></div>
                 <h3 className={styles.whyTitle}>{item.title}</h3>
                 <p className={styles.whyDesc}>{item.desc}</p>
               </motion.div>

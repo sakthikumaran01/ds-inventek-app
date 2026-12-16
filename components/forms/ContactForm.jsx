@@ -2,6 +2,10 @@
 
 import { useState, useEffect } from "react";
 import styles from "./ContactForm.module.css";
+import HoneypotField, { readHoneypot } from "./HoneypotField";
+import ConsentCheckbox from "@/components/forms/ConsentCheckbox";
+import { trackEvent } from "@/lib/analytics";
+import { FORM_FAILURE_MESSAGE, getSubmissionErrorMessage } from "@/lib/utils";
 
 export default function ContactForm() {
   const [formData, setFormData] = useState({
@@ -12,6 +16,7 @@ export default function ContactForm() {
     message: "",
     source: "",
   });
+  const [consent, setConsent] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
@@ -33,6 +38,7 @@ export default function ContactForm() {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    const honeypot = readHoneypot(e);
     if (!formData.name || !formData.email || !formData.message) {
       alert("Please fill in all required fields");
       return;
@@ -44,11 +50,13 @@ export default function ContactForm() {
       const response = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(formData),
+        body: JSON.stringify({ ...formData, consent, ...honeypot }),
       });
 
       if (response.ok) {
         setSubmitted(true);
+        trackEvent("generate_lead", { form: "contact", subject: formData.subject });
+        setConsent(false);
         setFormData({
           name: "",
           phone: "",
@@ -59,14 +67,13 @@ export default function ContactForm() {
         });
         setTimeout(() => setSubmitted(false), 3000);
       } else {
-        const errorData = await response.json();
-        const errorMessage = errorData.details || "Failed to send message. Please try again.";
-        alert(errorMessage);
+        const errorData = await response.json().catch(() => ({}));
+        alert(getSubmissionErrorMessage(response.status, errorData));
         console.error("API Error:", errorData);
       }
     } catch (error) {
       console.error("Error sending message:", error);
-      alert("Error sending message. Please check console for details.");
+      alert(FORM_FAILURE_MESSAGE);
     } finally {
       setIsSubmitting(false);
     }
@@ -82,6 +89,7 @@ export default function ContactForm() {
       )}
 
       <form onSubmit={handleSubmit}>
+        <HoneypotField />
         <div className={styles.formRow}>
           <div className={styles.formGroup}>
             <label htmlFor="name">Full name *</label>
@@ -129,6 +137,8 @@ export default function ContactForm() {
             <option>Other</option>
           </select>
         </div>
+
+        <ConsentCheckbox id="contact-consent" checked={consent} onChange={setConsent} />
 
         <button type="submit" disabled={isSubmitting} className={`btn-primary ${styles.formSubmit}`}>
           {isSubmitting ? (

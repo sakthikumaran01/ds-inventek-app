@@ -1,10 +1,11 @@
 "use client";
 
+import Image from "next/image";
 import { motion } from "framer-motion";
 import PageHero from "@/components/ui/PageHero";
-import GovBadges from "@/components/sections/GovBadges";
 import CtaBanner from "@/components/sections/CtaBanner";
 import styles from "@/app/about/about.module.css";
+import Icon from "@/components/ui/Icon";
 
 const staggerContainer = {
   hidden: { opacity: 0 },
@@ -82,17 +83,6 @@ export default function AboutPageClient({ content }) {
               <p className={styles.cardText}>{content.about.vision.text}</p>
             </motion.div>
           </motion.div>
-
-          {/* Government Recognition Badges */}
-          <motion.div
-            style={{ marginTop: "3rem" }}
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.3 }}
-          >
-            <GovBadges />
-          </motion.div>
         </div>
       </section>
 
@@ -168,19 +158,9 @@ export default function AboutPageClient({ content }) {
                       item.type === "champion" ? styles.championText : ""
                     }`}
                   >
-                    {item.event.startsWith("🏆") ? (
-                      <>
-                        <span aria-hidden="true">🏆</span>{" "}
-                        {item.event.replace("🏆", "").trim()}
-                      </>
-                    ) : item.event.startsWith("🥉") ? (
-                      <>
-                        <span aria-hidden="true">🥉</span>{" "}
-                        {item.event.replace("🥉", "").trim()}
-                      </>
-                    ) : (
-                      item.event
-                    )}
+                    {item.type === "champion" && <><Icon name="trophy" />{" "}</>}
+                    {item.type === "podium" && <><Icon name="medal" />{" "}</>}
+                    {item.event}
                   </div>
                   <div className={styles.timelineResult}>{item.result}</div>
                 </motion.div>
@@ -189,6 +169,41 @@ export default function AboutPageClient({ content }) {
           </motion.div>
         </div>
       </section>
+
+      {/* Real competition photos */}
+      {content.about.gallery?.photos?.length > 0 && (
+        <>
+          <div className="divider"></div>
+          <section className="section cv-auto">
+            <div className="container">
+              <p className="section-eyebrow">{content.about.gallery.eyebrow}</p>
+              <h2 className="section-title">{content.about.gallery.title}</h2>
+              <motion.div
+                className={styles.galleryGrid}
+                variants={staggerContainer}
+                initial="hidden"
+                whileInView="visible"
+                viewport={{ once: true, margin: "-50px" }}
+              >
+                {content.about.gallery.photos.map((photo) => (
+                  <motion.figure key={photo.src} className={styles.galleryItem} variants={fadeUp}>
+                    <div className={styles.galleryImage}>
+                      <Image
+                        src={photo.src}
+                        alt={photo.alt}
+                        fill
+                        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+                        className={styles.galleryImg}
+                      />
+                    </div>
+                    <figcaption className={styles.galleryCaption}>{photo.caption}</figcaption>
+                  </motion.figure>
+                ))}
+              </motion.div>
+            </div>
+          </section>
+        </>
+      )}
 
       {showFoundingTeam && (
         <>
@@ -299,7 +314,7 @@ export default function AboutPageClient({ content }) {
                   aria-hidden="true"
                   whileHover={{ scale: 1.2, rotate: 10, transition: { duration: 0.3 } }}
                 >
-                  {item.icon}
+                  <Icon name={item.icon} />
                 </motion.div>
                 <h3 className={styles.whyTitle}>{item.title}</h3>
                 <p className={styles.whyDesc}>{item.desc}</p>

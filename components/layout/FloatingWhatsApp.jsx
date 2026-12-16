@@ -3,6 +3,7 @@
 import content from "@/data/content.json";
 import WhatsAppIcon from "@/components/ui/WhatsAppIcon";
 import styles from "./FloatingWhatsApp.module.css";
+import { trackEvent } from "@/lib/analytics";
 
 export default function FloatingWhatsApp() {
   const whatsappNumber = content.company.whatsappNumber;
@@ -16,6 +17,7 @@ export default function FloatingWhatsApp() {
       rel="noopener noreferrer"
       className={styles.floatingBtn}
       aria-label="Chat with us on WhatsApp"
+      onClick={() => trackEvent("whatsapp_click", { location: "floating_button" })}
     >
       <WhatsAppIcon className={styles.whatsappIcon} width={26} height={26} />
       <span className={styles.label}>Chat with Us</span>

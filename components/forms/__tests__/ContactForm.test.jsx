@@ -38,6 +38,7 @@ describe("ContactForm", () => {
     fireEvent.change(screen.getByLabelText(/message/i), {
       target: { value: "I'd like to know more about the courses." },
     });
+    fireEvent.click(screen.getByLabelText(/i agree/i));
 
     fireEvent.click(screen.getByRole("button", { name: /send message/i }));
 
@@ -51,6 +52,13 @@ describe("ContactForm", () => {
       email: "asha@example.com",
       subject: "General Inquiry",
       message: "I'd like to know more about the courses.",
+      consent: true,
     });
+  });
+
+  it("does not send until the Privacy Policy box is ticked", () => {
+    render(<ContactForm />);
+    expect(screen.getByLabelText(/i agree/i)).toBeRequired();
+    expect(screen.getByRole("link", { name: /privacy policy/i })).toHaveAttribute("href", "/privacy-policy");
   });
 });

@@ -42,7 +42,7 @@
 
 .responseTimeLabel {
   font-family: var(--font-inter), sans-serif;
-  font-size: 0.68rem;
+  font-size: 0.75rem;
   color: var(--ink-faint);
   letter-spacing: 0.1em;
   text-transform: uppercase;

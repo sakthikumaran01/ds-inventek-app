@@ -30,6 +30,8 @@ export default function Navbar() {
 
   const navLinks = content.navigation.navLinks;
   const cta = content.navigation.ctaButton;
+  // Section pages (e.g. /courses/quad-bot) keep their parent link highlighted.
+  const isActive = (href) => (href === "/" ? pathname === "/" : pathname.startsWith(href));
 
   return (
     <>
@@ -60,10 +62,11 @@ export default function Navbar() {
             >
               <Link 
                 href={link.href} 
-                className={`${styles.navLink} ${pathname === link.href ? styles.active : ""}`}
+                className={`${styles.navLink} ${isActive(link.href) ? styles.active : ""}`}
+                aria-current={isActive(link.href) ? "page" : undefined}
               >
                 {link.label}
-                {pathname === link.href && (
+                {isActive(link.href) && (
                   <motion.div 
                     className={styles.activeIndicator}
                     layoutId="activeNav"
@@ -79,7 +82,7 @@ export default function Navbar() {
           whileHover={{ scale: 1.02 }}
           whileTap={{ scale: 0.98 }}
         >
-          <Link href={cta.href} className={`btn-primary ${styles.ctaButton}`}>
+          <Link href={cta.href} className={`btn-primary btn-accent ${styles.ctaButton}`}>
             {cta.text}
             <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
               <path d="M5 12h14M12 5l7 7-7 7"/>
@@ -122,7 +125,7 @@ export default function Navbar() {
             exit={{ opacity: 0, x: "100%" }}
             transition={{ type: "spring", damping: 25, stiffness: 200 }}
           >
-            <button className={styles.mobileClose} onClick={() => setMobileMenuOpen(false)}>
+            <button className={styles.mobileClose} onClick={() => setMobileMenuOpen(false)} aria-label="Close menu">
               <svg width="24" height="24" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
                 <path d="M18 6 6 18M6 6l12 12" />
               </svg>
@@ -151,7 +154,7 @@ export default function Navbar() {
             >
               <Link
                 href="/contact?subject=demo"
-                className="btn-primary"
+                className="btn-primary btn-accent"
                 onClick={() => setMobileMenuOpen(false)}
               >
                 Book a demo

@@ -7,48 +7,50 @@ The contact form now sends emails to your inbox when users submit queries. Two e
 
 ## Setup Steps
 
-### 1. Enable Gmail App Password
-Since Gmail requires app-specific passwords for third-party applications:
+All four forms (contact, enrolment, quotation, careers) send through the
+account configured below and deliver leads to **admin@dsinventek.com**.
 
-1. Go to [Google Account Security Settings](https://myaccount.google.com/security)
-2. Enable **2-Step Verification** (if not already enabled)
-3. Go to **App passwords** section
-4. Select **Mail** and **Windows Computer**
-5. Google will generate a **16-character password**
-6. Copy this password
+### 1. Get a password for the sending account
+Mail for dsinventek.com is hosted on **Zoho Mail (India)**, so the simplest
+setup is to send as `admin@dsinventek.com` through Zoho:
+
+1. Sign in at [accounts.zoho.in](https://accounts.zoho.in) as `admin@dsinventek.com`
+2. Go to **Security → App Passwords** and generate one for "Website forms"
+   (if two-factor authentication is off, the mailbox password also works)
+3. Confirm the SMTP host under **Zoho Mail → Settings → Mail Accounts → SMTP**
+
+A Gmail account still works as the sender instead: use `smtp.gmail.com`,
+port `587`, and a Gmail app password.
 
 ### 2. Update `.env.local`
-Edit `C:\Projects\ds-inventek-app\.env.local`:
+Copy `.env.example` to `.env.local` in the project root and fill in the password:
 
 ```env
-# Email Configuration
-RECIPIENT_EMAIL=sakthikumaran.dsinventek@gmail.com
+# Inbox that receives every lead (optional — this is the default)
+RECIPIENT_EMAIL=admin@dsinventek.com
 
-# SMTP Configuration (for Gmail)
-SMTP_HOST=smtp.gmail.com
-SMTP_PORT=587
-SMTP_USER=sakthikumaran.dsinventek@gmail.com
-SMTP_PASSWORD=your_16_character_app_password_here
-
-# App URL
-NEXT_PUBLIC_APP_URL=http://localhost:3001
+# Sending account. Port 465 = SSL/TLS, 587 = STARTTLS (picked automatically)
+SMTP_HOST=smtp.zoho.in
+SMTP_PORT=465
+SMTP_USER=admin@dsinventek.com
+SMTP_PASSWORD=your_app_password_here
 ```
 
-Replace `your_16_character_app_password_here` with the password from Step 1.
+`smtp.zoho.in` is the host that works for this account; `smtppro.zoho.in` rejects it with "Access Restricted".
 
-### 3. Restart Dev Server
+### 3. Start the dev server
 ```bash
-cd C:\Projects\ds-inventek-app
 npm run dev
 ```
+The dev server reloads `.env.local` on save; no restart is needed after edits.
 
-### 4. Test the Form
-1. Navigate to http://localhost:3001/contact
-2. Fill out the contact form
-3. Click "Send Message →"
-4. You should receive:
-   - Email in your inbox (sakthikumaran.dsinventek@gmail.com)
-   - Confirmation email sent to the user's provided email
+### 4. Test the form
+1. Open the contact page and submit the form
+2. You should receive:
+   - The lead in admin@dsinventek.com (Reply goes straight to the visitor)
+   - A confirmation email at the address entered in the form
+
+Both emails carry the same Reference ID.
 
 ## Email Template Features
 

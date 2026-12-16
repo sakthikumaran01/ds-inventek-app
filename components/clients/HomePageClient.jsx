@@ -1,31 +1,55 @@
 "use client";
 
 import Link from "next/link";
-import { motion } from "framer-motion";
+import Image from "next/image";
+import { motion, MotionConfig } from "framer-motion";
 import ServicesSlider from "@/components/sections/ServicesSlider";
 import CourseSlider from "@/components/sections/CourseSlider";
-import GovBadges from "@/components/sections/GovBadges";
 import Testimonials from "@/components/sections/Testimonials";
+import { getPublishedTestimonials } from "@/lib/utils";
 import CtaBanner from "@/components/sections/CtaBanner";
 import AnimatedCounter from "@/components/ui/AnimatedCounter";
 import styles from "@/app/page.module.css";
+import Icon from "@/components/ui/Icon";
 
-// Animation variants
 const fadeUp = {
   hidden: { opacity: 0, y: 30 },
-  visible: { opacity: 1, y: 0 }
+  visible: { opacity: 1, y: 0 },
 };
 
-const staggerContainer = {
+const stagger = {
   hidden: { opacity: 1 },
-  visible: {
-    opacity: 1,
-    transition: { staggerChildren: 0.1, delayChildren: 0.2 }
-  }
+  visible: { opacity: 1, transition: { staggerChildren: 0.1, delayChildren: 0.15 } },
 };
+
+const STAGE_ICONS = ["lightbulb", "wrench", "brain-circuit", "microchip"];
+
+function SectionHeading({ eyebrow, title, subtitle, center = false }) {
+  return (
+    <motion.div
+      className={center ? styles.headingCenter : undefined}
+      variants={stagger}
+      initial="hidden"
+      whileInView="visible"
+      viewport={{ once: true, margin: "-80px" }}
+    >
+      <motion.p className="section-eyebrow" variants={fadeUp}>{eyebrow}</motion.p>
+      <motion.h2 className="section-title" variants={fadeUp}>
+        {title.split("\n").map((line, i) => (
+          <span key={i} className={i === 1 ? styles.titleSecond : undefined}>
+            {line}
+            {i === 0 && title.includes("\n") && <br />}
+          </span>
+        ))}
+      </motion.h2>
+      {subtitle && <motion.p className="section-subtitle" variants={fadeUp}>{subtitle}</motion.p>}
+    </motion.div>
+  );
+}
 
 export default function HomePageClient({ content }) {
-  const featuredServices = content.services.list.slice(0, 3).map(s => ({
+  const { hero } = content.home;
+  const featuredServices = content.services.list.slice(0, 3).map((s) => ({
     icon: s.icon,
     title: s.title,
     desc: s.desc,
@@ -35,285 +59,236 @@ export default function HomePageClient({ content }) {
     slug: s.id,
     ctaBadge: s.ctaBadge,
   }));
-
-  const featuredCourses = content.courses.list;
+  const featuredCourses = content.courses.list.filter((c) => c.track !== "specialist");
+  const stages = content.courses.learningPath.stages;
 
   return (
-    <div>
-      {/* ── HERO ── */}
-      <section className={styles.hero}>
-        <div className={styles.heroContent}>
-          <motion.div
-            id="hero-eyebrow"
-            className={styles.heroEyebrow}
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.2 }}
-          >
-            <span aria-hidden="true" className={styles.globeIcon}>🌍</span>
-            {content.home.hero.eyebrow}
-          </motion.div>
+    <MotionConfig reducedMotion="user">
+      <div>
+        {/* ── HERO ── */}
+        <section className={styles.hero}>
+          <div className={styles.heroBgPhoto} aria-hidden="true" />
+          <div className={`container ${styles.heroGrid}`}>
+            <div className={styles.heroContent}>
+              <motion.h1
+                className={styles.heroTitle}
+                initial={{ opacity: 0, y: 32 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.8, delay: 0.25 }}
+              >
+                <span className={styles.line1}>{hero.titleLine1}</span>
+                <span className={`${styles.line2} text-gradient`}>{hero.titleLine2}</span>
+              </motion.h1>
 
-          <motion.h1
-            id="hero-title"
-            className={styles.heroTitle}
-            initial={{ opacity: 0, y: 40, filter: "blur(10px)" }}
-            animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-            transition={{ duration: 0.8, delay: 0.4 }}
-          >
-            <span className={styles.line1}>{content.home.hero.titleLine1}</span>
-            <span className={styles.line2}>{content.home.hero.titleLine2}</span>
-          </motion.h1>
+              <motion.p
+                className={styles.heroSub}
+                initial={{ opacity: 0, y: 20 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, delay: 0.45 }}
+              >
+                {hero.subtitle}
+              </motion.p>
 
-          <motion.p
-            id="hero-sub"
-            className={styles.heroSub}
-            initial={{ opacity: 0, y: 20 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.6 }}
-          >
-            {content.home.hero.subtitle}
-          </motion.p>
+              <motion.div
+                className={styles.heroCtas}
+                initial={{ opacity: 0, y: 24 }}
+                animate={{ opacity: 1, y: 0 }}
+                transition={{ duration: 0.6, delay: 0.6 }}
+              >
+                <Link href={hero.primaryCta.href} className="btn-primary">
+                  {hero.primaryCta.text} <Icon name="arrow-right" tone="inherit" />
+                </Link>
+                <Link href={content.navigation.ctaButton.href} className="btn-ghost">
+                  <Icon name="calendar" tone="inherit" /> {content.navigation.ctaButton.text}
+                </Link>
+              </motion.div>
 
-          <motion.div
-            id="hero-ctas"
-            className={styles.heroCtas}
-            initial={{ opacity: 0, y: 30 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.6, delay: 0.8 }}
-          >
-            <Link href={content.home.hero.primaryCta.href} className="btn-primary">
-              {content.home.hero.primaryCta.text}
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                <path d="M5 12h14M12 5l7 7-7 7"/>
-              </svg>
-            </Link>
-            <Link href={content.home.hero.secondaryCta.href} className="btn-ghost">
-              {content.home.hero.secondaryCta.text}
-            </Link>
-          </motion.div>
-        </div>
+            </div>
 
-        <motion.div
-          className={styles.scrollIndicator}
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          transition={{ delay: 1.2, duration: 0.6 }}
-        >
-          <div className={styles.scrollMouse}>
+            {/* HUD-framed champion photo */}
             <motion.div
-              className={styles.scrollWheel}
-              animate={{ y: [0, 8, 0] }}
-              transition={{ duration: 1.5, repeat: Infinity, ease: "easeInOut" }}
-            />
-          </div>
-          <span>Scroll</span>
-        </motion.div>
-      </section>
-
-      {/* ── GOVT RECOGNITION BADGES ── */}
-      <div className="container" style={{ marginTop: "1rem" }}>
-        <GovBadges limit={3} />
-      </div>
-
-      {/* ── STATS ── */}
-      <section className={styles.stats}>
-        <motion.div
-          className={styles.statsInner}
-          variants={staggerContainer}
-          initial="hidden"
-          whileInView="visible"
-          viewport={{ once: true, margin: "-100px" }}
-        >
-          {content.home.stats.map((stat, idx) => (
-            <motion.div
-              key={idx}
-              id={`stat-${idx}`}
-              className={`glass-card ${styles.statCard}`}
-              variants={fadeUp}
-              transition={{ duration: 0.5 }}
-              whileHover={{ y: -4 }}
+              className={styles.heroVisual}
+              initial={{ opacity: 0, scale: 0.92 }}
+              animate={{ opacity: 1, scale: 1 }}
+              transition={{ duration: 0.9, delay: 0.3, ease: [0.2, 0.8, 0.2, 1] }}
             >
-              <span className={styles.statNum}>
-                <AnimatedCounter
-                  end={parseInt(stat.num.replace(/[^0-9]/g, '')) || 0}
-                  suffix={stat.num.includes('+') || stat.num !== "7" ? "+" : ""}
-                  duration={2}
+              <div className={styles.ringOuter} aria-hidden="true" />
+              <div className={styles.ringInner} aria-hidden="true" />
+              <div className={styles.photoFrame}>
+                <Image
+                  src="/images/real/kazan-2024-trophy.jpg"
+                  alt="DS Robotics team lifting the Battle of Robots trophy at Games of the Future 2024 in Kazan"
+                  fill
+                  priority
+                  sizes="(max-width: 1024px) 80vw, 460px"
+                  className={styles.photo}
                 />
-              </span>
-              <span className={styles.statLabel}>{stat.label}</span>
+                <div className={styles.photoScan} aria-hidden="true" />
+              </div>
             </motion.div>
-          ))}
-        </motion.div>
-      </section>
+          </div>
 
-      {/* ── AUDIENCE SEGMENTATION ── */}
-      <section className={`${styles.segmentation} cv-auto`}>
-        <div className="container">
+        </section>
+
+        {/* ── STATS ── */}
+        <section className={styles.stats}>
           <motion.div
-            className={styles.segmentationGrid}
-            variants={staggerContainer}
+            className={styles.statsInner}
+            variants={stagger}
             initial="hidden"
             whileInView="visible"
-            viewport={{ once: true, margin: "-100px" }}
+            viewport={{ once: true, margin: "-80px" }}
           >
-            {content.home.segmentation.map((seg, idx) => (
-              <motion.div
-                key={idx}
-                className={`glass-card ${styles.segmentCard} ${idx === 0 ? styles.studentCard : styles.institutionCard}`}
-                variants={fadeUp}
-                transition={{ duration: 0.5 }}
-                whileHover={{ y: -4 }}
-              >
-                <motion.div
-                  className={styles.segmentIcon}
-                  aria-hidden="true"
-                  whileHover={{ scale: 1.2, rotate: 10 }}
-                  transition={{ type: "spring", stiffness: 300 }}
-                >
-                  {seg.icon}
-                </motion.div>
-                <h3 className={styles.segmentTitle}>{seg.title}</h3>
-                <p className={styles.segmentDesc}>{seg.desc}</p>
-                <Link href={seg.ctaHref} className={idx === 0 ? "btn-primary" : "btn-secondary"}>
-                  {seg.ctaText}
-                </Link>
+            {content.home.stats.map((stat, idx) => (
+              <motion.div key={idx} className={styles.statCard} variants={fadeUp} transition={{ duration: 0.5 }}>
+                <span className={styles.statNum}>
+                  <AnimatedCounter
+                    end={parseInt(stat.num.replace(/[^0-9]/g, ""), 10) || 0}
+                    suffix={stat.num.includes("+") ? "+" : ""}
+                    duration={2}
+                  />
+                </span>
+                <span className={styles.statLabel}>{stat.label}</span>
               </motion.div>
             ))}
           </motion.div>
-        </div>
-      </section>
+        </section>
 
-      <div className="divider"></div>
+        {/* ── AUDIENCE SEGMENTATION ── */}
+        <section className={`${styles.segmentation} cv-auto`}>
+          <div className="container">
+            <motion.div
+              className={styles.segmentationGrid}
+              variants={stagger}
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true, margin: "-80px" }}
+            >
+              {content.home.segmentation.map((seg, idx) => (
+                <motion.div
+                  key={idx}
+                  className={`glass-card ${styles.segmentCard} ${idx === 0 ? styles.studentCard : styles.institutionCard}`}
+                  variants={fadeUp}
+                  transition={{ duration: 0.5 }}
+                >
+                  <div className={styles.segmentIcon} aria-hidden="true">
+                    <Icon name={seg.icon} tone="inherit" />
+                  </div>
+                  <h3 className={styles.segmentTitle}>{seg.title}</h3>
+                  <p className={styles.segmentDesc}>{seg.desc}</p>
+                  <Link href={seg.ctaHref} className={idx === 0 ? "btn-primary" : "btn-ghost"}>
+                    {seg.ctaText}
+                  </Link>
+                </motion.div>
+              ))}
+            </motion.div>
+          </div>
+        </section>
 
-      {/* ── FEATURED COURSES ── */}
-      <section className={`${styles.featuredCourses} cv-auto`}>
-        <div className="container">
-          <motion.p
-            id="courses-eyebrow"
-            className="section-eyebrow"
-            initial={{ opacity: 0, x: -20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
-          >
-            {content.home.featuredCourses.eyebrow}
-          </motion.p>
-          <motion.h2
-            id="courses-title"
-            className="section-title"
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: 0.1 }}
-          >
-            {content.home.featuredCourses.title.split('\n').map((line, i) => (
-              <span key={i}>{line}{i === 0 && <br />}</span>
-            ))}
-          </motion.h2>
-          <motion.p
-            id="courses-subtitle"
-            className="section-subtitle"
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: 0.2 }}
-          >
-            {content.home.featuredCourses.subtitle}
-          </motion.p>
+        {/* ── LEARNING PATH ── */}
+        <section className={`${styles.pathSection} cv-auto`}>
+          <div className="container">
+            <SectionHeading
+              eyebrow={content.home.learningPath.eyebrow}
+              title={content.home.learningPath.title}
+              subtitle={content.home.learningPath.subtitle}
+            />
+            <motion.ol
+              className={styles.path}
+              variants={stagger}
+              initial="hidden"
+              whileInView="visible"
+              viewport={{ once: true, margin: "-80px" }}
+            >
+              {stages.map((s, i) => (
+                <motion.li key={s.stage} className={styles.pathNode} variants={fadeUp} transition={{ duration: 0.5 }}>
+                  <div className={styles.pathIcon}><Icon name={STAGE_ICONS[i] || "bot"} tone="inherit" /></div>
+                  <span className="mono-label">{s.stage}</span>
+                  <h3>{s.title}</h3>
+                  <p>{s.desc}</p>
+                </motion.li>
+              ))}
+            </motion.ol>
+          </div>
+        </section>
 
-          <CourseSlider courses={featuredCourses} />
+        {/* ── FEATURED COURSES ── */}
+        <section className={`${styles.featuredCourses} cv-auto`}>
+          <div className="container">
+            <SectionHeading
+              eyebrow={content.home.featuredCourses.eyebrow}
+              title={content.home.featuredCourses.title}
+              subtitle={content.home.featuredCourses.subtitle}
+            />
+            <CourseSlider courses={featuredCourses} />
+            <div className={styles.centerCta}>
+              <Link href="/courses" className="btn-primary">
+                {content.home.browseAllCourses} <Icon name="arrow-right" tone="inherit" />
+              </Link>
+            </div>
+          </div>
+        </section>
 
-          <motion.div
-            style={{ textAlign: "center", marginTop: "3rem" }}
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: 0.3 }}
-          >
-            <Link href="/courses" className="btn-primary">
-              {content.home.browseAllCourses}
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                <path d="M5 12h14M12 5l7 7-7 7"/>
-              </svg>
-            </Link>
-          </motion.div>
-        </div>
-      </section>
+        {/* ── ROBOTICS SPORTS TEASER ── */}
+        <section className={`${styles.sports} cv-auto`}>
+          <div className="container">
+            <div className={styles.sportsGrid}>
+              <SectionHeading
+                eyebrow={content.home.sportsTeaser.eyebrow}
+                title={content.home.sportsTeaser.title}
+                subtitle={content.home.sportsTeaser.subtitle}
+              />
+              <motion.ul
+                className={styles.eventTiles}
+                variants={stagger}
+                initial="hidden"
+                whileInView="visible"
+                viewport={{ once: true, margin: "-80px" }}
+              >
+                {content.roboticsSports.events.map((e) => (
+                  <motion.li key={e.id} variants={fadeUp} className={e.id === "robo-war" ? styles.eventFlagship : undefined}>
+                    <Icon name={e.icon || "bot"} tone="inherit" />
+                    <span>{e.name.replace(/ \(.*\)/, "")}</span>
+                  </motion.li>
+                ))}
+              </motion.ul>
+            </div>
+            <div className={styles.centerCta}>
+              <Link href={content.home.sportsTeaser.ctaHref} className="btn-ghost">
+                {content.home.sportsTeaser.ctaText} <Icon name="arrow-right" tone="inherit" />
+              </Link>
+            </div>
+          </div>
+        </section>
 
-      <div className="divider"></div>
+        {/* ── FEATURED SERVICES ── */}
+        <section className={`${styles.featured} cv-auto`}>
+          <div className="container">
+            <SectionHeading
+              eyebrow={content.home.featuredServices.eyebrow}
+              title={content.home.featuredServices.title}
+              subtitle={content.home.featuredServices.subtitle}
+            />
+            <ServicesSlider services={featuredServices} />
+            <div className={styles.centerCta}>
+              <Link href="/services" className="btn-primary">
+                {content.home.viewAllServices} <Icon name="arrow-right" tone="inherit" />
+              </Link>
+            </div>
+          </div>
+        </section>
 
-      {/* ── FEATURED SERVICES ── */}
-      <section className={`${styles.featured} cv-auto`}>
-        <div className="container">
-          <motion.p
-            id="services-eyebrow"
-            className="section-eyebrow"
-            initial={{ opacity: 0, x: -20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
-          >
-            {content.home.featuredServices.eyebrow}
-          </motion.p>
-          <motion.h2
-            id="services-title"
-            className="section-title"
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: 0.1 }}
-          >
-            {content.home.featuredServices.title.split('\n').map((line, i) => (
-              <span key={i}>{line}{i === 0 && <br />}</span>
-            ))}
-          </motion.h2>
-          <motion.p
-            id="services-subtitle"
-            className="section-subtitle"
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: 0.2 }}
-          >
-            {content.home.featuredServices.subtitle}
-          </motion.p>
+        {getPublishedTestimonials(content.testimonials).length > 0 && <Testimonials />}
 
-          <ServicesSlider services={featuredServices} />
-
-          <motion.div
-            style={{ textAlign: "center", marginTop: "3rem" }}
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: 0.3 }}
-          >
-            <Link href="/services" className="btn-primary">
-              {content.home.viewAllServices}
-              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-                <path d="M5 12h14M12 5l7 7-7 7"/>
-              </svg>
-            </Link>
-          </motion.div>
-        </div>
-      </section>
-
-      <div className="divider"></div>
-
-      {/* ── TESTIMONIALS ── */}
-      <Testimonials />
-
-      <div className="divider"></div>
-
-      {/* ── CTA BANNER ── */}
-      <CtaBanner
-        title={content.home.cta.title}
-        subtitle={content.home.cta.subtitle}
-        primaryText={content.home.cta.primaryText}
-        primaryHref={content.home.cta.primaryHref}
-        secondaryText={content.home.cta.secondaryText}
-        secondaryHref={content.home.cta.secondaryHref}
-      />
-    </div>
+        <CtaBanner
+          title={content.home.cta.title}
+          subtitle={content.home.cta.subtitle}
+          primaryText={content.home.cta.primaryText}
+          primaryHref={content.home.cta.primaryHref}
+          secondaryText={content.home.cta.secondaryText}
+          secondaryHref={content.home.cta.secondaryHref}
+        />
+      </div>
+    </MotionConfig>
   );
 }

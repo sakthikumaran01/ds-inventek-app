@@ -3,19 +3,37 @@
 import { useState, useEffect } from "react";
 import { createPortal } from "react-dom";
 import styles from "./QuotationModal.module.css";
+import HoneypotField, { readHoneypot } from "@/components/forms/HoneypotField";
+import ConsentCheckbox from "@/components/forms/ConsentCheckbox";
+import { trackEvent } from "@/lib/analytics";
+import Icon from "@/components/ui/Icon";
+import { FORM_FAILURE_MESSAGE, getSubmissionErrorMessage } from "@/lib/utils";
 
-export default function QuotationModal({ isOpen, onClose, selectedService = "EduTech Curriculum" }) {
+export default function QuotationModal({ isOpen, onClose, selectedService, serviceOptions = [] }) {
+  // The dropdown lists the site's current service titles (passed in from
+  // content.json by the page), so the service the visitor came from is
+  // always one of the options and is the one pre-selected.
+  const options =
+    selectedService && !serviceOptions.includes(selectedService)
+      ? [selectedService, ...serviceOptions]
+      : serviceOptions;
+  const defaultService = selectedService || options[0] || "";
+
   const [formData, setFormData] = useState({
     fullName: "",
     organisationName: "",
     email: "",
     phone: "",
-    serviceInterest: selectedService,
+    serviceInterest: defaultService,
     budgetRange: "Prefer to discuss",
     message: "",
   });
+  const [consent, setConsent] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitStatus, setSubmitStatus] = useState(null); // 'success' | 'error' | null
+  const [errorMessage, setErrorMessage] = useState(FORM_FAILURE_MESSAGE);
+  // What was sent, kept for the thank-you screen after the form is cleared.
+  const [submitted, setSubmitted] = useState({ name: "", service: "" });
 
   const [mounted, setMounted] = useState(false);
 
@@ -26,14 +44,16 @@ export default function QuotationModal({ isOpen, onClose, selectedService = "Edu
   useEffect(() => {
     if (isOpen) {
       document.body.style.overflow = "hidden";
-      setFormData((prev) => ({ ...prev, serviceInterest: selectedService }));
+      // Each opening starts on the form, not on the last thank-you screen.
+      setSubmitStatus(null);
+      setFormData((prev) => ({ ...prev, serviceInterest: defaultService }));
     } else {
       document.body.style.overflow = "";
     }
     return () => {
       document.body.style.overflow = "";
     };
-  }, [isOpen, selectedService]);
+  }, [isOpen, defaultService]);
 
   if (!isOpen || !mounted) return null;
 
@@ -44,6 +64,7 @@ export default function QuotationModal({ isOpen, onClose, selectedService = "Edu
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    const honeypot = readHoneypot(e);
 
     // Validations
     if (formData.fullName.trim().length < 2) {
@@ -69,26 +90,31 @@ export default function QuotationModal({ isOpen, onClose, selectedService = "Edu
       const response = await fetch("/api/quotation", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(formData),
+        body: JSON.stringify({ ...formData, consent, ...honeypot }),
       });
 
       const data = await response.json();
       if (response.ok) {
+        setSubmitted({ name: formData.fullName.trim(), service: formData.serviceInterest });
         setSubmitStatus("success");
+        trackEvent("generate_lead", { form: "quotation", service: formData.serviceInterest });
+        setConsent(false);
         setFormData({
           fullName: "",
           organisationName: "",
           email: "",
           phone: "",
-          serviceInterest: selectedService,
+          serviceInterest: defaultService,
           budgetRange: "Prefer to discuss",
           message: "",
         });
       } else {
+        setErrorMessage(getSubmissionErrorMessage(response.status, data));
         setSubmitStatus("error");
         console.error("Quotation submission failed:", data.error);
       }
     } catch (error) {
+      setErrorMessage(FORM_FAILURE_MESSAGE);
       setSubmitStatus("error");
       console.error("Quotation submission error:", error);
     } finally {
@@ -105,10 +131,11 @@ export default function QuotationModal({ isOpen, onClose, selectedService = "Edu
 
         {submitStatus === "success" ? (
           <div className={styles.successScreen}>
-            <div className={styles.successIcon} aria-hidden="true">✅</div>
+            <div className={styles.successIcon} aria-hidden="true"><Icon name="circle-check" /></div>
             <h3 className={styles.successTitle}>Request Received!</h3>
             <p className={styles.successText}>
-              Thank you, <strong>{formData.fullName || "there"}</strong>. We've received your inquiry for <strong>{formData.serviceInterest || selectedService}</strong>. 
+              Thank you{submitted.name && <>, <strong>{submitted.name}</strong></>}. We&apos;ve received your inquiry
+              {submitted.service && <> for <strong>{submitted.service}</strong></>}.
             </p>
             <p className={styles.successText}>
               Our team will prepare a <strong>personalized pricing proposal</strong> and contact you within <strong>24 hours</strong> on business days.
@@ -119,13 +146,14 @@ export default function QuotationModal({ isOpen, onClose, selectedService = "Edu
           </div>
         ) : (
           <form onSubmit={handleSubmit} className={styles.form}>
+            <HoneypotField />
             <h3 className={styles.title}>Get Pricing Details</h3>
             <p className={styles.subtitle}>
               Fill in your requirements and receive a <strong>personalized pricing proposal</strong> within 24 hours.
             </p>
 
             <div className={styles.pricingNote}>
-              <span className={styles.noteIcon}>💡</span>
+              <span className={styles.noteIcon} aria-hidden="true"><Icon name="lightbulb" /></span>
               <span>Our pricing is customized based on your specific needs, scale, and requirements.</span>
             </div>
 
@@ -198,12 +226,11 @@ export default function QuotationModal({ isOpen, onClose, selectedService = "Edu
                   onChange={handleChange}
                   className={styles.select}
                 >
-                  <option value="EduTech Curriculum">EduTech Curriculum</option>
-                  <option value="Robotics Lab Setup">Robotics Lab Setup</option>
-                  <option value="Experience Zone Setup">Experience Zone Setup</option>
-                  <option value="Online Courses (B2C)">Online Courses (B2C)</option>
-                  <option value="In-Person Training Centers">In-Person Training Centers</option>
-                  <option value="Trainer Certification">Trainer Certification</option>
+                  {options.map((option) => (
+                    <option key={option} value={option}>
+                      {option}
+                    </option>
+                  ))}
                 </select>
               </div>
 
@@ -240,9 +267,11 @@ export default function QuotationModal({ isOpen, onClose, selectedService = "Edu
               />
             </div>
 
+            <ConsentCheckbox id="quote-consent" checked={consent} onChange={setConsent} />
+
             {submitStatus === "error" && (
               <p className={styles.errorMessage} role="alert">
-                ❌ Submission failed. Please verify your connection or SMTP credentials.
+                <Icon name="circle-alert" tone="inherit" /> {errorMessage}
               </p>
             )}
 
@@ -256,7 +285,7 @@ export default function QuotationModal({ isOpen, onClose, selectedService = "Edu
               )}
             </button>
             <p className={styles.securePrompt}>
-              <span aria-hidden="true">🔒</span> Confidential request · Response within 24 hours
+              <Icon name="lock" tone="inherit" /> Confidential request · Response within 24 hours
             </p>
           </form>
         )}

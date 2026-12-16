@@ -2,8 +2,8 @@
   position: relative;
   z-index: 1;
   border-top: 1px solid var(--border-hairline);
-  padding: 3rem 2rem 2rem;
-  background: var(--ink);
+  padding: 4rem 2rem 2rem;
+  background: linear-gradient(180deg, rgba(3, 6, 15, 0.6), var(--bg-deep) 40%);
 }
 
 .footerInner {
@@ -24,10 +24,10 @@
 }
 
 .footerLogo {
-  font-family: var(--font-serif), serif;
-  font-size: 1.1rem;
-  font-weight: 500;
-  color: var(--bg-page);
+  font-family: var(--font-display), sans-serif;
+  font-size: 1.15rem;
+  font-weight: 700;
+  color: var(--ink);
   text-decoration: none;
   letter-spacing: 0.01em;
   display: flex;
@@ -46,7 +46,7 @@
   height: 30px;
   object-fit: contain;
   border-radius: 5px;
-  background-color: var(--bg-page);
+  background-color: var(--ink);
   padding: 2.5px;
   border: 1px solid rgba(250, 248, 243, 0.15);
   transition: opacity 0.25s ease;
@@ -57,7 +57,7 @@
 }
 
 .footerLogo span {
-  color: var(--bg-page);
+  color: var(--ink);
 }
 
 .footerBrand p {
@@ -73,7 +73,7 @@
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
-  color: var(--bg-page);
+  color: var(--ink);
   margin-bottom: 1rem;
 }
 
@@ -92,17 +92,47 @@
 }
 
 .footerLinks a:hover {
-  color: var(--bg-page);
+  color: var(--cyan);
 }
 
 .footerBottom {
   border-top: 1px solid rgba(250, 248, 243, 0.12);
   padding-top: 1.5rem;
+  /* Keep clear of the floating WhatsApp button (56px, fixed bottom-right),
+     which otherwise covers the end of this row at the very bottom of the page. */
+  padding-right: calc(56px + 1rem);
   display: flex;
   align-items: center;
   justify-content: space-between;
   flex-wrap: wrap;
   gap: 1rem;
+}
+
+.footerAddress {
+  font-style: normal;
+  font-size: 0.8rem;
+  line-height: 1.5;
+  margin-top: 0.4rem;
+  color: rgba(250, 248, 243, 0.6);
+}
+
+.legalLinks {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.5rem;
+  padding: 1rem 0;
+}
+
+.legalLinks a {
+  font-size: 0.8rem;
+  color: rgba(250, 248, 243, 0.75);
+  text-decoration: none;
+}
+
+.legalLinks a:hover,
+.legalLinks a:focus-visible {
+  color: var(--ink);
+  text-decoration: underline;
 }
 
 .footerBottom p {
@@ -112,21 +142,33 @@
 
 .footerBadge {
   font-family: var(--font-inter), sans-serif;
-  font-size: 0.72rem;
+  font-size: 0.75rem;
   letter-spacing: 0.03em;
   color: rgba(250, 248, 243, 0.6);
 }
 
 @media (max-width: 768px) {
+  /* Brand on top, Company and Courses side by side, then Services full width
+     with its six long names in two columns, so no column runs far down. */
   .footerGrid {
-    grid-template-columns: repeat(3, 1fr);
-    gap: 1.25rem;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem 1.25rem;
     margin-bottom: 2rem;
   }
 
-  /* Brand row spans all 3 columns */
   .footerBrand {
     grid-column: 1 / -1;
+  }
+
+  .servicesCol {
+    grid-column: 1 / -1;
+    order: 1;
+  }
+
+  .servicesCol .footerLinks {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    column-gap: 1.25rem;
   }
 
   .footerBrand p {
@@ -134,13 +176,13 @@
   }
 
   .footerColTitle {
-    font-size: 0.62rem;
+    font-size: 0.75rem;
     margin-bottom: 0.6rem;
     letter-spacing: 0.08em;
   }
 
   .footerLinks a {
-    font-size: 0.72rem;
+    font-size: 0.75rem;
   }
 
   .footerLinks {
@@ -153,25 +195,46 @@
   }
 
   .footerBottom p {
-    font-size: 0.72rem;
+    font-size: 0.75rem;
   }
 
   .footerBadge {
-    font-size: 0.65rem;
+    font-size: 0.75rem;
   }
 }
 
 @media (max-width: 480px) {
-  /* Keep 3-col layout from 768px — brand spans top, links share a row */
+  /* Keeps the 2-column layout from 768px */
   .footerColTitle {
-    font-size: 0.58rem;
+    font-size: 0.75rem;
   }
 
   .footerLinks a {
-    font-size: 0.65rem;
+    font-size: 0.75rem;
   }
 
   .footer {
     padding: 2.5rem 1rem 1.5rem;
   }
+}
+
+/* Glowing top edge */
+.footer::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: linear-gradient(90deg, transparent, var(--cyan), var(--brand-orange), transparent);
+  opacity: 0.6;
+}
+
+.footerLogo span {
+  color: var(--cyan) !important;
+}
+
+.footerColTitle {
+  font-family: var(--font-mono), monospace !important;
+  color: var(--cyan) !important;
 }

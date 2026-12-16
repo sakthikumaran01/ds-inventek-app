@@ -1,0 +1,25 @@
+.wrap {
+  --fade: 1;
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 1.2s ease;
+}
+
+.wrap[data-ready="true"] {
+  opacity: var(--fade);
+}
+
+.canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+}
+
+/* On phones the drawing sits behind the text, so keep it quieter. */
+@media (max-width: 860px) {
+  .wrap[data-ready="true"] {
+    opacity: calc(var(--fade) * 0.7);
+  }
+}

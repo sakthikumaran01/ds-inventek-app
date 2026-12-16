@@ -44,6 +44,9 @@ export default function CourseSlider({ courses }) {
             <CourseCard
               id={course.id}
               name={course.name}
+              shortName={course.shortName}
+              desc={course.desc}
+              track={course.track}
               level={course.level}
               duration={course.duration}
               price={course.price}

@@ -4,17 +4,29 @@ import styles from "./Footer.module.css";
 import GovBadges from "@/components/sections/GovBadges";
 import SocialIcons from "@/components/ui/SocialIcons";
 import content from "@/data/content.json";
+import Icon from "@/components/ui/Icon";
+import { REFUND_POLICY_READY } from "@/data/legal";
 
 export default function Footer() {
   const currentYear = new Date().getFullYear();
 
   const footerLinks = {
     company: content.footer.links.company,
-    services: content.footer.links.services,
-    courses: content.courses.list.map(c => ({
-      label: c.name.replace(/ – .*/, "").replace(/ & .*/, ""),
-      href: `/courses#${c.id}`
-    })).concat([{ label: "View all courses →", href: "/courses" }]),
+    // Built from the services list so names always match the service pages.
+    services: content.services.list.map((s) => ({
+      label: s.title,
+      href: `/services/${s.id}`,
+    })),
+    courses: content.courses.list
+      .filter((c) => c.track !== "specialist")
+      .map((c) => ({
+        label: c.shortName || c.name,
+        href: `/courses/${c.id}`,
+      }))
+      .concat([
+        { label: "Specialist Pathways", href: "/courses#specialist-pathways" },
+        { label: "View all courses →", href: "/courses" },
+      ]),
   };
 
   return (
@@ -28,11 +40,14 @@ export default function Footer() {
             </Link>
             <p>{content.footer.desc}</p>
             <p style={{ fontSize: "0.8rem", marginTop: "0.5rem", color: "rgba(250, 248, 243, 0.6)" }}>
-              <span aria-hidden="true">📧</span> <a href={`mailto:${content.company.email}`} style={{ color: "var(--bg-page)", textDecoration: "none" }}>{content.company.email}</a>
+              <Icon name="mail" tone="bright" /> <a href={`mailto:${content.company.email}`} style={{ color: "var(--ink)", textDecoration: "none" }}>{content.company.email}</a>
             </p>
             <p style={{ fontSize: "0.8rem", marginTop: "0.4rem", color: "rgba(250, 248, 243, 0.6)" }}>
-              <span aria-hidden="true">📞</span> <a href={`tel:${content.company.phoneRaw}`} style={{ color: "var(--bg-page)", textDecoration: "none" }}>{content.company.phone}</a>
+              <Icon name="phone" tone="bright" /> <a href={`tel:${content.company.phoneRaw}`} style={{ color: "var(--ink)", textDecoration: "none" }}>{content.company.phone}</a>
             </p>
+            <address className={styles.footerAddress}>
+              <Icon name="map-pin" tone="bright" /> {content.company.addresses.puducherry.value.replace(/\n/g, " ")}
+            </address>
           </div>
 
           <div>
@@ -46,7 +61,7 @@ export default function Footer() {
             </ul>
           </div>
 
-          <div>
+          <div className={styles.servicesCol}>
             <div className={styles.footerColTitle}>Services</div>
             <ul className={styles.footerLinks}>
               {footerLinks.services.map((link, i) => (
@@ -71,13 +86,21 @@ export default function Footer() {
 
         {/* Government Recognition Badges */}
         <div style={{ marginTop: "2rem", borderTop: "1px solid rgba(255, 255, 255, 0.05)", paddingTop: "1rem" }}>
-          <GovBadges />
+          <GovBadges variant="dark" />
         </div>
+
+        <nav className={styles.legalLinks} aria-label="Legal">
+          <Link href="/privacy-policy">Privacy Policy</Link>
+          <Link href="/terms">Terms of Use</Link>
+          {REFUND_POLICY_READY && <Link href="/refund-policy">Refund &amp; Cancellation</Link>}
+        </nav>
 
         <div className={styles.footerBottom}>
           <p>{content.footer.copyright.replace("{year}", currentYear)}</p>
           <SocialIcons variant="dark" />
-          <p className={styles.footerBadge}>{content.footer.championBadge}</p>
+          <p className={styles.footerBadge}>
+            <Icon name="trophy" tone="bright" /> {content.footer.championBadge}
+          </p>
         </div>
       </div>
     </footer>

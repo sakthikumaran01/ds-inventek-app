@@ -2,7 +2,11 @@
 
 import { useState } from "react";
 import PageHero from "@/components/ui/PageHero";
+import HoneypotField, { readHoneypot } from "@/components/forms/HoneypotField";
+import ConsentCheckbox from "@/components/forms/ConsentCheckbox";
 import styles from "@/app/careers/careers.module.css";
+import Icon from "@/components/ui/Icon";
+import { FORM_FAILURE_MESSAGE, getSubmissionErrorMessage } from "@/lib/utils";
 
 export default function CareersPageClient({ content }) {
   const [formData, setFormData] = useState({
@@ -14,6 +18,7 @@ export default function CareersPageClient({ content }) {
     coverLetter: "",
     portfolioUrl: "",
   });
+  const [consent, setConsent] = useState(false);
   const [status, setStatus] = useState({ type: "", message: "" });
   const [submitting, setSubmitting] = useState(false);
 
@@ -28,6 +33,7 @@ export default function CareersPageClient({ content }) {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    const honeypot = readHoneypot(e);
     if (!formData.name || !formData.email || !formData.phone || !formData.position || !formData.skills || !formData.coverLetter) {
       setStatus({ type: "error", message: "Please fill in all required fields." });
       return;
@@ -40,7 +46,7 @@ export default function CareersPageClient({ content }) {
       const response = await fetch("/api/careers", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(formData),
+        body: JSON.stringify({ ...formData, consent, ...honeypot }),
       });
 
       if (response.ok) {
@@ -48,6 +54,7 @@ export default function CareersPageClient({ content }) {
           type: "success",
           message: "Application submitted successfully! Our recruitment team will email you shortly.",
         });
+        setConsent(false);
         setFormData({
           name: "",
           email: "",
@@ -58,18 +65,15 @@ export default function CareersPageClient({ content }) {
           portfolioUrl: "",
         });
       } else {
-        const errorData = await response.json();
+        const errorData = await response.json().catch(() => ({}));
         setStatus({
           type: "error",
-          message: errorData.error || "Failed to submit application. Please try again.",
+          message: getSubmissionErrorMessage(response.status, errorData),
         });
       }
     } catch (error) {
       console.error("Careers submission error:", error);
-      setStatus({
-        type: "error",
-        message: "An error occurred during submission. Please check your connection and try again.",
-      });
+      setStatus({ type: "error", message: FORM_FAILURE_MESSAGE });
     } finally {
       setSubmitting(false);
     }
@@ -121,11 +125,12 @@ export default function CareersPageClient({ content }) {
 
                 {status.message && (
                   <div className={`${styles.statusBox} ${status.type === "success" ? styles.successBox : styles.errorBox}`}>
-                    {status.type === "success" ? "✓" : "⚠"} {status.message}
+                    <Icon name={status.type === "success" ? "circle-check" : "circle-alert"} tone="inherit" /> {status.message}
                   </div>
                 )}
 
                 <form onSubmit={handleSubmit}>
+                  <HoneypotField />
                   <div className={styles.formRow}>
                     <div className={styles.formGroup}>
                       <label htmlFor="name">Full name *</label>
@@ -219,6 +224,8 @@ export default function CareersPageClient({ content }) {
                       required
                     ></textarea>
                   </div>
+
+                  <ConsentCheckbox id="careers-consent" checked={consent} onChange={setConsent} />
 
                   <button type="submit" disabled={submitting} className={`btn-primary ${styles.submitBtn}`}>
                     {submitting ? (

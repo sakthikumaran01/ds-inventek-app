@@ -3,19 +3,34 @@
 import { useState, useEffect } from "react";
 import { createPortal } from "react-dom";
 import styles from "./EnrollmentModal.module.css";
+import HoneypotField, { readHoneypot } from "@/components/forms/HoneypotField";
+import ConsentCheckbox from "@/components/forms/ConsentCheckbox";
+import { trackEvent } from "@/lib/analytics";
+import Icon from "@/components/ui/Icon";
+import { FORM_FAILURE_MESSAGE, getSubmissionErrorMessage } from "@/lib/utils";
+
+// Courses are written for Grades 6–9; the other options let families
+// outside that range still enquire, and we advise them on the right stage.
+const GRADES = ["Grade 5", "Grade 6", "Grade 7", "Grade 8", "Grade 9", "Grade 10", "Other"];
+
+const EMPTY_FORM = {
+  parentName: "",
+  studentName: "",
+  studentGrade: "",
+  school: "",
+  email: "",
+  phone: "",
+  city: "",
+  priorExperience: "None",
+  preferredBatch: "Online Weekday",
+};
 
 export default function EnrollmentModal({ isOpen, onClose, course }) {
-  const [formData, setFormData] = useState({
-    fullName: "",
-    email: "",
-    phone: "",
-    city: "",
-    ageGroup: "< 14",
-    priorExperience: "None",
-    preferredBatch: "Online Weekday",
-  });
+  const [formData, setFormData] = useState(EMPTY_FORM);
+  const [consent, setConsent] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitStatus, setSubmitStatus] = useState(null); // 'success' | 'error' | null
+  const [errorMessage, setErrorMessage] = useState(FORM_FAILURE_MESSAGE);
 
   const [mounted, setMounted] = useState(false);
 
@@ -43,6 +58,7 @@ export default function EnrollmentModal({ isOpen, onClose, course }) {
 
   const handleSubmit = async (e) => {
     e.preventDefault();
+    const honeypot = readHoneypot(e);
     
     // Indian Phone format validation (10 digits starting with 6-9)
     const phoneRegex = /^[6-9]\d{9}$/;
@@ -61,26 +77,24 @@ export default function EnrollmentModal({ isOpen, onClose, course }) {
         body: JSON.stringify({
           ...formData,
           courseName: course.name,
+          consent,
+          ...honeypot,
         }),
       });
 
       const data = await response.json();
       if (response.ok) {
         setSubmitStatus("success");
-        setFormData({
-          fullName: "",
-          email: "",
-          phone: "",
-          city: "",
-          ageGroup: "< 14",
-          priorExperience: "None",
-          preferredBatch: "Online Weekday",
-        });
+        trackEvent("generate_lead", { form: "enroll", course: course.name });
+        setFormData(EMPTY_FORM);
+        setConsent(false);
       } else {
+        setErrorMessage(getSubmissionErrorMessage(response.status, data));
         setSubmitStatus("error");
         console.error("Enrollment failed:", data.error);
       }
     } catch (error) {
+      setErrorMessage(FORM_FAILURE_MESSAGE);
       setSubmitStatus("error");
       console.error("Enrollment error:", error);
     } finally {
@@ -97,7 +111,7 @@ export default function EnrollmentModal({ isOpen, onClose, course }) {
 
         {submitStatus === "success" ? (
           <div className={styles.successScreen}>
-            <div className={styles.successIcon} aria-hidden="true">🎉</div>
+            <div className={styles.successIcon} aria-hidden="true"><Icon name="party-popper" /></div>
             <h3 className={styles.successTitle}>Registration Request Received!</h3>
             <p className={styles.successText}>
               Thank you for your interest in <strong>{course.name}</strong>!
@@ -111,6 +125,7 @@ export default function EnrollmentModal({ isOpen, onClose, course }) {
           </div>
         ) : (
           <form onSubmit={handleSubmit} className={styles.form}>
+            <HoneypotField />
             <h3 className={styles.title}>Register Interest</h3>
             <p className={styles.formSubtitle}>
               Fill in your details and receive <strong>course pricing</strong> and batch information within 24 hours.
@@ -120,28 +135,82 @@ export default function EnrollmentModal({ isOpen, onClose, course }) {
               <strong className={styles.courseName}>{course.name}</strong>
             </div>
 
-            <div className={styles.inputGroup}>
-              <label htmlFor="fullName">Full name *</label>
-              <input
-                type="text"
-                id="fullName"
-                name="fullName"
-                required
-                value={formData.fullName}
-                onChange={handleChange}
-                placeholder="Enter your full name"
-                className={styles.input}
-              />
+            <div className={styles.grid}>
+              <div className={styles.inputGroup}>
+                <label htmlFor="parentName">Parent / guardian name *</label>
+                <input
+                  type="text"
+                  id="parentName"
+                  name="parentName"
+                  required
+                  autoComplete="name"
+                  value={formData.parentName}
+                  onChange={handleChange}
+                  placeholder="Your full name"
+                  className={styles.input}
+                />
+              </div>
+
+              <div className={styles.inputGroup}>
+                <label htmlFor="studentName">Student name *</label>
+                <input
+                  type="text"
+                  id="studentName"
+                  name="studentName"
+                  required
+                  value={formData.studentName}
+                  onChange={handleChange}
+                  placeholder="Your child's full name"
+                  className={styles.input}
+                />
+              </div>
             </div>
 
             <div className={styles.grid}>
               <div className={styles.inputGroup}>
-                <label htmlFor="email">Email address *</label>
+                <label htmlFor="studentGrade">Student&apos;s grade *</label>
+                <select
+                  id="studentGrade"
+                  name="studentGrade"
+                  required
+                  value={formData.studentGrade}
+                  onChange={handleChange}
+                  className={styles.select}
+                >
+                  <option value="" disabled>
+                    Select grade
+                  </option>
+                  {GRADES.map((grade) => (
+                    <option key={grade} value={grade}>
+                      {grade}
+                    </option>
+                  ))}
+                </select>
+              </div>
+
+              <div className={styles.inputGroup}>
+                <label htmlFor="school">School (optional)</label>
+                <input
+                  type="text"
+                  id="school"
+                  name="school"
+                  value={formData.school}
+                  onChange={handleChange}
+                  placeholder="Your child's school"
+                  className={styles.input}
+                />
+              </div>
+            </div>
+
+            <div className={styles.grid}>
+              <div className={styles.inputGroup}>
+                <label htmlFor="email">Parent&apos;s email *</label>
                 <input
                   type="email"
                   id="email"
                   name="email"
                   required
+                  autoComplete="email"
                   value={formData.email}
                   onChange={handleChange}
                   placeholder="name@example.com"
@@ -150,12 +219,13 @@ export default function EnrollmentModal({ isOpen, onClose, course }) {
               </div>
 
               <div className={styles.inputGroup}>
-                <label htmlFor="phone">Phone number *</label>
+                <label htmlFor="phone">Parent&apos;s mobile (WhatsApp) *</label>
                 <input
                   type="tel"
                   id="phone"
                   name="phone"
                   required
+                  autoComplete="tel-national"
                   pattern="[6-9][0-9]{9}"
                   value={formData.phone}
                   onChange={handleChange}
@@ -166,35 +236,19 @@ export default function EnrollmentModal({ isOpen, onClose, course }) {
               </div>
             </div>
 
-            <div className={styles.inputGroup}>
-              <label htmlFor="city">City *</label>
-              <input
-                type="text"
-                id="city"
-                name="city"
-                required
-                value={formData.city}
-                onChange={handleChange}
-                placeholder="e.g. Chennai, Pondicherry"
-                className={styles.input}
-              />
-            </div>
-
             <div className={styles.grid}>
               <div className={styles.inputGroup}>
-                <label htmlFor="ageGroup">Age group *</label>
-                <select
-                  id="ageGroup"
-                  name="ageGroup"
-                  value={formData.ageGroup}
+                <label htmlFor="city">City *</label>
+                <input
+                  type="text"
+                  id="city"
+                  name="city"
+                  required
+                  value={formData.city}
                   onChange={handleChange}
-                  className={styles.select}
-                >
-                  <option value="< 14">&lt; 14</option>
-                  <option value="14–18">14–18</option>
-                  <option value="18–25">18–25</option>
-                  <option value="25+">25+</option>
-                </select>
+                  placeholder="e.g. Puducherry, Villupuram"
+                  className={styles.input}
+                />
               </div>
 
               <div className={styles.inputGroup}>
@@ -225,14 +279,16 @@ export default function EnrollmentModal({ isOpen, onClose, course }) {
               >
                 <option value="Online Weekday">Online Weekday</option>
                 <option value="Online Weekend">Online Weekend</option>
-                <option value="Offline Weekday">Offline Weekday</option>
-                <option value="Offline Weekend">Offline Weekend</option>
+                <option value="Offline Weekday">In person (Puducherry) Weekday</option>
+                <option value="Offline Weekend">In person (Puducherry) Weekend</option>
               </select>
             </div>
 
+            <ConsentCheckbox id="enroll-consent" checked={consent} onChange={setConsent} forChild />
+
             {submitStatus === "error" && (
               <p className={styles.errorMessage} role="alert">
-                ❌ Submission failed. Please verify your connection or SMTP credentials.
+                <Icon name="circle-alert" tone="inherit" /> {errorMessage}
               </p>
             )}
 
@@ -246,7 +302,7 @@ export default function EnrollmentModal({ isOpen, onClose, course }) {
               )}
             </button>
             <p className={styles.securePrompt}>
-              <span aria-hidden="true">🔒</span> Secure enrollment · Confirmation within 24 hours
+              <Icon name="lock" tone="inherit" /> Secure enrollment · Confirmation within 24 hours
             </p>
           </form>
         )}

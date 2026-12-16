@@ -1,159 +1,263 @@
 /* ── HERO ── */
 .hero {
   position: relative;
+  background: var(--bg-page);   /* opaque: the background blueprint arm must not show through the hero */
   min-height: 100vh;
   display: flex;
   align-items: center;
   overflow: hidden;
   z-index: 1;
-  /* No margin-top: the navbar overlays this hero (transparent until
-     scrolled — see Navbar.jsx isTransparent) so the photo runs full-height
-     behind it instead of sitting below a solid nav bar. */
-  background-image:
-    linear-gradient(to bottom,
-      rgba(28, 27, 24, 0.45) 0,
-      rgba(28, 27, 24, 0) 150px),
-    linear-gradient(to right,
-      rgba(28, 27, 24, 0.94) 0%,
-      rgba(28, 27, 24, 0.88) 30%,
-      rgba(28, 27, 24, 0.5) 52%,
-      rgba(28, 27, 24, 0.05) 75%,
-      transparent 100%),
-    url('/images/homescreen.jpeg');
-  background-size: cover;
-  background-position: center right;
+  padding: 7rem 0 5rem;
+}
+
+/* The champion photo, dimmed and tinted, as an ambient backdrop */
+.heroBgPhoto {
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(90deg, rgba(5, 10, 24, 0.97) 0%, rgba(5, 10, 24, 0.86) 45%, rgba(5, 10, 24, 0.7) 100%),
+    linear-gradient(0deg, var(--bg-page) 0%, transparent 30%),
+    url("/images/homescreen.jpeg") center right / cover no-repeat;
+  opacity: 0.9;
+}
+
+.heroGrid {
+  position: relative;
+  z-index: 2;
+  display: grid;
+  grid-template-columns: 1.1fr 0.9fr;
+  gap: clamp(2rem, 5vw, 4rem);
+  align-items: center;
+  width: 100%;
 }
 
 .heroContent {
-  max-width: 600px;
-  margin: 0;
-  padding: 3.5rem 2rem 4rem clamp(2rem, 8vw, 7rem);
-  position: relative;
-  z-index: 2;
-  width: 100%;
+  max-width: 640px;
 }
 
 .heroEyebrow {
   display: inline-flex;
   align-items: center;
   gap: 0.6rem;
-  background: rgba(250, 248, 243, 0.08);
-  border: 1px solid rgba(250, 248, 243, 0.25);
-  border-radius: 100px;
-  padding: 0.5rem 1.25rem;
-  font-size: 0.6875rem;
-  font-family: var(--font-inter), sans-serif;
-  font-weight: 600;
-  color: var(--bg-page);
-  letter-spacing: 0.1em;
+  background: rgba(34, 211, 238, 0.08);
+  border: 1px solid rgba(34, 211, 238, 0.35);
+  border-radius: 999px;
+  padding: 0.5rem 1.1rem;
+  font-family: var(--font-mono), monospace;
+  font-size: 0.7rem;
+  font-weight: 500;
+  color: var(--ink);
+  letter-spacing: 0.12em;
   text-transform: uppercase;
   margin-bottom: 1.75rem;
+  box-shadow: inset 0 0 20px rgba(34, 211, 238, 0.08);
 }
 
-.globeIcon {
-  font-size: 1rem;
-}
-
-.heroEyebrow::before {
-  content: "";
-  width: 5px;
-  height: 5px;
+.liveDot {
+  width: 7px;
+  height: 7px;
   border-radius: 50%;
-  background: var(--bg-page);
+  background: var(--cyan);
+  animation: pulseGlow 2s ease-out infinite;
+  flex: none;
 }
 
 .heroTitle {
-  font-family: var(--font-serif), serif;
-  font-size: clamp(2rem, 4.5vw, 3.25rem);
-  font-weight: 500;
-  line-height: 1.2;
-  letter-spacing: -0.01em;
+  font-family: var(--font-display), sans-serif;
+  font-size: clamp(2.3rem, 5.5vw, 4.3rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.035em;
   margin-bottom: 1.5rem;
 }
 
 .line1,
 .line2 {
   display: block;
-  color: var(--bg-page);
+}
+
+.line1 {
+  color: #fff;
 }
 
 .heroSub {
   font-size: 1.1rem;
-  color: rgba(250, 248, 243, 0.78);
-  max-width: 520px;
+  color: var(--ink-muted);
+  max-width: 560px;
   line-height: 1.75;
-  margin-bottom: 2.5rem;
-  font-weight: 400;
+  margin-bottom: 2.25rem;
 }
 
 .heroCtas {
   display: flex;
-  gap: 1rem;
+  gap: 0.9rem;
   flex-wrap: wrap;
 }
 
-.heroCtas a {
-  animation: slideInLeft 0.8s ease both;
+.heroTrust {
+  list-style: none;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.25rem;
+  margin-top: 2rem;
+  font-size: 0.82rem;
+  color: var(--ink-muted);
 }
 
-.heroCtas a:nth-child(2) {
-  animation: slideInRight 0.8s ease both;
+.heroTrust li {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
 }
 
-/* Both CTAs sit on the dark photographic hero — the site-wide navy
-   btn-primary fill blends into the dark backdrop, so invert it to a
-   light ivory fill here instead. The secondary btn-ghost keeps its
-   outline style but gets ivory text/border for contrast. */
-.heroCtas :global(.btn-primary) {
-  background: var(--bg-page);
-  color: var(--accent);
+.heroTrust :global(.ds-icon) {
+  color: var(--cyan);
 }
 
-.heroCtas :global(.btn-primary):hover {
-  background: var(--border-strong);
+/* HUD visual */
+.heroVisual {
+  position: relative;
+  aspect-ratio: 1;
+  width: 100%;
+  max-width: 500px;
+  justify-self: center;
+  display: grid;
+  place-items: center;
 }
 
-.heroCtas :global(.btn-primary):active {
-  background: var(--ink-faint);
+.ringOuter,
+.ringInner {
+  position: absolute;
+  border-radius: 50%;
+  pointer-events: none;
 }
 
-.heroCtas :global(.btn-ghost) {
-  color: var(--bg-page);
-  border-color: rgba(250, 248, 243, 0.35);
+.ringOuter {
+  inset: 0;
+  border: 1px dashed rgba(34, 211, 238, 0.4);
+  animation: spin 40s linear infinite;
 }
 
-.heroCtas :global(.btn-ghost):hover {
-  border-color: var(--bg-page);
+.ringOuter::before,
+.ringOuter::after {
+  content: "";
+  position: absolute;
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+  background: var(--cyan);
+  box-shadow: 0 0 16px var(--cyan);
+  top: -6px;
+  left: calc(50% - 6px);
 }
 
-.heroCtas :global(.btn-ghost):active {
-  background: rgba(250, 248, 243, 0.12);
-  border-color: var(--bg-page);
+.ringOuter::after {
+  background: var(--brand-orange);
+  box-shadow: 0 0 16px var(--brand-orange);
+  top: auto;
+  bottom: -6px;
+}
+
+.ringInner {
+  inset: 7%;
+  border: 2px solid transparent;
+  border-top-color: rgba(242, 101, 34, 0.8);
+  border-left-color: rgba(34, 211, 238, 0.5);
+  animation: spin 14s linear infinite reverse;
+}
+
+@keyframes spin {
+  to { transform: rotate(360deg); }
+}
+
+.photoFrame {
+  position: relative;
+  width: 78%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  overflow: hidden;
+  border: 1px solid var(--border-strong);
+  box-shadow: 0 0 0 8px rgba(34, 211, 238, 0.05), 0 0 80px rgba(34, 211, 238, 0.25);
+}
+
+.photo {
+  object-fit: cover;
+  filter: saturate(1.05) contrast(1.05);
+}
+
+.photoScan {
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, transparent 0%, rgba(34, 211, 238, 0.22) 50%, transparent 52%);
+  background-size: 100% 220%;
+  animation: photoScan 4.5s ease-in-out infinite;
+  mix-blend-mode: screen;
+}
+
+@keyframes photoScan {
+  0% { background-position: 0 -120%; }
+  100% { background-position: 0 120%; }
+}
+
+.hudTag {
+  position: absolute;
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  padding: 0.6rem 0.9rem;
+  border-radius: 12px;
+  background: rgba(6, 12, 30, 0.82);
+  border: 1px solid var(--border-strong);
+  backdrop-filter: blur(10px);
+  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+  animation: hudFloat 6s ease-in-out infinite;
+}
+
+.hudTagTop {
+  top: 6%;
+  left: -4%;
+}
+
+.hudTagBottom {
+  bottom: 6%;
+  right: -2%;
+  animation-delay: -3s;
+  border-color: rgba(242, 101, 34, 0.55);
+}
+
+.hudTagBottom :global(.ds-icon) {
+  font-size: 1.6rem;
+}
+
+.hudTagBottom strong {
+  display: block;
+  font-family: var(--font-display), sans-serif;
+  font-size: 0.95rem;
+  color: #fff;
+}
+
+.hudTagBottom span {
+  font-size: 0.75rem;
+  color: var(--ink-muted);
+}
+
+@keyframes hudFloat {
+  0%, 100% { transform: translateY(0); }
+  50% { transform: translateY(-10px); }
 }
 
 .scrollIndicator {
   position: absolute;
-  bottom: 2.5rem;
+  bottom: 1.75rem;
   left: 50%;
   transform: translateX(-50%);
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  gap: 0.5rem;
-  animation: fadeUp 1s 1s ease both;
-}
-
-.scrollIndicator span {
-  font-size: 0.7rem;
-  color: rgba(250, 248, 243, 0.7);
-  letter-spacing: 0.1em;
-  text-transform: uppercase;
+  z-index: 2;
 }
 
 .scrollMouse {
   width: 24px;
   height: 40px;
-  border: 2px solid rgba(250, 248, 243, 0.35);
+  border: 2px solid rgba(34, 211, 238, 0.45);
   border-radius: 12px;
   display: flex;
   justify-content: center;
@@ -163,66 +267,134 @@
 .scrollWheel {
   width: 4px;
   height: 8px;
-  background: var(--bg-page);
+  background: var(--cyan);
   border-radius: 2px;
   animation: scrollWheel 2s ease-in-out infinite;
 }
 
 @keyframes scrollWheel {
-  0%,
-  100% {
-    opacity: 1;
-    transform: translateY(0);
-  }
-  80% {
-    opacity: 0;
-    transform: translateY(12px);
-  }
+  0%, 100% { opacity: 1; transform: translateY(0); }
+  80% { opacity: 0; transform: translateY(12px); }
+}
+
+/* ── SKILLS TICKER ── */
+.ticker {
+  position: relative;
+  z-index: 1;
+  overflow: hidden;
+  border-top: 1px solid var(--border-hairline);
+  border-bottom: 1px solid var(--border-hairline);
+  background: rgba(8, 15, 36, 0.7);
+  padding: 1rem 0;
+  -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+  mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
+}
+
+.tickerTrack {
+  display: flex;
+  width: max-content;
+  gap: 2.5rem;
+  animation: ticker 45s linear infinite;
+}
+
+.ticker:hover .tickerTrack {
+  animation-play-state: paused;
+}
+
+.tickerItem {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  font-family: var(--font-mono), monospace;
+  font-size: 0.82rem;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--ink-muted);
+  white-space: nowrap;
+}
+
+.tickerItem :global(.ds-icon) {
+  color: var(--cyan);
+  opacity: 0.7;
+}
+
+/* Outcomes parents care about, set apart from the technical skills */
+.tickerOutcome {
+  font-family: var(--font-display), sans-serif;
+  font-size: 0.95rem;
+  font-weight: 600;
+  letter-spacing: 0.01em;
+  text-transform: none;
+  color: var(--ink);
+}
+
+.tickerOutcome :global(.ds-icon) {
+  color: var(--brand-orange);
+  opacity: 1;
+}
+
+@keyframes ticker {
+  to { transform: translateX(-50%); }
 }
 
 /* ── STATS ── */
 .stats {
   position: relative;
   z-index: 1;
-  background: var(--bg-elevated);
-  padding: 4rem 2rem;
-  border-top: 1px solid var(--border-hairline);
-  border-bottom: 1px solid var(--border-hairline);
+  padding: 4.5rem 2rem 2rem;
 }
 
 .statsInner {
   max-width: 1280px;
-  margin: 0 auto;
+  margin: 0 auto 2rem;
   display: grid;
   grid-template-columns: repeat(4, 1fr);
-  gap: 1.5rem;
+  gap: 1.25rem;
 }
 
 .statCard {
+  position: relative;
   text-align: center;
   padding: 2rem 1rem;
+  border-radius: 16px;
+  background: linear-gradient(160deg, rgba(20, 34, 72, 0.5), rgba(8, 14, 34, 0.5));
+  border: 1px solid var(--border-hairline);
+  overflow: hidden;
+}
+
+.statCard::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 20%;
+  right: 20%;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, var(--cyan), transparent);
 }
 
 .statNum {
-  font-family: var(--font-inter), sans-serif;
-  font-size: 2.5rem;
-  font-weight: 600;
-  letter-spacing: -0.01em;
-  color: var(--accent);
+  font-family: var(--font-display), sans-serif;
+  font-size: clamp(2.2rem, 4vw, 3rem);
+  font-weight: 700;
+  letter-spacing: -0.03em;
   display: block;
+  background: linear-gradient(180deg, #fff, #7dd3fc);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
 .statLabel {
   font-size: 0.85rem;
   color: var(--ink-muted);
-  margin-top: 0.5rem;
+  margin-top: 0.4rem;
   line-height: 1.5;
   display: block;
 }
 
 /* ── AUDIENCE SEGMENTATION ── */
 .segmentation {
-  padding: 2rem 2rem 4rem;
+  padding: 3rem 2rem 4rem;
   position: relative;
   z-index: 1;
 }
@@ -232,136 +404,280 @@
   margin: 0 auto;
   display: grid;
   grid-template-columns: 1fr 1fr;
-  gap: 2rem;
+  gap: 1.75rem;
 }
 
 .segmentCard {
-  padding: 3rem !important;
-  border-radius: 12px;
+  padding: 2.75rem !important;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
-  transition: border-color 0.25s ease, transform 0.25s ease;
+  overflow: hidden;
 }
 
-.studentCard,
-.institutionCard {
-  border-color: var(--border-hairline) !important;
+.segmentCard::after {
+  content: "";
+  position: absolute;
+  width: 220px;
+  height: 220px;
+  right: -70px;
+  top: -70px;
+  border-radius: 50%;
+  pointer-events: none;
 }
 
-.studentCard:hover,
-.institutionCard:hover {
-  border-color: var(--border-strong) !important;
+.studentCard::after {
+  background: radial-gradient(circle, rgba(34, 211, 238, 0.22), transparent 70%);
+}
+
+.institutionCard::after {
+  background: radial-gradient(circle, rgba(242, 101, 34, 0.2), transparent 70%);
 }
 
 .segmentIcon {
-  font-size: 2rem;
+  display: grid;
+  place-items: center;
+  width: 56px;
+  height: 56px;
+  border-radius: 14px;
+  font-size: 1.6rem;
   margin-bottom: 1.5rem;
+  color: var(--cyan);
+  background: rgba(34, 211, 238, 0.1);
+  border: 1px solid rgba(34, 211, 238, 0.3);
+}
+
+.institutionCard .segmentIcon {
+  color: var(--brand-orange-ink);
+  background: rgba(242, 101, 34, 0.1);
+  border-color: rgba(242, 101, 34, 0.35);
 }
 
 .segmentTitle {
-  font-family: var(--font-serif), serif;
-  font-size: 1.4rem;
-  font-weight: 500;
+  font-size: 1.45rem;
+  font-weight: 600;
   color: var(--ink);
-  margin-bottom: 1rem;
+  margin-bottom: 0.9rem;
 }
 
 .segmentDesc {
   color: var(--ink-muted);
-  font-size: 0.95rem;
-  line-height: 1.6;
+  font-size: 0.96rem;
+  line-height: 1.65;
   margin-bottom: 2rem;
   flex-grow: 1;
 }
 
-@media (max-width: 768px) {
-  .segmentationGrid {
-    grid-template-columns: 1fr;
-    gap: 1.5rem;
-  }
-  .segmentCard {
-    padding: 2rem !important;
-  }
-}
-
-/* ── FEATURED SERVICES ── */
-.featured {
+/* ── LEARNING PATH ── */
+.pathSection {
   position: relative;
   z-index: 1;
   padding: 5rem 2rem;
 }
 
-.servicesGrid {
+.path {
+  position: relative;
+  list-style: none;
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1.5rem;
-  margin-bottom: 2rem;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1.25rem;
+  padding: 0;
 }
 
-/* ── FEATURED COURSES ── */
+/* Glowing circuit line running through the nodes */
+.path::before {
+  content: "";
+  position: absolute;
+  top: 34px;
+  left: 6%;
+  right: 6%;
+  height: 2px;
+  background: linear-gradient(90deg, var(--level-1-ink), var(--level-2-ink), var(--level-3-ink), var(--cyan));
+  background-size: 200% 100%;
+  animation: borderFlow 6s linear infinite;
+  box-shadow: 0 0 12px rgba(34, 211, 238, 0.5);
+  opacity: 0.7;
+}
+
+.pathNode {
+  position: relative;
+  padding: 0 0.5rem;
+}
+
+.pathIcon {
+  position: relative;
+  width: 68px;
+  height: 68px;
+  display: grid;
+  place-items: center;
+  border-radius: 18px;
+  font-size: 1.7rem;
+  color: var(--cyan);
+  background: var(--bg-page);
+  border: 1px solid var(--border-strong);
+  box-shadow: 0 0 24px rgba(34, 211, 238, 0.25);
+  margin-bottom: 1.25rem;
+  transform: rotate(45deg);
+}
+
+.pathIcon :global(.ds-icon) {
+  transform: rotate(-45deg);
+}
+
+.pathNode:nth-child(1) .pathIcon { color: var(--level-1-ink); border-color: rgba(74, 222, 128, 0.45); }
+.pathNode:nth-child(2) .pathIcon { color: var(--level-2-ink); border-color: rgba(125, 180, 255, 0.45); }
+.pathNode:nth-child(3) .pathIcon { color: var(--level-3-ink); border-color: rgba(255, 154, 92, 0.45); }
+
+.pathNode h3 {
+  font-size: 1.25rem;
+  font-weight: 600;
+  margin: 0.4rem 0 0.6rem;
+}
+
+.pathNode p {
+  color: var(--ink-muted);
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+/* ── COURSES / SERVICES ── */
+.featured,
 .featuredCourses {
   position: relative;
   z-index: 1;
   padding: 5rem 2rem;
 }
 
-.coursesGrid {
+.centerCta {
+  text-align: center;
+  margin-top: 3rem;
+}
+
+/* ── SPORTS TEASER ── */
+.sports {
+  position: relative;
+  z-index: 1;
+  padding: 5rem 2rem;
+  background: linear-gradient(180deg, transparent, rgba(139, 92, 246, 0.06), transparent);
+}
+
+.sportsGrid {
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
-  gap: 1.5rem;
-  margin-bottom: 2rem;
+  grid-template-columns: 0.9fr 1.1fr;
+  gap: 3rem;
+  align-items: center;
+}
+
+.eventTiles {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+  gap: 0.85rem;
+}
+
+.eventTiles li {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  text-align: center;
+  padding: 1.25rem 0.75rem;
+  border-radius: 14px;
+  border: 1px solid var(--border-hairline);
+  background: rgba(12, 20, 46, 0.65);
+  font-size: 0.85rem;
+  font-weight: 500;
+  color: var(--ink);
+  transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;
+}
+
+.eventTiles li :global(.ds-icon) {
+  font-size: 1.7rem;
+  color: var(--level-sports-ink);
+}
+
+.eventTiles li:hover {
+  transform: translateY(-4px);
+  border-color: rgba(196, 165, 255, 0.5);
+  box-shadow: 0 0 24px rgba(139, 92, 246, 0.25);
+}
+
+.eventFlagship {
+  border-color: rgba(242, 101, 34, 0.55) !important;
+  background: linear-gradient(160deg, rgba(242, 101, 34, 0.16), rgba(12, 20, 46, 0.7)) !important;
+}
+
+.eventFlagship :global(.ds-icon) {
+  color: var(--brand-orange) !important;
+}
+
+.headingCenter {
+  text-align: center;
+}
+
+.headingCenter :global(.section-subtitle) {
+  margin-inline: auto;
 }
 
 /* ── RESPONSIVE ── */
 @media (max-width: 1024px) {
+  .heroGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .heroVisual {
+    max-width: 380px;
+    order: -1;
+  }
+
   .statsInner {
     grid-template-columns: repeat(2, 1fr);
   }
 
-  .servicesGrid {
+  .path {
     grid-template-columns: repeat(2, 1fr);
+    row-gap: 2.5rem;
   }
 
-  .coursesGrid {
-    grid-template-columns: repeat(2, 1fr);
+  .path::before {
+    display: none;
+  }
+
+  .sportsGrid {
+    grid-template-columns: 1fr;
+    gap: 1rem;
   }
 }
 
 @media (max-width: 768px) {
   .hero {
-    min-height: 100svh;
-    padding-top: 3rem;
-    background-image:
-      linear-gradient(to bottom,
-        rgba(28, 27, 24, 0.88) 0%,
-        rgba(28, 27, 24, 0.84) 60%,
-        rgba(28, 27, 24, 0.92) 100%),
-      url('/images/homescreen.jpeg');
-    background-position: center center;
-    background-size: cover;
+    min-height: auto;
+    padding: 6.5rem 0 4rem;
   }
 
-  .heroContent {
-    max-width: 100%;
-    padding: 3rem 1.5rem 4rem;
+  .heroVisual {
+    max-width: 300px;
   }
 
-  .heroTitle {
-    margin-bottom: 1.5rem;
-  }
-
-  .heroSub {
-    max-width: 100%;
+  .hudTagTop {
+    left: -8%;
   }
 
   .scrollIndicator {
     display: none;
   }
 
+  .segmentationGrid {
+    grid-template-columns: 1fr;
+  }
+
+  .segmentCard {
+    padding: 2rem !important;
+  }
+
   .statsInner {
-    grid-template-columns: repeat(2, 1fr);
-    gap: 0.875rem;
+    gap: 0.85rem;
   }
 
   .statCard {
@@ -369,57 +685,44 @@
     min-width: 0;
   }
 
-  .statNum {
-    font-size: clamp(1.5rem, 6vw, 2.5rem);
-  }
-
   .statLabel {
-    font-size: clamp(0.62rem, 2.2vw, 0.85rem);
+    font-size: clamp(0.68rem, 2.4vw, 0.85rem);
   }
 
-  .servicesGrid {
-    grid-template-columns: 1fr;
-  }
-
-  .coursesGrid {
+  .path {
     grid-template-columns: 1fr;
   }
 }
 
 @media (max-width: 480px) {
-  .hero {
-    background-position: center top;
-  }
-
-  .heroContent {
-    padding: 2.5rem 1rem 3.5rem;
-  }
-
-  .heroEyebrow {
-    font-size: 0.65rem;
-    padding: 0.4rem 1rem;
-  }
-
-  .heroSub {
-    font-size: 1rem;
-  }
-
-  /* Keep 2×2 grid — intentionally no statsInner override here */
-
-  .heroCtas {
-    flex-direction: row;
-    flex-wrap: wrap;
-    gap: 0.75rem;
-  }
-
   .heroCtas a {
-    flex: 1;
-    min-width: 0;
-    justify-content: center;
-    font-size: 0.78rem;
-    padding: 0.65rem 0.875rem;
-    white-space: nowrap;
+    flex: 1 1 100%;
   }
 
+  .hudTag {
+    padding: 0.45rem 0.7rem;
+  }
+
+  .hudTagTop {
+    display: none;
+  }
 }
 
+@media (prefers-reduced-motion: reduce) {
+  .tickerTrack {
+    animation: none;
+    flex-wrap: wrap;
+    width: auto;
+    justify-content: center;
+  }
+
+  .tickerItem[aria-hidden="true"] {
+    display: none;
+  }
+}
+
+/* Second line of section titles: a quieter tone instead of gradient text
+   (the gradient is kept for the hero headline only). */
+.titleSecond {
+  color: var(--ink-muted);
+}

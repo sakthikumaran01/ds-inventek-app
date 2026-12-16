@@ -52,6 +52,9 @@ export default function CoursesGrid({ courses, showFilter = false, extraItem = n
             key={course.id || idx}
             id={course.id}
             name={course.name}
+            shortName={course.shortName}
+            desc={course.desc}
+            track={course.track}
             level={course.level}
             duration={course.duration}
             price={course.price}

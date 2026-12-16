@@ -12,6 +12,14 @@ const nextConfig = {
   images: {
     formats: ["image/avif", "image/webp"],
   },
+  async redirects() {
+    return [
+      // The old "Gyro Bot" course is now the Balance Bot specialist pathway.
+      { source: "/courses/gyro-bot", destination: "/courses/balance-bot", permanent: true },
+      // The Faculty Certification Program was discontinued (Dec 2026).
+      { source: "/services/trainer-certification", destination: "/services", permanent: true },
+    ];
+  },
 };
 
 module.exports = nextConfig;

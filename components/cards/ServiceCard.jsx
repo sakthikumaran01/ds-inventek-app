@@ -5,6 +5,7 @@ import Image from "next/image";
 import { motion } from "framer-motion";
 import styles from "./ServiceCard.module.css";
 import { usePointerFine } from "@/hooks/usePointerFine";
+import Icon from "@/components/ui/Icon";
 
 const cardVariants = {
   hidden: { opacity: 0, y: 40, scale: 0.95 },
@@ -45,7 +46,7 @@ export default function ServiceCard({ icon, title, badge, desc, image, imageAlt,
             sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
             className={styles.cardImage}
           />
-          <div className={styles.cardIconBadge} aria-hidden="true">{icon}</div>
+          <div className={styles.cardIconBadge} aria-hidden="true"><Icon name={icon} /></div>
           <div className={styles.imageOverlay} />
         </div>
         <span className={styles.serviceBadge}>{badge}</span>

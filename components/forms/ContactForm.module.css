@@ -61,7 +61,7 @@
 .formGroup textarea {
   width: 100%;
   background: var(--bg-page);
-  border: 1px solid var(--border-hairline);
+  border: 1px solid var(--border-input);
   border-radius: 8px;
   padding: 0.8rem 1rem;
   color: var(--ink);
@@ -70,9 +70,15 @@
   transition: border-color 0.25s ease;
 }
 
+.formGroup input:hover,
+.formGroup select:hover,
+.formGroup textarea:hover {
+  border-color: var(--ink-muted);
+}
+
 .formGroup input::placeholder,
 .formGroup textarea::placeholder {
-  color: var(--ink-faint);
+  color: var(--ink-placeholder);
 }
 
 .formGroup input:focus,
