@@ -39,10 +39,10 @@ export default function Footer() {
               DS <span>INVENTEK</span>
             </Link>
             <p>{content.footer.desc}</p>
-            <p style={{ fontSize: "0.8rem", marginTop: "0.5rem", color: "rgba(250, 248, 243, 0.6)" }}>
+            <p style={{ fontSize: "var(--text-small)", marginTop: "0.5rem", color: "rgba(250, 248, 243, 0.6)" }}>
               <Icon name="mail" tone="bright" /> <a href={`mailto:${content.company.email}`} style={{ color: "var(--ink)", textDecoration: "none" }}>{content.company.email}</a>
             </p>
-            <p style={{ fontSize: "0.8rem", marginTop: "0.4rem", color: "rgba(250, 248, 243, 0.6)" }}>
+            <p style={{ fontSize: "var(--text-small)", marginTop: "0.4rem", color: "rgba(250, 248, 243, 0.6)" }}>
               <Icon name="phone" tone="bright" /> <a href={`tel:${content.company.phoneRaw}`} style={{ color: "var(--ink)", textDecoration: "none" }}>{content.company.phone}</a>
             </p>
             <address className={styles.footerAddress}>

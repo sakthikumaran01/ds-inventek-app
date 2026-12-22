@@ -79,6 +79,6 @@
   }
 
   .heroSub {
-    font-size: 0.98rem;
+    font-size: var(--text-body);
   }
 }

@@ -44,7 +44,7 @@
   border-radius: 999px;
   padding: 0.5rem 1.1rem;
   font-family: var(--font-mono), monospace;
-  font-size: 0.7rem;
+  font-size: var(--text-label);
   font-weight: 500;
   color: var(--ink);
   letter-spacing: 0.12em;
@@ -100,7 +100,7 @@
   flex-wrap: wrap;
   gap: 0.5rem 1.25rem;
   margin-top: 2rem;
-  font-size: 0.82rem;
+  font-size: var(--text-small);
   color: var(--ink-muted);
 }
 
@@ -232,12 +232,12 @@
 .hudTagBottom strong {
   display: block;
   font-family: var(--font-display), sans-serif;
-  font-size: 0.95rem;
+  font-size: var(--text-body);
   color: #fff;
 }
 
 .hudTagBottom span {
-  font-size: 0.75rem;
+  font-size: var(--text-label);
   color: var(--ink-muted);
 }
 
@@ -306,7 +306,7 @@
   align-items: center;
   gap: 0.5rem;
   font-family: var(--font-mono), monospace;
-  font-size: 0.82rem;
+  font-size: var(--text-small);
   letter-spacing: 0.06em;
   text-transform: uppercase;
   color: var(--ink-muted);
@@ -321,7 +321,7 @@
 /* Outcomes parents care about, set apart from the technical skills */
 .tickerOutcome {
   font-family: var(--font-display), sans-serif;
-  font-size: 0.95rem;
+  font-size: var(--text-body);
   font-weight: 600;
   letter-spacing: 0.01em;
   text-transform: none;
@@ -385,7 +385,7 @@
 }
 
 .statLabel {
-  font-size: 0.85rem;
+  font-size: var(--text-small);
   color: var(--ink-muted);
   margin-top: 0.4rem;
   line-height: 1.5;
@@ -462,7 +462,7 @@
 
 .segmentDesc {
   color: var(--ink-muted);
-  font-size: 0.96rem;
+  font-size: var(--text-body);
   line-height: 1.65;
   margin-bottom: 2rem;
   flex-grow: 1;
@@ -488,7 +488,7 @@
 .eventsNote {
   margin-top: 2.5rem;
   color: var(--ink-muted);
-  font-size: 0.9rem;
+  font-size: var(--text-body);
   line-height: 1.6;
 }
 
@@ -548,7 +548,7 @@
 
 .pathNode p {
   color: var(--ink-muted);
-  font-size: 0.9rem;
+  font-size: var(--text-body);
   line-height: 1.6;
 }
 
@@ -598,7 +598,7 @@
   border-radius: 0.875rem;
   border: 1px solid var(--border-hairline);
   background: rgba(12, 20, 46, 0.65);
-  font-size: 0.85rem;
+  font-size: var(--text-small);
   font-weight: 500;
   color: var(--ink);
   transition: transform 0.25s, border-color 0.25s, box-shadow 0.25s;

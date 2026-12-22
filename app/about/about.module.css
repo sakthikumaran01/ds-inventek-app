@@ -11,7 +11,7 @@
 
 .cardLabel {
   font-family: var(--font-inter), sans-serif;
-  font-size: 0.75rem;
+  font-size: var(--text-label);
   color: var(--ink-faint);
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -80,7 +80,7 @@
 
 .timelineYear {
   font-family: var(--font-inter), sans-serif;
-  font-size: 0.75rem;
+  font-size: var(--text-label);
   letter-spacing: 0.02em;
   color: var(--ink-muted);
   margin-bottom: 0.25rem;
@@ -88,7 +88,7 @@
 
 .timelineEvent {
   font-weight: 700;
-  font-size: 0.95rem;
+  font-size: var(--text-body);
   margin-bottom: 0.25rem;
   color: var(--ink);
 }
@@ -98,7 +98,7 @@
 }
 
 .timelineResult {
-  font-size: 0.85rem;
+  font-size: var(--text-small);
   color: var(--ink-muted);
 }
 
@@ -135,7 +135,7 @@
 
 .teamRole {
   font-family: var(--font-inter), sans-serif;
-  font-size: 0.8rem;
+  font-size: var(--text-small);
   color: var(--ink-faint);
   letter-spacing: 0.05em;
   text-transform: uppercase;
@@ -151,7 +151,7 @@
 }
 
 .teamBio {
-  font-size: 0.8rem;
+  font-size: var(--text-small);
   color: var(--ink-muted);
   line-height: 1.6;
   margin-bottom: 1.25rem;
@@ -167,7 +167,7 @@
 
 .teamTag {
   font-family: var(--font-inter), sans-serif;
-  font-size: 0.75rem;
+  font-size: var(--text-label);
   font-weight: 600;
   padding: 0.25rem 0.6rem;
   border-radius: 6px;
@@ -206,7 +206,7 @@
 }
 
 .whyDesc {
-  font-size: 0.85rem;
+  font-size: var(--text-body);
   color: var(--ink-muted);
   line-height: 1.7;
 }
@@ -296,7 +296,7 @@
 
 .galleryCaption {
   margin-top: 0.75rem;
-  font-size: 0.85rem;
+  font-size: var(--text-small);
   line-height: 1.5;
   color: var(--ink-muted);
 }

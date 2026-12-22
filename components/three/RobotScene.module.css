@@ -28,7 +28,7 @@
   padding: 0.3rem 0.8rem;
   border-radius: 999px;
   font-family: var(--font-mono), monospace;
-  font-size: 0.72rem;
+  font-size: var(--text-label);
   letter-spacing: 0.1em;
   text-transform: uppercase;
   white-space: nowrap;

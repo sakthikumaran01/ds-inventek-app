@@ -82,7 +82,7 @@
   display: inline-block;
   text-decoration: none;
   color: var(--ink-muted);
-  font-size: 0.88rem;
+  font-size: var(--text-small);
   font-weight: 500;
   padding: 0.5rem 1rem;
   border-radius: 999px;
@@ -168,7 +168,7 @@
 .ctaButton {
   min-height: 2.5rem;
   padding: 0.55rem 1.2rem;
-  font-size: 0.82rem;
+  font-size: var(--text-small);
 }
 
 @media (max-width: 860px) {
@@ -182,7 +182,7 @@
   }
 
   .navLogo {
-    font-size: 0.98rem;
+    font-size: var(--text-body);
   }
 
   .hamburger {

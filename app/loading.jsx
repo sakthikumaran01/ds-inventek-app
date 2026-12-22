@@ -17,7 +17,7 @@ export default function Loading() {
           animation: "spin 0.8s linear infinite",
           margin: "0 auto 1rem",
         }} />
-        <p style={{ color: "var(--ink-muted)", fontSize: "0.85rem", letterSpacing: "0.08em" }}>
+        <p style={{ color: "var(--ink-muted)", fontSize: "var(--text-body)", letterSpacing: "0.08em" }}>
           Loading…
         </p>
         <style>{`@keyframes spin { to { transform: rotate(360deg); } }`}</style>

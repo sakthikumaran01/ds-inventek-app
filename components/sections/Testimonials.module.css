@@ -55,7 +55,7 @@
 }
 
 .quoteText {
-  font-size: 0.88rem;
+  font-size: var(--text-body);
   color: var(--ink-muted);
   line-height: 1.6;
   margin-bottom: 0.5rem;
@@ -80,7 +80,7 @@
   padding: 0;
   margin-bottom: 1rem;
   font: inherit;
-  font-size: 0.78rem;
+  font-size: var(--text-small);
   font-weight: 600;
   color: var(--cyan);
   cursor: pointer;
@@ -114,20 +114,20 @@
   align-items: center;
   justify-content: center;
   font-weight: 500;
-  font-size: 0.85rem;
+  font-size: var(--text-small);
   color: var(--accent);
   font-family: var(--font-serif), serif;
 }
 
 .name {
-  font-size: 0.88rem;
+  font-size: var(--text-small);
   font-weight: 700;
   color: var(--ink);
   margin-bottom: 0.1rem;
 }
 
 .meta {
-  font-size: 0.72rem;
+  font-size: var(--text-label);
   color: var(--ink-muted);
   font-family: var(--font-inter), sans-serif;
 }

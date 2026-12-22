@@ -97,7 +97,7 @@
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
-  font-size: 0.7rem;
+  font-size: var(--text-label);
   font-weight: 600;
   padding: 0.3rem 0.75rem;
   border-radius: 999px;
@@ -125,7 +125,7 @@
 }
 
 .courseSubtitle {
-  font-size: 0.8rem;
+  font-size: var(--text-small);
   color: var(--cyan);
   margin-bottom: 0.75rem;
   font-weight: 500;
@@ -133,7 +133,7 @@
 
 .courseDesc {
   color: var(--ink-muted);
-  font-size: 0.88rem;
+  font-size: var(--text-body);
   line-height: 1.6;
   margin-bottom: 1.2rem;
   display: -webkit-box;
@@ -154,7 +154,7 @@
 
 .courseDuration {
   font-family: var(--font-mono), monospace;
-  font-size: 0.74rem;
+  font-size: var(--text-label);
   letter-spacing: 0.04em;
   color: var(--ink-muted);
   display: inline-flex;
@@ -163,7 +163,7 @@
 }
 
 .courseCta {
-  font-size: 0.8rem;
+  font-size: var(--text-small);
   font-weight: 600;
   color: var(--cyan);
   display: inline-flex;

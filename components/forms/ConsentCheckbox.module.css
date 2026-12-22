@@ -15,7 +15,7 @@
 }
 
 .label {
-  font-size: 0.8rem;
+  font-size: var(--text-small);
   line-height: 1.5;
   color: var(--ink-muted);
   cursor: pointer;

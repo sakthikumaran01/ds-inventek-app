@@ -95,7 +95,7 @@ export default function ContactPageClient({ content }) {
                   <div
                     className={styles.contactValue}
                     style={{
-                      fontSize: "0.85rem",
+                      fontSize: "var(--text-body)",
                       fontWeight: "normal",
                       color: "var(--ink-muted)",
                       marginTop: "0.25rem",
@@ -115,7 +115,7 @@ export default function ContactPageClient({ content }) {
                   <div
                     className={styles.contactValue}
                     style={{
-                      fontSize: "0.85rem",
+                      fontSize: "var(--text-body)",
                       fontWeight: "normal",
                       color: "var(--ink-muted)",
                       marginTop: "0.25rem",
@@ -147,7 +147,7 @@ export default function ContactPageClient({ content }) {
 
               <motion.div style={{ marginTop: "1.5rem" }} variants={fadeRight}>
                 <SocialIcons variant="light" />
-                <p style={{ marginTop: "1rem", fontSize: "0.95rem", color: "var(--ink-muted)" }}>
+                <p style={{ marginTop: "1rem", fontSize: "var(--text-body)", color: "var(--ink-muted)" }}>
                   Our World Champion robotics team:{" "}
                   <a
                     href={content.company.socialLinks.teamInstagram}

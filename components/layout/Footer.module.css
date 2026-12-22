@@ -61,7 +61,7 @@
 }
 
 .footerBrand p {
-  font-size: 0.85rem;
+  font-size: var(--text-small);
   color: rgba(250, 248, 243, 0.6);
   line-height: 1.7;
   max-width: 16.25rem;
@@ -69,7 +69,7 @@
 
 .footerColTitle {
   font-family: var(--font-inter), sans-serif;
-  font-size: 0.75rem;
+  font-size: var(--text-label);
   font-weight: 700;
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -85,7 +85,7 @@
 }
 
 .footerLinks a {
-  font-size: 0.85rem;
+  font-size: var(--text-small);
   color: rgba(250, 248, 243, 0.6);
   text-decoration: none;
   transition: color 0.25s ease;
@@ -110,7 +110,7 @@
 
 .footerAddress {
   font-style: normal;
-  font-size: 0.8rem;
+  font-size: var(--text-small);
   line-height: 1.5;
   margin-top: 0.4rem;
   color: rgba(250, 248, 243, 0.6);
@@ -124,7 +124,7 @@
 }
 
 .legalLinks a {
-  font-size: 0.8rem;
+  font-size: var(--text-small);
   color: rgba(250, 248, 243, 0.75);
   text-decoration: none;
 }
@@ -136,13 +136,13 @@
 }
 
 .footerBottom p {
-  font-size: 0.8rem;
+  font-size: var(--text-small);
   color: rgba(250, 248, 243, 0.6);
 }
 
 .footerBadge {
   font-family: var(--font-inter), sans-serif;
-  font-size: 0.75rem;
+  font-size: var(--text-label);
   letter-spacing: 0.03em;
   color: rgba(250, 248, 243, 0.6);
 }
@@ -172,17 +172,17 @@
   }
 
   .footerBrand p {
-    font-size: 0.78rem;
+    font-size: var(--text-small);
   }
 
   .footerColTitle {
-    font-size: 0.75rem;
+    font-size: var(--text-label);
     margin-bottom: 0.6rem;
     letter-spacing: 0.08em;
   }
 
   .footerLinks a {
-    font-size: 0.75rem;
+    font-size: var(--text-label);
   }
 
   .footerLinks {
@@ -195,22 +195,22 @@
   }
 
   .footerBottom p {
-    font-size: 0.75rem;
+    font-size: var(--text-label);
   }
 
   .footerBadge {
-    font-size: 0.75rem;
+    font-size: var(--text-label);
   }
 }
 
 @media (max-width: 480px) {
   /* Keeps the 2-column layout from 768px */
   .footerColTitle {
-    font-size: 0.75rem;
+    font-size: var(--text-label);
   }
 
   .footerLinks a {
-    font-size: 0.75rem;
+    font-size: var(--text-label);
   }
 
   .footer {

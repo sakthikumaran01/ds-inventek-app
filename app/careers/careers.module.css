@@ -46,7 +46,7 @@
 
 .posType {
   font-family: var(--font-inter), sans-serif;
-  font-size: 0.75rem;
+  font-size: var(--text-label);
   color: var(--ink-faint);
   background: var(--bg-elevated);
   border: 1px solid var(--border-hairline);
@@ -66,13 +66,13 @@
 
 .posDesc {
   color: var(--ink-muted);
-  font-size: 0.92rem;
+  font-size: var(--text-body);
   line-height: 1.6;
   margin-bottom: 1.5rem;
 }
 
 .requirements h4 {
-  font-size: 0.88rem;
+  font-size: var(--text-small);
   color: var(--accent);
   margin-bottom: 0.5rem;
   font-weight: 600;
@@ -87,7 +87,7 @@
 }
 
 .requirements li {
-  font-size: 0.85rem;
+  font-size: var(--text-small);
   color: var(--ink-muted);
   position: relative;
   padding-left: 1.25rem;
@@ -120,7 +120,7 @@
 }
 
 .formSubtitle {
-  font-size: 0.88rem;
+  font-size: var(--text-body);
   color: var(--ink-muted);
   margin-bottom: 2rem;
 }
@@ -140,7 +140,7 @@
 }
 
 .formGroup label {
-  font-size: 0.8rem;
+  font-size: var(--text-small);
   font-weight: 600;
   color: var(--ink-muted);
   letter-spacing: 0.02em;
@@ -155,7 +155,7 @@
   padding: 0.75rem 1rem;
   color: var(--ink);
   font-family: var(--font-inter), sans-serif;
-  font-size: 0.9rem;
+  font-size: var(--text-body);
   transition: border-color 0.25s ease;
 }
 
@@ -186,7 +186,7 @@
 .statusBox {
   padding: 1rem;
   border-radius: 8px;
-  font-size: 0.85rem;
+  font-size: var(--text-small);
   font-weight: 600;
   margin-bottom: 1.5rem;
   line-height: 1.5;

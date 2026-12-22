@@ -27,7 +27,7 @@
 }
 
 .contactLabel {
-  font-size: 0.75rem;
+  font-size: var(--text-label);
   color: var(--ink-faint);
   margin-bottom: 0.3rem;
   text-transform: uppercase;
@@ -36,13 +36,13 @@
 
 .contactValue {
   font-weight: 600;
-  font-size: 0.95rem;
+  font-size: var(--text-body);
   color: var(--ink);
 }
 
 .responseTimeLabel {
   font-family: var(--font-inter), sans-serif;
-  font-size: 0.75rem;
+  font-size: var(--text-label);
   color: var(--ink-faint);
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -51,7 +51,7 @@
 }
 
 .responseTimeText {
-  font-size: 0.875rem;
+  font-size: var(--text-small);
   color: var(--ink-muted);
   line-height: 1.6;
 }
@@ -91,7 +91,7 @@
 }
 
 .quickDesc {
-  font-size: 0.85rem;
+  font-size: var(--text-body);
   color: var(--ink-muted);
   line-height: 1.6;
 }

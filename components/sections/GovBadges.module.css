@@ -8,7 +8,7 @@
 
 .badgesLabel {
   font-family: var(--font-inter), sans-serif;
-  font-size: 0.75rem;
+  font-size: var(--text-label);
   color: var(--ink-faint);
   text-transform: uppercase;
   letter-spacing: 0.12em;
@@ -58,7 +58,7 @@
 
 .badgeTitle {
   font-family: var(--font-inter), sans-serif;
-  font-size: 0.75rem;
+  font-size: var(--text-label);
   font-weight: 600;
   letter-spacing: 0.04em;
   text-transform: uppercase;
@@ -67,7 +67,7 @@
 
 .badgeSub {
   font-family: var(--font-inter), sans-serif;
-  font-size: 0.75rem;
+  font-size: var(--text-label);
   color: var(--ink-faint);
   font-weight: 400;
   white-space: nowrap;
