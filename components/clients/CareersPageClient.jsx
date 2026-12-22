@@ -4,22 +4,25 @@ import { useEffect, useRef, useState } from "react";
 import HoneypotField from "@/components/forms/HoneypotField";
 import ConsentCheckbox from "@/components/forms/ConsentCheckbox";
 import styles from "@/app/careers/careers.module.css";
-import { CircleAlert, CircleCheck } from "lucide-react";
+import FormProblem from "@/components/forms/FormProblem";
+import { FormNeedsScripts, WhatsAppOffer } from "@/components/forms/FormNotes";
+import { CircleCheck } from "lucide-react";
 import Glyph from "@/components/ui/Glyph";
+import { trackEvent } from "@/lib/analytics";
 import { bringTo } from "@/lib/bringTo";
 import { readForm } from "@/lib/readForm";
 import { missingFieldMessage } from "@/lib/requiredFields";
-import { FORM_FAILURE_MESSAGE, getSubmissionErrorMessage } from "@/lib/utils";
+import { useSendForm } from "@/lib/useSendForm";
 
 export default function CareersPageClient({ careers, header }) {
-  const [status, setStatus] = useState({ type: "", message: "" });
-  const [submitting, setSubmitting] = useState(false);
+  const [done, setDone] = useState(false);
+  const { ready, sending, problem, send, reject } = useSendForm("/api/careers");
 
   // The confirmation sits above a long form, off screen for whoever just sent it.
   const doneRef = useRef(null);
   useEffect(() => {
-    if (status.type === "success") bringTo(doneRef.current);
-  }, [status]);
+    if (done) bringTo(doneRef.current);
+  }, [done]);
 
   const openPositions = careers.openPositions;
 
@@ -27,41 +30,18 @@ export default function CareersPageClient({ careers, header }) {
     e.preventDefault();
     const form = e.currentTarget;
     const values = readForm(form);
+    setDone(false);
     const missing = missingFieldMessage("careers", values);
     if (missing) {
-      setStatus({ type: "error", message: missing });
+      reject(missing);
       return;
     }
 
-    setSubmitting(true);
-    setStatus({ type: "", message: "" });
-
-    try {
-      const response = await fetch("/api/careers", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(values),
-      });
-
-      if (response.ok) {
-        setStatus({
-          type: "success",
-          message: "Application submitted successfully! Our recruitment team will email you shortly.",
-        });
-        form.reset();
-      } else {
-        const errorData = await response.json().catch(() => ({}));
-        setStatus({
-          type: "error",
-          message: getSubmissionErrorMessage(response.status, errorData),
-        });
-      }
-    } catch (error) {
-      console.error("Careers submission error:", error);
-      setStatus({ type: "error", message: FORM_FAILURE_MESSAGE });
-    } finally {
-      setSubmitting(false);
-    }
+    if (!(await send(values))) return;
+    setDone(true);
+    // Not generate_lead: applications are not enquiries.
+    trackEvent("job_application", { position: values.position });
+    form.reset();
   };
 
   return (
@@ -105,13 +85,17 @@ export default function CareersPageClient({ careers, header }) {
                 <h3 className={styles.formTitle}>{careers.formTitle}</h3>
                 <p className={styles.formSubtitle}>{careers.formSubtitle}</p>
 
-                {status.type === "success" && (
+                {done && (
                   <div ref={doneRef} tabIndex={-1} role="status" className={`${styles.statusBox} ${styles.successBox}`}>
-                    <Glyph icon={CircleCheck} tone="inherit" /> {status.message}
+                    <Glyph icon={CircleCheck} tone="inherit" />
+                    <div>
+                      Application submitted successfully! Our recruitment team will read it and email you.
+                      <WhatsAppOffer about="a job application" />
+                    </div>
                   </div>
                 )}
 
-                <form onSubmit={handleSubmit}>
+                <form method="post" onSubmit={handleSubmit}>
                   <HoneypotField />
                   <div className={styles.formRow}>
                     <div className={styles.formGroup}>
@@ -200,14 +184,12 @@ export default function CareersPageClient({ careers, header }) {
 
                   <ConsentCheckbox id="careers-consent" />
 
-                  {status.type === "error" && (
-                    <div role="alert" className={`${styles.statusBox} ${styles.errorBox}`}>
-                      <Glyph icon={CircleAlert} tone="inherit" /> {status.message}
-                    </div>
-                  )}
+                  <FormNeedsScripts ready={ready} />
 
-                  <button type="submit" disabled={submitting} className={`btn-primary ${styles.submitBtn}`}>
-                    {submitting ? (
+                  <FormProblem problem={problem} sending={sending} />
+
+                  <button type="submit" disabled={!ready || sending} className={`btn-primary ${styles.submitBtn}`}>
+                    {sending ? (
                       <>
                         <span className="btn-spinner" aria-hidden="true" /> Submitting application…
                       </>

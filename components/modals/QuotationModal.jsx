@@ -6,10 +6,12 @@ import styles from "./QuotationModal.module.css";
 import HoneypotField, { readHoneypot } from "@/components/forms/HoneypotField";
 import ConsentCheckbox from "@/components/forms/ConsentCheckbox";
 import { trackEvent } from "@/lib/analytics";
-import { CircleAlert, CircleCheck, Lightbulb, Lock } from "lucide-react";
+import FormProblem from "@/components/forms/FormProblem";
+import { WhatsAppOffer } from "@/components/forms/FormNotes";
+import { CircleCheck, Lightbulb, Lock } from "lucide-react";
 import Glyph from "@/components/ui/Glyph";
 import { indianMobile, MOBILE_HINT, MOBILE_PATTERN } from "@/lib/phone";
-import { FORM_FAILURE_MESSAGE, getSubmissionErrorMessage } from "@/lib/utils";
+import { useSendForm } from "@/lib/useSendForm";
 
 export default function QuotationModal({ isOpen, onClose, selectedService, serviceOptions = [] }) {
   // The dropdown lists the site's current service titles (passed in from
@@ -21,7 +23,7 @@ export default function QuotationModal({ isOpen, onClose, selectedService, servi
       : serviceOptions;
   const defaultService = selectedService || options[0] || "";
 
-  const [formData, setFormData] = useState({
+  const emptyForm = {
     fullName: "",
     organisationName: "",
     email: "",
@@ -29,21 +31,21 @@ export default function QuotationModal({ isOpen, onClose, selectedService, servi
     serviceInterest: defaultService,
     budgetRange: "Prefer to discuss",
     message: "",
-  });
+  };
+  const [formData, setFormData] = useState(emptyForm);
   const [consent, setConsent] = useState(false);
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [submitStatus, setSubmitStatus] = useState(null); // 'success' | 'error' | null
-  const [errorMessage, setErrorMessage] = useState(FORM_FAILURE_MESSAGE);
-  // What was sent, kept for the thank-you screen after the form is cleared.
-  const [submitted, setSubmitted] = useState({ name: "", service: "" });
+  const { sending, problem, send, reject, clear } = useSendForm("/api/quotation");
+  // What was sent, for the thank-you screen: the form itself is cleared.
+  const [submitted, setSubmitted] = useState(null); // { name, service }
 
   useEffect(() => {
     if (isOpen) {
       // Each opening starts on the form, not on the last thank-you screen.
-      setSubmitStatus(null);
+      setSubmitted(null);
+      clear();
       setFormData((prev) => ({ ...prev, serviceInterest: defaultService }));
     }
-  }, [isOpen, defaultService]);
+  }, [isOpen, defaultService, clear]);
 
   if (!isOpen) return null;
 
@@ -62,53 +64,20 @@ export default function QuotationModal({ isOpen, onClose, selectedService, servi
       (!phone && "Please enter a valid 10-digit Indian mobile number.") ||
       (formData.message.trim().length < 20 && "Please provide more detailed requirements (minimum 20 characters).");
     if (mistake) {
-      setErrorMessage(mistake);
-      setSubmitStatus("error");
+      reject(mistake);
       return;
     }
 
-    setIsSubmitting(true);
-    setSubmitStatus(null);
-
-    try {
-      const response = await fetch("/api/quotation", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...formData, phone, consent, ...honeypot }),
-      });
-
-      const data = await response.json();
-      if (response.ok) {
-        setSubmitted({ name: formData.fullName.trim(), service: formData.serviceInterest });
-        setSubmitStatus("success");
-        trackEvent("generate_lead", { form: "quotation", service: formData.serviceInterest });
-        setConsent(false);
-        setFormData({
-          fullName: "",
-          organisationName: "",
-          email: "",
-          phone: "",
-          serviceInterest: defaultService,
-          budgetRange: "Prefer to discuss",
-          message: "",
-        });
-      } else {
-        setErrorMessage(getSubmissionErrorMessage(response.status, data));
-        setSubmitStatus("error");
-        console.error("Quotation submission failed:", data.error);
-      }
-    } catch (error) {
-      setErrorMessage(FORM_FAILURE_MESSAGE);
-      setSubmitStatus("error");
-      console.error("Quotation submission error:", error);
-    } finally {
-      setIsSubmitting(false);
-    }
+    if (!(await send({ ...formData, phone, consent, ...honeypot }))) return;
+    setSubmitted({ name: formData.fullName.trim(), service: formData.serviceInterest });
+    trackEvent("generate_lead", { form: "quotation", service: formData.serviceInterest });
+    setConsent(false);
+    setFormData(emptyForm);
   };
 
   return (
-    <Modal onClose={onClose} view={submitStatus === "success" ? "success" : "form"}>
-      {submitStatus === "success" ? (
+    <Modal onClose={onClose} view={submitted ? "success" : "form"}>
+      {submitted ? (
         <div className={styles.successScreen}>
           <div className={styles.successIcon} aria-hidden="true"><Glyph icon={CircleCheck} /></div>
           <h3 id={MODAL_TITLE_ID} tabIndex={-1} className={styles.successTitle}>Request Received!</h3>
@@ -119,6 +88,7 @@ export default function QuotationModal({ isOpen, onClose, selectedService, servi
           <p className={styles.successText}>
             Our team will contact you within <strong>24 hours</strong> and prepare a <strong>personalized pricing proposal</strong>.
           </p>
+          <WhatsAppOffer about="a quotation request" />
           <button className="btn-primary" onClick={onClose}>
             Done
           </button>
@@ -254,14 +224,10 @@ export default function QuotationModal({ isOpen, onClose, selectedService, servi
 
           <ConsentCheckbox id="quote-consent" checked={consent} onChange={setConsent} />
 
-          {submitStatus === "error" && (
-            <p className={styles.errorMessage} role="alert">
-              <Glyph icon={CircleAlert} tone="inherit" /> {errorMessage}
-            </p>
-          )}
+          <FormProblem problem={problem} sending={sending} />
 
-          <button type="submit" disabled={isSubmitting} className={`btn-primary ${styles.submitBtn}`}>
-            {isSubmitting ? (
+          <button type="submit" disabled={sending} className={`btn-primary ${styles.submitBtn}`}>
+            {sending ? (
               <>
                 <span className="btn-spinner" aria-hidden="true" /> Submitting…
               </>

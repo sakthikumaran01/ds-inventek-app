@@ -6,11 +6,13 @@ import styles from "./EnrollmentModal.module.css";
 import HoneypotField, { readHoneypot } from "@/components/forms/HoneypotField";
 import ConsentCheckbox from "@/components/forms/ConsentCheckbox";
 import { trackEvent } from "@/lib/analytics";
-import { CircleAlert, Lock, PartyPopper } from "lucide-react";
+import FormProblem from "@/components/forms/FormProblem";
+import { WhatsAppOffer } from "@/components/forms/FormNotes";
+import { Lock, PartyPopper } from "lucide-react";
 import Glyph from "@/components/ui/Glyph";
 import { indianMobile, MOBILE_HINT, MOBILE_PATTERN } from "@/lib/phone";
 import { missingFieldMessage } from "@/lib/requiredFields";
-import { FORM_FAILURE_MESSAGE, getSubmissionErrorMessage } from "@/lib/utils";
+import { useSendForm } from "@/lib/useSendForm";
 import { GRADE_OPTIONS } from "@/lib/grades";
 
 const EMPTY_FORM = {
@@ -27,14 +29,15 @@ const EMPTY_FORM = {
 export default function EnrollmentModal({ isOpen, onClose, course }) {
   const [formData, setFormData] = useState(EMPTY_FORM);
   const [consent, setConsent] = useState(false);
-  const [isSubmitting, setIsSubmitting] = useState(false);
-  const [submitStatus, setSubmitStatus] = useState(null); // 'success' | 'error' | null
-  const [errorMessage, setErrorMessage] = useState(FORM_FAILURE_MESSAGE);
+  const [submitted, setSubmitted] = useState(false);
+  const { sending, problem, send, reject, clear } = useSendForm("/api/enroll");
 
   // Each opening starts on the form, not on the last thank-you screen.
   useEffect(() => {
-    if (isOpen) setSubmitStatus(null);
-  }, [isOpen]);
+    if (!isOpen) return;
+    setSubmitted(false);
+    clear();
+  }, [isOpen, clear]);
 
   if (!isOpen || !course) return null;
 
@@ -52,50 +55,20 @@ export default function EnrollmentModal({ isOpen, onClose, course }) {
       missingFieldMessage("enroll", { ...formData, courseName: course.name }) ||
       (!phone && "Please enter a valid 10-digit Indian mobile number.");
     if (mistake) {
-      setErrorMessage(mistake);
-      setSubmitStatus("error");
+      reject(mistake);
       return;
     }
 
-    setIsSubmitting(true);
-    setSubmitStatus(null);
-
-    try {
-      const response = await fetch("/api/enroll", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          ...formData,
-          phone,
-          courseName: course.name,
-          consent,
-          ...honeypot,
-        }),
-      });
-
-      const data = await response.json();
-      if (response.ok) {
-        setSubmitStatus("success");
-        trackEvent("generate_lead", { form: "enroll", course: course.name });
-        setFormData(EMPTY_FORM);
-        setConsent(false);
-      } else {
-        setErrorMessage(getSubmissionErrorMessage(response.status, data));
-        setSubmitStatus("error");
-        console.error("Enrolment failed:", data.error);
-      }
-    } catch (error) {
-      setErrorMessage(FORM_FAILURE_MESSAGE);
-      setSubmitStatus("error");
-      console.error("Enrolment error:", error);
-    } finally {
-      setIsSubmitting(false);
-    }
+    if (!(await send({ ...formData, phone, courseName: course.name, consent, ...honeypot }))) return;
+    setSubmitted(true);
+    trackEvent("generate_lead", { form: "enroll", course: course.name });
+    setFormData(EMPTY_FORM);
+    setConsent(false);
   };
 
   return (
-    <Modal onClose={onClose} view={submitStatus === "success" ? "success" : "form"}>
-      {submitStatus === "success" ? (
+    <Modal onClose={onClose} view={submitted ? "success" : "form"}>
+      {submitted ? (
         <div className={styles.successScreen}>
           <div className={styles.successIcon} aria-hidden="true"><Glyph icon={PartyPopper} /></div>
           <h3 id={MODAL_TITLE_ID} tabIndex={-1} className={styles.successTitle}>Registration Request Received!</h3>
@@ -105,6 +78,7 @@ export default function EnrollmentModal({ isOpen, onClose, course }) {
           <p className={styles.successText}>
             Our team will contact you within <strong>24 hours</strong> to discuss the student&apos;s grade and interests, the programme fee and the next steps.
           </p>
+          <WhatsAppOffer about="an enrolment request" />
           <button className="btn-primary" onClick={onClose}>
             Done
           </button>
@@ -259,14 +233,10 @@ export default function EnrollmentModal({ isOpen, onClose, course }) {
 
           <ConsentCheckbox id="enroll-consent" checked={consent} onChange={setConsent} forChild />
 
-          {submitStatus === "error" && (
-            <p className={styles.errorMessage} role="alert">
-              <Glyph icon={CircleAlert} tone="inherit" /> {errorMessage}
-            </p>
-          )}
+          <FormProblem problem={problem} sending={sending} />
 
-          <button type="submit" disabled={isSubmitting} className={`btn-primary ${styles.submitBtn}`}>
-            {isSubmitting ? (
+          <button type="submit" disabled={sending} className={`btn-primary ${styles.submitBtn}`}>
+            {sending ? (
               <>
                 <span className="btn-spinner" aria-hidden="true" /> Processing…
               </>

@@ -3,6 +3,8 @@
 import { useEffect, useRef, useState } from "react";
 import ConsentCheckbox from "@/components/forms/ConsentCheckbox";
 import HoneypotField from "@/components/forms/HoneypotField";
+import FormProblem from "@/components/forms/FormProblem";
+import { FormNeedsScripts, WhatsAppOffer } from "@/components/forms/FormNotes";
 import { ArrowRight, CircleAlert, Download, Lock, LockOpen, ShieldCheck } from "lucide-react";
 import Glyph from "@/components/ui/Glyph";
 import { trackEvent } from "@/lib/analytics";
@@ -10,6 +12,7 @@ import { GRADE_OPTIONS } from "@/lib/grades";
 import { bringTo } from "@/lib/bringTo";
 import { readForm } from "@/lib/readForm";
 import { MOBILE_HINT, MOBILE_PATTERN } from "@/lib/phone";
+import { useSendForm } from "@/lib/useSendForm";
 import styles from "./CurriculumGate.module.css";
 
 const GRADES = [...GRADE_OPTIONS, "Parent / school enquiry"];
@@ -23,9 +26,9 @@ const GRADES = [...GRADE_OPTIONS, "Parent / school enquiry"];
 export default function CurriculumGate({ courseId, courseName, isStage, downloads, phone, children }) {
   const [unlocked, setUnlocked] = useState(false);
   const [checking, setChecking] = useState(true);
-  const [submitting, setSubmitting] = useState(false);
-  const [error, setError] = useState("");
-  const [leadLost, setLeadLost] = useState(false);
+  const { ready, sending, problem, send } = useSendForm("/api/course-access");
+  // Only after the form was sent on this visit: did our team get the details?
+  const [sent, setSent] = useState(""); // "received" | "lost" | ""
 
   useEffect(() => {
     let alive = true;
@@ -40,37 +43,19 @@ export default function CurriculumGate({ courseId, courseName, isStage, download
   }, []);
 
   // The form disappears once it is sent: move on to what it unlocked.
-  const sentRef = useRef(false);
   const unlockedRef = useRef(null);
   useEffect(() => {
-    if (unlocked && sentRef.current) bringTo(unlockedRef.current, "start");
-  }, [unlocked]);
+    if (sent) bringTo(unlockedRef.current, "start");
+  }, [sent]);
 
   const submit = async (e) => {
     e.preventDefault();
     const values = readForm(e.currentTarget);
-    setError("");
-    setSubmitting(true);
-    try {
-      const res = await fetch("/api/course-access", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...values, courseId }),
-      });
-      const data = await res.json().catch(() => ({}));
-      if (!res.ok) {
-        setError(data.error || "Something went wrong. Please try again or WhatsApp us.");
-        return;
-      }
-      trackEvent("generate_lead", { form: "curriculum", course: courseId });
-      sentRef.current = true;
-      setLeadLost(data.leadSent === false);
-      setUnlocked(true);
-    } catch {
-      setError("Network problem. Please check your connection and try again.");
-    } finally {
-      setSubmitting(false);
-    }
+    const data = await send({ ...values, courseId });
+    if (!data) return;
+    trackEvent("generate_lead", { form: "curriculum", course: courseId });
+    setSent(data.leadSent === false ? "lost" : "received");
+    setUnlocked(true);
   };
 
   if (unlocked) {
@@ -95,7 +80,13 @@ export default function CurriculumGate({ courseId, courseName, isStage, download
             ))}
           </div>
         </div>
-        {leadLost && (
+        {sent === "received" && (
+          <div className={styles.received} role="status">
+            Thank you. Our team will contact you within 24 hours.
+            <WhatsAppOffer about="the curriculum form" />
+          </div>
+        )}
+        {sent === "lost" && (
           <p className={styles.error} role="alert">
             <Glyph icon={CircleAlert} tone="inherit" /> The curriculum is open, but your details did not reach our team. To hear from a mentor, please WhatsApp us at {phone}.
           </p>
@@ -111,7 +102,7 @@ export default function CurriculumGate({ courseId, courseName, isStage, download
         {children}
       </div>
       <div className={styles.overlay}>
-        <form className={styles.card} onSubmit={submit}>
+        <form method="post" className={styles.card} onSubmit={submit}>
           <HoneypotField />
           <span className={styles.badge}><Glyph icon={Lock} tone="inherit" /> Full curriculum + PDF</span>
           <h3 className={styles.title}>See the complete {courseName} syllabus</h3>
@@ -143,9 +134,10 @@ export default function CurriculumGate({ courseId, courseName, isStage, download
             </label>
           </div>
           <ConsentCheckbox id={`curriculum-consent-${courseId}`} />
-          {error && <p className={styles.error} role="alert"><Glyph icon={CircleAlert} tone="inherit" /> {error}</p>}
-          <button type="submit" className={`btn-primary ${styles.submit}`} disabled={submitting || checking}>
-            {submitting ? <><span className="btn-spinner" aria-hidden="true" /> Unlocking…</> : <>Unlock curriculum <Glyph icon={ArrowRight} tone="inherit" /></>}
+          <FormNeedsScripts ready={ready} />
+          <FormProblem problem={problem} sending={sending} />
+          <button type="submit" className={`btn-primary ${styles.submit}`} disabled={sending || checking}>
+            {sending ? <><span className="btn-spinner" aria-hidden="true" /> Unlocking…</> : <>Unlock curriculum <Glyph icon={ArrowRight} tone="inherit" /></>}
           </button>
           <p className={styles.fine}><Glyph icon={ShieldCheck} tone="inherit" /> No spam. One form unlocks every course.</p>
         </form>

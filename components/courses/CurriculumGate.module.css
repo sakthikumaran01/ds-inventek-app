@@ -117,6 +117,11 @@
   margin: 0.5rem 0;
 }
 
+.received {
+  color: var(--ink);
+  font-size: var(--text-body);
+}
+
 .submit {
   width: 100%;
   margin-top: 0.75rem;

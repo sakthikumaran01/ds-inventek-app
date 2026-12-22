@@ -195,16 +195,14 @@
   gap: 0.5rem;
 }
 
+.successBox svg {
+  flex: none;
+}
+
 .successBox {
   background: var(--bg-elevated);
   border: 1px solid var(--border-hairline);
   color: var(--ink);
-}
-
-.errorBox {
-  background: var(--error-box);
-  border: 1px solid var(--error-box-line);
-  color: var(--error-box-ink);
 }
 
 /* ── RESPONSIVE ── */

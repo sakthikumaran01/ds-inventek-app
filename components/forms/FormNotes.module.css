@@ -1,0 +1,41 @@
+.offer {
+  margin-top: 0.6rem;
+  font-size: var(--text-body);
+  font-weight: 400;
+  color: var(--ink-muted);
+}
+
+.offer a,
+.note a {
+  display: inline-block;
+  padding: 0.35rem 0;
+  color: var(--accent);
+  font-weight: 600;
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.note {
+  margin-bottom: 1rem;
+  padding: 0.9rem 1rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 10px;
+  color: var(--ink);
+}
+
+/* Takes no room until the wait is over. */
+.late {
+  position: absolute;
+  visibility: hidden;
+  animation: late 1ms 8s forwards;
+}
+
+@keyframes late {
+  to { position: static; visibility: visible; }
+}
+
+@media (scripting: none) {
+  .late {
+    display: none;
+  }
+}

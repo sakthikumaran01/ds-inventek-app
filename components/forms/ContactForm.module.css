@@ -103,11 +103,3 @@
   padding: 1rem;
   font-size: var(--text-body);
 }
-
-
-.errorMessage {
-  color: var(--error);
-  font-size: var(--text-body);
-  text-align: center;
-  margin-bottom: 1rem;
-}
