@@ -2,6 +2,7 @@ import Script from "next/script";
 import { GA_ID } from "@/lib/analytics";
 import { GA_SCRIPT } from "@/lib/gaScript";
 import LinkEvents from "./LinkEvents";
+import WebVitals from "./WebVitals";
 
 /**
  * Loads Google Analytics 4 after the page is interactive. Renders nothing
@@ -20,6 +21,7 @@ export default function Analytics() {
       />
       <Script id="ga4-init" strategy="afterInteractive">{GA_SCRIPT}</Script>
       <LinkEvents />
+      <WebVitals />
     </>
   );
 }
