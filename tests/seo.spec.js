@@ -141,3 +141,36 @@ test("a visitor without JavaScript sees the text", async ({ browser }) => {
   expect(hidden).toEqual([]);
   await context.close();
 });
+
+test("the page for wrong addresses leads to Courses, Contact and Home", async ({ page }) => {
+  expect((await page.goto("/no-such-page")).status()).toBe(404);
+  for (const [name, href] of [["Back to homepage", "/"], ["Browse courses", "/courses"], ["Contact us", "/contact"]]) {
+    await expect(page.locator("main").getByRole("link", { name })).toHaveAttribute("href", href);
+  }
+});
+
+test("each stage leads to the next one and to a mentor, and events lead to the stages", async ({ request }) => {
+  const hrefs = async (path) => [...(await read(request, path)).main.matchAll(/<a[^>]*href="([^"]+)"/g)].map((m) => m[1]);
+  for (const [path, next] of [
+    ["/courses/basic-electronics", ["/courses/quad-bot"]],
+    ["/courses/quad-bot", ["/courses/advanced-robotics"]],
+    ["/courses/advanced-robotics", ["/courses#specialist-pathways"]],
+    ["/courses/robotics-sports-training", ["/courses/basic-electronics", "/courses/quad-bot", "/courses/advanced-robotics"]],
+  ]) {
+    expect(await hrefs(path), path).toEqual(expect.arrayContaining([...next, "/contact?subject=talk"]));
+  }
+});
+
+test("phone, email and WhatsApp links use the right number and address", async ({ request }) => {
+  for (const path of await sitemapPaths(request)) {
+    const links = [...(await read(request, path)).html.matchAll(/href="((?:tel:|mailto:|https:\/\/wa\.me)[^"]*)"/g)].map((m) => m[1]);
+    expect(links.length, path).toBeGreaterThan(2);
+    for (const link of links) expect(link, path).toMatch(/^(tel:\+919894664933|mailto:admin@dsinventek\.com|https:\/\/wa\.me\/919894664933)(\?|$)/);
+  }
+});
+
+test("the site looks right when saved to a phone, without an install pop-up", async ({ request }) => {
+  const manifest = await (await request.get("/manifest.webmanifest")).json();
+  expect(manifest).toMatchObject({ name: "DS Inventek", start_url: "/", display: "browser" });
+  for (const { src } of manifest.icons) expect((await request.get(src)).headers()["content-type"], src).toBe("image/png");
+});

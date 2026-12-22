@@ -7,6 +7,8 @@ import { siteContent as content, getFact } from "@/lib/programme";
 import Icon from "@/components/ui/Icon";
 import Breadcrumbs from "@/components/ui/Breadcrumbs";
 import LastUpdated from "@/components/ui/LastUpdated";
+import MentorCall from "@/components/courses/MentorCall";
+import StageLinks from "@/components/courses/StageLinks";
 import RelatedLinks from "@/components/ui/RelatedLinks";
 import Questions from "@/components/sections/Questions";
 import { pageMetadata } from "@/lib/pages";
@@ -153,11 +155,10 @@ export default function RoboticsSportsTrainingPage() {
           </ul>
           {program.moreEventsNote && <p className={styles.moreEventsNote}>{program.moreEventsNote}</p>}
 
+          <StageLinks />
+
           <div className={`glass-card ${detail.trustCard}`}>
-            <div>
-              <h2><Icon name="shield-check" tone="inherit" /> Talk to a mentor</h2>
-              <p>Register your interest and we&apos;ll contact you within 24 hours to discuss the student&apos;s grade and interests. {getFact("fees")}</p>
-            </div>
+            <MentorCall />
             <div className={detail.trustStrip}>
               <span><Icon name="badge-check" tone="inherit" /> DPIIT recognised</span>
               <span><Icon name="trophy" tone="inherit" /> From the 2024 world-champion team</span>

@@ -62,10 +62,6 @@
     },
     "related": [
       {
-        "text": "Stage 2 Builder: coding robots in C++",
-        "href": "/courses/quad-bot"
-      },
-      {
         "text": "How the live online classes work",
         "href": "/services/online-courses"
       },
@@ -107,10 +103,6 @@
       {
         "text": "Stage 1 Explorer: for beginners",
         "href": "/courses/basic-electronics"
-      },
-      {
-        "text": "Stage 3: AI and advanced robotics",
-        "href": "/courses/advanced-robotics"
       },
       {
         "text": "Fees and what they cover",
@@ -258,10 +250,6 @@
       ]
     },
     "related": [
-      {
-        "text": "Stage 1 Explorer: where every student starts",
-        "href": "/courses/basic-electronics"
-      },
       {
         "text": "Our competition record",
         "href": "/about"
