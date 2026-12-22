@@ -39,6 +39,9 @@
   --ink-placeholder: #8394B9;
   --footer-ink: rgb(250 248 243 / 0.6);
   --footer-ink-strong: rgb(250 248 243 / 0.75);
+  --footer-ink-label: rgb(250 248 243 / 0.7);
+  /* Ring around a focused curriculum form field */
+  --field-ring: rgb(var(--accent-rgb) / 0.18);
   --headline-gradient: linear-gradient(100deg, #22D3EE 0%, #7DD3FC 40%, #FF8A4C 100%);
   --title-gradient: linear-gradient(100deg, #FFFFFF 30%, #9FE8F6 70%, #FFB487);
   --stat-gradient: linear-gradient(180deg, #FFFFFF, #7DD3FC);
@@ -140,6 +143,8 @@
   --ink-placeholder: #5A688E;
   --footer-ink: #44527A;
   --footer-ink-strong: #2B3A66;
+  --footer-ink-label: #2B3A66;
+  --field-ring: var(--accent);
   --headline-gradient: linear-gradient(100deg, #0A5FA8, #AD3A05);
   --title-gradient: linear-gradient(100deg, #061846 30%, #0A5FA8 70%, #AD3A05);
   --stat-gradient: linear-gradient(180deg, #061846, #0A5FA8);
@@ -165,10 +170,10 @@
   --action-invert-hover: linear-gradient(135deg, #FF8A4C, #FF7A35);
   --on-action-invert: #1A0800;
 
-  --level-1-rgb: 10 112 55;
-  --level-2-rgb: 29 86 201;
-  --level-3-rgb: 173 58 5;
-  --level-sports-rgb: 107 63 203;
+  --level-1-rgb: 9 97 48;
+  --level-2-rgb: 25 75 177;
+  --level-3-rgb: 150 49 3;
+  --level-sports-rgb: 93 51 184;
 
   --error: #B3261E;
   --selection-ink: #061846;
@@ -214,6 +219,8 @@
     --ink-placeholder: #5A688E;
     --footer-ink: #44527A;
     --footer-ink-strong: #2B3A66;
+    --footer-ink-label: #2B3A66;
+    --field-ring: var(--accent);
     --headline-gradient: linear-gradient(100deg, #0A5FA8, #AD3A05);
     --title-gradient: linear-gradient(100deg, #061846 30%, #0A5FA8 70%, #AD3A05);
     --stat-gradient: linear-gradient(180deg, #061846, #0A5FA8);
@@ -239,10 +246,10 @@
     --action-invert-hover: linear-gradient(135deg, #FF8A4C, #FF7A35);
     --on-action-invert: #1A0800;
 
-    --level-1-rgb: 10 112 55;
-    --level-2-rgb: 29 86 201;
-    --level-3-rgb: 173 58 5;
-    --level-sports-rgb: 107 63 203;
+    --level-1-rgb: 9 97 48;
+    --level-2-rgb: 25 75 177;
+    --level-3-rgb: 150 49 3;
+    --level-sports-rgb: 93 51 184;
 
     --error: #B3261E;
     --selection-ink: #061846;

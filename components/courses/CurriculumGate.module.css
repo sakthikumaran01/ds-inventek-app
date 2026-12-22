@@ -102,7 +102,7 @@
 .field select:focus {
   outline: none;
   border-color: var(--accent);
-  box-shadow: 0 0 0 3px rgb(var(--accent-rgb) / calc(0.18 * var(--glow)));
+  box-shadow: 0 0 0 3px var(--field-ring);
 }
 
 .error {

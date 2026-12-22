@@ -12,7 +12,7 @@ const background = (page) => page.evaluate(() => getComputedStyle(document.body)
 const toggle = (page) => page.getByRole("button", { name: /Switch to (light|dark) mode/ });
 /** The colour the browser uses for its toolbar: first tag that matches. */
 const toolbar = (page) => page.evaluate(() =>
-  [...document.querySelectorAll("meta[name=theme-color]")].find((m) => !m.media || matchMedia(m.media).matches)?.content);
+  [...document.querySelectorAll("meta[name=theme-color]")].find((m) => !m.media || matchMedia(m.media).matches)?.content.toUpperCase());
 
 function collectErrors(page) {
   const errors = [];
@@ -80,6 +80,45 @@ test("the menu option goes back to the device setting", async ({ page }) => {
   await expect(option).toHaveAttribute("aria-pressed", "true");
   await page.reload();
   expect(await background(page)).toBe(DARK);
+});
+
+test("a page loaded with a saved choice survives clearing it and following links", async ({ page }) => {
+  const errors = collectErrors(page);
+  await page.setViewportSize({ width: 360, height: 640 });
+  await page.emulateMedia({ colorScheme: "dark" });
+  await page.addInitScript(() => sessionStorage.seeded || localStorage.setItem("theme", sessionStorage.seeded = "light"));
+  await page.goto("/about");
+  await page.waitForLoadState("networkidle");
+
+  // The toolbar keeps the saved colour on the next page.
+  await page.locator("footer").getByRole("link", { name: "Contact Us" }).click();
+  await page.waitForURL("**/contact");
+  await expect.poll(() => toolbar(page)).toBe("#F5F8FD");
+
+  await page.reload();
+  await page.waitForLoadState("networkidle");
+  await page.getByRole("button", { name: "Toggle menu" }).click();
+  await page.getByRole("dialog", { name: "Menu" }).getByRole("button", { name: "Use device setting" }).click();
+  await expect.poll(() => background(page)).toBe(DARK);
+  await page.getByRole("dialog", { name: "Menu" }).getByRole("link", { name: "About" }).first().click();
+  await page.waitForURL("**/about");
+  await expect(page.locator("h1")).toBeVisible();
+  await expect.poll(() => toolbar(page)).toBe("#050A18");
+  expect(errors).toEqual([]);
+});
+
+test("reloading Home further down gives a header that matches the page below", async ({ page }) => {
+  await page.emulateMedia({ colorScheme: "light" });
+  // The scroll position is restored before the page's scripts are ready.
+  await page.addInitScript(() => {
+    const add = window.addEventListener;
+    window.addEventListener = function (type, ...rest) { if (type !== "scroll") add.call(window, type, ...rest); };
+  });
+  await page.route("**/_next/static/chunks/**", async (route) => { await new Promise((r) => setTimeout(r, 400)); await route.continue(); });
+  await page.goto("/", { waitUntil: "commit" });
+  await page.waitForSelector("footer", { state: "attached" });
+  await page.evaluate(() => window.scrollTo({ top: 2000, behavior: "instant" }));
+  await expect.poll(() => page.evaluate(() => Boolean(document.querySelector("nav").closest(".theme-dark")))).toBe(false);
 });
 
 test("works when the browser blocks storage", async ({ page }) => {

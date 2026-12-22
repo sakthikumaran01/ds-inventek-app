@@ -42,7 +42,7 @@
 .dark .badgesLabel,
 .dark .badgeTitle,
 .dark .badgeSub {
-  color: var(--footer-ink-strong);
+  color: var(--footer-ink-label);
 }
 
 .dark .badgeIcon {
