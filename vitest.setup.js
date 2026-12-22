@@ -17,3 +17,7 @@ class MockIntersectionObserver {
 }
 
 global.IntersectionObserver = MockIntersectionObserver;
+
+// jsdom has no matchMedia either: every query answers "no" (dark, no reduced
+// motion, no fine pointer).
+global.matchMedia ??= () => ({ matches: false, addEventListener() {}, removeEventListener() {} });

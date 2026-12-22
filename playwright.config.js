@@ -13,11 +13,15 @@ export default defineConfig({
   use: {
     baseURL: external || "http://localhost:3000",
   },
+  // Each browser twice: device set to dark, and device set to light.
   projects: [
     { name: "chrome", use: { browserName: "chromium", channel: "chrome" } },
     { name: "webkit", use: { browserName: "webkit" } },
     { name: "firefox", use: { browserName: "firefox" } },
-  ],
+  ].flatMap(({ name, use }) => [
+    { name, use: { ...use, colorScheme: "dark" } },
+    { name: `${name}-light`, testIgnore: "theme.spec.js", use: { ...use, colorScheme: "light" } },
+  ]),
   webServer: external
     ? undefined
     : {
