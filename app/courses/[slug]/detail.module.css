@@ -224,7 +224,7 @@
   position: relative;
   z-index: 1;
   display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(13.125rem, 1fr));
+  grid-template-columns: repeat(4, minmax(0, 1fr));
   gap: 1rem;
   margin: 3rem 0 0;
 }
@@ -427,6 +427,45 @@
   margin-top: 0.3rem;
 }
 
+/* Seasons open and close; the closed line still says what is built. */
+.season {
+  flex: 1;
+  min-width: 0;
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+li:last-child > .season {
+  border-bottom: 0;
+}
+
+.season summary {
+  display: flex;
+  align-items: flex-start;
+  gap: 0.6rem;
+  min-height: var(--tap);
+  padding: 0.5rem 0;
+  cursor: pointer;
+  list-style: none;
+}
+
+.season summary::-webkit-details-marker {
+  display: none;
+}
+
+.season summary > :first-child {
+  margin-top: 0.3rem;
+  color: var(--cyan);
+  transition: transform 0.2s ease;
+}
+
+.season[open] summary > :first-child {
+  transform: rotate(90deg);
+}
+
+.seasonBody {
+  padding: 0 0 1rem 1.6rem;
+}
+
 .seasonRow b {
   color: var(--cyan);
   font-weight: 600;
@@ -483,12 +522,20 @@
     gap: 2rem;
   }
 
+  .highlights {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
   .holo {
     max-width: 13.75rem;
   }
 }
 
 @media (max-width: 640px) {
+  .title {
+    font-size: clamp(1.5rem, 7.5vw, 2.4rem);
+  }
+
   .ctaWrapper {
     flex-direction: column;
     align-items: stretch;
@@ -513,6 +560,10 @@
 @media (max-width: 480px) {
   .introText {
     font-size: 1rem;
+  }
+
+  .highlights {
+    grid-template-columns: 1fr;
   }
 
   .factRow {

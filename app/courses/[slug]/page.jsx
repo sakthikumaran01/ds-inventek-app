@@ -216,21 +216,31 @@ export default function CourseDetailPage({ params }) {
                 <div className={`glass-card ${styles.modulesCard}`}>
                   <h3>Detailed syllabus</h3>
                   <ul className={styles.modulesList}>
-                    {modules.map((m) => (
+                    {modules.map((m, idx) => (
                       <li key={m.title} className={styles.moduleItem}>
-                        <span className={styles.bullet}><Icon name="chevron-right" tone="inherit" /></span>
-                        <span>
-                          <strong>{m.title}</strong>
-                          {m.detail && <> — {m.detail}</>}
-                          {m.season && (
-                            <>
-                              {" "}— {m.season.theme}
+                        {m.season ? (
+                          <details className={styles.season} id={`season-${m.season.number}`} open={idx === 0}>
+                            <summary>
+                              <Icon name="chevron-right" tone="inherit" />
+                              <span>
+                                <strong>{m.title}</strong> — {m.season.theme}
+                                <span className={styles.seasonRow}><b>Builds:</b> {m.season.builds}</span>
+                              </span>
+                            </summary>
+                            <div className={styles.seasonBody} id={`season-${m.season.number}-details`}>
                               <span className={styles.seasonRow}><b>Topics:</b> {getSeasonTopics(m.season).join("; ")}</span>
-                              <span className={styles.seasonRow}><b>Builds:</b> {m.season.builds}</span>
                               <span className={styles.seasonRow}><b>Season challenge:</b> {m.season.challenge}</span>
-                            </>
-                          )}
-                        </span>
+                            </div>
+                          </details>
+                        ) : (
+                          <>
+                            <span className={styles.bullet}><Icon name="chevron-right" tone="inherit" /></span>
+                            <span>
+                              <strong>{m.title}</strong>
+                              {m.detail && <> — {m.detail}</>}
+                            </span>
+                          </>
+                        )}
                       </li>
                     ))}
                   </ul>
