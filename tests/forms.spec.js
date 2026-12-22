@@ -186,3 +186,71 @@ test("the content security policy blocks nothing the site needs", async ({ page 
   }
   expect(blocked).toEqual([]);
 });
+
+test("when the internet drops, nothing typed is lost and there are two ways on", async ({ page, context }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/careers");
+  await page.getByLabel(/full name/i).fill("Test Person");
+  await page.getByLabel(/phone number/i).fill("9876543210");
+  await page.getByLabel(/email address/i).fill("test@example.com");
+  await page.getByLabel(/position/i).selectOption({ index: 1 });
+  await page.getByLabel(/key skill/i).fill("Soldering");
+  await page.getByLabel(/cover letter/i).fill("I build robots.");
+  await page.getByLabel(/i agree/i).check();
+  await page.route("**/api/careers", (route) => route.abort("internetdisconnected"));
+  await page.getByRole("button", { name: /submit application/i }).click();
+  await expect(page.getByRole("alert").filter({ hasText: "internet connection" })).toBeInViewport();
+  await expect(page.getByLabel(/cover letter/i)).toHaveValue("I build robots.");
+  await expect(page.getByRole("button", { name: "Send on WhatsApp" })).toBeVisible();
+
+  await page.unroute("**/api/careers");
+  await answer(page, "/api/careers", 200, { success: true });
+  await page.getByRole("button", { name: "Try again" }).click();
+  await expect(page.getByRole("status").filter({ hasText: "Application submitted" })).toBeInViewport();
+});
+
+test("without JavaScript the forms say so and never put text in the address", async ({ browser, baseURL }) => {
+  const page = await browser.newPage({ javaScriptEnabled: false, baseURL });
+  for (const path of ["/contact", "/careers"]) {
+    await page.goto(path);
+    const form = page.locator("main form");
+    await expect(form.locator("noscript p")).toBeVisible();
+    await expect(form).toHaveAttribute("method", "post");
+    await expect(form.locator("button[type=submit]")).toBeDisabled();
+  }
+  await page.close();
+});
+
+/** Lets the page's scripts through, with one piece of code replaced. */
+const breakScript = (page, from, to) =>
+  page.route("**/_next/static/**/*.js*", async (route) => {
+    const response = await route.fetch();
+    const headers = { ...response.headers(), "cache-control": "no-store" }; // or "Try again" gets it back
+    await route.fulfill({ response, headers, body: (await response.text()).replaceAll(from, to) });
+  });
+
+test("a form whose scripts never arrive points to WhatsApp", async ({ page }) => {
+  await page.route("**/_next/static/**/*.js*", (route) => route.abort());
+  await page.goto("/contact");
+  const hint = page.locator("main form").getByText("This form is still loading");
+  await expect(hint).toBeHidden();
+  await expect(hint).toBeVisible({ timeout: 12_000 });
+  await expect(hint.getByRole("link")).toHaveAttribute("href", /^https:\/\/wa\.me\/919894664933\?/);
+});
+
+for (const [what, from] of [["page", '"/api/contact"'], ["whole site", '"Toggle menu"']]) {
+  test(`when the ${what} breaks, the visitor gets simple words and ways on`, async ({ page }) => {
+    await breakScript(page, from, '(()=>{throw new Error("secret detail")})()');
+    await page.goto("/contact");
+    const problem = page.getByRole("alert").filter({ hasText: "did not load properly" });
+    await expect(problem).toBeVisible();
+    await expect(page.locator("body")).not.toContainText(/secret|digest|undefined|application error/i);
+    await expect(problem.getByRole("link", { name: "Home" })).toHaveAttribute("href", "/");
+    await expect(problem.getByRole("link", { name: "WhatsApp" })).toHaveAttribute("href", /^https:\/\/wa\.me\/919894664933\?/);
+    await page.screenshot({ path: test.info().outputPath("problem.png") });
+    await page.unrouteAll({ behavior: "wait" });
+    await problem.getByRole("button", { name: "Try again" }).click();
+    await expect(page.getByLabel(/full name/i)).toBeEnabled();
+    await expect(page.getByRole("heading", { level: 1 })).toHaveText("Talk to DS Inventek");
+  });
+}
