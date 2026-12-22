@@ -1,0 +1,514 @@
+{
+  "/": {
+    "name": "Home",
+    "title": "Robotics Classes in Pondicherry & Online | DS Inventek",
+    "description": "Robotics and AI classes for {grades}, taught by the team that won the Battle of Robots at Games of the Future 2024. Based in Pondicherry, mainly live online.",
+    "updated": "2026-12-23",
+    "questions": {
+      "eyebrow": "For parents",
+      "title": "Robotics classes in Pondicherry, and live online",
+      "items": [
+        {
+          "q": "Which are good robotics classes for kids in Pondicherry?",
+          "a": "Look for a class where your child builds real robots, has a mentor and keeps the kit. DS Inventek is a robotics and AI education company in Pondicherry that offers all three, in a {totalHour} programme for {gradesLong}. It was founded by the team that won the Battle of Robots at Games of the Future 2024 in Kazan.",
+          "link": {
+            "text": "See the courses",
+            "href": "/courses"
+          }
+        },
+        {
+          "q": "Where can my child learn robotics in Pondicherry?",
+          "a": "With DS Inventek, your child learns mainly in live online classes from home, with in-person sessions at our premises. The robotics kit for each stage is delivered to your home. Message us on WhatsApp and we will tell you about the next in-person sessions.",
+          "link": {
+            "text": "How in-person sessions work",
+            "href": "/services/inperson-training"
+          }
+        }
+      ]
+    }
+  },
+  "/courses": {
+    "name": "Courses",
+    "title": "Robotics Courses for Kids, {grades} | DS Inventek",
+    "description": "A {totalHour} robotics and AI course for {grades} in three stages. Three kits your child keeps, a dedicated mentor, live online and in-person classes.",
+    "updated": "2026-12-23"
+  },
+  "/courses/basic-electronics": {
+    "title": "Beginner Robotics & Electronics Course for Kids | DS Inventek",
+    "description": "Stage 1 Explorer: a {stage1Hour} first robotics course for {grades}. Circuits, machines, sensors and first programs, ending with a rover your child builds.",
+    "intro": "A first robotics and electronics course for {gradesLong}. No experience is needed.",
+    "updated": "2026-12-23",
+    "quote": "Dr. Rudhran & Rachel Poorna",
+    "questions": {
+      "title": "Questions parents ask about starting",
+      "items": [
+        {
+          "q": "What is a good robotics course for a 9-year-old beginner?",
+          "a": "Choose a course that starts from zero and lets the child build things from the first lessons. Stage 1 Explorer is made for beginners from Grade 4 (4th standard), when most children are about 9. In {stage1Hours} your child learns circuits, machines, sensors and first programs, and ends by driving a rover they built."
+        },
+        {
+          "q": "What age should a child start robotics?",
+          "a": "There is no single right age. The DS Inventek programme starts in Grade 4 (4th standard) and goes up to Grade 12. Older beginners are welcome too: topics are adapted to each child's grade, so younger children work through simpler, guided versions and older students go deeper."
+        },
+        {
+          "q": "What will my child build in Stage 1?",
+          "a": "Safe circuits measured with a multimeter, a smart alarm, a bridge, a crane, an automatic night lamp, a smart security system and a programmable traffic light. The last project is the Explorer Rover, with automatic headlights.",
+          "link": {
+            "text": "Next: Stage 2 Builder",
+            "href": "/courses/quad-bot"
+          }
+        }
+      ]
+    },
+    "related": [
+      {
+        "text": "Stage 2 Builder: coding robots in C++",
+        "href": "/courses/quad-bot"
+      },
+      {
+        "text": "How the live online classes work",
+        "href": "/services/online-courses"
+      },
+      {
+        "text": "Fees and what they cover",
+        "href": "/courses#fees"
+      }
+    ]
+  },
+  "/courses/quad-bot": {
+    "title": "Robot Coding Course in C++ for School Students | DS Inventek",
+    "description": "Stage 2 Builder: {stage2Hours} of robot coding for school students. Your child writes C++ and builds a four-wheel robot that senses, decides and moves on its own.",
+    "intro": "A robot coding class for {gradesLong}, after Stage 1.",
+    "updated": "2026-12-23",
+    "quote": "Anitha",
+    "questions": {
+      "title": "Questions parents ask about coding robots",
+      "items": [
+        {
+          "q": "Is robotics or coding better for my child?",
+          "a": "Robotics includes coding, so a child who likes to build does not have to choose. In a coding class the program runs on a screen. In robotics it also has to move a real machine, so your child learns electronics and mechanics too. If your child only wants to make apps or games, a coding class may suit them better.",
+          "more": "At DS Inventek, coding grows with the child: visual programming in Stage 1, C++ in Stage 2 and simple AI models in Stage 3."
+        },
+        {
+          "q": "What will my child build in Stage 2?",
+          "a": "Everything is built on one four-wheel robot, the Quad Bot. It becomes a robot that avoids obstacles, a phone-controlled robot, a line-following robot and a pick-and-place robot. The stage ends with a team robot and an innovation prototype."
+        },
+        {
+          "q": "Can my child join Stage 2 directly?",
+          "a": "Stage 1 and Stage 2 are both compulsory, and Stage 2 comes after Stage 1. If your child already knows some electronics or coding, tell the mentor. The mentor plans the pathway together with your family.",
+          "link": {
+            "text": "See Stage 1 Explorer",
+            "href": "/courses/basic-electronics"
+          }
+        }
+      ]
+    },
+    "related": [
+      {
+        "text": "Stage 1 Explorer: for beginners",
+        "href": "/courses/basic-electronics"
+      },
+      {
+        "text": "Stage 3: AI and advanced robotics",
+        "href": "/courses/advanced-robotics"
+      },
+      {
+        "text": "Fees and what they cover",
+        "href": "/courses#fees"
+      }
+    ]
+  },
+  "/courses/advanced-robotics": {
+    "title": "AI & Robotics Course for School Students | DS Inventek",
+    "description": "Stage 3 Advanced Robotics: a {stage3Hour} AI and robotics course for school students. Computer vision, robot control, and a drone, balancing robot or own project.",
+    "intro": "An AI and robotics course for {gradesLong}, after Stage 2.",
+    "updated": "2026-12-23",
+    "quote": "Arun Prakash",
+    "questions": {
+      "title": "Questions parents ask about AI, drones and advanced robots",
+      "items": [
+        {
+          "q": "Which robotics course includes AI for school students?",
+          "a": "Stage 3 of {programme} by DS Inventek includes AI. Your child learns how computers see images, tracks colours and objects, trains a simple AI model and builds a camera-guided robot that acts on what it sees."
+        },
+        {
+          "q": "Which course teaches school students to build a drone or a self-balancing robot?",
+          "a": "In Stage 3 your child chooses one: a self-balancing robot, a drone or their own project. Students who want to go further can take a year-long Specialist Pathway on a drone, a self-balancing robot or a robot dog. These are optional extra courses.",
+          "link": {
+            "text": "See the Specialist Pathways",
+            "href": "/courses#specialist-pathways"
+          }
+        },
+        {
+          "q": "What does my child finish with?",
+          "a": "A capstone project that your child plans, builds, tests and presents, and a project portfolio. Your child also receives a certificate for each stage and keeps the Advanced Robotics Kit."
+        }
+      ]
+    },
+    "related": [
+      {
+        "text": "Stage 2 Builder: coding robots in C++",
+        "href": "/courses/quad-bot"
+      },
+      {
+        "text": "Drone course",
+        "href": "/courses/crazyflie-drone"
+      },
+      {
+        "text": "Self-balancing robot course",
+        "href": "/courses/balance-bot"
+      },
+      {
+        "text": "Fees and what they cover",
+        "href": "/courses#fees"
+      }
+    ]
+  },
+  "/courses/balance-bot": {
+    "title": "Self-Balancing Robot Course (STM32) | DS Inventek",
+    "description": "A year-long course for advanced students: program a two-wheeled self-balancing robot on the STM32, with sensor fusion and PID control. After Stage 2.",
+    "updated": "2026-12-23",
+    "related": [
+      {
+        "text": "Stage 2 Builder: needed before this course",
+        "href": "/courses/quad-bot"
+      },
+      {
+        "text": "All Specialist Pathways",
+        "href": "/courses#specialist-pathways"
+      }
+    ]
+  },
+  "/courses/crazyflie-drone": {
+    "title": "Drone Programming Course for Students | DS Inventek",
+    "description": "A year-long drone course for advanced students: firmware, Python missions, indoor positioning and swarms on the 29-gram Crazyflie. After Stage 3.",
+    "updated": "2026-12-23",
+    "related": [
+      {
+        "text": "Stage 3: needed before this course",
+        "href": "/courses/advanced-robotics"
+      },
+      {
+        "text": "All Specialist Pathways",
+        "href": "/courses#specialist-pathways"
+      }
+    ]
+  },
+  "/courses/dogzilla": {
+    "title": "AI Robot Dog Course: DOGZILLA-Lite | DS Inventek",
+    "description": "A year-long AI robot dog course for advanced students: walking, camera vision, a robot arm, voice and task planning within safety limits. After Stage 3.",
+    "updated": "2026-12-23",
+    "related": [
+      {
+        "text": "Stage 3: needed before this course",
+        "href": "/courses/advanced-robotics"
+      },
+      {
+        "text": "MechDog: an ESP32 robot dog",
+        "href": "/courses/mechdog"
+      },
+      {
+        "text": "All Specialist Pathways",
+        "href": "/courses#specialist-pathways"
+      }
+    ]
+  },
+  "/courses/mechdog": {
+    "title": "ESP32 Robot Dog Course: MechDog | DS Inventek",
+    "description": "A year-long robot dog course for advanced students: program an ESP32 robot in Python and Arduino C++, with sensors, vision and wireless control. After Stage 2.",
+    "updated": "2026-12-23",
+    "related": [
+      {
+        "text": "Stage 2 Builder: needed before this course",
+        "href": "/courses/quad-bot"
+      },
+      {
+        "text": "DOGZILLA-Lite: an AI robot dog",
+        "href": "/courses/dogzilla"
+      },
+      {
+        "text": "All Specialist Pathways",
+        "href": "/courses#specialist-pathways"
+      }
+    ]
+  },
+  "/courses/robotics-sports-training": {
+    "title": "Robotics Competition Training for Students | DS Inventek",
+    "description": "Robotics competition training for school students after Stage 1: rules, robot building and timed team runs, with the 2024 Battle of Robots world champions.",
+    "updated": "2026-12-23",
+    "questions": {
+      "title": "Questions parents ask about competitions",
+      "items": [
+        {
+          "q": "How can a school student take part in robotics competitions in India?",
+          "a": "Learn the basics first, then pick one event type that suits the child's age, read its rules, and build and test a robot for it. Many events are entered as a team. At DS Inventek, students start event training after Stage 1 and can take part in suitable national-level events when they are ready."
+        },
+        {
+          "q": "What does my child learn in competition training?",
+          "a": "How event formats, rules and judging work, how to build, tune and test a robot for an event, and how to work as a team in timed runs. Students also practise presenting their robot to judges."
+        },
+        {
+          "q": "Who pays for competitions?",
+          "a": "The student's family. This covers competition-specific robot development, registration fees, travel, meals and accommodation. Ask your mentor for the expected costs before you agree to an event.",
+          "link": {
+            "text": "What the programme fee covers",
+            "href": "/courses#fees"
+          }
+        }
+      ]
+    },
+    "related": [
+      {
+        "text": "Stage 1 Explorer: where every student starts",
+        "href": "/courses/basic-electronics"
+      },
+      {
+        "text": "Our competition record",
+        "href": "/about"
+      },
+      {
+        "text": "Fees and what they cover",
+        "href": "/courses#fees"
+      }
+    ]
+  },
+  "/services": {
+    "name": "Services",
+    "title": "Robotics Labs & Curriculum for Schools | DS Inventek",
+    "description": "Robotics lab setup, a Grade 6–12 robotics curriculum and teacher training for schools and colleges, plus robotics experience zones for public venues.",
+    "updated": "2026-12-23"
+  },
+  "/services/edutech-curriculum": {
+    "title": "Robotics Curriculum for Schools, Grades 6–12 | DS Inventek",
+    "description": "A Grade 6–12 robotics curriculum aligned with NEP 2020 and mapped to CBSE, ICSE and State Board, with textbooks, lab kits and teacher training.",
+    "updated": "2026-12-23",
+    "quote": "Er. V. Prathib",
+    "questions": {
+      "title": "Questions schools ask about the curriculum",
+      "items": [
+        {
+          "q": "What is included in the robotics curriculum?",
+          "a": "Term-wise textbooks for each grade from 6 to 12, hands-on lab kits, digital resources and assessments. DS Inventek also trains your teachers to run the classes, with refresher workshops every quarter."
+        },
+        {
+          "q": "Does it fit CBSE, ICSE and State Board schools?",
+          "a": "Yes. The syllabus is aligned with NEP 2020 and mapped to CBSE, ICSE and State Board requirements."
+        },
+        {
+          "q": "Can our own teachers run the robotics classes?",
+          "a": "Yes. Teacher training is part of the curriculum, and your teachers can come back to us with questions after the training ends.",
+          "link": {
+            "text": "Need a lab as well? See robotics lab setup",
+            "href": "/services/robotics-lab-setup"
+          }
+        }
+      ]
+    },
+    "related": [
+      {
+        "text": "Robotics lab setup",
+        "href": "/services/robotics-lab-setup"
+      },
+      {
+        "text": "Our competition record",
+        "href": "/about"
+      }
+    ]
+  },
+  "/services/robotics-lab-setup": {
+    "title": "Robotics Lab Setup for Schools & Colleges | DS Inventek",
+    "description": "Robotics lab setup for schools and colleges in Tamil Nadu and Pondicherry: layout, equipment, installation and teacher training, in about 30 days.",
+    "updated": "2026-12-23",
+    "quote": "Ms. Santhi S, M.Sc., M.Ed.",
+    "questions": {
+      "title": "Questions schools ask about a robotics lab",
+      "items": [
+        {
+          "q": "Who can set up a robotics lab in a school in Tamil Nadu or Pondicherry?",
+          "a": "DS Inventek sets up robotics labs for schools and colleges in Tamil Nadu and Pondicherry. One team plans the layout, buys and installs the equipment, tests everything on site and trains your teachers. A typical lab is ready in about 30 days."
+        },
+        {
+          "q": "What equipment does a school robotics lab need?",
+          "a": "A working lab needs robotics hardware, such as microcontrollers, sensors and motors, and tools to make parts: 3D printers, laser cutters and soldering stations. We choose the list with you, based on your students, your space and your budget."
+        },
+        {
+          "q": "What happens after the lab is installed?",
+          "a": "Maintenance and support for the first 12 months are included, and so is teacher training. The lab can also be set up to meet Atal Tinkering Lab guidelines.",
+          "link": {
+            "text": "Add a Grade 6–12 robotics curriculum",
+            "href": "/services/edutech-curriculum"
+          }
+        }
+      ]
+    },
+    "related": [
+      {
+        "text": "Robotics curriculum for schools",
+        "href": "/services/edutech-curriculum"
+      },
+      {
+        "text": "Our competition record",
+        "href": "/about"
+      }
+    ]
+  },
+  "/services/experience-zone": {
+    "title": "Robotics Experience Zones for Malls & Museums | DS Inventek",
+    "description": "We design and set up combat robot arenas, AI vision games and hands-on robotics exhibits for malls, museums and corporate venues.",
+    "updated": "2026-12-23",
+    "related": [
+      {
+        "text": "Our competition record",
+        "href": "/about"
+      }
+    ]
+  },
+  "/services/online-courses": {
+    "title": "Live Online Robotics Classes for Kids in India | DS Inventek",
+    "description": "Live online robotics classes for {grades}. The robotics kit is delivered to your home and your child keeps it. A dedicated mentor guides every student.",
+    "updated": "2026-12-23",
+    "questions": {
+      "title": "Questions parents ask about online classes",
+      "items": [
+        {
+          "q": "Are online robotics classes good, or should I choose offline?",
+          "a": "Both can work. What matters is that your child builds with a real kit and can ask a mentor when something does not work. Choose offline if your child needs someone sitting beside them, or if you do not have a laptop and good internet at home.",
+          "more": "DS Inventek is hybrid: mainly live online, with in-person sessions at our premises."
+        },
+        {
+          "q": "Which robotics classes in Chennai give a kit to keep?",
+          "a": "DS Inventek gives each student three robotics kits, one for each stage, and your child keeps all three. Families in Chennai join the live online classes from home and the kit is delivered to them."
+        },
+        {
+          "q": "Are there live online robotics classes for kids in Bangalore?",
+          "a": "Yes. Children in Bangalore can join DS Inventek's live online classes from home, with the robotics kit delivered to them. We do not have a centre in Bangalore. The programme also has in-person sessions at our premises, so ask us how these would work for your family before you enrol."
+        },
+        {
+          "q": "Does my child need a laptop for robotics classes?",
+          "a": "Yes. Your child needs a laptop with basic specifications and a reliable high-speed internet connection. Please have both ready before the first class.",
+          "link": {
+            "text": "See all the courses",
+            "href": "/courses"
+          }
+        }
+      ]
+    },
+    "related": [
+      {
+        "text": "All robotics courses",
+        "href": "/courses"
+      },
+      {
+        "text": "Stage 1 Explorer: for beginners",
+        "href": "/courses/basic-electronics"
+      },
+      {
+        "text": "In-person sessions",
+        "href": "/services/inperson-training"
+      },
+      {
+        "text": "Fees and what they cover",
+        "href": "/courses#fees"
+      }
+    ]
+  },
+  "/services/inperson-training": {
+    "title": "In-Person Robotics Classes for Students | DS Inventek",
+    "description": "In-person robotics sessions at our premises, as part of {programme} for {grades}: real kits, a dedicated mentor and safety explained first.",
+    "updated": "2026-12-23",
+    "questions": {
+      "title": "Questions parents ask about in-person sessions",
+      "items": [
+        {
+          "q": "Can my child learn only in person?",
+          "a": "No. {programme} is mainly live online, and the in-person sessions at our premises are one part of it. If you want only offline classes, this programme may not suit you."
+        },
+        {
+          "q": "Is it safe for children to work with tools and batteries?",
+          "a": "Safety comes first. Every new tool and battery is explained before your child uses it, and circuits are built and measured safely from the first season.",
+          "link": {
+            "text": "How the live online classes work",
+            "href": "/services/online-courses"
+          }
+        }
+      ]
+    },
+    "related": [
+      {
+        "text": "All robotics courses",
+        "href": "/courses"
+      },
+      {
+        "text": "How the live online classes work",
+        "href": "/services/online-courses"
+      },
+      {
+        "text": "Fees and what they cover",
+        "href": "/courses#fees"
+      }
+    ]
+  },
+  "/about": {
+    "name": "About",
+    "title": "About DS Inventek & Team DS Robotics, World Champions",
+    "description": "DS Inventek is a robotics and AI education company in Pondicherry. Its founders compete as Team DS Robotics, winners of the Battle of Robots, Kazan 2024.",
+    "updated": "2026-12-23",
+    "questions": {
+      "eyebrow": "Who we are",
+      "title": "DS Inventek and Team DS Robotics",
+      "items": [
+        {
+          "q": "What is the difference between DS Inventek and DS Robotics?",
+          "a": "DS Inventek is the education company. It teaches students and sets up robotics labs and curriculum for schools. DS Robotics is the competition team, which fights with the robot Godspeed. The founders of DS Inventek compete as Team DS Robotics."
+        },
+        {
+          "q": "Is DS Inventek good? Who runs it?",
+          "a": "DS Inventek is run by its founders, who compete as Team DS Robotics. Judge us by what you can check: the 2024 Battle of Robots title, our DPIIT recognition as a startup, and what parents and schools say about our classes.",
+          "link": {
+            "text": "Read what parents and schools say",
+            "href": "/courses#testimonials"
+          }
+        },
+        {
+          "q": "Which robotics class in South India is taught by competition winners?",
+          "a": "DS Inventek's classes come from the engineers behind Team DS Robotics, who won the Battle of Robots at Games of the Future 2024 in Kazan. The programme is for {gradesLong} and event training starts after Stage 1.",
+          "link": {
+            "text": "See the courses",
+            "href": "/courses"
+          }
+        }
+      ],
+      "intro": "{identity}"
+    }
+  },
+  "/careers": {
+    "name": "Careers",
+    "title": "Robotics Jobs in Pondicherry & Chennai | DS Inventek Careers",
+    "description": "Open roles for robotics instructors and embedded systems developers. Work with the team that won the Battle of Robots at Games of the Future 2024.",
+    "updated": "2026-12-23"
+  },
+  "/contact": {
+    "name": "Contact",
+    "title": "Contact DS Inventek: Robotics Classes & School Labs",
+    "description": "Call, WhatsApp or write to DS Inventek about robotics classes for your child, or a robotics lab or curriculum for your school. We reply within 24 hours.",
+    "updated": "2026-12-23"
+  },
+  "/privacy-policy": {
+    "name": "Privacy Policy",
+    "title": "Privacy Policy | DS Inventek",
+    "description": "How DS Inventek collects, uses and protects personal data, including children's data, under India's DPDP Act 2023.",
+    "updated": "2026-12-22"
+  },
+  "/terms": {
+    "name": "Terms of Use",
+    "title": "Terms of Use | DS Inventek",
+    "description": "The terms for using the DS Inventek website and joining our robotics courses and programmes.",
+    "updated": "2026-12-22"
+  },
+  "/refund-policy": {
+    "name": "Refund & Cancellation Policy",
+    "title": "Refund & Cancellation Policy | DS Inventek",
+    "description": "When DS Inventek course fees can be refunded, and how to cancel or pause a course.",
+    "updated": "2026-12-22"
+  }
+}
