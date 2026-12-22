@@ -11,6 +11,8 @@ const nextConfig = {
   swcMinify: true,
   images: {
     formats: ["image/avif", "image/webp"],
+    // The usual small widths, plus 480 for the round Home photo on phones.
+    imageSizes: [16, 32, 48, 64, 96, 128, 256, 384, 480],
     // Converted photos are kept for 30 days. A changed photo needs a new file name.
     minimumCacheTTL: 60 * 60 * 24 * 30,
     // Only this site's own pictures go through the converter.

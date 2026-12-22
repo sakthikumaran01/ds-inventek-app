@@ -72,7 +72,8 @@ export default function HomePage({ content, questions }) {
                 alt="DS Robotics team lifting the Battle of Robots trophy at Games of the Future 2024 in Kazan"
                 fill
                 priority
-                sizes="(max-width: 640px) 240px, (max-width: 1919px) 390px, 22vw"
+                quality={65}
+                sizes="(max-width: 640px) 234px, (max-width: 1919px) 390px, 22vw"
                 className={styles.photo}
               />
               <div className={styles.photoScan} aria-hidden="true" />

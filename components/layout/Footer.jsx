@@ -37,7 +37,7 @@ export default function Footer() {
         <div className={styles.footerGrid}>
           <div className={styles.footerBrand}>
             <Link href="/" className={styles.footerLogo}>
-              <Image src="/logo.png" alt="DS Inventek" width={30} height={30} className={styles.logoIcon} />
+              <Image src="/logo.png" alt="" width={30} height={30} className={styles.logoIcon} />
               DS <span>INVENTEK</span>
             </Link>
             <p>{content.footer.desc}</p>

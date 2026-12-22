@@ -77,7 +77,7 @@ export default function Navbar({ navigation, chat }) {
     >
       <div className={styles.navInner}>
         <Link href="/" className={styles.navLogo}>
-          <Image src="/logo.png" alt="DS Inventek" width={36} height={36} className={styles.logoIcon} />
+          <Image src="/logo.png" alt="" width={36} height={36} className={styles.logoIcon} />
           <span className={styles.logoText}>DS <span>INVENTEK</span></span>
         </Link>
 
