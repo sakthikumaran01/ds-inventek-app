@@ -57,7 +57,11 @@ export default function CourseCard({
     >
       <Link href={`/courses/${targetSlug}`} className={styles.courseCardBg}>
         <div className={styles.media}>
-          {image ? (
+          {/* Behind the photo too, so the card is never blank while it loads */}
+          <div className={styles.holo} aria-hidden="true">
+            <Icon name={FALLBACK_ICONS[targetSlug] || "bot"} tone="inherit" strokeWidth={1.25} />
+          </div>
+          {image && (
             <Image
               src={image}
               alt={imageAlt || name}
@@ -65,10 +69,6 @@ export default function CourseCard({
               sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 26rem"
               className={styles.courseCardImage}
             />
-          ) : (
-            <div className={styles.holo} aria-hidden="true">
-              <Icon name={FALLBACK_ICONS[targetSlug] || "bot"} tone="inherit" strokeWidth={1.25} />
-            </div>
           )}
           <div className={styles.courseCardOverlay} />
           <span className={`${styles.courseLevel} ${getLevelBadgeClass(level)}`}>

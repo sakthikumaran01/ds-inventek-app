@@ -38,11 +38,16 @@ export default function SportsProgramCard({ program, delay = 0 }) {
     >
       <Link href={`/courses/${program.slug}`} className={styles.courseCardBg}>
         <div className={styles.media}>
+          {/* Behind the photo, so the card is never blank while it loads */}
+          <div className={styles.holo} aria-hidden="true">
+            <Icon name="trophy" tone="inherit" strokeWidth={1.25} />
+          </div>
           <Image
             src={program.image}
             alt={program.imageAlt || "DS Inventek robotics sports training"}
             fill
-            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 26rem"
+            loading="eager"
+            sizes="(max-width: 860px) 100vw, 37rem"
             className={styles.courseCardImage}
           />
           <div className={styles.courseCardOverlay} />

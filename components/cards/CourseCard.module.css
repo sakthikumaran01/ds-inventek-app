@@ -106,7 +106,12 @@
   letter-spacing: 0.06em;
   text-transform: uppercase;
   border: 1px solid transparent;
-  backdrop-filter: blur(8px);
+}
+
+/* Solid, so the label reads the same on any photo. Its colour is the level's. */
+.media .courseLevel {
+  background: #071029;
+  border-color: currentColor !important;
 }
 
 .courseCardContent {
