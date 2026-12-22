@@ -7,6 +7,13 @@ import ConsentCheckbox from "@/components/forms/ConsentCheckbox";
 import { trackEvent } from "@/lib/analytics";
 import { FORM_FAILURE_MESSAGE, getSubmissionErrorMessage } from "@/lib/utils";
 
+// Links such as /contact?subject=talk arrive with the subject already chosen.
+// "demo" keeps older "Book a demo" links working.
+const SUBJECT_BY_PARAM = {
+  talk: "Talk to us",
+  demo: "Book a Demo (Schools & Institutions)",
+};
+
 export default function ContactForm() {
   const [formData, setFormData] = useState({
     name: "",
@@ -20,13 +27,10 @@ export default function ContactForm() {
   const [submitted, setSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
-  // Pre-select "Book a Demo" when arriving via the navbar CTA
-  // (/contact?subject=demo), instead of landing on a blank dropdown.
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
-    if (params.get("subject") === "demo") {
-      setFormData((prev) => ({ ...prev, subject: "Book a Demo" }));
-    }
+    const subject = SUBJECT_BY_PARAM[params.get("subject")];
+    if (subject) setFormData((prev) => ({ ...prev, subject }));
   }, []);
 
   const handleChange = (e) => {
@@ -110,8 +114,9 @@ export default function ContactForm() {
           <label htmlFor="subject">Subject *</label>
           <select id="subject" name="subject" value={formData.subject} onChange={handleChange} required>
             <option value="">Select a subject</option>
-            <option>Book a Demo</option>
+            <option>{SUBJECT_BY_PARAM.talk}</option>
             <option>Course Enquiry</option>
+            <option>{SUBJECT_BY_PARAM.demo}</option>
             <option>Service Enquiry (Schools & Institutions)</option>
             <option>Quotation Request</option>
             <option>Careers</option>

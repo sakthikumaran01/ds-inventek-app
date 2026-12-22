@@ -5,20 +5,21 @@ import ConsentCheckbox from "@/components/forms/ConsentCheckbox";
 import HoneypotField, { readHoneypot } from "@/components/forms/HoneypotField";
 import Icon from "@/components/ui/Icon";
 import { trackEvent } from "@/lib/analytics";
+import { GRADE_OPTIONS } from "@/lib/programme";
 import styles from "./CurriculumGate.module.css";
 
-const GRADES = ["Grade 5 or below", "Grade 6", "Grade 7", "Grade 8", "Grade 9", "Grade 10+", "Parent / school enquiry"];
+const GRADES = [...GRADE_OPTIONS, "Parent / school enquiry"];
 
 /**
  * Shows a high-level teaser of a course's full curriculum. Once the visitor
  * fills the short lead form, the full content (children) is revealed and the
- * curriculum PDF can be downloaded. The unlock is a signed cookie set by
+ * PDFs in `downloads` ({ id, label }, main one first) can be downloaded. The unlock is a signed cookie set by
  * /api/course-access and covers every course for 180 days on this browser.
  */
-export default function CurriculumGate({ courseId, courseName, children }) {
+export default function CurriculumGate({ courseId, courseName, isStage, downloads, children }) {
   const [unlocked, setUnlocked] = useState(false);
   const [checking, setChecking] = useState(true);
-  const [form, setForm] = useState({ name: "", phone: "", email: "", grade: "", mode: "Online" });
+  const [form, setForm] = useState({ name: "", phone: "", email: "", grade: "" });
   const [consent, setConsent] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState("");
@@ -61,24 +62,27 @@ export default function CurriculumGate({ courseId, courseName, children }) {
     }
   };
 
-  const pdfHref = `/api/course-pdf/${courseId}`;
-
   if (unlocked) {
     return (
       <div className={styles.unlocked} id="curriculum">
         <div className={styles.downloadBar}>
           <div>
             <span className={styles.badge}><Icon name="lock-open" tone="inherit" /> Full curriculum unlocked</span>
-            <p>Session-by-session plan, kit list and assessments for {courseName}.</p>
+            <p>{isStage ? "Topics, builds and the challenge for every season of" : "Weekly plan, kit list and challenges for"} {courseName}.</p>
           </div>
-          <a
-            className="btn-primary"
-            href={pdfHref}
-            download
-            onClick={() => trackEvent("file_download", { file: `${courseId}-curriculum.pdf` })}
-          >
-            <Icon name="download" tone="inherit" /> Download PDF
-          </a>
+          <div className={styles.downloads}>
+            {downloads.map((d, i) => (
+              <a
+                key={d.id}
+                className={i === 0 ? "btn-primary" : "btn-ghost"}
+                href={`/api/course-pdf/${d.id}`}
+                download
+                onClick={() => trackEvent("file_download", { file: `${d.id}.pdf` })}
+              >
+                <Icon name="download" tone="inherit" /> {d.label}
+              </a>
+            ))}
+          </div>
         </div>
         {children}
       </div>
@@ -96,7 +100,10 @@ export default function CurriculumGate({ courseId, courseName, children }) {
           <span className={styles.badge}><Icon name="lock" tone="inherit" /> Full curriculum + PDF</span>
           <h3 className={styles.title}>See the complete {courseName} syllabus</h3>
           <p className={styles.sub}>
-            Every season, class and Showdown, the full kit list, and a downloadable PDF. Tell us who it&apos;s for and it unlocks instantly.
+            {isStage
+              ? "Every season's topics, build and challenge, and the programme PDFs."
+              : "The weekly plan, kit list and challenges, and a downloadable PDF."}{" "}
+            Tell us who it&apos;s for and it unlocks instantly.
           </p>
           <div className={styles.grid}>
             <label className={styles.field}>
@@ -119,15 +126,6 @@ export default function CurriculumGate({ courseId, courseName, children }) {
               </select>
             </label>
           </div>
-          <fieldset className={styles.modes}>
-            <legend>Prefer</legend>
-            {["Online", "Puducherry centre", "Not sure"].map((m) => (
-              <label key={m} className={form.mode === m ? styles.modeActive : ""}>
-                <input type="radio" name="mode" value={m} checked={form.mode === m} onChange={update} />
-                {m}
-              </label>
-            ))}
-          </fieldset>
           <ConsentCheckbox id={`curriculum-consent-${courseId}`} checked={consent} onChange={setConsent} />
           {error && <p className={styles.error} role="alert"><Icon name="circle-alert" tone="inherit" /> {error}</p>}
           <button type="submit" className={`btn-primary ${styles.submit}`} disabled={submitting || checking}>

@@ -37,7 +37,6 @@ export async function POST(request) {
     phone: { max: 20 },
     email: { max: 254 },
     grade: { max: 40 },
-    mode: { max: 40 },
   });
 
   const course = content.courses.list.find((c) => c.id === f.courseId);
@@ -73,7 +72,6 @@ export async function POST(request) {
             <p style="margin:.4rem 0;"><strong>Student grade:</strong> ${h.grade}</p>
             <p style="margin:.4rem 0;"><strong>Phone / WhatsApp:</strong> <a style="color:#22D3EE" href="tel:${h.phone}">${h.phone}</a></p>
             <p style="margin:.4rem 0;"><strong>Email:</strong> <a style="color:#22D3EE" href="mailto:${h.email}">${h.email}</a></p>
-            ${h.mode ? `<p style="margin:.4rem 0;"><strong>Prefers:</strong> ${h.mode}</p>` : ""}
             <p style="margin:.4rem 0;"><strong>Privacy consent:</strong> Given</p>
           </div>
           <p style="color:#8fa3c8;font-size:.85rem;">Reference ID: ${referenceId}. Follow up on WhatsApp within 24 hours while interest is high.</p>
@@ -88,7 +86,7 @@ export async function POST(request) {
           <p style="line-height:1.6;">The full curriculum for <strong>${escapeHtml(course.name)}</strong> is now unlocked on this device. You can download the PDF any time from the course page:</p>
           <p><a style="color:#F26522;font-weight:600;" href="${courseUrl}">${courseUrl}</a></p>
           <div style="${box}">
-            <p style="margin:.4rem 0;">Want to see a class first? Reply to this email or WhatsApp us on ${escapeHtml(content.company.phone)} to book a free demo session.</p>
+            <p style="margin:.4rem 0;">Have a question? Reply to this email or WhatsApp us on ${escapeHtml(content.company.phone)} to talk to a mentor.</p>
           </div>
           <p style="color:#8fa3c8;font-size:.9rem;">DS Inventek · World Champions, Games of the Future 2024 · ${escapeHtml(content.company.locations)}</p>
         </div>`,

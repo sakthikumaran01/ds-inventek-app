@@ -103,49 +103,6 @@
   box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.18);
 }
 
-.modes {
-  border: none;
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.5rem;
-  align-items: center;
-  margin: 1rem 0 0.75rem;
-  font-size: 0.8rem;
-  color: var(--ink-muted);
-}
-
-.modes legend {
-  float: left;
-  margin-right: 0.5rem;
-}
-
-.modes label {
-  display: inline-flex;
-  align-items: center;
-  padding: 0.4rem 0.8rem;
-  border-radius: 999px;
-  border: 1px solid var(--border-hairline);
-  cursor: pointer;
-  transition: all 0.2s;
-}
-
-.modes input {
-  position: absolute;
-  opacity: 0;
-  pointer-events: none;
-}
-
-.modes label:focus-within {
-  outline: 2px solid var(--cyan);
-  outline-offset: 2px;
-}
-
-.modeActive {
-  border-color: var(--cyan) !important;
-  color: var(--ink);
-  background: rgba(34, 211, 238, 0.12);
-}
-
 .error {
   display: flex;
   gap: 0.4rem;
@@ -188,6 +145,12 @@
   background: linear-gradient(120deg, rgba(34, 211, 238, 0.1), rgba(242, 101, 34, 0.08));
 }
 
+.downloads {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+}
+
 .downloadBar p {
   margin-top: 0.4rem;
   color: var(--ink-muted);
@@ -207,6 +170,7 @@
     min-height: 880px;
   }
 
+  .downloads,
   .downloadBar a {
     width: 100%;
   }

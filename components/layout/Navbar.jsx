@@ -153,11 +153,11 @@ export default function Navbar() {
               style={{ marginTop: "1.5rem" }}
             >
               <Link
-                href="/contact?subject=demo"
+                href={content.navigation.ctaButton.href}
                 className="btn-primary btn-accent"
                 onClick={() => setMobileMenuOpen(false)}
               >
-                Book a demo
+                {content.navigation.ctaButton.text}
               </Link>
             </motion.div>
           </motion.div>

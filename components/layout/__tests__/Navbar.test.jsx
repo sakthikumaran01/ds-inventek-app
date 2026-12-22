@@ -22,4 +22,9 @@ describe("Navbar", () => {
       );
     }
   });
+
+  it('links "Talk to us" to the contact form without a demo subject', () => {
+    render(<Navbar />);
+    expect(screen.getByRole("link", { name: "Talk to us" })).toHaveAttribute("href", "/contact?subject=talk");
+  });
 });

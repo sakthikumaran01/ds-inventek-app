@@ -8,10 +8,7 @@ import ConsentCheckbox from "@/components/forms/ConsentCheckbox";
 import { trackEvent } from "@/lib/analytics";
 import Icon from "@/components/ui/Icon";
 import { FORM_FAILURE_MESSAGE, getSubmissionErrorMessage } from "@/lib/utils";
-
-// Courses are written for Grades 6–9; the other options let families
-// outside that range still enquire, and we advise them on the right stage.
-const GRADES = ["Grade 5", "Grade 6", "Grade 7", "Grade 8", "Grade 9", "Grade 10", "Other"];
+import { GRADE_OPTIONS } from "@/lib/programme";
 
 const EMPTY_FORM = {
   parentName: "",
@@ -22,7 +19,6 @@ const EMPTY_FORM = {
   phone: "",
   city: "",
   priorExperience: "None",
-  preferredBatch: "Online Weekday",
 };
 
 export default function EnrollmentModal({ isOpen, onClose, course }) {
@@ -91,12 +87,12 @@ export default function EnrollmentModal({ isOpen, onClose, course }) {
       } else {
         setErrorMessage(getSubmissionErrorMessage(response.status, data));
         setSubmitStatus("error");
-        console.error("Enrollment failed:", data.error);
+        console.error("Enrolment failed:", data.error);
       }
     } catch (error) {
       setErrorMessage(FORM_FAILURE_MESSAGE);
       setSubmitStatus("error");
-      console.error("Enrollment error:", error);
+      console.error("Enrolment error:", error);
     } finally {
       setIsSubmitting(false);
     }
@@ -117,7 +113,7 @@ export default function EnrollmentModal({ isOpen, onClose, course }) {
               Thank you for your interest in <strong>{course.name}</strong>!
             </p>
             <p className={styles.successText}>
-              Our team will contact you within <strong>24 hours</strong> with <strong>course pricing details</strong> and batch scheduling options.
+              Our team will contact you within <strong>24 hours</strong> to discuss the student&apos;s grade and interests, the programme fee and the next steps.
             </p>
             <button className="btn-primary" onClick={onClose}>
               Done
@@ -128,7 +124,7 @@ export default function EnrollmentModal({ isOpen, onClose, course }) {
             <HoneypotField />
             <h3 className={styles.title}>Register Interest</h3>
             <p className={styles.formSubtitle}>
-              Fill in your details and receive <strong>course pricing</strong> and batch information within 24 hours.
+              Fill in your details and we&apos;ll contact you within 24 hours to arrange a mentor consultation.
             </p>
             <div className={styles.courseSummary}>
               <span className={styles.courseLabel}>Selected Course:</span>
@@ -180,7 +176,7 @@ export default function EnrollmentModal({ isOpen, onClose, course }) {
                   <option value="" disabled>
                     Select grade
                   </option>
-                  {GRADES.map((grade) => (
+                  {GRADE_OPTIONS.map((grade) => (
                     <option key={grade} value={grade}>
                       {grade}
                     </option>
@@ -268,22 +264,6 @@ export default function EnrollmentModal({ isOpen, onClose, course }) {
               </div>
             </div>
 
-            <div className={styles.inputGroup}>
-              <label htmlFor="preferredBatch">Preferred batch *</label>
-              <select
-                id="preferredBatch"
-                name="preferredBatch"
-                value={formData.preferredBatch}
-                onChange={handleChange}
-                className={styles.select}
-              >
-                <option value="Online Weekday">Online Weekday</option>
-                <option value="Online Weekend">Online Weekend</option>
-                <option value="Offline Weekday">In person (Puducherry) Weekday</option>
-                <option value="Offline Weekend">In person (Puducherry) Weekend</option>
-              </select>
-            </div>
-
             <ConsentCheckbox id="enroll-consent" checked={consent} onChange={setConsent} forChild />
 
             {submitStatus === "error" && (
@@ -298,11 +278,11 @@ export default function EnrollmentModal({ isOpen, onClose, course }) {
                   <span className="btn-spinner" aria-hidden="true" /> Processing…
                 </>
               ) : (
-                "Confirm enrollment →"
+                "Send enrolment request →"
               )}
             </button>
             <p className={styles.securePrompt}>
-              <Icon name="lock" tone="inherit" /> Secure enrollment · Confirmation within 24 hours
+              <Icon name="lock" tone="inherit" /> Secure form · We reply within 24 hours
             </p>
           </form>
         )}

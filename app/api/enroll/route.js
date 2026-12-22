@@ -28,11 +28,10 @@ export async function POST(request) {
       phone: { max: 20 },
       city: { max: 80 },
       priorExperience: { max: 40 },
-      preferredBatch: { max: 40 },
     });
 
     // Validate required fields
-    if (!f.courseName || !f.parentName || !f.studentName || !f.studentGrade || !f.email || !f.phone || !f.city || !f.priorExperience || !f.preferredBatch) {
+    if (!f.courseName || !f.parentName || !f.studentName || !f.studentGrade || !f.email || !f.phone || !f.city || !f.priorExperience) {
       return jsonResponse({ error: "Missing required fields" }, 400);
     }
     if (!isValidEmail(f.email)) {
@@ -51,10 +50,10 @@ export async function POST(request) {
       from: process.env.SMTP_USER,
       to: recipientEmail,
       replyTo: f.email,
-      subject: `[DS Inventek] Course Enrollment Request — ${f.courseName} — ${f.studentName} (${f.studentGrade})`,
+      subject: `[DS Inventek] Course Enrolment Request — ${f.courseName} — ${f.studentName} (${f.studentGrade})`,
       html: `
         <div style="font-family: 'Inter', sans-serif; background: #06040f; color: #f8fafc; padding: 2rem; border-radius: 12px; max-width: 600px; margin: 0 auto;">
-          <h2 style="color: #7c3aed; margin-bottom: 1.5rem;">New Course Enrollment Request</h2>
+          <h2 style="color: #7c3aed; margin-bottom: 1.5rem;">New Course Enrolment Request</h2>
 
           <div style="background: rgba(124, 58, 237, 0.1); border-left: 4px solid #7c3aed; padding: 1.5rem; margin-bottom: 2rem; border-radius: 8px;">
             <p style="margin: 0.5rem 0;"><strong>Course:</strong> ${h.courseName} ${h.coursePrice ? `(${h.coursePrice})` : ""}</p>
@@ -64,13 +63,12 @@ export async function POST(request) {
             <p style="margin: 0.5rem 0;"><strong>Phone:</strong> <a href="tel:${h.phone}" style="color: #06b6d4;">${h.phone}</a></p>
             <p style="margin: 0.5rem 0;"><strong>City:</strong> ${h.city}</p>
             <p style="margin: 0.5rem 0;"><strong>Prior Experience:</strong> ${h.priorExperience}</p>
-            <p style="margin: 0.5rem 0;"><strong>Preferred Batch:</strong> ${h.preferredBatch}</p>
             <p style="margin: 0.5rem 0;"><strong>Privacy consent:</strong> Given by parent / guardian</p>
           </div>
 
           <div style="border-top: 1px solid rgba(124, 58, 237, 0.3); padding-top: 1rem; font-size: 0.85rem; color: #94a3b8;">
             <p style="margin: 0.5rem 0;">Reference ID: ${referenceId}</p>
-            <p style="margin: 0.5rem 0;">✓ This is an automated email from DS Inventek Course Enrollment System.</p>
+            <p style="margin: 0.5rem 0;">✓ This is an automated email from DS Inventek Course Enrolment System.</p>
             <p style="margin: 0.5rem 0;">Please reply directly to ${h.email} or call ${h.phone} to follow up with the user.</p>
           </div>
         </div>
@@ -81,20 +79,19 @@ export async function POST(request) {
     const userMailOptions = {
       from: process.env.SMTP_USER,
       to: f.email,
-      subject: `Enrollment Confirmation: ${f.courseName} | DS Inventek`,
+      subject: `Enrolment Request Received: ${f.courseName} | DS Inventek`,
       html: `
         <div style="font-family: 'Inter', sans-serif; background: #06040f; color: #f8fafc; padding: 2rem; border-radius: 12px; max-width: 600px; margin: 0 auto;">
           <h2 style="color: #7c3aed; margin-bottom: 1.5rem;">Thank you${greetingName ? `, ${greetingName}` : ""}!</h2>
 
           <p style="line-height: 1.6; margin-bottom: 1.5rem;">
-            We have received your enrollment request for the <strong>${h.courseName}</strong> course. A team member will contact you within <strong>24 hours</strong> to confirm batch availability, scheduling, and payment options.
+            We have received your enrolment request for <strong>${h.courseName}</strong>. A team member will contact you within <strong>24 hours</strong> to discuss the student's grade and interests, the programme fee and the next steps.
           </p>
 
           <div style="background: rgba(124, 58, 237, 0.1); border-left: 4px solid #7c3aed; padding: 1.5rem; margin-bottom: 2rem; border-radius: 8px;">
-            <h3 style="color: #7c3aed; margin-top: 0;">Enrollment Summary:</h3>
+            <h3 style="color: #7c3aed; margin-top: 0;">Enrolment Summary:</h3>
             <p style="margin: 0.5rem 0;"><strong>Course:</strong> ${h.courseName}</p>
             <p style="margin: 0.5rem 0;"><strong>Student:</strong> ${h.studentName} · ${h.studentGrade}</p>
-            <p style="margin: 0.5rem 0;"><strong>Preferred Batch:</strong> ${h.preferredBatch}</p>
             <p style="margin: 0.5rem 0;"><strong>Reference ID:</strong> ${referenceId}</p>
           </div>
 
@@ -116,9 +113,9 @@ export async function POST(request) {
 
     await sendLeadEmails({ lead: adminMailOptions, confirmation: userMailOptions });
 
-    return jsonResponse({ success: true, message: "Enrollment request sent successfully" });
+    return jsonResponse({ success: true, message: "Enrolment request sent successfully" });
   } catch (error) {
-    console.error("Enrollment sending error:", error);
-    return errorResponse(error, "Failed to process enrollment");
+    console.error("Enrolment sending error:", error);
+    return errorResponse(error, "Failed to process enrolment");
   }
 }

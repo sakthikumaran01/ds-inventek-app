@@ -13,6 +13,8 @@ import { POST as contact } from "../contact/route";
 import { POST as enroll } from "../enroll/route";
 import { POST as quotation } from "../quotation/route";
 import { POST as careers } from "../careers/route";
+import { POST as courseAccess } from "../course-access/route";
+import { GET as coursePdf } from "../course-pdf/[id]/route";
 
 const XSS = `<script>alert("x")</script>`;
 
@@ -26,7 +28,7 @@ const VALID = {
     consent: true,
   },
   enroll: {
-    courseName: "Stage 2 Builder: Quad Bot ESP32 Robot",
+    courseName: "Stage 2 Builder: Develop Robotics Skills",
     parentName: "Asha Rao",
     studentName: "Kavin Rao",
     studentGrade: "Grade 7",
@@ -35,7 +37,6 @@ const VALID = {
     phone: "9876543210",
     city: "Puducherry",
     priorExperience: "None",
-    preferredBatch: "Online Weekend",
     consent: true,
   },
   quotation: {
@@ -240,5 +241,56 @@ describe("SMTP connection", () => {
     vi.stubEnv("SMTP_PORT", "");
     await post(contact, VALID.contact);
     expect(createTransport.mock.calls[0][0]).toMatchObject({ port: 587, secure: false });
+  });
+});
+
+describe("wording of the enrolment emails", () => {
+  it("does not mention batches, even if an old page still sends one", async () => {
+    const res = await post(enroll, { ...VALID.enroll, preferredBatch: "Online Weekend" });
+
+    expect(res.status).toBe(200);
+    expect(sentHtml()).not.toMatch(/batch|Online Weekend/i);
+  });
+});
+
+describe("/api/course-access and /api/course-pdf", () => {
+  const lead = {
+    courseId: "advanced-robotics",
+    name: "Asha Rao",
+    phone: "9876543210",
+    email: "asha@example.com",
+    grade: "Grade 4",
+    consent: true,
+  };
+  const getPdf = (id, cookie) =>
+    coursePdf(new Request(`http://localhost/api/course-pdf/${id}`, { headers: cookie ? { cookie } : {} }), {
+      params: { id },
+    });
+
+  it("accepts the lead without a delivery choice, and never emails one", async () => {
+    const res = await post(courseAccess, { ...lead, mode: "Puducherry centre" });
+
+    expect(res.status).toBe(200);
+    expect(sentHtml()).not.toMatch(/Prefers|Puducherry centre|demo/i);
+    expect(sentHtml()).toContain("talk to a mentor");
+  });
+
+  it("still refuses a lead without consent or a grade", async () => {
+    expect((await post(courseAccess, { ...lead, consent: false })).status).toBe(400);
+    expect((await post(courseAccess, { ...lead, grade: "" })).status).toBe(400);
+    expect(sendMail).not.toHaveBeenCalled();
+  });
+
+  it("serves both programme PDFs and the specialist PDFs once unlocked, and only then", async () => {
+    const res = await post(courseAccess, lead);
+    const cookie = res.headers.get("set-cookie").split(";")[0];
+
+    for (const id of ["champion-pathway-curriculum", "champion-pathway-proposal", "quad-bot", "mechdog"]) {
+      expect((await getPdf(id)).status).toBe(401);
+      const pdf = await getPdf(id, cookie);
+      expect(pdf.status).toBe(200);
+      expect(Buffer.from(await pdf.arrayBuffer()).subarray(0, 5).toString()).toBe("%PDF-");
+    }
+    expect((await getPdf("competitor", cookie)).status).toBe(404);
   });
 });

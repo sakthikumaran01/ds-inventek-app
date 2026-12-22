@@ -56,6 +56,17 @@ describe("ContactForm", () => {
     });
   });
 
+  it.each([
+    ["talk", "Talk to us"],
+    ["demo", "Book a Demo (Schools & Institutions)"],
+    ["unknown", ""],
+  ])("chooses the subject for /contact?subject=%s", (param, expected) => {
+    window.history.replaceState({}, "", `/contact?subject=${param}`);
+    render(<ContactForm />);
+    expect(screen.getByLabelText(/^subject/i)).toHaveValue(expected);
+    window.history.replaceState({}, "", "/");
+  });
+
   it("does not send until the Privacy Policy box is ticked", () => {
     render(<ContactForm />);
     expect(screen.getByLabelText(/i agree/i)).toBeRequired();
