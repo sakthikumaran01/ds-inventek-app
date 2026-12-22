@@ -66,7 +66,7 @@
 .heroTitle {
   font-family: var(--font-display), sans-serif;
   /* The vh part keeps the main button on the first screen of short laptops. */
-  font-size: clamp(1.75rem, min(4.7vw, 8vh), 4.3rem);
+  font-size: clamp(1.75rem, min(4.7vw, 8vh), 4rem);
   font-weight: 700;
   line-height: 1.1;
   letter-spacing: -0.035em;

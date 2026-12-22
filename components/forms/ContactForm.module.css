@@ -61,7 +61,7 @@
 .formGroup textarea {
   width: 100%;
   min-height: var(--tap);
-  background: var(--bg-page);
+  background-color: var(--bg-page);
   border: 1px solid var(--border-input);
   border-radius: 8px;
   padding: 0.8rem 1rem;

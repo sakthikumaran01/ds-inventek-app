@@ -77,7 +77,7 @@ export default function HomePageClient({ content }) {
                 transition={{ duration: 0.8, delay: 0.25 }}
               >
                 <span className={styles.line1}>{hero.titleLine1}</span>
-                <span className={`${styles.line2} text-gradient`}>{hero.titleLine2}</span>
+                <span className={`${styles.line2} text-gradient`}>{hero.titleLine2.replace("World Champions", "World\u00a0Champions")}</span>
               </motion.h1>
 
               <motion.p
