@@ -118,8 +118,8 @@
 }
 
 .teamAvatar {
-  width: 120px;
-  height: 120px;
+  width: 7.5rem;
+  height: 7.5rem;
   border-radius: 50%;
   display: flex;
   align-items: center;
@@ -211,7 +211,7 @@
   line-height: 1.7;
 }
 
-@media (max-width: 768px) {
+@media (max-width: 640px) {
   .missionGrid {
     grid-template-columns: 1fr;
   }
@@ -221,7 +221,7 @@
   }
 
   .timeline::before {
-    left: 20px;
+    left: 1.25rem;
   }
 
   .timelineItem,
@@ -232,7 +232,7 @@
   }
 
   .timelineDot {
-    left: 14px;
+    left: 0.875rem;
   }
 
   .teamGrid {
@@ -254,8 +254,8 @@
   }
 
   .teamAvatar {
-    width: 80px;
-    height: 80px;
+    width: 5rem;
+    height: 5rem;
     font-size: 1.4rem;
     margin-bottom: 1rem;
   }

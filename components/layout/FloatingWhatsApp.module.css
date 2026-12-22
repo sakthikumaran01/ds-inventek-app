@@ -8,9 +8,9 @@
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  height: 56px;
+  height: 3.5rem;
   background: #25d366;
-  border-radius: 100px;
+  border-radius: 6.25rem;
   padding: 0 1.25rem;
   box-shadow: 0 4px 14px rgba(28, 27, 24, 0.18);
   color: #ffffff;
@@ -20,7 +20,7 @@
   font-size: 0.9rem;
   transition: all 0.3s cubic-bezier(0.25, 1, 0.22, 1);
   overflow: hidden;
-  max-width: 56px;
+  max-width: 3.5rem;
 }
 
 .whatsappIcon {
@@ -35,7 +35,7 @@
 }
 
 .floatingBtn:hover {
-  max-width: 200px;
+  max-width: 12.5rem;
   box-shadow: 0 6px 18px rgba(28, 27, 24, 0.24);
 }
 
@@ -44,7 +44,7 @@
   transform: translateX(0);
 }
 
-@media (max-width: 768px) {
+@media (max-width: 640px) {
   .floatingBtn {
     bottom: calc(1.5rem + env(safe-area-inset-bottom));
     right: calc(1.5rem + env(safe-area-inset-right));

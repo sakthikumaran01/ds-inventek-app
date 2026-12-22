@@ -9,7 +9,7 @@
   display: flex;
   flex-direction: column;
   overflow: hidden;
-  border-radius: 18px;
+  border-radius: 1.125rem;
   border: 1px solid var(--border-hairline);
   background: linear-gradient(165deg, rgba(20, 34, 72, 0.7), rgba(7, 13, 32, 0.85));
   backdrop-filter: blur(12px);
@@ -46,7 +46,7 @@
 
 .media {
   position: relative;
-  height: 190px;
+  height: 11.875rem;
   overflow: hidden;
   flex: none;
 }
@@ -179,9 +179,9 @@
   transform: translateX(4px);
 }
 
-@media (max-width: 768px) {
+@media (max-width: 640px) {
   .media {
-    height: 170px;
+    height: 10.625rem;
   }
 
   .courseCardContent {

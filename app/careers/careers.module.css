@@ -104,7 +104,7 @@
 
 .applicationContainer {
   position: sticky;
-  top: 100px;
+  top: 6.25rem;
 }
 
 .formCard {
@@ -219,7 +219,7 @@
   }
 }
 
-@media (max-width: 768px) {
+@media (max-width: 480px) {
   .formRow {
     grid-template-columns: 1fr;
     gap: 0;

@@ -63,11 +63,24 @@
   --border-input: #4A5F93;
   --ink-placeholder: #8394B9;
 
-  /* ── BREAKPOINT SCALE (reference only — @media queries use literal px). */
-  --bp-sm: 480px;
-  --bp-md: 768px;
-  --bp-lg: 1024px;
-  --bp-xl: 1440px;
+  /* ── TYPE SCALE (rem, so browser text zoom works). Paragraphs never go below
+     --text-body; --text-label is the smallest size used anywhere. */
+  --text-label: 0.8125rem;
+  --text-small: 0.875rem;
+  --text-body: 1rem;
+
+  /* ── TOUCH: smallest height of main controls (44px). */
+  --tap: 2.75rem;
+
+  /* ── LAYOUT */
+  --container: 80rem;
+  --gutter: clamp(1rem, 4vw, 2rem);
+  /* Space taken by the fixed header, for sticky bars and jump links. */
+  --header-h: 4.75rem;
+
+  /* ── BREAKPOINTS (reference only: @media needs literal px). Four steps:
+     480 small phones · 640 phones · 860 menu button, stacked columns ·
+     1024 tablets. Large screens need no step: see `html` below. */
 }
 
 ::selection {
@@ -121,16 +134,23 @@
 
 a:focus-visible,
 button:focus-visible,
+summary:focus-visible,
 input:focus-visible,
 select:focus-visible,
 textarea:focus-visible,
 [tabindex]:focus-visible {
-  outline: 2px solid var(--cyan);
-  outline-offset: 2px;
-  box-shadow: 0 0 0 4px rgba(34, 211, 238, 0.2);
+  outline: max(3px, 0.1875rem) solid var(--cyan);
+  outline-offset: max(3px, 0.1875rem);
+  box-shadow: 0 0 0 0.5rem rgba(34, 211, 238, 0.25);
 }
 
 html {
+  /* Every size on the site is in rem, so growing the root size makes text,
+     spacing and container width grow together. 100% (the visitor's own
+     setting) up to about 1650px wide, then 18px at 1920, 22.7px at 2560 and
+     32px at 3840. The vh part stops short, very wide screens from overgrowing. */
+  font-size: max(100%, calc(4px + 0.729 * min(1vw, 2vh)));
+  scroll-padding-top: var(--header-h);
   scroll-behavior: smooth;
   overflow-x: hidden;
   background: var(--bg-page);
@@ -170,7 +190,7 @@ select option {
   position: relative;
   background: linear-gradient(160deg, rgba(20, 34, 72, 0.62), rgba(8, 14, 34, 0.7));
   border: 1px solid var(--border-hairline);
-  border-radius: 16px;
+  border-radius: 1rem;
   padding: 1.75rem;
   backdrop-filter: blur(14px);
   -webkit-backdrop-filter: blur(14px);
@@ -198,7 +218,7 @@ a.glass-card:hover {
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  min-height: 46px;
+  min-height: 2.875rem;
   padding: 0.85rem 1.9rem;
   border-radius: 999px;
   font-size: 0.92rem;
@@ -314,8 +334,8 @@ a.glass-card:hover {
 
 /* ── FORM SUBMIT SPINNER ── */
 .btn-spinner {
-  width: 14px;
-  height: 14px;
+  width: 0.875rem;
+  height: 0.875rem;
   border: 2px solid currentColor;
   border-top-color: transparent;
   border-radius: 50%;
@@ -404,15 +424,21 @@ a.glass-card:hover {
 
 /* ── CONTAINER ── */
 .container {
-  max-width: 1280px;
+  max-width: var(--container);
   margin: 0 auto;
-  padding: 0 2rem;
+  padding: 0 var(--gutter);
+}
+
+/* The section already has the side gutter: don't add it twice. */
+.section > .container {
+  max-width: calc(var(--container) - 2 * var(--gutter));
+  padding-inline: 0;
 }
 
 .section {
   position: relative;
   z-index: 1;
-  padding: 5.5rem 2rem;
+  padding: clamp(2.75rem, 7vw, 5.5rem) var(--gutter);
 }
 
 .section-eyebrow {
@@ -448,7 +474,7 @@ a.glass-card:hover {
 .section-subtitle {
   font-size: 1.02rem;
   color: var(--ink-muted);
-  max-width: 560px;
+  max-width: 35rem;
   line-height: 1.7;
   margin-bottom: 3rem;
 }
@@ -485,25 +511,13 @@ a.glass-card:hover {
 }
 
 /* ── RESPONSIVE ── */
-@media (max-width: 768px) {
-  .section {
-    padding: 3.5rem 1.5rem;
-  }
-
+@media (max-width: 640px) {
   .section-title {
     font-size: clamp(1.6rem, 6vw, 2.1rem);
   }
 }
 
 @media (max-width: 480px) {
-  .section {
-    padding: 2.75rem 1rem;
-  }
-
-  .container {
-    padding: 0 1rem;
-  }
-
   .btn-primary,
   .btn-secondary,
   .btn-ghost,
@@ -538,7 +552,7 @@ a.glass-card:hover {
 
 ::-webkit-scrollbar-thumb {
   background: linear-gradient(#1b3a6b, #14335c);
-  border-radius: 100px;
+  border-radius: 6.25rem;
   border: 2px solid var(--bg-deep);
 }
 

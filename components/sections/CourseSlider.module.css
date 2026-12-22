@@ -12,8 +12,8 @@
 }
 
 .controlBtn {
-  width: 40px;
-  height: 40px;
+  width: 2.5rem;
+  height: 2.5rem;
   border-radius: 50%;
   background: var(--bg-card);
   border: 1px solid var(--border-hairline);
@@ -48,7 +48,7 @@
 }
 
 .slide {
-  flex: 0 0 320px;
+  flex: 0 0 20rem;
   scroll-snap-align: start;
 }
 
@@ -59,8 +59,8 @@
   }
 }
 
-@media (max-width: 768px) {
+@media (max-width: 640px) {
   .slide {
-    flex: 0 0 280px;
+    flex: 0 0 17.5rem;
   }
 }

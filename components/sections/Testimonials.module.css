@@ -5,7 +5,7 @@
 }
 
 .carousel {
-  max-width: 1280px;
+  max-width: 80rem;
   margin: 0 auto;
 }
 
@@ -34,9 +34,9 @@
 }
 
 .testimonialCard {
-  flex: 0 0 300px;
+  flex: 0 0 18.75rem;
   align-self: flex-start;
-  min-height: 240px;
+  min-height: 15rem;
   scroll-snap-align: start;
   padding: 1.4rem !important;
   display: flex;
@@ -105,8 +105,8 @@
 
 .avatar {
   flex: 0 0 auto;
-  width: 34px;
-  height: 34px;
+  width: 2.125rem;
+  height: 2.125rem;
   border-radius: 50%;
   background: var(--bg-elevated);
   border: 1px solid var(--border-hairline);
@@ -140,8 +140,8 @@
 }
 
 .navBtn {
-  width: 40px;
-  height: 40px;
+  width: 2.5rem;
+  height: 2.5rem;
   border-radius: 50%;
   display: grid;
   place-items: center;
@@ -168,7 +168,7 @@
   cursor: default;
 }
 
-@media (max-width: 768px) {
+@media (max-width: 640px) {
   .testimonialsSection {
     padding: 3.5rem 1.5rem;
   }
@@ -182,7 +182,7 @@
 
   .testimonialCard {
     flex-basis: 78%;
-    max-width: 290px;
+    max-width: 18.125rem;
   }
 }
 

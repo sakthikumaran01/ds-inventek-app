@@ -7,11 +7,11 @@
 /* A glowing "launch console" panel */
 .ctaInner {
   position: relative;
-  max-width: 1180px;
+  max-width: 73.75rem;
   margin: 0 auto;
   padding: clamp(3rem, 7vw, 5rem) clamp(1.5rem, 5vw, 4rem);
   text-align: center;
-  border-radius: 28px;
+  border-radius: 1.75rem;
   overflow: hidden;
   border: 1px solid rgba(34, 211, 238, 0.35);
   background:
@@ -52,7 +52,7 @@
   font-size: 1.02rem;
   color: var(--ink-muted);
   margin: 0 auto 2.25rem;
-  max-width: 560px;
+  max-width: 35rem;
   line-height: 1.65;
 }
 

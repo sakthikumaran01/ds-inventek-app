@@ -94,7 +94,7 @@
 
 .formGroup textarea {
   resize: vertical;
-  min-height: 140px;
+  min-height: 8.75rem;
 }
 
 .formSubmit {
@@ -103,7 +103,7 @@
   font-size: 0.95rem;
 }
 
-@media (max-width: 768px) {
+@media (max-width: 480px) {
   .formRow {
     grid-template-columns: 1fr;
   }

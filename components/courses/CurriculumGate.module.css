@@ -1,8 +1,8 @@
 .gate {
   position: relative;
-  border-radius: 18px;
+  border-radius: 1.125rem;
   overflow: hidden;
-  min-height: 640px;
+  min-height: 40rem;
   border: 1px solid var(--border-hairline);
 }
 
@@ -12,7 +12,7 @@
   opacity: 0.45;
   pointer-events: none;
   user-select: none;
-  max-height: 900px;
+  max-height: 56.25rem;
   overflow: hidden;
   padding: 1.5rem;
 }
@@ -29,10 +29,10 @@
 
 .card {
   width: 100%;
-  max-width: 560px;
+  max-width: 35rem;
   background: linear-gradient(160deg, rgba(18, 32, 68, 0.95), rgba(8, 14, 34, 0.97));
   border: 1px solid var(--border-strong);
-  border-radius: 18px;
+  border-radius: 1.125rem;
   padding: 2rem;
   box-shadow: 0 0 0 1px rgba(34, 211, 238, 0.08), 0 30px 80px rgba(0, 0, 0, 0.55), 0 0 60px rgba(34, 211, 238, 0.12);
 }
@@ -86,7 +86,7 @@
 
 .field input,
 .field select {
-  min-height: 44px;
+  min-height: 2.75rem;
   padding: 0.65rem 0.8rem;
   border-radius: 10px;
   border: 1px solid var(--border-input);
@@ -141,7 +141,7 @@
   gap: 1rem;
   flex-wrap: wrap;
   padding: 1.25rem 1.5rem;
-  border-radius: 16px;
+  border-radius: 1rem;
   border: 1px solid rgba(34, 211, 238, 0.35);
   background: linear-gradient(120deg, rgba(34, 211, 238, 0.1), rgba(242, 101, 34, 0.08));
 }
@@ -168,7 +168,7 @@
   }
 
   .gate {
-    min-height: 880px;
+    min-height: 55rem;
   }
 
   .downloads,

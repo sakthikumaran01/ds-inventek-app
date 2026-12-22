@@ -32,12 +32,12 @@
   position: relative;
   width: 100%;
   aspect-ratio: 1.15;
-  max-width: 600px;
+  max-width: 37.5rem;
   justify-self: end;
 }
 
 .text {
-  max-width: 760px;
+  max-width: 47.5rem;
 }
 
 .heroTitle {
@@ -52,22 +52,22 @@
 .heroSub {
   font-size: 1.08rem;
   color: var(--ink-muted);
-  max-width: 620px;
+  max-width: 38.75rem;
   line-height: 1.75;
 }
 
-@media (max-width: 960px) {
+@media (max-width: 1024px) {
   .withVisual {
     grid-template-columns: 1fr;
   }
 
   .visual {
-    max-width: 460px;
+    max-width: 28.75rem;
     justify-self: center;
   }
 }
 
-@media (max-width: 768px) {
+@media (max-width: 640px) {
   .hero {
     padding: 7rem 1.5rem 3rem;
   }

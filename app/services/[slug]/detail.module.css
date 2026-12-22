@@ -8,7 +8,7 @@
   background: var(--bg-elevated);
   overflow: hidden;
   border-bottom: 1px solid var(--border-hairline);
-  margin-top: 60px;
+  margin-top: 3.75rem;
 }
 
 .navBreadcrumb {
@@ -36,7 +36,7 @@
 .heroContent {
   position: relative;
   z-index: 1;
-  max-width: 800px;
+  max-width: 50rem;
 }
 
 .audienceBadge {
@@ -47,7 +47,7 @@
   font-size: 0.75rem;
   font-weight: 600;
   padding: 0.3rem 0.8rem;
-  border-radius: 20px;
+  border-radius: 1.25rem;
   margin-bottom: 1.25rem;
   font-family: var(--font-inter), sans-serif;
   letter-spacing: 0.03em;
@@ -108,7 +108,7 @@
   }
 }
 
-@media (max-width: 768px) {
+@media (max-width: 640px) {
   .heroContent {
     max-width: 100%;
   }
@@ -197,7 +197,7 @@
 /* Right Column */
 .imageContainer {
   position: relative;
-  height: clamp(170px, 22vw, 250px);
+  height: clamp(10.625rem, 22vw, 15.625rem);
   border-radius: 12px;
   overflow: hidden;
   margin-bottom: 2rem;

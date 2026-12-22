@@ -12,7 +12,7 @@
 
 .modalContent {
   width: 100%;
-  max-width: 580px;
+  max-width: 36.25rem;
   background: var(--bg-card) !important;
   border: 1px solid var(--border-hairline) !important;
   border-radius: 12px;
@@ -158,8 +158,8 @@
   .closeBtn {
     top: 1rem;
     right: 1rem;
-    width: 36px;
-    height: 36px;
+    width: 2.25rem;
+    height: 2.25rem;
   }
 }
 
@@ -233,7 +233,7 @@
   background: linear-gradient(160deg, #0F1D42, #070D22) !important;
   border: 1px solid var(--border-strong) !important;
   box-shadow: 0 30px 90px rgba(0, 0, 0, 0.6), 0 0 50px rgba(34, 211, 238, 0.15) !important;
-  border-radius: 20px !important;
+  border-radius: 1.25rem !important;
 }
 
 .modalOverlay {

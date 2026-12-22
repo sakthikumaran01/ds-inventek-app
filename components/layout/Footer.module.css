@@ -7,7 +7,7 @@
 }
 
 .footerInner {
-  max-width: 1280px;
+  max-width: 80rem;
   margin: 0 auto;
 }
 
@@ -42,8 +42,8 @@
 }
 
 .logoIcon {
-  width: 30px;
-  height: 30px;
+  width: 1.875rem;
+  height: 1.875rem;
   object-fit: contain;
   border-radius: 5px;
   background-color: var(--ink);
@@ -64,7 +64,7 @@
   font-size: 0.85rem;
   color: rgba(250, 248, 243, 0.6);
   line-height: 1.7;
-  max-width: 260px;
+  max-width: 16.25rem;
 }
 
 .footerColTitle {
@@ -100,7 +100,7 @@
   padding-top: 1.5rem;
   /* Keep clear of the floating WhatsApp button (56px, fixed bottom-right),
      which otherwise covers the end of this row at the very bottom of the page. */
-  padding-right: calc(56px + 1rem);
+  padding-right: calc(3.5rem + 1rem);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -147,7 +147,7 @@
   color: rgba(250, 248, 243, 0.6);
 }
 
-@media (max-width: 768px) {
+@media (max-width: 860px) {
   /* Brand on top, Company and Courses side by side, then Services full width
      with its six long names in two columns, so no column runs far down. */
   .footerGrid {
