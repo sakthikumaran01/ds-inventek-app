@@ -184,7 +184,7 @@ test("the Home hero stays dark, the rest of the page follows the theme", async (
   expect(await background(page)).toBe(LIGHT);
 });
 
-for (const width of [320, 344, 360, 375, 390, 768, 861, 1024, 1280, 1440, 1920]) {
+for (const width of [320, 344, 360, 375, 390, 768, 861, 960, 961, 1024, 1280, 1440, 1920]) {
   test(`the header fits at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 800 });
     await page.goto("/about");
@@ -209,6 +209,8 @@ for (const width of [320, 344, 360, 375, 390, 768, 861, 1024, 1280, 1440, 1920])
     });
     expect(problems).toEqual([]);
     await expect(page.getByRole("link", { name: /DS INVENTEK/ }).first()).toBeVisible();
+    // The full menu is there from 961px, the menu button below that.
+    await expect(page.locator("nav").first().getByRole("link", { name: "Careers", exact: true })).toBeVisible({ visible: width > 960 });
   });
 }
 

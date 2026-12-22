@@ -267,7 +267,7 @@
   }
 }
 
-@media (max-width: 860px) {
+@media (max-width: 960px) {
   .navbar {
     padding-top: calc(0.5rem + env(safe-area-inset-top));
   }

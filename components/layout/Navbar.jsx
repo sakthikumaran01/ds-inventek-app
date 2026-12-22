@@ -55,7 +55,7 @@ export default function Navbar({ navigation, chat }) {
         first.focus();
       }
     };
-    const wide = window.matchMedia?.("(min-width: 861px)");
+    const wide = window.matchMedia?.("(min-width: 961px)");
     const onWide = (e) => e.matches && setMobileMenuOpen(false);
     document.addEventListener("keydown", onKey);
     wide?.addEventListener?.("change", onWide);
