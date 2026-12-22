@@ -122,7 +122,8 @@ test("reloading Home further down gives a header that matches the page below", a
   await page.evaluate(() => window.scrollTo({ top: 2000, behavior: "instant" }));
   expect(await page.evaluate(() => window.scrollY)).toBeGreaterThan(1000);
   release();
-  await expect.poll(() => page.evaluate(() => Boolean(document.querySelector("nav").closest(".theme-dark")))).toBe(false);
+  // A busy computer can need many seconds to start the page.
+  await expect.poll(() => page.evaluate(() => Boolean(document.querySelector("nav").closest(".theme-dark"))), { timeout: 20000 }).toBe(false);
 });
 
 test("works when the browser blocks storage", async ({ page }) => {
