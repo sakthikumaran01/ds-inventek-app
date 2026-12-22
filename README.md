@@ -171,6 +171,22 @@ npm start
 npm run lint
 ```
 
+Then, only when you run it on your own computer or server (Vercel does not need it):
+```bash
+npm run warm      # converts every photo once; see scripts/warm-images.mjs for why
+```
+
+### Checks
+```bash
+npm test                                   # unit tests
+npm run budget                             # after a build: page and photo sizes
+BASE_URL=http://localhost:3000 npm run test:responsive   # layout, theme, forms, search and speed, on a running site
+npm audit --omit=dev                       # known problems in packages
+```
+
+### Settings
+Copy `.env.example` to `.env.local`. It lists every setting and what happens without it.
+
 ## 📱 Responsive Breakpoints
 
 - **Mobile**: 480px
@@ -266,7 +282,7 @@ Built for DS Inventek © 2024
 
 For questions or issues:
 - Email: admin@dsinventek.com
-- Location: Chennai / Pondicherry, India
+- Locations: Pondicherry · Chennai
 
 ---
 

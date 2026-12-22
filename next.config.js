@@ -34,7 +34,7 @@ const securityHeaders = {
   // `next dev` needs eval, and plain http on other addresses.
   ...(production && {
     "Content-Security-Policy": contentSecurityPolicy,
-    "Strict-Transport-Security": "max-age=31536000",
+    "Strict-Transport-Security": "max-age=63072000", // the same as Vercel sends
   }),
   // Test copies of the site on the host must stay out of search results.
   ...(process.env.VERCEL_ENV && process.env.VERCEL_ENV !== "production" && { "X-Robots-Tag": "noindex" }),
