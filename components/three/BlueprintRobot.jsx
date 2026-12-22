@@ -44,6 +44,8 @@ export default function BlueprintRobot({ model, className = "" }) {
   useEffect(() => {
     const wrap = wrapRef.current, canvas = canvasRef.current;
     if (!entry || !wrap || !canvas || !hasWebGL()) return undefined;
+    // Beside the header there is only room on wide screens (see the styles).
+    if (fade && window.matchMedia("(max-width: 860px)").matches) return undefined;
     let dispose = null, cancelled = false;
 
     const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -81,7 +83,7 @@ export default function BlueprintRobot({ model, className = "" }) {
 
   if (!entry) return null;
   return (
-    <div ref={wrapRef} className={`${styles.wrap} ${className}`} aria-hidden="true">
+    <div ref={wrapRef} className={`${styles.wrap} ${fade ? styles.besideHeader : ""} ${className}`} aria-hidden="true">
       <canvas ref={canvasRef} className={styles.canvas} />
     </div>
   );

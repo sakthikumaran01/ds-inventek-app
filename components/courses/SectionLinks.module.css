@@ -3,7 +3,7 @@
   position: sticky;
   top: var(--header-h);
   z-index: 20;
-  background: rgba(5, 10, 24, 0.94);
+  background: var(--bg-page);
   border-bottom: 1px solid var(--border-hairline);
 }
 

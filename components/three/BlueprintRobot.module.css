@@ -19,6 +19,11 @@
 
 /* On phones the drawing sits behind the text, so keep it faint. */
 @media (max-width: 860px) {
+  /* On Courses it would sit behind the introduction. */
+  .besideHeader {
+    display: none;
+  }
+
   .wrap[data-ready="true"] {
     opacity: calc(var(--fade) * 0.3);
   }
