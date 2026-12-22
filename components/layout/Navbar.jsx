@@ -10,6 +10,7 @@ import { useScrollPosition } from "@/hooks/useScrollPosition";
 import styles from "./Navbar.module.css";
 import content from "@/data/content.json";
 import WhatsAppLink from "./WhatsAppLink";
+import ThemeToggle, { UseDeviceTheme } from "./ThemeToggle";
 
 export default function Navbar() {
   const pathname = usePathname();
@@ -81,7 +82,7 @@ export default function Navbar() {
   return (
     <>
     <motion.nav 
-      className={`${styles.navbar} ${isScrolled ? styles.scrolled : ""} ${isTransparent ? styles.transparent : ""}`}
+      className={`${styles.navbar} ${isScrolled ? styles.scrolled : ""} ${isTransparent ? `${styles.transparent} theme-dark` : ""}`}
       initial={{ y: -100 }}
       animate={{ y: 0 }}
       transition={{ duration: 0.5, ease: [0.25, 0.46, 0.45, 0.94] }}
@@ -94,7 +95,7 @@ export default function Navbar() {
           >
             <Image src="/logo.png" alt="DS Inventek" width={36} height={36} className={styles.logoIcon} />
           </motion.div>
-          DS <span>INVENTEK</span>
+          <span className={styles.logoText}>DS <span>INVENTEK</span></span>
         </Link>
 
         <ul className={styles.navLinks}>
@@ -125,6 +126,7 @@ export default function Navbar() {
 
         <div className={styles.actions}>
           <WhatsAppLink className={styles.whatsapp} location="header" />
+          <ThemeToggle />
           <motion.div
             className={styles.ctaWrap}
             whileHover={{ scale: 1.02 }}
@@ -214,6 +216,9 @@ export default function Navbar() {
                 {content.navigation.ctaButton.text}
               </Link>
             </motion.div>
+            <div className={styles.mobileDevice}>
+              <UseDeviceTheme />
+            </div>
           </motion.div>
         )}
       </AnimatePresence>,

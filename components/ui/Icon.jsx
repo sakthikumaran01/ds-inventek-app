@@ -78,6 +78,9 @@ import {
   Gamepad2,
   Truck,
   Layers,
+  Sun,
+  Moon,
+  Smartphone,
 } from "lucide-react";
 
 export const ICONS = {
@@ -118,6 +121,9 @@ export const ICONS = {
   gamepad: Gamepad2,
   truck: Truck,
   layers: Layers,
+  sun: Sun,
+  moon: Moon,
+  smartphone: Smartphone,
   award: Award,
   "badge-check": BadgeCheck,
   "book-open": BookOpen,

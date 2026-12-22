@@ -65,8 +65,8 @@ export default function HomePageClient({ content }) {
   return (
     <MotionConfig reducedMotion="user">
       <div>
-        {/* ── HERO ── */}
-        <section className={styles.hero}>
+        {/* ── HERO ── the winning photo stays dark in both themes */}
+        <section className={`${styles.hero} theme-dark`}>
           <div className={styles.heroBgPhoto} aria-hidden="true" />
           <div className={`container ${styles.heroGrid}`}>
             <div className={styles.heroContent}>

@@ -21,22 +21,22 @@
   gap: 2rem;
   border-radius: 999px;
   border: 1px solid var(--border-hairline);
-  background: rgba(6, 12, 30, 0.72);
+  background: rgb(var(--bar-rgb) / 0.72);
   backdrop-filter: blur(18px) saturate(1.4);
   -webkit-backdrop-filter: blur(18px) saturate(1.4);
-  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.35);
+  box-shadow: 0 10px 40px rgb(var(--shadow-rgb) / calc(0.35 * var(--shadow)));
   transition: background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
 }
 
 .navbar.scrolled .navInner {
-  background: rgba(6, 12, 30, 0.9);
-  border-color: rgba(34, 211, 238, 0.25);
-  box-shadow: 0 10px 40px rgba(0, 0, 0, 0.5), 0 0 24px rgba(34, 211, 238, 0.08);
+  background: rgb(var(--bar-rgb) / 0.9);
+  border-color: rgb(var(--accent-rgb) / 0.25);
+  box-shadow: 0 10px 40px rgb(var(--shadow-rgb) / calc(0.5 * var(--shadow))), 0 0 24px rgb(var(--accent-rgb) / calc(0.08 * var(--glow)));
 }
 
 /* Homepage before scrolling: lighter glass over the hero */
 .navbar.transparent .navInner {
-  background: rgba(6, 12, 30, 0.35);
+  background: rgb(var(--bar-rgb) / 0.35);
   box-shadow: none;
 }
 
@@ -52,8 +52,13 @@
   gap: 0.55rem;
 }
 
-.navLogo span {
-  color: var(--cyan);
+.logoText {
+  display: flex;
+  gap: 0.55rem;
+}
+
+.logoText span {
+  color: var(--accent);
 }
 
 .logoIcon {
@@ -61,9 +66,9 @@
   height: 2.125rem;
   object-fit: contain;
   border-radius: 9px;
-  background-color: #fff;
+  background-color: var(--logo-plate);
   padding: 2px;
-  box-shadow: 0 0 14px rgba(242, 101, 34, 0.35);
+  box-shadow: 0 0 14px rgb(var(--orange-rgb) / calc(0.35 * var(--glow)));
 }
 
 .navLinks {
@@ -92,7 +97,7 @@
 
 .navLink:hover {
   color: var(--ink);
-  background: rgba(255, 255, 255, 0.05);
+  background: rgb(var(--fill-rgb) / 0.05);
 }
 
 .navLink.active {
@@ -105,9 +110,9 @@
   inset: 0;
   z-index: -1;
   border-radius: 999px;
-  background: rgba(34, 211, 238, 0.12);
-  border: 1px solid rgba(34, 211, 238, 0.4);
-  box-shadow: 0 0 16px rgba(34, 211, 238, 0.2);
+  background: rgb(var(--accent-rgb) / 0.12);
+  border: 1px solid rgb(var(--accent-rgb) / 0.4);
+  box-shadow: 0 0 16px rgb(var(--accent-rgb) / calc(0.2 * var(--glow)));
 }
 
 .actions {
@@ -126,8 +131,8 @@
   height: var(--tap);
   border-radius: 50%;
   font-size: 0.95rem;
-  color: #fff;
-  background: #25d366;
+  color: var(--on-whatsapp);
+  background: var(--whatsapp);
 }
 
 :global(html[data-field-focus]) .whatsapp {
@@ -153,9 +158,9 @@
   position: fixed;
   inset: 0;
   background:
-    radial-gradient(circle at 80% 10%, rgba(34, 211, 238, 0.18), transparent 50%),
-    radial-gradient(circle at 10% 90%, rgba(242, 101, 34, 0.15), transparent 50%),
-    rgba(4, 8, 20, 0.97);
+    radial-gradient(circle at 80% 10%, rgb(var(--accent-rgb) / 0.18), transparent 50%),
+    radial-gradient(circle at 10% 90%, rgb(var(--orange-rgb) / 0.15), transparent 50%),
+    rgb(var(--page-rgb) / 0.97);
   backdrop-filter: blur(12px);
   z-index: 120;
   flex-direction: column;
@@ -176,6 +181,9 @@
 
 .mobileCta {
   margin-top: clamp(0.5rem, 2.5vh, 1.5rem);
+}
+
+.mobileDevice {
   margin-bottom: auto;
 }
 
@@ -188,7 +196,7 @@
   min-height: 2.75rem;
   display: grid;
   place-items: center;
-  background: rgba(255, 255, 255, 0.05);
+  background: rgb(var(--fill-rgb) / 0.05);
   border: 1px solid var(--border-hairline);
   border-radius: 50%;
   cursor: pointer;
@@ -210,13 +218,26 @@
 
 .mobileLink:hover,
 .activeMobile {
-  color: var(--cyan);
+  color: var(--accent);
 }
 
 .ctaButton {
   min-height: var(--tap);
   padding: 0.55rem 1.2rem;
   font-size: var(--text-small);
+}
+
+/* Three 44px buttons leave no room for the name on the smallest phones. It
+   stays there for screen readers. */
+@media (max-width: 374px) {
+  .logoText {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
 }
 
 /* Tablets in landscape: the full navigation still fits, with less air. */
@@ -255,7 +276,7 @@
     min-width: 2.75rem;
     min-height: 2.75rem;
     border-radius: 50%;
-    background: rgba(255, 255, 255, 0.05);
+    background: rgb(var(--fill-rgb) / 0.05);
     position: relative;
     z-index: 101;
     touch-action: manipulation;

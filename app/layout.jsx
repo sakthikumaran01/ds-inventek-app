@@ -1,3 +1,4 @@
+import "./theme.css";
 import "./globals.css";
 import { Exo_2, Oxanium, Share_Tech_Mono } from "next/font/google";
 import FuturisticBackground from "@/components/layout/FuturisticBackground";
@@ -8,6 +9,7 @@ import FloatingWhatsApp from "@/components/layout/FloatingWhatsApp";
 import BackToTop from "@/components/layout/BackToTop";
 import Analytics from "@/components/analytics/Analytics";
 import { SITE_URL } from "@/lib/utils";
+import { THEME_COLORS, THEME_SCRIPT } from "@/lib/theme";
 import { getOrganizationJsonLd } from "@/lib/structuredData";
 import content from "@/data/content.json";
 
@@ -43,8 +45,12 @@ export const viewport = {
   width: "device-width",
   initialScale: 1,
   viewportFit: "cover",
-  themeColor: "#050A18",
-  colorScheme: "dark",
+  // Browser toolbar colour by device setting. A saved choice adds its own tag
+  // in front of these (see lib/theme.js).
+  themeColor: [
+    { media: "(prefers-color-scheme: light)", color: THEME_COLORS.light },
+    { media: "(prefers-color-scheme: dark)", color: THEME_COLORS.dark },
+  ],
 };
 
 export const metadata = {
@@ -85,7 +91,11 @@ export default function RootLayout({ children }) {
   const organizationJsonLd = getOrganizationJsonLd(content.company);
 
   return (
-    <html lang="en" className={`${body.variable} ${display.variable} ${mono.variable}`}>
+    // The script below adds data-theme before React starts: hence suppressHydrationWarning.
+    <html lang="en" className={`${body.variable} ${display.variable} ${mono.variable}`} suppressHydrationWarning>
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+      </head>
       <body>
         <script
           type="application/ld+json"
