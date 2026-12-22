@@ -41,7 +41,8 @@ describe("page metadata", () => {
 
     const uniqueTitles = new Set(titles);
     expect(uniqueTitles.size).toBe(titles.length);
-  });
+    // Imports every page, which can take longer than the default 5 s.
+  }, 30000);
 
   it("every static page declares a canonical alternate", async () => {
     const staticPages = [
