@@ -179,7 +179,7 @@ export default function AboutPageClient({ content }) {
               <p className="section-eyebrow">{content.about.gallery.eyebrow}</p>
               <h2 className="section-title">{content.about.gallery.title}</h2>
               <motion.div
-                className={styles.galleryGrid}
+                className={`card-grid ${styles.galleryGrid}`}
                 variants={staggerContainer}
                 initial="hidden"
                 whileInView="visible"
@@ -292,7 +292,7 @@ export default function AboutPageClient({ content }) {
           </motion.h2>
 
           <motion.div
-            className={styles.whyGrid}
+            className="card-grid"
             variants={staggerContainer}
             initial="hidden"
             whileInView="visible"

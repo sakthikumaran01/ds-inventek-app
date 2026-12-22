@@ -115,7 +115,7 @@ export default function RoboticsSportsTrainingPage() {
         <div className="container">
           <p className="section-eyebrow">The training</p>
           <h2 className={detail.sectionHeader}>Robotics events and international exposure</h2>
-          <ul className={styles.eventGrid}>
+          <ul className={`card-grid ${styles.eventGrid}`}>
             {content.programme.events.map((item) => (
               <li key={item.title} className={`glass-card ${styles.eventTile}`}>
                 <span className={styles.eventIcon} aria-hidden="true">
@@ -157,7 +157,7 @@ export default function RoboticsSportsTrainingPage() {
             </article>
           )}
 
-          <ul className={styles.eventGrid}>
+          <ul className={`card-grid ${styles.eventGrid}`}>
             {others.map((event) => (
               <li key={event.id} className={`glass-card ${styles.eventTile}`}>
                 <span className={styles.eventIcon} aria-hidden="true">

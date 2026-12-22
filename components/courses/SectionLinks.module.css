@@ -1,0 +1,61 @@
+/* Header (4rem) + this bar (2.75rem) = 108px on phones: 19% of a 568px screen. */
+.bar {
+  position: sticky;
+  top: var(--header-h);
+  z-index: 20;
+  background: rgba(5, 10, 24, 0.94);
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.list {
+  position: relative; /* the script measures the links from here */
+  list-style: none;
+  display: flex;
+  gap: 0.25rem;
+  max-width: var(--container);
+  margin: 0 auto;
+  padding: 0 calc(var(--gutter) - 0.75rem);
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+
+.list::-webkit-scrollbar {
+  display: none;
+}
+
+.link {
+  display: flex;
+  align-items: center;
+  height: var(--tap);
+  padding: 0 0.75rem;
+  white-space: nowrap;
+  font-size: var(--text-small);
+  font-weight: 600;
+  color: var(--ink-muted);
+  text-decoration: none;
+  border-bottom: 2px solid transparent;
+  transition: color 0.2s ease, border-color 0.2s ease;
+}
+
+.link:hover {
+  color: var(--ink);
+}
+
+.link[aria-current] {
+  color: var(--cyan);
+  border-bottom-color: var(--cyan);
+}
+
+/* The row clips anything outside it, so draw the focus ring inside. */
+.link:focus-visible {
+  outline-offset: -4px;
+  box-shadow: none;
+}
+
+/* Phones on their side have no height to spare. */
+@media (max-height: 480px) and (orientation: landscape) {
+  .bar {
+    display: none;
+  }
+}

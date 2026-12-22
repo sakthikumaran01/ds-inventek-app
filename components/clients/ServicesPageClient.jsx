@@ -23,7 +23,7 @@ export default function ServicesPageClient({ content }) {
       {/* Services Grid */}
       <section className="section">
         <div className="container">
-          <div className={styles.servicesGrid}>
+          <div className="card-grid">
             {services.map((service, idx) => (
               <ServiceCard
                 key={service.id}
@@ -168,7 +168,7 @@ export default function ServicesPageClient({ content }) {
             {content.services.whyChooseUs.title}
           </motion.h2>
           <motion.div
-            className={styles.whyGrid}
+            className={`card-grid ${styles.whyGrid}`}
             variants={staggerContainer}
             initial="hidden"
             whileInView="visible"

@@ -81,9 +81,6 @@
   list-style: none;
   padding: 0;
   margin: 0;
-  display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 1rem;
 }
 
 .eventTile {
@@ -131,12 +128,6 @@
   font-style: italic;
 }
 
-@media (max-width: 1024px) {
-  .eventGrid {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-}
-
 @media (max-width: 860px) {
   .flagship {
     grid-template-columns: 1fr;
@@ -151,8 +142,3 @@
   }
 }
 
-@media (max-width: 480px) {
-  .eventGrid {
-    grid-template-columns: 1fr;
-  }
-}

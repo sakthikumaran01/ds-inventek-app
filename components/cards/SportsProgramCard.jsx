@@ -42,7 +42,7 @@ export default function SportsProgramCard({ program, delay = 0 }) {
             src={program.image}
             alt={program.imageAlt || "DS Inventek robotics sports training"}
             fill
-            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
+            sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 26rem"
             className={styles.courseCardImage}
           />
           <div className={styles.courseCardOverlay} />

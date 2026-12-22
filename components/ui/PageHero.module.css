@@ -1,7 +1,7 @@
 .hero {
   position: relative;
   z-index: 1;
-  padding: 9rem 2rem 4.5rem;
+  padding: 9rem 0 4.5rem;
   overflow: hidden;
 }
 
@@ -69,15 +69,11 @@
 
 @media (max-width: 640px) {
   .hero {
-    padding: 7rem 1.5rem 3rem;
+    padding: 6.5rem 0 2.5rem;
   }
 }
 
 @media (max-width: 480px) {
-  .hero {
-    padding: 6.5rem 1rem 2.5rem;
-  }
-
   .heroSub {
     font-size: var(--text-body);
   }

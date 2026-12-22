@@ -2,6 +2,7 @@
 
 import { motion } from "framer-motion";
 import PageHero from "@/components/ui/PageHero";
+import SectionLinks from "@/components/courses/SectionLinks";
 import CoursesGrid from "@/components/sections/CoursesGrid";
 import SportsProgramCard from "@/components/cards/SportsProgramCard";
 import Icon from "@/components/ui/Icon";
@@ -32,6 +33,17 @@ const fadeUp = {
   },
 };
 
+// Jump links under the header. Each one covers the sections in `ids`.
+const SECTION_LINKS = [
+  { label: "At a glance", ids: ["at-a-glance"] },
+  { label: "Stages", ids: ["stages", "stage-3-options"] },
+  { label: "Events", ids: ["robotics-events"] },
+  { label: "How it works", ids: ["how-seasons-work", "included"] },
+  { label: "Specialist Pathways", ids: ["specialist-pathways"] },
+  { label: "Enrolment", ids: ["enrolment"] },
+  { label: "FAQ", ids: ["faq"] },
+];
+
 const capitalise = (text) => text.charAt(0).toUpperCase() + text.slice(1);
 
 function SectionIntro({ eyebrow, title, subtitle }) {
@@ -51,7 +63,7 @@ function SectionIntro({ eyebrow, title, subtitle }) {
 }
 
 /** Row of cards: { icon | step, title, text }. */
-function InfoCards({ items, className = "", as = "ul" }) {
+function InfoCards({ items, className = "card-grid", as = "ul" }) {
   const List = motion[as];
   return (
     <List
@@ -66,8 +78,10 @@ function InfoCards({ items, className = "", as = "ul" }) {
           <span className={styles.infoIcon} aria-hidden="true">
             {item.icon ? <Icon name={item.icon} tone="inherit" /> : item.step}
           </span>
-          <h3 className={styles.infoTitle}>{item.title}</h3>
-          <p className={styles.infoText}>{item.text}</p>
+          <div>
+            <h3 className={styles.infoTitle}>{item.title}</h3>
+            <p className={styles.infoText}>{item.text}</p>
+          </div>
         </motion.li>
       ))}
     </List>
@@ -83,7 +97,7 @@ export default function CoursesPageClient({ content }) {
   const options = programme.specialisations.map((o) => ({ ...o, text: `${capitalise(o.text)}.` }));
 
   return (
-    <div>
+    <div className={styles.page}>
       <script
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(getFaqJsonLd(faqList)) }}
@@ -91,6 +105,7 @@ export default function CoursesPageClient({ content }) {
 
       {/* 1. Intro and programme at a glance */}
       <PageHero title={courses.hero.title} subtitle={courses.hero.subtitle} />
+      <SectionLinks links={SECTION_LINKS} label="On this page" />
       <section className="section" id="at-a-glance">
         <div className="container">
           <SectionIntro eyebrow={programme.name} title="The programme at a glance" />
@@ -148,7 +163,7 @@ export default function CoursesPageClient({ content }) {
           />
           <div className={styles.eventsLayout}>
             <SportsProgramCard program={content.roboticsSports} />
-            <InfoCards items={programme.events} className={styles.infoStack} />
+            <InfoCards items={programme.events} className={`card-grid ${styles.infoStack}`} />
           </div>
           <p className={styles.note}>{getFact("eventsExpenses")}</p>
         </div>
@@ -211,7 +226,7 @@ export default function CoursesPageClient({ content }) {
       <section className="section" id="enrolment">
         <div className="container">
           <SectionIntro eyebrow="Enrolment" title="Your enrolment journey" subtitle={getFact("fees")} />
-          <InfoCards items={numbered(programme.enrolment)} as="ol" className={styles.infoGridFive} />
+          <InfoCards items={numbered(programme.enrolment)} as="ol" className={styles.journey} />
         </div>
       </section>
 
@@ -226,7 +241,7 @@ export default function CoursesPageClient({ content }) {
       )}
 
       {/* 10. FAQ */}
-      <section className="section">
+      <section className="section" id="faq">
         <div className="container">
           <motion.h2
             className="section-title"
@@ -240,25 +255,20 @@ export default function CoursesPageClient({ content }) {
           </motion.h2>
 
           <motion.div
-            className={styles.faqGrid}
+            className={styles.faqList}
             variants={staggerContainer}
             initial="hidden"
             whileInView="visible"
             viewport={{ once: true, margin: "-50px" }}
           >
-            {faqList.map((faq) => (
-              <motion.div
-                key={faq.q}
-                className={`glass-card ${styles.faqCard}`}
-                variants={fadeUp}
-                whileHover={{
-                  scale: 1.02,
-                  transition: { duration: 0.2 }
-                }}
-              >
-                <h4 className={styles.faqQ}>{faq.q}</h4>
-                <p className={styles.faqA}>{faq.a}</p>
-              </motion.div>
+            {faqList.map((faq, i) => (
+              <motion.details key={faq.q} className={`glass-card ${styles.faqCard}`} variants={fadeUp}>
+                <summary>
+                  <h4 className={styles.faqQ}>{faq.q}</h4>
+                  <Icon name="chevron-down" tone="inherit" />
+                </summary>
+                <p className={styles.faqA} id={`faq-${i + 1}`}>{faq.a}</p>
+              </motion.details>
             ))}
           </motion.div>
         </div>

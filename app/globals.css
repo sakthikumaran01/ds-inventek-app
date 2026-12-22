@@ -446,6 +446,52 @@ a.glass-card:hover {
   padding: clamp(2.75rem, 7vw, 5.5rem) var(--gutter);
 }
 
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+/* Three cards in a row (two on tablets, one on phones), and never one card
+   left alone on the last row: the last four become 2 + 2, the last two share
+   the row. Counted from the end, so it works for any number of cards. */
+.card-grid > * {
+  grid-column: span 2;
+}
+
+.card-grid > :nth-last-child(4):nth-child(3n + 1),
+.card-grid > :nth-last-child(4):nth-child(3n + 1) ~ *,
+.card-grid > :nth-last-child(2):nth-child(3n + 1),
+.card-grid > :nth-last-child(2):nth-child(3n + 1) ~ * {
+  grid-column: span 3;
+}
+
+@media (max-width: 1024px) {
+  .card-grid > * {
+    grid-column: span 3;
+  }
+
+  .card-grid > :last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+
+  /* Exactly three cards stay side by side. */
+  .card-grid > :first-child:nth-last-child(3),
+  .card-grid > :first-child:nth-last-child(3) ~ * {
+    grid-column: span 2;
+  }
+}
+
+@media (max-width: 640px) {
+  .card-grid {
+    gap: 1rem;
+  }
+
+  .card-grid > :nth-child(n):nth-last-child(n) {
+    grid-column: 1 / -1;
+  }
+}
+
 .section-eyebrow {
   font-family: var(--font-mono), monospace;
   font-size: var(--text-label);

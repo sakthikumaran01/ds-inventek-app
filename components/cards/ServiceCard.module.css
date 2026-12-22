@@ -173,7 +173,7 @@
 /* Responsive */
 @media (max-width: 640px) {
   .serviceCard {
-    padding: 1.5rem !important;
+    padding: 1.25rem !important;
     min-height: auto;
   }
 

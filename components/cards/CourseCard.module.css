@@ -1,4 +1,5 @@
 .courseCard {
+  container-type: inline-size;
   height: 100%;
   will-change: transform;
 }
@@ -48,7 +49,8 @@
   position: relative;
   height: 11.875rem;
   overflow: hidden;
-  flex: none;
+  /* --media-grow: 1 gives spare height to the photo instead of the text. */
+  flex: var(--media-grow, 0) 0 auto;
 }
 
 .courseCardImage {
@@ -110,7 +112,7 @@
 .courseCardContent {
   position: relative;
   z-index: 2;
-  flex: 1;
+  flex: calc(1 - var(--media-grow, 0)) 1 auto;
   display: flex;
   flex-direction: column;
   padding: 1.35rem 1.4rem 1.4rem;
@@ -136,10 +138,6 @@
   font-size: var(--text-body);
   line-height: 1.6;
   margin-bottom: 1.2rem;
-  display: -webkit-box;
-  -webkit-line-clamp: 4;
-  -webkit-box-orient: vertical;
-  overflow: hidden;
 }
 
 .courseMeta {
@@ -186,5 +184,23 @@
 
   .courseCardContent {
     padding: 1.15rem;
+  }
+}
+
+/* Card with room to spare: photo on the left, text on the right. Browsers
+   without container queries keep the photo on top. */
+@container (min-width: 40rem) {
+  .courseCardBg {
+    flex-direction: row;
+  }
+
+  .media {
+    flex: 0 0 38%;
+    height: auto;
+    min-height: 13rem;
+  }
+
+  .courseCardContent {
+    flex: 1;
   }
 }
