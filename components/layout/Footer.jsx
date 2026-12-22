@@ -7,6 +7,8 @@ import content from "@/data/content.json";
 import Icon from "@/components/ui/Icon";
 import { REFUND_POLICY_READY } from "@/data/legal";
 
+// prefetch={false}: getting every linked page ready cost phones about 160 KB per
+// visit, for links few people press. They still open quickly.
 export default function Footer() {
   const currentYear = new Date().getFullYear();
 
@@ -36,7 +38,7 @@ export default function Footer() {
       <div className={styles.footerInner}>
         <div className={styles.footerGrid}>
           <div className={styles.footerBrand}>
-            <Link href="/" className={styles.footerLogo}>
+            <Link prefetch={false} href="/" className={styles.footerLogo}>
               <Image src="/logo.png" alt="" width={30} height={30} className={styles.logoIcon} />
               DS <span>INVENTEK</span>
             </Link>
@@ -57,7 +59,7 @@ export default function Footer() {
             <ul className={styles.footerLinks}>
               {footerLinks.company.map((link, i) => (
                 <li key={`company-${i}`}>
-                  <Link href={link.href}>{link.label}</Link>
+                  <Link prefetch={false} href={link.href}>{link.label}</Link>
                 </li>
               ))}
             </ul>
@@ -68,7 +70,7 @@ export default function Footer() {
             <ul className={styles.footerLinks}>
               {footerLinks.services.map((link, i) => (
                 <li key={`services-${i}`}>
-                  <Link href={link.href}>{link.label}</Link>
+                  <Link prefetch={false} href={link.href}>{link.label}</Link>
                 </li>
               ))}
             </ul>
@@ -79,7 +81,7 @@ export default function Footer() {
             <ul className={styles.footerLinks}>
               {footerLinks.courses.map((link, i) => (
                 <li key={`courses-${i}`}>
-                  <Link href={link.href}>{link.label}</Link>
+                  <Link prefetch={false} href={link.href}>{link.label}</Link>
                 </li>
               ))}
             </ul>
@@ -92,9 +94,9 @@ export default function Footer() {
         </div>
 
         <nav className={styles.legalLinks} aria-label="Legal">
-          <Link href="/privacy-policy">Privacy Policy</Link>
-          <Link href="/terms">Terms of Use</Link>
-          {REFUND_POLICY_READY && <Link href="/refund-policy">Refund &amp; Cancellation</Link>}
+          <Link prefetch={false} href="/privacy-policy">Privacy Policy</Link>
+          <Link prefetch={false} href="/terms">Terms of Use</Link>
+          {REFUND_POLICY_READY && <Link prefetch={false} href="/refund-policy">Refund &amp; Cancellation</Link>}
         </nav>
 
         <div className={styles.footerBottom}>
