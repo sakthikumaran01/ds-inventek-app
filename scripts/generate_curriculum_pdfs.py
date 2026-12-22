@@ -155,7 +155,12 @@ def publish(text: str) -> str:
     """Wording used for families: the spreadsheets still say "Showdown" and give marks."""
     text = re.sub(r"\b20-mark\s+", "", text)
     text = re.sub(r"\bShowdown", "Challenge", text)
-    return re.sub(r"\bshowdown", "challenge", text)
+    text = re.sub(r"\bSHOWDOWN", "CHALLENGE", text)
+    text = re.sub(r"\bshowdown", "challenge", text)
+    old = re.search(r"showdown|\bmarks\b|\d+-mark\b|trial class", text, re.I)
+    if old:
+        raise ValueError(f"Old wording {old.group()!r} would reach a published PDF: {text[:120]!r}")
+    return text
 
 
 def P(text, style="cell"):
