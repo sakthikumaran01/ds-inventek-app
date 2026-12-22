@@ -147,6 +147,17 @@ export default function ContactPageClient({ content }) {
 
               <motion.div style={{ marginTop: "1.5rem" }} variants={fadeRight}>
                 <SocialIcons variant="light" />
+                <p style={{ marginTop: "1rem", fontSize: "0.95rem", color: "var(--ink-muted)" }}>
+                  Our World Champion robotics team:{" "}
+                  <a
+                    href={content.company.socialLinks.teamInstagram}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    style={{ color: "var(--ink)", fontWeight: 600, textDecoration: "underline" }}
+                  >
+                    @dsrobotics
+                  </a>
+                </p>
               </motion.div>
             </motion.div>
 

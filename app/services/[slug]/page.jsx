@@ -69,10 +69,20 @@ export default function ServiceDetailPage({ params }) {
             <p className={styles.introText}>{service.desc}</p>
             
             <div className={styles.ctaWrapper}>
-              <ServiceDetailClient
-                serviceName={service.title}
-                serviceOptions={content.services.list.map((s) => s.title)}
-              />
+              {service.forParents ? (
+                <Link
+                  href="/contact?subject=talk"
+                  className="btn-primary"
+                  style={{ fontSize: "1.05rem", padding: "0.9rem 2.25rem" }}
+                >
+                  Talk to a mentor →
+                </Link>
+              ) : (
+                <ServiceDetailClient
+                  serviceName={service.title}
+                  serviceOptions={content.services.list.map((s) => s.title)}
+                />
+              )}
               <Link href="/contact" className="btn-ghost">
                 Ask a question
               </Link>
@@ -92,7 +102,9 @@ export default function ServiceDetailPage({ params }) {
                 <h4>Why partner with DS Inventek?</h4>
                 <ul>
                   <li>✓ Work with the team that won the Battle of Robots at Games of the Future 2024, Kazan</li>
-                  <li>✓ One team handles design, equipment, installation and training</li>
+                  {!service.forParents && (
+                    <li>✓ One team handles design, equipment, installation and training</li>
+                  )}
                   <li>✓ DPIIT-recognised startup, registered under Startup India</li>
                 </ul>
               </div>

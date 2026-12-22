@@ -89,7 +89,7 @@ def main():
 
     # Footer strip
     d.line([(64, 552), (700, 552)], fill=(40, 60, 100), width=1)
-    d.text((64, 568), "dsinventek.com  ·  Puducherry  ·  Online across India", font=ImageFont.truetype(FONT_MONO, 22), fill=CYAN)
+    d.text((64, 568), "dsinventek.com · Pondicherry · Chennai · Live online", font=ImageFont.truetype(FONT_MONO, 22), fill=CYAN)
 
     # JPEG keeps it well under WhatsApp's ~300 KB preview limit.
     img.save(OUT, "JPEG", quality=86, optimize=True, progressive=True)

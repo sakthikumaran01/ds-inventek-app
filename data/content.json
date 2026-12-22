@@ -13,6 +13,7 @@
     "socialLinks": {
       "linkedin": "https://www.linkedin.com/company/downsouth-inventek",
       "instagram": "https://instagram.com/dsinventek",
+      "teamInstagram": "https://www.instagram.com/dsrobotics",
       "youtube": "https://www.youtube.com/@DownSouthInventek",
       "whatsapp": "https://wa.me/919894664933"
     }
@@ -495,6 +496,7 @@
       },
       {
         "id": "online-courses",
+        "forParents": true,
         "icon": "globe",
         "title": "Online Learning Platform",
         "audience": "Students · {grades}",
@@ -514,11 +516,12 @@
       },
       {
         "id": "inperson-training",
+        "forParents": true,
         "icon": "users",
         "title": "In-Person Training",
         "audience": "Students · {grades}",
         "ctaBadge": "Talk to a Mentor",
-        "desc": "In-person sessions at our premises, as part of the hybrid {programme}.",
+        "desc": "In-person sessions at our premises, as part of {programme}, our hybrid programme.",
         "longDesc": "{programme} is mainly live online, with in-person sessions at our premises. Students build and test with the robotics kit for their stage, and every new tool and battery is explained before it is used. Your mentor plans the pathway together with your family.",
         "features": [
           "In-person sessions at our premises",
