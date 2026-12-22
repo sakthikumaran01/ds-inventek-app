@@ -1,23 +1,18 @@
 {
   "company": {
     "name": "DS Inventek",
-    "email": "info@dsinventek.com",
+    "email": "admin@dsinventek.com",
     "phone": "+91 98946 64933",
     "phoneRaw": "+919894664933",
     "whatsappNumber": "919894664933",
     "operatingHours": "Monday – Sunday: 9:00 AM – 6:00 PM",
     "responseTimeLabel": "Response Time",
     "responseTimeText": "We usually reply within 24 hours. For anything urgent, message us on WhatsApp.",
-    "addresses": {
-      "puducherry": {
-        "label": "Puducherry Centre",
-        "value": "No.4, 6th cross, Thillai Nagar,\nVillianur, Puducherry - 605110.",
-        "city": "Puducherry, India"
-      }
-    },
+    "legalName": "Down South Inventek Pvt. Ltd.",
+    "locations": "Pondicherry · Chennai",
     "socialLinks": {
       "linkedin": "https://www.linkedin.com/company/downsouth-inventek",
-      "instagram": "https://instagram.com/ds_inventek",
+      "instagram": "https://instagram.com/dsinventek",
       "youtube": "https://www.youtube.com/@DownSouthInventek",
       "whatsapp": "https://wa.me/919894664933"
     }
@@ -35,7 +30,7 @@
   "footer": {
     "desc": "Robotics courses and school labs from the team that won the Battle of Robots at Games of the Future 2024. DPIIT-recognised startup.",
     "championBadge": "World Champions · Games of the Future 2024",
-    "copyright": "© {year} DS Inventek Pvt. Ltd. All rights reserved. · Puducherry, India",
+    "copyright": "© {year} Down South Inventek Pvt. Ltd. All rights reserved. · Pondicherry · Chennai",
     "links": {
       "company": [
         { "label": "About Us", "href": "/about" },
@@ -77,7 +72,7 @@
     },
     "contact": {
       "title": "Contact Us — Robotics Lab Setup & Courses | Puducherry & Tamil Nadu",
-      "description": "Get in touch with our Puducherry centre to discuss school robotics curriculums, college lab setups, student workshops, and partnership opportunities. We respond within 24 hours.",
+      "description": "Get in touch to discuss school robotics curriculums, college lab setups, student workshops, and partnership opportunities. We respond within 24 hours.",
       "keywords": "contact robotics India, partner school STEM lab, register robotics workshop Chennai, school lab setups Puducherry, robotics course registration, Chennai and Puducherry robotics"
     }
   },

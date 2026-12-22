@@ -46,7 +46,7 @@ export default function Footer() {
               <Icon name="phone" tone="bright" /> <a href={`tel:${content.company.phoneRaw}`} style={{ color: "var(--ink)", textDecoration: "none" }}>{content.company.phone}</a>
             </p>
             <address className={styles.footerAddress}>
-              <Icon name="map-pin" tone="bright" /> {content.company.addresses.puducherry.value.replace(/\n/g, " ")}
+              <Icon name="map-pin" tone="bright" /> {content.company.locations}
             </address>
           </div>
 

@@ -6,10 +6,9 @@
 
 import content from "@/data/content.json";
 
-const { email, phone } = content.company;
-const address = content.company.addresses.puducherry.value.replace(/\n/g, " ");
+const { email, phone, locations: address, legalName } = content.company;
 
-export const LEGAL_ENTITY = "DS Inventek Pvt. Ltd.";
+export const LEGAL_ENTITY = legalName;
 export const LAST_UPDATED = "25 November 2026";
 
 /**

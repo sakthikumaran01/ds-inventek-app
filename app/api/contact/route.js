@@ -1,4 +1,5 @@
 import { sendLeadEmails, getRecipient } from "@/lib/mailer";
+import content from "@/data/content.json";
 import {
   readSubmission,
   sanitizeFields,
@@ -91,8 +92,8 @@ export async function POST(request) {
 
           <p style="line-height: 1.6; margin-bottom: 1.5rem;">
             For urgent inquiries, you can reach us at:<br/>
-            📧 Email: info@dsinventek.com<br/>
-            📍 Location: Villianur, Puducherry, India
+            📧 Email: ${content.company.email}<br/>
+            📍 Locations: ${content.company.locations}
           </p>
 
           <p style="margin-top: 2rem; color: #94a3b8; font-size: 0.9rem;">

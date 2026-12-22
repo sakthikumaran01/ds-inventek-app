@@ -90,7 +90,7 @@ export async function POST(request) {
           <div style="${box}">
             <p style="margin:.4rem 0;">Want to see a class first? Reply to this email or WhatsApp us on ${escapeHtml(content.company.phone)} to book a free demo session.</p>
           </div>
-          <p style="color:#8fa3c8;font-size:.9rem;">DS Inventek · World Champions, Games of the Future 2024 · Puducherry, India</p>
+          <p style="color:#8fa3c8;font-size:.9rem;">DS Inventek · World Champions, Games of the Future 2024 · ${escapeHtml(content.company.locations)}</p>
         </div>`,
       },
     });

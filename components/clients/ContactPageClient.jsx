@@ -91,9 +91,7 @@ export default function ContactPageClient({ content }) {
               <motion.div className={styles.contactInfoItem} variants={fadeRight}>
                 <div className={styles.contactIcon} aria-hidden="true"><Icon name="map-pin" /></div>
                 <div>
-                  <div className={styles.contactLabel}>
-                    {content.company.addresses.puducherry.label}
-                  </div>
+                  <div className={styles.contactLabel}>Locations</div>
                   <div
                     className={styles.contactValue}
                     style={{
@@ -103,9 +101,7 @@ export default function ContactPageClient({ content }) {
                       marginTop: "0.25rem",
                     }}
                   >
-                    {content.company.addresses.puducherry.value}
-                    <br />
-                    {content.company.addresses.puducherry.city}
+                    {content.company.locations}
                   </div>
                 </div>
               </motion.div>
@@ -151,26 +147,6 @@ export default function ContactPageClient({ content }) {
 
               <motion.div style={{ marginTop: "1.5rem" }} variants={fadeRight}>
                 <SocialIcons variant="light" />
-              </motion.div>
-
-              {/* Map embed */}
-              <motion.div
-                style={{
-                  marginTop: "2rem",
-                  overflow: "hidden",
-                  borderRadius: "12px",
-                  border: "1px solid var(--border-hairline)",
-                }}
-                variants={fadeRight}
-              >
-                <iframe
-                  src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3900.4137260570383!2d79.82902631533036!3d11.933221991542617!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3a536166113dc73d%3A0x8cfef1a95e6cf1e4!2sPuducherry!5e0!3m2!1sen!2sin!4v1620000000000!5m2!1sen!2sin"
-                  width="100%"
-                  height="220"
-                  style={{ border: 0, display: "block" }}
-                  allowFullScreen=""
-                  loading="lazy"
-                ></iframe>
               </motion.div>
             </motion.div>
 

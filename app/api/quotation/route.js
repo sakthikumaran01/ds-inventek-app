@@ -110,9 +110,9 @@ export async function POST(request) {
 
           <p style="line-height: 1.6; margin-bottom: 1.5rem;">
             For urgent requests or to share additional site/architectural layouts, please reach us directly at:<br/>
-            📧 Email: info@dsinventek.com<br/>
+            📧 Email: ${content.company.email}<br/>
             📞 WhatsApp: ${content.company.phone}<br/>
-            📍 Location: Villianur, Puducherry, India
+            📍 Locations: ${content.company.locations}
           </p>
 
           <p style="margin-top: 2rem; color: #94a3b8; font-size: 0.9rem;">
