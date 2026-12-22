@@ -25,4 +25,7 @@ const nextConfig = {
   },
 };
 
-module.exports = nextConfig;
+// `npm run analyze` writes a size report of every bundle to .next/analyze.
+module.exports = process.env.ANALYZE
+  ? require("@next/bundle-analyzer")({ enabled: true, openAnalyzer: false, analyzerMode: "json" })(nextConfig)
+  : nextConfig;
