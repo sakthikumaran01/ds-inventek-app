@@ -1,24 +1,19 @@
 /** @type {import('next').NextConfig} */
 
-// Corporate proxy compatibility: allow self-signed certs in dev so
-// next/font/google can download and cache fonts. NEVER set in production.
-if (process.env.NODE_ENV !== "production") {
-  process.env.NODE_TLS_REJECT_UNAUTHORIZED = "0";
-}
-
 const production = process.env.NODE_ENV === "production";
 
 // What a page may load. The pages are built ahead of time, so the small scripts
 // Next.js writes into them cannot carry a one-time code: 'unsafe-inline' stays,
 // and this list mainly stops other sites' scripts, frames and form targets.
-// Google's addresses are for Analytics (components/analytics/Analytics.jsx).
+// Google's addresses are for Analytics (components/analytics/Analytics.jsx): its
+// official list without advertising features, developers.google.com/tag-platform/security/guides/csp
 const contentSecurityPolicy = Object.entries({
   "default-src": "'self'",
   "script-src": "'self' 'unsafe-inline' https://www.googletagmanager.com",
   "style-src": "'self' 'unsafe-inline'",
   "img-src": "'self' data: https://*.google-analytics.com https://www.googletagmanager.com",
   "font-src": "'self'",
-  "connect-src": "'self' https://*.google-analytics.com https://*.analytics.google.com https://www.googletagmanager.com",
+  "connect-src": "'self' https://*.google-analytics.com https://*.google.com https://www.googletagmanager.com",
   "frame-src": "'none'",
   "object-src": "'none'",
   "base-uri": "'self'",
@@ -30,7 +25,7 @@ const securityHeaders = {
   "X-Content-Type-Options": "nosniff",
   "X-Frame-Options": "SAMEORIGIN",
   "Referrer-Policy": "strict-origin-when-cross-origin",
-  "Permissions-Policy": "camera=(), microphone=(), geolocation=(), payment=(), usb=(), browsing-topics=()",
+  "Permissions-Policy": "camera=(), microphone=(), geolocation=(), payment=(), usb=()",
   // `next dev` needs eval, and plain http on other addresses.
   ...(production && {
     "Content-Security-Policy": contentSecurityPolicy,
