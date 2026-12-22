@@ -1,22 +1,24 @@
 "use client";
 
-import content from "@/data/content.json";
+import { usePathname } from "next/navigation";
 import WhatsAppIcon from "@/components/ui/WhatsAppIcon";
-import { trackEvent } from "@/lib/analytics";
+import { whatsappHref, whatsappMessage } from "@/lib/whatsapp";
 
-const MESSAGE = "Hello, I'd like to get more information about DS Inventek robotics setups and courses.";
-const HREF = `https://wa.me/${content.company.whatsappNumber}?text=${encodeURIComponent(MESSAGE)}`;
-
-/** WhatsApp chat link used in the header and in the corner of wide screens. */
+/**
+ * WhatsApp chat link used in the header and in the corner of wide screens. The
+ * message names the page the visitor is on. `data-location` is read by
+ * components/analytics/LinkEvents.jsx.
+ */
 export default function WhatsAppLink({ className, location, children }) {
+  const pathname = usePathname();
   return (
     <a
-      href={HREF}
+      href={whatsappHref(whatsappMessage(pathname))}
       target="_blank"
       rel="noopener noreferrer"
       className={className}
       aria-label="Chat with us on WhatsApp"
-      onClick={() => trackEvent("whatsapp_click", { location })}
+      data-location={location}
     >
       <WhatsAppIcon width="1.6em" height="1.6em" />
       {children}

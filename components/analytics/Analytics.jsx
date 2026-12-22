@@ -1,5 +1,6 @@
 import Script from "next/script";
-import { GA_ID } from "@/lib/analytics";
+import { GA_ID, GA_SCRIPT } from "@/lib/analytics";
+import LinkEvents from "./LinkEvents";
 
 /**
  * Loads Google Analytics 4 after the page is interactive. Renders nothing
@@ -16,15 +17,8 @@ export default function Analytics() {
         src={`https://www.googletagmanager.com/gtag/js?id=${encodeURIComponent(GA_ID)}`}
         strategy="afterInteractive"
       />
-      <Script id="ga4-init" strategy="afterInteractive">
-        {`window.dataLayer = window.dataLayer || [];
-function gtag(){dataLayer.push(arguments);}
-gtag('js', new Date());
-gtag('config', ${JSON.stringify(GA_ID)}, {
-  allow_google_signals: false,
-  allow_ad_personalization_signals: false
-});`}
-      </Script>
+      <Script id="ga4-init" strategy="afterInteractive">{GA_SCRIPT}</Script>
+      <LinkEvents />
     </>
   );
 }
