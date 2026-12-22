@@ -53,8 +53,8 @@ export default function TestimonialCarousel({ testimonials, title }) {
 
   // Auto-scroll: one card every 4 s, back to the start after the last one.
   // Pauses while the reader hovers, focuses or touches the cards and while they
-  // are off screen; stops for good with the pause button or the arrows. Never runs for people who
-  // prefer reduced motion (`auto` stays null, so there is no button either).
+  // are off screen; stops for good with the pause button or the arrows. Never
+  // runs for people who prefer reduced motion (`auto` stays null: no button).
   const [auto, setAuto] = useState(null);
   useEffect(() => {
     if (!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) setAuto(true);
