@@ -31,13 +31,13 @@ async function main() {
 
   const output = `# ${company.name}
 
-> ${content.meta.home.description}
+> ${company.identity}
 
-${company.name} is a DPIIT-recognised robotics and AI education company in India (${company.locations}), founded by combat-robotics World Champions (Games of the Future 2024, Kazan). It offers hands-on robotics courses for students, and turnkey robotics lab setup and curriculum (with teacher training included) for schools and colleges.
+${company.name} is recognised by DPIIT as a startup. It teaches students, and sets up robotics labs and curriculum with teacher training for schools and colleges. Public locations: ${company.locations}. DS Robotics is the competition team of its founders, not another name for the company.
 
 ## ${programme.name}
 
-${programme.tagline} For ${programme.grades}. ${programme.facts.experience} ${programme.facts.delivery} ${programme.facts.kits} ${programme.facts.eventsStart}
+${programme.tagline} For ${programme.grades}. ${programme.facts.experience} ${programme.facts.delivery} ${programme.facts.kits} ${programme.facts.eventsStart} The fee is shared after a mentor consultation: ${SITE_URL}/courses#fees
 
 ${courseLines("core")}
 
@@ -53,7 +53,7 @@ ${serviceLines}
 
 ## Company
 
-- [About](${SITE_URL}/about): Founders, mission, and track record.
+- [About](${SITE_URL}/about): Company, competition team and competition record.
 - [Contact](${SITE_URL}/contact): ${company.email} · ${company.phone}
 - [Careers](${SITE_URL}/careers): Open positions.
 `;

@@ -4,6 +4,8 @@
   "description": "DS Inventek - Robotics Education for the Next Generation",
   "private": true,
   "scripts": {
+    "og": "node scripts/generate-og-images.mjs",
+    "indexnow": "node scripts/indexnow.mjs",
     "dev": "next dev",
     "prebuild": "node scripts/generate-llms-txt.js",
     "build": "next build",
