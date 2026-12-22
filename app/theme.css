@@ -174,9 +174,9 @@
   --selection-ink: #061846;
   --scroll-thumb: #9DB2D6;
   --select-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230A5FA8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
-  --robot-line: #2F7DBD;
-  --robot-accent: #E04F0F;
-  --robot-target: #0A5FA8;
+  --robot-line: #8FBDE2;
+  --robot-accent: #F2A37A;
+  --robot-target: #6FA6D6;
 
   /* Strengths: glows, shadows and photo shading are quieter on white. */
   --glow: 0.35;
@@ -248,9 +248,9 @@
     --selection-ink: #061846;
     --scroll-thumb: #9DB2D6;
     --select-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230A5FA8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
-    --robot-line: #2F7DBD;
-    --robot-accent: #E04F0F;
-    --robot-target: #0A5FA8;
+    --robot-line: #8FBDE2;
+    --robot-accent: #F2A37A;
+    --robot-target: #6FA6D6;
 
     /* Strengths: glows, shadows and photo shading are quieter on white. */
     --glow: 0.35;

@@ -10,3 +10,5 @@ out/
 .env
 .vercel
 docs/
+test-results/
+playwright-report/
