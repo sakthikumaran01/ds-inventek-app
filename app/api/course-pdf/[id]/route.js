@@ -5,10 +5,23 @@ import { isValidAccessToken, readAccessCookie } from "@/lib/courseAccess";
 
 export const dynamic = "force-dynamic";
 
-/** Serves a course's curriculum PDF only to visitors who filled the lead form. */
+/**
+ * PDF served for an id: one of the programme PDFs, or a specialist course's
+ * syllabus. A stage id gives the main programme PDF, as stages have no
+ * separate syllabus.
+ */
+function findPdfId(id) {
+  const { downloads } = content.programme;
+  if (downloads.some((d) => d.id === id)) return id;
+  const course = content.courses.list.find((c) => c.id === id);
+  if (!course) return null;
+  return course.track === "core" ? downloads[0].id : course.id;
+}
+
+/** Serves the curriculum PDFs only to visitors who filled the lead form. */
 export async function GET(request, { params }) {
-  const course = content.courses.list.find((c) => c.id === params.id);
-  if (!course) return new Response("Not found", { status: 404 });
+  const pdfId = findPdfId(params.id);
+  if (!pdfId) return new Response("Not found", { status: 404 });
 
   if (!isValidAccessToken(readAccessCookie(request))) {
     return Response.json(
@@ -18,11 +31,11 @@ export async function GET(request, { params }) {
   }
 
   try {
-    const file = await readFile(path.join(process.cwd(), "data", "curriculum-pdfs", `${course.id}.pdf`));
+    const file = await readFile(path.join(process.cwd(), "data", "curriculum-pdfs", `${pdfId}.pdf`));
     return new Response(file, {
       headers: {
         "Content-Type": "application/pdf",
-        "Content-Disposition": `attachment; filename="DS-Inventek-${course.id}-curriculum.pdf"`,
+        "Content-Disposition": `attachment; filename="DS-Inventek-${pdfId}.pdf"`,
         "Cache-Control": "private, no-store",
       },
     });

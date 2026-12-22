@@ -1,7 +1,11 @@
 """
-Generate branded DS Inventek curriculum PDFs from the master Excel curricula.
+Generate the four Specialist Pathway syllabus PDFs from the master Excel curricula.
+
+The three Champion Pathway stages are NOT generated here: visitors download the
+approved champion-pathway-*.pdf files, which this script never writes.
 
 Usage:  python scripts/generate_curriculum_pdfs.py      (no arguments)
+        Set CURRICULUM_SOURCE_DIR if the spreadsheets are somewhere else.
 
 Reads:
   ../resources/course/*.xlsx                (master curricula, one per course)
@@ -21,6 +25,7 @@ from __future__ import annotations
 
 import io
 import json
+import os
 import re
 import warnings
 from collections import Counter, OrderedDict
@@ -56,7 +61,7 @@ warnings.filterwarnings("ignore", category=UserWarning, module="openpyxl")
 
 # --------------------------------------------------------------------------- paths
 APP_DIR = Path(__file__).resolve().parent.parent
-COURSE_DIR = APP_DIR.parent / "resources" / "course"
+COURSE_DIR = Path(os.environ.get("CURRICULUM_SOURCE_DIR") or APP_DIR.parent / "resources" / "course")
 CONTENT_JSON = APP_DIR / "data" / "content.json"
 LOGO = APP_DIR / "public" / "logo.png"
 OUT_DIR = APP_DIR / "data" / "curriculum-pdfs"
@@ -73,9 +78,11 @@ SHOWDOWN_BG = colors.HexColor("#FEF1E8")
 
 TAGLINE = "DS Inventek \u00b7 World Champions, Games of the Future 2024"
 WEBSITE = "www.dsinventek.com"
-PHONE = "+91 98946 64933"
-EMAIL = "info@dsinventek.com"
-LOCATION = "Puducherry, India"
+# Contact details come from content.json, like the website's.
+_COMPANY = json.loads(CONTENT_JSON.read_text(encoding="utf-8"))["company"]
+PHONE = _COMPANY["phone"]
+EMAIL = _COMPANY["email"]
+LOCATION = _COMPANY["locations"]
 
 PAGE_W, PAGE_H = A4
 MARGIN_X = 17 * mm
@@ -92,6 +99,10 @@ def register_fonts() -> tuple[str, str, str, str]:
          Path("C:/Windows/Fonts/segoeuii.ttf"), Path("C:/Windows/Fonts/seguisb.ttf")),
         ("DSI", Path("C:/Windows/Fonts/arial.ttf"), Path("C:/Windows/Fonts/arialbd.ttf"),
          Path("C:/Windows/Fonts/ariali.ttf"), Path("C:/Windows/Fonts/arialbd.ttf")),
+        ("DSI", Path("/System/Library/Fonts/Supplemental/Arial.ttf"),
+         Path("/System/Library/Fonts/Supplemental/Arial Bold.ttf"),
+         Path("/System/Library/Fonts/Supplemental/Arial Italic.ttf"),
+         Path("/System/Library/Fonts/Supplemental/Arial Bold.ttf")),
         ("DSI", Path("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf"),
          Path("/usr/share/fonts/truetype/dejavu/DejaVuSans-Bold.ttf"),
          Path("/usr/share/fonts/truetype/dejavu/DejaVuSans-Oblique.ttf"),
@@ -140,8 +151,15 @@ ST = {
 }
 
 
+def publish(text: str) -> str:
+    """Wording used for families: the spreadsheets still say "Showdown" and give marks."""
+    text = re.sub(r"\b20-mark\s+", "", text)
+    text = re.sub(r"\bShowdown", "Challenge", text)
+    return re.sub(r"\bshowdown", "challenge", text)
+
+
 def P(text, style="cell"):
-    return Paragraph(text, ST[style] if isinstance(style, str) else style)
+    return Paragraph(publish(text), ST[style] if isinstance(style, str) else style)
 
 
 # --------------------------------------------------------------------------- text cleanup
@@ -217,85 +235,6 @@ def range_text(s: str) -> str:
 # Session cell layout: [#] [Session] [What students do] [Outcome]
 CONFIG = OrderedDict()
 
-CONFIG["basic-electronics"] = dict(
-    file="DS_Inventek_Stage_1_Master_Curriculum_36_Sessions (1).xlsx",
-    unit="Session", group_word="Season", plan_title="Season-by-season session plan",
-    detail=dict(
-        num="Session", group="Season", title="Topic",
-        session=[("Detailed syllabus / concepts", "Concepts")],
-        doing=[("Hands-on activity / deliverable", "Hands-on")],
-        outcome=[("Session learning evidence", None)],
-    ),
-    detail_excluded=["Column 1 (internal remarks)", "Safety / instructor control",
-                     "Explorer workbook alignment", "Foundation workbook alignment",
-                     "QUAD BOT overlap / handoff"],
-    outcomes=dict(key="Season", range="Sessions", title="Theme",
-                  fields=[("Season purpose", "Purpose"), ("Knowledge outcomes", "Students learn"),
-                          ("Practical skills", "Students can"), ("Evidence / exit criteria", "Shown by")]),
-    outcomes_excluded=["QUAD BOT readiness contribution"],
-    showdowns=dict(num="Showdown", when="Season / session", title="Challenge title",
-                   fields=[("Challenge brief", "The challenge"), ("Student deliverable", "Teams deliver"),
-                           ("Suggested format / time", "Format"), ("Scoring rubric (100 points)", "Scoring")]),
-    showdowns_excluded=["Equipment / setup", "Safety & judging notes", "Theory assessment"],
-    rubric=dict(crit="Assessment dimension", weight="Weight (%)", weight_suffix="%",
-                top="Strong (4)", mid="Competent (3)"),
-)
-
-CONFIG["quad-bot"] = dict(
-    file="DS_Inventek_Stage_2_Master_Curriculum_QUAD_BOT_40_Sessions.xlsx",
-    unit="Class", group_word="Season", plan_title="Season-by-season class plan",
-    detail=dict(
-        num="Class", group="Season", title="Session / Topic", chapter="Chapter",
-        question="Opening Question",
-        session=[("Detailed Topics", "Topics")],
-        doing=[("Hands-on Activity / Experiment", "Hands-on"),
-               ("Class Challenge (Core / Stretch)", "Challenge"),
-               ("Home Task", "At home")],
-        outcome=[("Learning Outcome", None)],
-    ),
-    detail_excluded=["Class Hours", "QUAD BOT Integration & Exit Evidence (implementation guidance)"],
-    outcomes=dict(key="Season", range="Classes", title="Theme",
-                  fields=[("Knowledge Outcomes", "Students learn"), ("Practical Skills", "Students can"),
-                          ("QUAD BOT Milestone", "Quad Bot milestone"), ("Showdown", "Showdown")]),
-    outcomes_excluded=["Evidence of Mastery (same text every season)"],
-    showdowns=dict(num="Showdown", when="Season", title="Challenge Title",
-                   fields=[("Practical Challenge", "The challenge"), ("Skills Assessed", "Skills assessed"),
-                           ("Practical Scoring (80)", "Practical scoring (80)"),
-                           ("Theory Assessment (20)", "Theory check (20)")]),
-    showdowns_excluded=["90-Minute Schedule", "Equipment / Setup", "Instructor Notes",
-                        "Theory questions (exam questions)"],
-    rubric=dict(crit="Assessment Area", weight="Weight / Points", weight_suffix=" pts",
-                top="Advanced", mid="Proficient"),
-)
-
-CONFIG["competitor"] = dict(
-    file="DS_Inventek_Stage_3_Master_Curriculum_COMPETITOR_40_Classes.xlsx",
-    unit="Class", group_word="Season", plan_title="Season-by-season class plan",
-    detail=dict(
-        num="Class", group="Season", title="Session / Topic", chapter="Chapter",
-        question="Opening question / hook",
-        session=[("Detailed topics", "Topics")],
-        doing=[("Hands-on activity / experiment", "Hands-on"),
-               ("Class challenge (CORE / STRETCH)", "Challenge"),
-               ("Project / robot", "Project"), ("Kit used", "Kit"),
-               ("Home task", "At home")],
-        outcome=[("Learning outcome", None)],
-    ),
-    detail_excluded=["Hours", "Home hours", "Engineering notes / Stage 2 & Balance Bot boundary"],
-    outcomes=dict(key="Season", range="Classes", title=None,
-                  fields=[("Core competencies", "Students learn"), ("Expected student evidence", "Students produce"),
-                          ("Showdown / culminating outcome", "Showdown")]),
-    outcomes_excluded=["Stage 2 prerequisite", "Balance Bot relationship", "Exit gate"],
-    showdowns=dict(num=None, when="Class", title="Showdown",
-                   fields=[("Mission / prompt", "The mission"), ("Core practical task", "Core task"),
-                           ("Stretch task", "Stretch task"), ("Theory focus", "Theory focus"),
-                           ("Practical evidence", "Evidence")]),
-    showdowns_excluded=["Scoring (internal sheet reference)", "Safety / setup", "Duration",
-                        "Theory questions (exam questions)"],
-    rubric=dict(crit="Assessment dimension", weight="Marks / evidence", weight_suffix="",
-                top="Excellent", mid="Competent"),
-)
-
 CONFIG["balance-bot"] = dict(
     file="DS_Inventek_Specialist_Pathway_A_BALANCE_BOT_SBR_STM32_56_Weeks_Master.xlsx",
     unit="Week", group_word="Phase", plan_title="Phase-by-phase weekly plan",
@@ -315,11 +254,11 @@ CONFIG["balance-bot"] = dict(
                   fields=[("Student can demonstrate", "Students can"), ("Project evidence", "Projects")]),
     outcomes_excluded=["Stage relationship", "Gate / review"],
     showdowns=dict(first="Gate", num=None, when="Week", title="Name",
-                   fields=[("Theory focus (20 marks)", "Theory focus (20)"),
-                           ("Practical challenge (80 marks)", "Practical challenge (80)"),
+                   fields=[("Theory focus (20 marks)", "Theory focus"),
+                           ("Practical challenge (80 marks)", "Practical challenge"),
                            ("Acceptance evidence", "Evidence")]),
     showdowns_excluded=["Prerequisite", "Safety controls"],
-    rubric=dict(crit="Criterion", weight="Weight", weight_suffix=" pts", top="Advanced", mid="Proficient"),
+    rubric=dict(crit="Criterion", top="Advanced", mid="Proficient"),
     kit=[
         "Yahboom SBR-STM32 self-balancing robot with its STM32F103RCT6 control board",
         "MPU6050 6-axis motion sensor (IMU)",
@@ -346,15 +285,14 @@ CONFIG["crazyflie-drone"] = dict(
     detail_excluded=["Hours", "Module (same as phase)", "Stage 1\u20133 overlap control"],
     outcomes=dict(key="Phase", range="Weeks", title=None,
                   fields=[("Learning outcome", "Students learn"), ("Required evidence", "Students produce"),
-                          ("Showdown / exit gate", "Showdown")]),
+                          ("Showdown / exit gate", "Phase challenge")]),
     outcomes_excluded=["Prerequisite / overlap boundary", "Capstone contribution"],
     showdowns=dict(num="Showdown", when="Week", title="Name",
-                   fields=[("Theory focus (20 marks)", "Theory focus (20)"),
-                           ("Practical challenge (80 marks)", "Practical challenge (80)"),
+                   fields=[("Theory focus (20 marks)", "Theory focus"),
+                           ("Practical challenge (80 marks)", "Practical challenge"),
                            ("Acceptance evidence", "Evidence")]),
     showdowns_excluded=["Prerequisite", "Safety controls"],
-    rubric=dict(crit="Assessment dimension", weight="Weight", weight_suffix=" pts",
-                top="Excellent (4)", mid="Competent (3)"),
+    rubric=dict(crit="Assessment dimension", top="Excellent (4)", mid="Competent (3)"),
     kit=[
         "Bitcraze Crazyflie 2.1+ micro-drone (29 g): STM32F405 main processor, nRF51822 radio processor, "
         "BMI088 motion sensor and BMP388 pressure sensor",
@@ -382,13 +320,12 @@ CONFIG["dogzilla"] = dict(
     detail_excluded=["Hours", "Module (same as phase)", "Stage 1\u20133 overlap control"],
     outcomes=dict(key="Phase", range="Weeks", title=None,
                   fields=[("Core competencies", "Students learn"), ("Expected student evidence", "Students produce"),
-                          ("Showdown / culminating outcome", "Showdown")]),
+                          ("Showdown / culminating outcome", "Phase challenge")]),
     outcomes_excluded=["Stage 1\u20133 prerequisite / overlap control", "Exit gate"],
     showdowns=dict(num="Showdown", when="Week", title="Phase",
-                   fields=[("Practical challenge", "Practical challenge (80)"), ("Required evidence", "Evidence")]),
+                   fields=[("Practical challenge", "Practical challenge"), ("Required evidence", "Evidence")]),
     showdowns_excluded=["Theory (20) / Practical (80) (generic text)", "Safety / pass condition"],
-    rubric=dict(crit="Assessment dimension", weight="Weight", weight_suffix=" pts",
-                top="Level 4 \u2013 Advanced", mid="Level 3 \u2013 Competent"),
+    rubric=dict(crit="Assessment dimension", top="Level 4 \u2013 Advanced", mid="Level 3 \u2013 Competent"),
     kit=[
         "Yahboom DOGZILLA-Lite robot (Raspberry Pi CM5): 12-joint quadruped plus a 3-joint arm, driven by bus servos",
         "On-board camera, display, audio, IMU and battery",
@@ -419,10 +356,9 @@ CONFIG["mechdog"] = dict(
     outcomes_excluded=["Knowledge / Skills (duplicates weekly topics)", "Evidence of Competence (same text every phase)",
                        "Showdown Week", "Boundary vs Existing Pathways"],
     showdowns=dict(num="Showdown", when="Week", title="Assessment Theme",
-                   fields=[("Practical Challenge", "Practical challenge (80)")]),
+                   fields=[("Practical Challenge", "Practical challenge")]),
     showdowns_excluded=["Theory/Practical/Total marks (shown in intro)", "Required Evidence (internal sign-off)"],
-    rubric=dict(crit="Assessment Dimension", weight="Weight (of 80 practical)", weight_suffix=" of 80",
-                top="Level 4 \u2013 Strong", mid="Level 3 \u2013 Competent"),
+    rubric=dict(crit="Assessment Dimension", top="Level 4 \u2013 Strong", mid="Level 3 \u2013 Competent"),
     kit=[
         "Hiwonder MechDog Advanced: ESP32 controller, eight servo joints, ultrasonic sensor and IMU",
         "ESP32-S3 vision module for colour recognition, target tracking and line following",
@@ -618,7 +554,7 @@ def extract(course_id: str, cfg: dict) -> dict:
         crit, top, mid = clean(r.get(rc["crit"])), clean(r.get(rc["top"])), clean(r.get(rc["mid"]))
         if not crit or not top or not mid or mid == "\u2014":
             continue
-        rubric.append(dict(crit=crit, weight=clean(r.get(rc["weight"])), top=top, mid=mid))
+        rubric.append(dict(crit=crit, top=top, mid=mid))
 
     return dict(sessions=sessions, groups=groups, showdowns=showdowns, rubric=rubric,
                 problems=problems, boiler=boiler, boiler_text=boiler_text, wb_sheets=[ws.title for ws in wb.worksheets])
@@ -762,7 +698,7 @@ def label_value_table(pairs: list[tuple[str, str]], label_w=34 * mm, bg=SOFT, ls
 
 
 def bullets(items: list[str], style="bullet") -> list:
-    return [Paragraph(html(i), ST[style], bulletText="\u25aa") for i in items]
+    return [Paragraph(publish(html(i)), ST[style], bulletText="\u25aa") for i in items]
 
 
 def labelled(label: str | None, text: str, color="#0B1530") -> str:
@@ -798,8 +734,8 @@ def build_pdf(course_id: str, cfg: dict, course: dict, data: dict, logo, logo_ra
     story.append(P(html(course.get("desc", "")), S("cd", fontSize=11.5, leading=17, textColor=INK)))
     story.append(Spacer(1, 12))
     chips = [("Level", course.get("level", "")), ("Duration", course.get("duration", "")),
-             ("Structure", f"{n_units - n_sd} {plural(unit)} + {n_sd} Showdowns" if unit != "Week"
-              else f"{len(data['groups'])} phases \u00b7 {n_sd} Showdowns")]
+             ("Structure", f"{n_units - n_sd} {plural(unit)} + {n_sd} challenges" if unit != "Week"
+              else f"{len(data['groups'])} phases \u00b7 {n_sd} challenges")]
     row1 = [P(escape(l.upper()), S("cl", fontName=F_SEMI, fontSize=7.5, leading=9.5, textColor=MUTED)) for l, _ in chips]
     row2 = [P(escape(v), S("cv", fontName=F_BOLD, fontSize=12, leading=15, textColor=NAVY)) for _, v in chips]
     ct = Table([row1, row2], colWidths=[CONTENT_W / 3] * 3)
@@ -824,8 +760,8 @@ def build_pdf(course_id: str, cfg: dict, course: dict, data: dict, logo, logo_ra
     facts += [(f["label"], html(f["value"])) for f in course.get("facts", [])]
     story.append(label_value_table(facts, label_w=38 * mm, lstyle="factl", vstyle="factv"))
 
-    kit = course.get("kit") or cfg.get("kit") or []
-    kit_note = course.get("kitNote") or cfg.get("kit_note")
+    kit = cfg.get("kit") or []
+    kit_note = cfg.get("kit_note")
     if kit:
         block = [P("What\u2019s in the kit", "h2")] + bullets(kit)
         if kit_note:
@@ -862,8 +798,7 @@ def build_pdf(course_id: str, cfg: dict, course: dict, data: dict, logo, logo_ra
     story.append(PageBreak())
     story += section_title(f"{unit}-by-{unit.lower()} plan", cfg["plan_title"])
     intro = (f"The full plan below lists all {n_units} {plural(unit)} in order, grouped by {gword.lower()}. "
-             f"Rows shaded in orange are Showdowns, where students are assessed with a 20-mark theory quiz "
-             f"and an 80-mark practical challenge.")
+             f"Rows shaded in orange are challenge weeks, where students show what they have learned.")
     story.append(P(intro, "body"))
     for col in sorted(data["boiler"]):
         story.append(P(labelled(f"Every {unit.lower()}", html(data["boiler_text"][col])), "small"))
@@ -944,10 +879,9 @@ def build_pdf(course_id: str, cfg: dict, course: dict, data: dict, logo, logo_ra
 
     # ---------------- showdowns
     story.append(PageBreak())
-    story += section_title("Assessment", "The Showdowns")
+    story += section_title("Assessment", "The challenges")
     story.append(P(
-        f"Every {gword.lower()} ends with a Showdown: a 20-mark theory quiz plus an 80-mark practical "
-        f"challenge (100 marks in total). This course has {n_sd} Showdowns.", "body"))
+        f"Every {gword.lower()} ends with a challenge. This course has {n_sd} challenges.", "body"))
     sc = cfg["showdowns"]
     for i, r in enumerate(data["showdowns"], 1):
         title = clean(r.get(sc["title"]))
@@ -970,18 +904,14 @@ def build_pdf(course_id: str, cfg: dict, course: dict, data: dict, logo, logo_ra
     # ---------------- rubric
     if data["rubric"]:
         story.append(CondPageBreak(90 * mm))
-        story.append(P("How work is marked", "h2"))
-        story.append(P("Practical work is marked against these criteria. Students see the same rubric, "
+        story.append(P("How work is assessed", "h2"))
+        story.append(P("Practical work is assessed against these criteria. Students see the same rubric, "
                        "so they know what strong work looks like.", "body"))
-        rc = cfg["rubric"]
         head = [P("Criterion", "cellhead"), P("What strong work looks like", "cellhead"),
                 P("What competent work looks like", "cellhead")]
         rows = [head]
         for r in data["rubric"]:
-            w = r["weight"]
-            if w and re.fullmatch(r"\d+(\.\d+)?", w):
-                w = f"{num_text(float(w))}{rc['weight_suffix']}"
-            crit = f"<b>{escape(r['crit'])}</b>" + (f'<br/><font color="#5B6475">{escape(w)}</font>' if w else "")
+            crit = f"<b>{escape(r['crit'])}</b>"
             rows.append([P(crit, "cell"), P(html(r["top"]), "cell"), P(html(r["mid"]), "cell")])
         rt = Table(rows, colWidths=[50 * mm, (CONTENT_W - 50 * mm) / 2, (CONTENT_W - 50 * mm) / 2], repeatRows=1)
         rt.setStyle(table_style(len(rows)))
@@ -990,9 +920,9 @@ def build_pdf(course_id: str, cfg: dict, course: dict, data: dict, logo, logo_ra
     # ---------------- closing
     story.append(Spacer(1, 14))
     close = [
-        [P("Talk to us", S("tt", fontName=F_BOLD, fontSize=13, leading=17, textColor=colors.white))],
-        [P(f"To enrol, book a trial class or bring {escape(course['shortName'])} to your school, contact "
-           f"DS Inventek, {LOCATION}.", S("tb", fontSize=9.8, leading=14, textColor=colors.white))],
+        [P("Talk to a mentor", S("tt", fontName=F_BOLD, fontSize=13, leading=17, textColor=colors.white))],
+        [P(f"To enrol, talk to a mentor. To bring {escape(course['shortName'])} to your school, contact "
+           f"DS Inventek ({LOCATION}).", S("tb", fontSize=9.8, leading=14, textColor=colors.white))],
         [P(f'<font name="{F_SEMI}">{WEBSITE}</font>   \u00b7   {PHONE}   \u00b7   {EMAIL}',
            S("tc", fontSize=9.8, leading=14, textColor=colors.HexColor("#FFD2BC")))],
     ]
