@@ -242,9 +242,11 @@ describe("/api/contact mail headers", () => {
   });
 
   it("does not echo link text from the name field into the auto-reply", async () => {
-    await post(contact, { ...VALID.contact, name: "Visit http://spam.example now" });
-
-    expect(sendMail.mock.calls[1][0].html).not.toContain("spam.example");
+    for (const name of ["Visit http://spam.example now", "Verify at spam.example now", "Your account is locked please verify it at once"]) {
+      sendMail.mockClear();
+      await post(contact, { ...VALID.contact, name });
+      expect(sendMail.mock.calls[1][0].html).not.toMatch(/spam\.example|account is locked/);
+    }
   });
 });
 
@@ -340,9 +342,9 @@ describe("/api/course-access and /api/course-pdf", () => {
     expect((await res.json()).leadSent).toBe(false);
   });
 
-  it("does not accept a cookie signed with the published fallback key on the live site", async () => {
+  it("does not accept a cookie signed with another key", async () => {
     const forged = (await post(courseAccess, lead)).headers.get("set-cookie").split(";")[0];
-    vi.stubEnv("SMTP_PASSWORD", "set-on-the-live-site");
+    vi.stubEnv("COURSE_ACCESS_SECRET", "set-on-the-live-site");
     expect((await getPdf("quad-bot", forged)).status).toBe(401);
   });
 

@@ -9,6 +9,7 @@ import {
 } from "@/lib/formSecurity";
 import { createAccessToken, accessCookieHeader, isValidAccessToken, readAccessCookie } from "@/lib/courseAccess";
 import { indianMobile } from "@/lib/phone";
+import { SITE_URL } from "@/lib/utils";
 import content from "@/data/content.json";
 
 export const dynamic = "force-dynamic";
@@ -54,7 +55,7 @@ export async function POST(request) {
 
   const referenceId = `CUR-${Date.now()}`;
   const greetingName = escapeHtml(displayName(f.name));
-  const courseUrl = `https://www.dsinventek.com/courses/${course.id}`;
+  const courseUrl = `${SITE_URL}/courses/${course.id}`;
   const box = "background:#0f1b3d;border-left:4px solid #F26522;padding:1.25rem 1.5rem;margin-bottom:1.5rem;border-radius:8px;";
   const wrap = "font-family:Inter,Arial,sans-serif;background:#060b1a;color:#e8eefc;padding:2rem;border-radius:12px;max-width:600px;margin:0 auto;";
 

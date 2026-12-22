@@ -52,8 +52,8 @@ export default function TestimonialCarousel({ testimonials, title }) {
   const { scrollByCard } = slider;
 
   // Auto-scroll: one card every 4 s, back to the start after the last one.
-  // Pauses while the reader hovers, focuses or touches the carousel, while it
-  // is off screen, or for good with the pause button. Never runs for people who
+  // Pauses while the reader hovers, focuses or touches the cards and while they
+  // are off screen; stops for good with the pause button or the arrows. Never runs for people who
   // prefer reduced motion (`auto` stays null, so there is no button either).
   const [auto, setAuto] = useState(null);
   useEffect(() => {
@@ -74,21 +74,28 @@ export default function TestimonialCarousel({ testimonials, title }) {
     return () => { window.clearInterval(id); io.disconnect(); };
   }, [auto, scrollByCard]);
 
+  const byHand = (dir) => {
+    setAuto((on) => on && false);
+    scrollByCard(dir);
+  };
   const pause = () => { pausedRef.current = true; };
   const resume = () => { pausedRef.current = false; };
 
   return (
-    <div
-      className={styles.carousel}
-      onMouseEnter={pause}
-      onMouseLeave={resume}
-      onFocus={pause}
-      onBlur={resume}
-      onTouchStart={pause}
-      onTouchEnd={resume}
-    >
-      <ul ref={trackRef} className={styles.track}
-          data-reveal aria-label={title} tabIndex={0}>
+    <div className={styles.carousel}>
+      <ul
+        ref={trackRef}
+        className={styles.track}
+        data-reveal
+        aria-label={title}
+        tabIndex={0}
+        onMouseEnter={pause}
+        onMouseLeave={resume}
+        onFocus={pause}
+        onBlur={resume}
+        onTouchStart={pause}
+        onTouchEnd={resume}
+      >
         {testimonials.map((t, idx) => (
           <li key={idx} className={`glass-card ${styles.testimonialCard}`}>
             <TestimonialCardContent t={t} />
@@ -96,8 +103,12 @@ export default function TestimonialCarousel({ testimonials, title }) {
         ))}
       </ul>
 
-      <SliderControls slider={slider} prevLabel="Previous testimonials" nextLabel="Next testimonials"
-                      autoplay={auto === null ? undefined : { on: auto, toggle: () => setAuto((on) => !on) }} />
+      <SliderControls
+        slider={{ ...slider, scrollByCard: byHand }}
+        prevLabel="Previous testimonials"
+        nextLabel="Next testimonials"
+        autoplay={auto === null ? undefined : { on: auto, toggle: () => setAuto((on) => !on) }}
+      />
     </div>
   );
 }

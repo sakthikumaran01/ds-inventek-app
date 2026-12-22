@@ -14,7 +14,11 @@ export default function CourseDetailClient({ courseName }) {
     <>
       <button 
         className="btn-primary" 
-        onClick={() => setModalOpen(true)}
+        onClick={(e) => {
+          // Safari does not focus a clicked button; the window gives focus back to it.
+          e.currentTarget.focus({ preventScroll: true });
+          setModalOpen(true);
+        }}
         style={{ fontSize: "1.05rem", padding: "0.9rem 2.25rem", border: "none", cursor: "pointer" }}
       >
         Enrol now →

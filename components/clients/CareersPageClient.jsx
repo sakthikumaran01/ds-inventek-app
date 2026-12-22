@@ -1,47 +1,33 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import HoneypotField, { readHoneypot } from "@/components/forms/HoneypotField";
+import HoneypotField from "@/components/forms/HoneypotField";
 import ConsentCheckbox from "@/components/forms/ConsentCheckbox";
 import styles from "@/app/careers/careers.module.css";
 import { CircleAlert, CircleCheck } from "lucide-react";
 import Glyph from "@/components/ui/Glyph";
+import { bringTo } from "@/lib/bringTo";
+import { readForm } from "@/lib/readForm";
 import { missingFieldMessage } from "@/lib/requiredFields";
 import { FORM_FAILURE_MESSAGE, getSubmissionErrorMessage } from "@/lib/utils";
 
 export default function CareersPageClient({ careers, header }) {
-  const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    phone: "",
-    position: "",
-    skills: "",
-    coverLetter: "",
-    portfolioUrl: "",
-  });
-  const [consent, setConsent] = useState(false);
   const [status, setStatus] = useState({ type: "", message: "" });
   const [submitting, setSubmitting] = useState(false);
 
   // The confirmation sits above a long form, off screen for whoever just sent it.
   const doneRef = useRef(null);
   useEffect(() => {
-    if (status.type === "success") doneRef.current?.focus();
+    if (status.type === "success") bringTo(doneRef.current);
   }, [status]);
 
   const openPositions = careers.openPositions;
 
-  const handleChange = (e) => {
-    setFormData({
-      ...formData,
-      [e.target.name]: e.target.value,
-    });
-  };
-
   const handleSubmit = async (e) => {
     e.preventDefault();
-    const honeypot = readHoneypot(e);
-    const missing = missingFieldMessage("careers", formData);
+    const form = e.currentTarget;
+    const values = readForm(form);
+    const missing = missingFieldMessage("careers", values);
     if (missing) {
       setStatus({ type: "error", message: missing });
       return;
@@ -54,7 +40,7 @@ export default function CareersPageClient({ careers, header }) {
       const response = await fetch("/api/careers", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...formData, consent, ...honeypot }),
+        body: JSON.stringify(values),
       });
 
       if (response.ok) {
@@ -62,16 +48,7 @@ export default function CareersPageClient({ careers, header }) {
           type: "success",
           message: "Application submitted successfully! Our recruitment team will email you shortly.",
         });
-        setConsent(false);
-        setFormData({
-          name: "",
-          email: "",
-          phone: "",
-          position: "",
-          skills: "",
-          coverLetter: "",
-          portfolioUrl: "",
-        });
+        form.reset();
       } else {
         const errorData = await response.json().catch(() => ({}));
         setStatus({
@@ -145,8 +122,6 @@ export default function CareersPageClient({ careers, header }) {
                         name="name"
                         autoComplete="name"
                         placeholder="John Doe"
-                        value={formData.name}
-                        onChange={handleChange}
                         required
                       />
                     </div>
@@ -159,8 +134,6 @@ export default function CareersPageClient({ careers, header }) {
                         autoComplete="tel"
                         inputMode="tel"
                         placeholder="10-digit Indian Mobile"
-                        value={formData.phone}
-                        onChange={handleChange}
                         required
                       />
                     </div>
@@ -174,8 +147,6 @@ export default function CareersPageClient({ careers, header }) {
                       name="email"
                       autoComplete="email"
                       placeholder="yourname@domain.com"
-                      value={formData.email}
-                      onChange={handleChange}
                       required
                     />
                   </div>
@@ -185,8 +156,6 @@ export default function CareersPageClient({ careers, header }) {
                     <select
                       id="position"
                       name="position"
-                      value={formData.position}
-                      onChange={handleChange}
                       required
                     >
                       <option value="">Select a position</option>
@@ -204,8 +173,6 @@ export default function CareersPageClient({ careers, header }) {
                       name="portfolioUrl"
                       autoComplete="url"
                       placeholder="https://..."
-                      value={formData.portfolioUrl}
-                      onChange={handleChange}
                     />
                   </div>
 
@@ -215,8 +182,6 @@ export default function CareersPageClient({ careers, header }) {
                       id="skills"
                       name="skills"
                       placeholder="List microcontrollers, programming languages, or tools you are comfortable with (e.g. Arduino, C++, Python, PCB design, Soldering, ROS, IoT, etc.)"
-                      value={formData.skills}
-                      onChange={handleChange}
                       rows={3}
                       required
                     ></textarea>
@@ -228,14 +193,12 @@ export default function CareersPageClient({ careers, header }) {
                       id="coverLetter"
                       name="coverLetter"
                       placeholder="Briefly tell us why you are excited to join DS Inventek and how your background fits the role..."
-                      value={formData.coverLetter}
-                      onChange={handleChange}
                       rows={4}
                       required
                     ></textarea>
                   </div>
 
-                  <ConsentCheckbox id="careers-consent" checked={consent} onChange={setConsent} />
+                  <ConsentCheckbox id="careers-consent" />
 
                   {status.type === "error" && (
                     <div role="alert" className={`${styles.statusBox} ${styles.errorBox}`}>

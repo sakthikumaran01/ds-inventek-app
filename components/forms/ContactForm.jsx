@@ -2,12 +2,14 @@
 
 import { useState, useEffect, useRef } from "react";
 import styles from "./ContactForm.module.css";
-import HoneypotField, { readHoneypot } from "./HoneypotField";
+import HoneypotField from "./HoneypotField";
 import ConsentCheckbox from "@/components/forms/ConsentCheckbox";
 import { CircleAlert } from "lucide-react";
 import Glyph from "@/components/ui/Glyph";
 import { trackEvent } from "@/lib/analytics";
 import { CONTACT_SUBJECTS, DEMO_SUBJECT, TALK_SUBJECT } from "@/lib/contactSubjects";
+import { bringTo } from "@/lib/bringTo";
+import { readForm } from "@/lib/readForm";
 import { missingFieldMessage } from "@/lib/requiredFields";
 import { FORM_FAILURE_MESSAGE, getSubmissionErrorMessage } from "@/lib/utils";
 
@@ -16,15 +18,6 @@ import { FORM_FAILURE_MESSAGE, getSubmissionErrorMessage } from "@/lib/utils";
 const SUBJECT_BY_PARAM = { talk: TALK_SUBJECT, demo: DEMO_SUBJECT };
 
 export default function ContactForm() {
-  const [formData, setFormData] = useState({
-    name: "",
-    phone: "",
-    email: "",
-    subject: "",
-    message: "",
-    source: "",
-  });
-  const [consent, setConsent] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [error, setError] = useState("");
@@ -32,28 +25,22 @@ export default function ContactForm() {
   // The thank-you message sits above the form, off screen on a phone.
   const successRef = useRef(null);
   useEffect(() => {
-    if (submitted) successRef.current?.focus();
+    if (submitted) bringTo(successRef.current);
   }, [submitted]);
 
+  const subjectRef = useRef(null);
   useEffect(() => {
-    const params = new URLSearchParams(window.location.search);
-    const subject = SUBJECT_BY_PARAM[params.get("subject")];
-    if (subject) setFormData((prev) => ({ ...prev, subject }));
+    const subject = SUBJECT_BY_PARAM[new URLSearchParams(window.location.search).get("subject")];
+    if (subject && !subjectRef.current.value) subjectRef.current.value = subject;
   }, []);
-
-  const handleChange = (e) => {
-    setFormData({
-      ...formData,
-      [e.target.name]: e.target.value,
-    });
-  };
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    const honeypot = readHoneypot(e);
+    const form = e.currentTarget;
+    const values = readForm(form);
     setError("");
     setSubmitted(false);
-    const missing = missingFieldMessage("contact", formData);
+    const missing = missingFieldMessage("contact", values);
     if (missing) {
       setError(missing);
       return;
@@ -65,21 +52,13 @@ export default function ContactForm() {
       const response = await fetch("/api/contact", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...formData, consent, ...honeypot }),
+        body: JSON.stringify(values),
       });
 
       if (response.ok) {
         setSubmitted(true);
-        trackEvent("generate_lead", { form: "contact", subject: formData.subject });
-        setConsent(false);
-        setFormData({
-          name: "",
-          phone: "",
-          email: "",
-          subject: "",
-          message: "",
-          source: "",
-        });
+        trackEvent("generate_lead", { form: "contact", subject: values.subject });
+        form.reset();
       } else {
         const errorData = await response.json().catch(() => ({}));
         setError(getSubmissionErrorMessage(response.status, errorData));
@@ -107,22 +86,22 @@ export default function ContactForm() {
         <div className={styles.formRow}>
           <div className={styles.formGroup}>
             <label htmlFor="name">Full name *</label>
-            <input type="text" id="name" name="name" autoComplete="name" placeholder="Your full name" value={formData.name} onChange={handleChange} required />
+            <input type="text" id="name" name="name" autoComplete="name" placeholder="Your full name" required />
           </div>
           <div className={styles.formGroup}>
             <label htmlFor="phone">Phone number</label>
-            <input type="tel" id="phone" name="phone" autoComplete="tel" inputMode="tel" placeholder="10-digit mobile" value={formData.phone} onChange={handleChange} />
+            <input type="tel" id="phone" name="phone" autoComplete="tel" inputMode="tel" placeholder="10-digit mobile" />
           </div>
         </div>
 
         <div className={styles.formGroup}>
           <label htmlFor="email">Email address *</label>
-          <input type="email" id="email" name="email" autoComplete="email" placeholder="your@email.com" value={formData.email} onChange={handleChange} required />
+          <input type="email" id="email" name="email" autoComplete="email" placeholder="your@email.com" required />
         </div>
 
         <div className={styles.formGroup}>
           <label htmlFor="subject">Subject *</label>
-          <select id="subject" name="subject" value={formData.subject} onChange={handleChange} required>
+          <select ref={subjectRef} id="subject" name="subject" required>
             <option value="">Select a subject</option>
             {CONTACT_SUBJECTS.map((subject) => <option key={subject}>{subject}</option>)}
           </select>
@@ -130,12 +109,12 @@ export default function ContactForm() {
 
         <div className={styles.formGroup}>
           <label htmlFor="message">Message *</label>
-          <textarea id="message" name="message" placeholder="Tell us about your project or inquiry..." value={formData.message} onChange={handleChange} required></textarea>
+          <textarea id="message" name="message" placeholder="Tell us about your project or inquiry..." required></textarea>
         </div>
 
         <div className={styles.formGroup}>
           <label htmlFor="source">How did you hear about us?</label>
-          <select id="source" name="source" value={formData.source} onChange={handleChange}>
+          <select id="source" name="source">
             <option value="">Select an option</option>
             <option>Social Media</option>
             <option>Google</option>
@@ -146,7 +125,7 @@ export default function ContactForm() {
           </select>
         </div>
 
-        <ConsentCheckbox id="contact-consent" checked={consent} onChange={setConsent} />
+        <ConsentCheckbox id="contact-consent" />
 
         {error && (
           <p className={styles.errorMessage} role="alert">

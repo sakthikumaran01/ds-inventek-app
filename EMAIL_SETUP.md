@@ -38,6 +38,9 @@ SMTP_PASSWORD=your_app_password_here
 
 `smtp.zoho.in` is the host that works for this account; `smtppro.zoho.in` rejects it with "Access Restricted".
 
+On the live site set the same values in the hosting settings, and also
+`COURSE_ACCESS_SECRET` (any long random text): it protects the curriculum PDFs.
+
 ### 3. Start the dev server
 ```bash
 npm run dev

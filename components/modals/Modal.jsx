@@ -17,17 +17,20 @@ export const MODAL_TITLE_ID = "modal-title";
  */
 export default function Modal({ onClose, view, children }) {
   const ref = useRef(null);
+  const openerRef = useRef(null);
+  // Selecting text and letting go outside the card must not close the window.
+  const pressedOutside = useRef(false);
 
   useEffect(() => {
     const dialog = ref.current;
-    const opener = document.activeElement;
+    openerRef.current ??= document.activeElement;
     // Browsers before 2022 have no showModal: the window still opens.
-    if (dialog.showModal) dialog.showModal();
-    else dialog.setAttribute("open", "");
+    if (!dialog.showModal) dialog.setAttribute("open", "");
+    else if (!dialog.open) dialog.showModal();
     document.body.style.overflow = "hidden";
     return () => {
       document.body.style.overflow = "";
-      opener?.focus?.();
+      openerRef.current?.focus?.({ preventScroll: true });
     };
   }, []);
 
@@ -41,7 +44,8 @@ export default function Modal({ onClose, view, children }) {
       className={styles.overlay}
       aria-labelledby={MODAL_TITLE_ID}
       onClose={onClose}
-      onClick={(e) => e.target === ref.current && onClose()}
+      onPointerDown={(e) => { pressedOutside.current = e.target === ref.current; }}
+      onClick={(e) => e.target === ref.current && pressedOutside.current && onClose()}
     >
       <div className={`glass-card ${styles.content}`}>
         <button type="button" className={styles.closeBtn} onClick={onClose} aria-label="Close">

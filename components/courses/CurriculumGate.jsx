@@ -2,11 +2,13 @@
 
 import { useEffect, useRef, useState } from "react";
 import ConsentCheckbox from "@/components/forms/ConsentCheckbox";
-import HoneypotField, { readHoneypot } from "@/components/forms/HoneypotField";
+import HoneypotField from "@/components/forms/HoneypotField";
 import { ArrowRight, CircleAlert, Download, Lock, LockOpen, ShieldCheck } from "lucide-react";
 import Glyph from "@/components/ui/Glyph";
 import { trackEvent } from "@/lib/analytics";
 import { GRADE_OPTIONS } from "@/lib/grades";
+import { bringTo } from "@/lib/bringTo";
+import { readForm } from "@/lib/readForm";
 import { MOBILE_HINT, MOBILE_PATTERN } from "@/lib/phone";
 import styles from "./CurriculumGate.module.css";
 
@@ -21,8 +23,6 @@ const GRADES = [...GRADE_OPTIONS, "Parent / school enquiry"];
 export default function CurriculumGate({ courseId, courseName, isStage, downloads, phone, children }) {
   const [unlocked, setUnlocked] = useState(false);
   const [checking, setChecking] = useState(true);
-  const [form, setForm] = useState({ name: "", phone: "", email: "", grade: "" });
-  const [consent, setConsent] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState("");
   const [leadLost, setLeadLost] = useState(false);
@@ -43,20 +43,19 @@ export default function CurriculumGate({ courseId, courseName, isStage, download
   const sentRef = useRef(false);
   const unlockedRef = useRef(null);
   useEffect(() => {
-    if (unlocked && sentRef.current) unlockedRef.current?.focus();
+    if (unlocked && sentRef.current) bringTo(unlockedRef.current, "start");
   }, [unlocked]);
-
-  const update = (e) => setForm((p) => ({ ...p, [e.target.name]: e.target.value }));
 
   const submit = async (e) => {
     e.preventDefault();
+    const values = readForm(e.currentTarget);
     setError("");
     setSubmitting(true);
     try {
       const res = await fetch("/api/course-access", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ ...form, courseId, consent, ...readHoneypot(e) }),
+        body: JSON.stringify({ ...values, courseId }),
       });
       const data = await res.json().catch(() => ({}));
       if (!res.ok) {
@@ -97,7 +96,7 @@ export default function CurriculumGate({ courseId, courseName, isStage, download
           </div>
         </div>
         {leadLost && (
-          <p className={styles.error}>
+          <p className={styles.error} role="alert">
             <Glyph icon={CircleAlert} tone="inherit" /> The curriculum is open, but your details did not reach our team. To hear from a mentor, please WhatsApp us at {phone}.
           </p>
         )}
@@ -125,25 +124,25 @@ export default function CurriculumGate({ courseId, courseName, isStage, download
           <div className={styles.grid}>
             <label className={styles.field}>
               <span>Parent / your name *</span>
-              <input name="name" required minLength={2} value={form.name} onChange={update} autoComplete="name" />
+              <input name="name" required minLength={2} autoComplete="name" />
             </label>
             <label className={styles.field}>
               <span>WhatsApp / phone *</span>
-              <input name="phone" type="tel" required inputMode="tel" pattern={MOBILE_PATTERN} title={MOBILE_HINT} placeholder="10-digit mobile" value={form.phone} onChange={update} autoComplete="tel" />
+              <input name="phone" type="tel" required inputMode="tel" pattern={MOBILE_PATTERN} title={MOBILE_HINT} placeholder="10-digit mobile" autoComplete="tel" />
             </label>
             <label className={styles.field}>
               <span>Email *</span>
-              <input name="email" type="email" required value={form.email} onChange={update} autoComplete="email" />
+              <input name="email" type="email" required autoComplete="email" />
             </label>
             <label className={styles.field}>
               <span>Student&apos;s grade *</span>
-              <select name="grade" required value={form.grade} onChange={update}>
+              <select name="grade" required defaultValue="">
                 <option value="" disabled>Select grade</option>
                 {GRADES.map((g) => <option key={g}>{g}</option>)}
               </select>
             </label>
           </div>
-          <ConsentCheckbox id={`curriculum-consent-${courseId}`} checked={consent} onChange={setConsent} />
+          <ConsentCheckbox id={`curriculum-consent-${courseId}`} />
           {error && <p className={styles.error} role="alert"><Glyph icon={CircleAlert} tone="inherit" /> {error}</p>}
           <button type="submit" className={`btn-primary ${styles.submit}`} disabled={submitting || checking}>
             {submitting ? <><span className="btn-spinner" aria-hidden="true" /> Unlocking…</> : <>Unlock curriculum <Glyph icon={ArrowRight} tone="inherit" /></>}

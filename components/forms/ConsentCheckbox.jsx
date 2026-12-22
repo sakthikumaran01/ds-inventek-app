@@ -7,6 +7,8 @@ import styles from "./ConsentCheckbox.module.css";
  * server rejects a submission without `consent: true`, so this box and
  * the API check must stay in step.
  *
+ * Without `checked` and `onChange` the browser keeps the tick (lib/readForm.js).
+ *
  * `forChild` adds the parent/guardian confirmation used on the enrolment
  * form, where the details belong to a student.
  */
@@ -19,7 +21,7 @@ export default function ConsentCheckbox({ checked, onChange, forChild = false, i
         name="consent"
         required
         checked={checked}
-        onChange={(e) => onChange(e.target.checked)}
+        onChange={onChange && ((e) => onChange(e.target.checked))}
         className={styles.checkbox}
       />
       <label htmlFor={id} className={styles.label}>
