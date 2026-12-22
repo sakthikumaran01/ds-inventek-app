@@ -124,7 +124,7 @@ export default function CareersPageClient({ content }) {
                 <p className={styles.formSubtitle}>{content.careers.formSubtitle}</p>
 
                 {status.message && (
-                  <div className={`${styles.statusBox} ${status.type === "success" ? styles.successBox : styles.errorBox}`}>
+                  <div role={status.type === "success" ? "status" : "alert"} className={`${styles.statusBox} ${status.type === "success" ? styles.successBox : styles.errorBox}`}>
                     <Icon name={status.type === "success" ? "circle-check" : "circle-alert"} tone="inherit" /> {status.message}
                   </div>
                 )}
@@ -138,6 +138,7 @@ export default function CareersPageClient({ content }) {
                         type="text"
                         id="name"
                         name="name"
+                        autoComplete="name"
                         placeholder="John Doe"
                         value={formData.name}
                         onChange={handleChange}
@@ -150,6 +151,8 @@ export default function CareersPageClient({ content }) {
                         type="tel"
                         id="phone"
                         name="phone"
+                        autoComplete="tel"
+                        inputMode="tel"
                         placeholder="10-digit Indian Mobile"
                         value={formData.phone}
                         onChange={handleChange}
@@ -164,6 +167,7 @@ export default function CareersPageClient({ content }) {
                       type="email"
                       id="email"
                       name="email"
+                      autoComplete="email"
                       placeholder="yourname@domain.com"
                       value={formData.email}
                       onChange={handleChange}
@@ -193,6 +197,7 @@ export default function CareersPageClient({ content }) {
                       type="url"
                       id="portfolioUrl"
                       name="portfolioUrl"
+                      autoComplete="url"
                       placeholder="https://..."
                       value={formData.portfolioUrl}
                       onChange={handleChange}

@@ -1,5 +1,6 @@
 .gate {
   position: relative;
+  display: grid; /* as tall as the form needs, error message included */
   border-radius: 1.125rem;
   overflow: hidden;
   min-height: 40rem;
@@ -8,22 +9,22 @@
 
 /* Blurred teaser of the real content behind the form. */
 .preview {
+  position: absolute;
+  inset: 0;
   filter: blur(6px) saturate(0.7);
   opacity: 0.45;
   pointer-events: none;
   user-select: none;
-  max-height: 56.25rem;
   overflow: hidden;
   padding: 1.5rem;
 }
 
 .overlay {
-  position: absolute;
-  inset: 0;
+  position: relative;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding: 1.5rem;
+  padding: clamp(0.75rem, 4vw, 1.5rem);
   background: radial-gradient(ellipse at center, rgba(5, 10, 24, 0.55), rgba(5, 10, 24, 0.92) 75%);
 }
 
@@ -70,7 +71,7 @@
 
 .grid {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
   gap: 0.85rem;
   margin-bottom: 1rem;
 }
@@ -158,17 +159,9 @@
   font-size: var(--text-body);
 }
 
-@media (max-width: 600px) {
-  .grid {
-    grid-template-columns: 1fr;
-  }
-
+@media (max-width: 640px) {
   .card {
     padding: 1.4rem;
-  }
-
-  .gate {
-    min-height: 55rem;
   }
 
   .downloads,

@@ -97,17 +97,17 @@ export default function ContactForm() {
         <div className={styles.formRow}>
           <div className={styles.formGroup}>
             <label htmlFor="name">Full name *</label>
-            <input type="text" id="name" name="name" placeholder="Your full name" value={formData.name} onChange={handleChange} required />
+            <input type="text" id="name" name="name" autoComplete="name" placeholder="Your full name" value={formData.name} onChange={handleChange} required />
           </div>
           <div className={styles.formGroup}>
             <label htmlFor="phone">Phone number</label>
-            <input type="tel" id="phone" name="phone" placeholder="10-digit mobile" value={formData.phone} onChange={handleChange} />
+            <input type="tel" id="phone" name="phone" autoComplete="tel" inputMode="tel" placeholder="10-digit mobile" value={formData.phone} onChange={handleChange} />
           </div>
         </div>
 
         <div className={styles.formGroup}>
           <label htmlFor="email">Email address *</label>
-          <input type="email" id="email" name="email" placeholder="your@email.com" value={formData.email} onChange={handleChange} required />
+          <input type="email" id="email" name="email" autoComplete="email" placeholder="your@email.com" value={formData.email} onChange={handleChange} required />
         </div>
 
         <div className={styles.formGroup}>

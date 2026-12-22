@@ -220,6 +220,7 @@ export default function EnrollmentModal({ isOpen, onClose, course }) {
                   type="tel"
                   id="phone"
                   name="phone"
+                  inputMode="tel"
                   required
                   autoComplete="tel-national"
                   pattern="[6-9][0-9]{9}"
@@ -239,6 +240,7 @@ export default function EnrollmentModal({ isOpen, onClose, course }) {
                   type="text"
                   id="city"
                   name="city"
+                  autoComplete="address-level2"
                   required
                   value={formData.city}
                   onChange={handleChange}

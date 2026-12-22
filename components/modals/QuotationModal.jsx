@@ -163,6 +163,7 @@ export default function QuotationModal({ isOpen, onClose, selectedService, servi
                 type="text"
                 id="fullName"
                 name="fullName"
+                autoComplete="name"
                 required
                 minLength={2}
                 value={formData.fullName}
@@ -178,6 +179,7 @@ export default function QuotationModal({ isOpen, onClose, selectedService, servi
                 type="text"
                 id="organisationName"
                 name="organisationName"
+                autoComplete="organization"
                 value={formData.organisationName}
                 onChange={handleChange}
                 placeholder="School name, college, or company"
@@ -192,6 +194,7 @@ export default function QuotationModal({ isOpen, onClose, selectedService, servi
                   type="email"
                   id="email"
                   name="email"
+                  autoComplete="email"
                   required
                   value={formData.email}
                   onChange={handleChange}
@@ -206,6 +209,8 @@ export default function QuotationModal({ isOpen, onClose, selectedService, servi
                   type="tel"
                   id="phone"
                   name="phone"
+                  autoComplete="tel-national"
+                  inputMode="tel"
                   required
                   pattern="[6-9][0-9]{9}"
                   value={formData.phone}

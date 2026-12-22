@@ -65,7 +65,7 @@ export default function ContactPageClient({ content }) {
                   <div className={styles.contactValue}>
                     <a
                       href={`mailto:${content.company.email}`}
-                      style={{ color: "inherit", textDecoration: "none" }}
+                      style={{ display: "inline-flex", alignItems: "center", minHeight: "2rem", color: "inherit", textDecoration: "none" }}
                     >
                       {content.company.email}
                     </a>
@@ -80,7 +80,7 @@ export default function ContactPageClient({ content }) {
                   <div className={styles.contactValue}>
                     <a
                       href={`tel:${content.company.phoneRaw}`}
-                      style={{ color: "inherit", textDecoration: "none" }}
+                      style={{ display: "inline-flex", alignItems: "center", minHeight: "2rem", color: "inherit", textDecoration: "none" }}
                     >
                       {content.company.phone}
                     </a>
