@@ -10,7 +10,7 @@
     "prebuild": "node scripts/generate-llms-txt.js",
     "build": "next build",
     "start": "next start",
-    "analyze": "ANALYZE=1 next build",
+    "analyze": "node scripts/analyze.mjs",
     "budget": "node scripts/check-budget.mjs",
     "lint": "next lint",
     "test": "vitest run",
@@ -22,7 +22,7 @@
     "nodemailer": "^8.0.11",
     "react": "^18.2.0",
     "react-dom": "^18.2.0",
-    "sharp": "^0.33.5",
+    "sharp": "^0.35.6",
     "three": "^0.160.0"
   },
   "devDependencies": {

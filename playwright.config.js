@@ -19,9 +19,9 @@ export default defineConfig({
     { name: "webkit", use: { browserName: "webkit" } },
     { name: "firefox", use: { browserName: "firefox" } },
   ].flatMap(({ name, use }) => [
-    // seo.spec.js reads the HTML from the server, so one browser is enough.
-    { name, testIgnore: name === "chrome" ? [] : "seo.spec.js", use: { ...use, colorScheme: "dark" } },
-    { name: `${name}-light`, testIgnore: ["theme.spec.js", "seo.spec.js"], use: { ...use, colorScheme: "light" } },
+    // seo.spec.js and speed.spec.js don't depend on the browser, so one is enough.
+    { name, testIgnore: name === "chrome" ? [] : ["seo.spec.js", "speed.spec.js"], use: { ...use, colorScheme: "dark" } },
+    { name: `${name}-light`, testIgnore: ["theme.spec.js", "seo.spec.js", "speed.spec.js"], use: { ...use, colorScheme: "light" } },
   ]),
   webServer: external
     ? undefined

@@ -9,7 +9,7 @@ import path from "node:path";
 import zlib from "node:zlib";
 
 const LIMITS = { js: 125, css: 25, photo: 500 }; // KB
-const root = path.join(path.dirname(new URL(import.meta.url).pathname), "..");
+const root = path.join(import.meta.dirname, "..");
 const next = path.join(root, ".next");
 const kb = (bytes) => Math.round(bytes / 1024);
 const gzip = (file) => zlib.gzipSync(fs.readFileSync(path.join(next, file))).length;

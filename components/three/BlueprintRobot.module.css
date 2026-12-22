@@ -58,6 +58,7 @@
     display: none;
   }
 
+  .wrap[data-ready="true"],
   .wrap[data-still] {
     opacity: calc(var(--fade) * 0.3);
   }

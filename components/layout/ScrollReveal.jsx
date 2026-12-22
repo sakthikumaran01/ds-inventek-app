@@ -46,8 +46,18 @@ export default function ScrollReveal() {
       }
     }, { rootMargin: `0px 0px -${EDGE}px 0px` });
 
+    // Reaching a part with the keyboard shows it at once.
+    const onFocus = (e) => {
+      const el = e.target.closest?.('[data-reveal-state="wait"]');
+      if (el) show(el, 0);
+    };
+
     document.querySelectorAll("[data-reveal]").forEach((el) => observer.observe(el));
-    return () => observer.disconnect();
+    document.addEventListener("focusin", onFocus);
+    return () => {
+      observer.disconnect();
+      document.removeEventListener("focusin", onFocus);
+    };
   }, [pathname]);
 
   return null;

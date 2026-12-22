@@ -32,7 +32,7 @@ export default function AnimatedCounter({ end, duration = 2, suffix = "", classN
         if (progress < 1) frame = requestAnimationFrame(tick);
       };
       frame = requestAnimationFrame(tick);
-    }, { rootMargin: "-100px" });
+    }, { rootMargin: "-100px 0px" });
     setCount(0);
     observer.observe(ref.current);
     return () => { observer.disconnect(); cancelAnimationFrame(frame); };

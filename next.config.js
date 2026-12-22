@@ -13,13 +13,15 @@ const nextConfig = {
     formats: ["image/avif", "image/webp"],
     // Converted photos are kept for 30 days. A changed photo needs a new file name.
     minimumCacheTTL: 60 * 60 * 24 * 30,
+    // Only this site's own pictures go through the converter.
+    localPatterns: [{ pathname: "/images/**", search: "" }, { pathname: "/logo.png", search: "" }],
   },
   async headers() {
     return [
       {
-        // Pictures served as they are (link previews, robot drawings, logo).
-        // Next.js already caches its own hashed files for a year.
-        source: "/:folder(images|og)/:file*",
+        // Pictures served as they are (the robot drawings). A changed one needs
+        // a new file name. Next.js already caches its own hashed files for a year.
+        source: "/images/:file*",
         headers: [{ key: "Cache-Control", value: "public, max-age=2592000, stale-while-revalidate=86400" }],
       },
     ];
