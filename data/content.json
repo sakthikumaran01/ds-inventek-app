@@ -18,7 +18,7 @@
     }
   },
   "navigation": {
-    "ctaButton": { "text": "Book a demo", "href": "/contact?subject=demo" },
+    "ctaButton": { "text": "Talk to us", "href": "/contact?subject=talk" },
     "navLinks": [
       { "href": "/", "label": "Home" },
       { "href": "/services", "label": "Services" },
@@ -42,17 +42,17 @@
   "meta": {
     "home": {
       "title": "World Champion Robotics Education | DS Inventek, Puducherry & Tamil Nadu",
-      "description": "Robotics courses for students and robotics labs for schools, from the team that won the Battle of Robots at Games of the Future 2024 in Kazan. Based in Puducherry, working with schools across Tamil Nadu, with online classes across India.",
+      "description": "Robotics courses for students and robotics labs for schools, from the team that won the Battle of Robots at Games of the Future 2024 in Kazan. Based in Puducherry, working with schools across Tamil Nadu, with a hybrid robotics and AI programme for {grades}.",
       "keywords": "robotics training Chennai, robotics classes Puducherry, World Champion robotics India, STEM lab setup CBSE NEP 2020, combat robotics education, DPIIT robotics startup, Games of the Future champions"
     },
     "courses": {
-      "title": "Competition-Grade Robotics Courses | DS Inventek",
-      "description": "Three robotics stages for Grades 6–9, from first circuits to vision, ROS 2 and competition robots, plus four year-long specialist pathways. Every course comes with a hardware kit. Online across India, in person at our Puducherry centre.",
+      "title": "The Champion Pathway: Robotics & AI Courses | DS Inventek",
+      "description": "{programme} for {grades}: personalised robotics and AI education in three stages, {totalHours} in total, with three robotics kits, a dedicated mentor and hybrid delivery.",
       "keywords": "robotics courses Chennai, online robotics courses India, STM32 training India, ESP32 robotics, PID control course, autonomous robot building, STEM courses Puducherry, Arduino to STM32"
     },
     "roboticsSports": {
       "title": "Robotics Sports Training | DS Inventek",
-      "description": "Students build, tune and drive robots for Robo War, Robo Soccer, Sumo, drone racing and more, with the team that won the Battle of Robots, Kazan 2024.",
+      "description": "Robotics event training after Stage 1 of {programme}: competition skills, national-level opportunities and exposure to one international robotics event.",
       "keywords": "robotics sports training, robo soccer, robo sumo, robo war combat robotics, drone racing India, line follower robot, maze solver robot, rover challenge"
     },
     "services": {
@@ -91,7 +91,7 @@
     "hero": {
       "titleLine1": "Engineer the Future.",
       "titleLine2": "Learn From World Champions.",
-      "subtitle": "We're the team that won the Battle of Robots at Games of the Future 2024 in Kazan, Russia. Now we teach students to design, wire and program robots of their own, online and at our Puducherry centre.",
+      "subtitle": "We're the team that won the Battle of Robots at Games of the Future 2024 in Kazan, Russia. Now we teach students to design, build and program robots of their own: mainly live online, with in-person sessions at our premises.",
       "championshipBadge": {
         "trophyIcon": "trophy",
         "title": "World Champions",
@@ -99,21 +99,21 @@
         "year": "2024",
         "caption": "Battle of Robots · Grand Final Winners"
       },
-      "primaryCta": { "text": "View programs", "href": "/courses" },
+      "primaryCta": { "text": "View programmes", "href": "/courses" },
       "secondaryCta": { "text": "Request a consultation", "href": "/contact" }
     },
     "stats": [
       { "num": "2", "label": "International Titles (2023, 2024)" },
-      { "num": "7", "label": "Courses, Explorer to Specialist" },
-      { "num": "10", "label": "Robotics Sports Events" },
+      { "num": "{stages}", "label": "Stages · {totalHours}" },
+      { "num": "10", "label": "Robotics Event Types" },
       { "num": "5", "label": "Services for Institutions" }
     ],
     "segmentation": [
       {
         "icon": "bot",
         "title": "For Students & Parents",
-        "desc": "Your child learns from engineers who build and fight competition robots. Every course comes with a hardware kit, so they build real circuits and robots instead of on-screen simulations. Classes run online across India, with the kit delivered to your home.",
-        "ctaText": "View programs →",
+        "desc": "Your child learns from engineers who build and fight competition robots, with a dedicated mentor throughout. Each stage has its own robotics kit, delivered to your home, so they build real circuits and robots. Classes are mainly live online, with in-person sessions at our premises.",
+        "ctaText": "View programmes →",
         "ctaHref": "/courses"
       },
       {
@@ -127,7 +127,7 @@
     "featuredCourses": {
       "eyebrow": "Hands-On Learning",
       "title": "Build Real Robots.\nNot Simulations.",
-      "subtitle": "Every course comes with a hardware kit. Students wire and program real circuits and robots from the first class."
+      "subtitle": "Three stages, each with its own robotics kit. Your child keeps all three."
     },
     "featuredServices": {
       "eyebrow": "Institutional Solutions",
@@ -136,42 +136,26 @@
     },
     "cta": {
       "title": "The Future Belongs to Builders.",
-      "subtitle": "Tell us your child's age and experience and we'll suggest the right course. Schools and colleges can ask us for a lab or curriculum proposal.",
-      "primaryText": "View programs",
+      "subtitle": "Tell us your child's grade and interests, and a mentor will plan the pathway with you. Schools and colleges can ask us for a lab or curriculum proposal.",
+      "primaryText": "View programmes",
       "primaryHref": "/courses",
       "secondaryText": "Request a consultation",
       "secondaryHref": "/contact"
     },
     "browseAllCourses": "Browse all courses",
     "viewAllServices": "View all services",
-    "skills": [
-      {"text": "Solves problems step by step", "type": "outcome"},
-      {"text": "Circuits & sensors", "type": "tech"},
-      {"text": "ESP32 + C++", "type": "tech"},
-      {"text": "Works as a team under pressure", "type": "outcome"},
-      {"text": "PID control", "type": "tech"},
-      {"text": "CAD design", "type": "tech"},
-      {"text": "Presents and explains their build", "type": "outcome"},
-      {"text": "Python + OpenCV", "type": "tech"},
-      {"text": "ROS 2", "type": "tech"},
-      {"text": "Fixes what breaks, without giving up", "type": "outcome"},
-      {"text": "Drone flight", "type": "tech"},
-      {"text": "Robot soccer & combat", "type": "tech"},
-      {"text": "Keeps the robot they build", "type": "outcome"}
-    ],
     "learningPath": {
-      "eyebrow": "The Learning Path",
-      "title": "From First Circuit to\nCompetition Robot",
-      "subtitle": "One clear path for Grades 6–9. Every stage ends with a Showdown, and every student keeps the robot they build."
+      "eyebrow": "{programme}",
+      "title": "From First Circuit to\nAdvanced Robotics",
+      "subtitle": "One clear pathway for {grades}: {stagesWord} progressive stages, {totalHours} in total. Every season ends with a practical challenge."
     },
     "sportsTeaser": {
       "eyebrow": "Robotics Sports",
       "title": "Train for the Arena",
-      "subtitle": "Alongside the courses, students design, build and drive robots for ten competitive events, coached by the team that won in Kazan.",
+      "subtitle": "Event training begins after Stage 1. Students prepare for robotics competitions with the team that won in Kazan. These are examples of robotics event types.",
       "ctaText": "Explore robotics sports",
       "ctaHref": "/courses/robotics-sports-training"
-    },
-    "heroTrust": ["DPIIT-recognised startup", "Hardware kit in every course", "Online across India + Puducherry centre"]
+    }
   },
   "about": {
     "hero": {
@@ -426,7 +410,7 @@
       "subtitle": "Tell us about your institution and we'll suggest what fits your students, space and budget.",
       "primaryText": "Request a consultation →",
       "primaryHref": "/contact",
-      "secondaryText": "View programs",
+      "secondaryText": "View programmes",
       "secondaryHref": "/courses"
     },
     "process": [
@@ -513,17 +497,17 @@
         "id": "online-courses",
         "icon": "globe",
         "title": "Online Learning Platform",
-        "audience": "Students · Hobbyists · Pan-India",
+        "audience": "Students · {grades}",
         "ctaBadge": "Get Course Details",
-        "desc": "Online classes from anywhere in India, with a hardware kit delivered to your home and a live session with our team every week.",
-        "longDesc": "Video lessons, a weekly live session for questions, and a hardware kit sent to your home. Students learn circuits, microcontroller programming, PID control and AI by building real projects, and our engineers review the work they submit.",
+        "desc": "{programme} is taught mainly live online, with in-person sessions at our premises. Robotics kits are delivered to your home.",
+        "longDesc": "Students join live online sessions from home and build with the robotics kit for their stage. A dedicated mentor plans the pathway together with the family and monitors progress. The student needs a laptop with basic specifications and a reliable high-speed internet connection before the first class.",
         "features": [
-          "Competition-grade hardware kits shipped free",
-          "Live weekly doubt-clearing sessions",
-          "Self-paced video learning platform",
-          "Lessons written by our competition team",
-          "Project submission with expert feedback",
-          "DS Inventek certificate on completion"
+          "Mainly live online, with in-person sessions at our premises",
+          "Three robotics kits, one for each stage, delivered to your home",
+          "A dedicated mentor throughout",
+          "Topics adapted to each child's grade",
+          "A practical challenge at the end of every season",
+          "A certificate for each stage, plus a project portfolio"
         ],
         "image": "/images/real/student-laughing-with-robot.jpg",
         "imageAlt": "A smiling student sitting beside the robot he is building"
@@ -532,116 +516,300 @@
         "id": "inperson-training",
         "icon": "users",
         "title": "In-Person Training",
-        "audience": "Students · Professionals · Teams",
-        "ctaBadge": "Book a Session",
-        "desc": "Hands-on classes with our engineers at our Puducherry centre, with fabrication tools to use.",
-        "longDesc": "Work alongside the engineers who won in Kazan. Our Puducherry centre has fabrication tools, test areas and sensor equipment, so students can build, test and rebuild. Suited to students preparing for national competitions and to professionals learning embedded systems.",
+        "audience": "Students · {grades}",
+        "ctaBadge": "Talk to a Mentor",
+        "desc": "In-person sessions at our premises, as part of the hybrid {programme}.",
+        "longDesc": "{programme} is mainly live online, with in-person sessions at our premises. Students build and test with the robotics kit for their stage, and every new tool and battery is explained before it is used. Your mentor plans the pathway together with your family.",
         "features": [
-          "Dedicated workstations at our Puducherry centre",
-          "Coaching from our competition engineers",
-          "Professional fabrication tools & equipment",
-          "Weekend & summer bootcamp options",
-          "Mock competitions & trial runs",
-          "Access to advanced components library"
+          "In-person sessions at our premises",
+          "Part of the same three-stage programme as the live online classes",
+          "A dedicated mentor throughout",
+          "Safety first: every new tool and battery is explained before it is used",
+          "Robotics event training begins after Stage 1"
         ],
         "image": "/images/real/juniors-building-small-robot.jpg",
         "imageAlt": "Two DS Robotics juniors in red team hoodies assembling a small robot with screwdrivers"
       }
     ]
   },
+  "programme": {
+    "name": "The Champion Pathway",
+    "grades": "Grades 4–12",
+    "totalHours": "200 hours",
+    "tagline": "Personalised Robotics and Artificial Intelligence (AI) education in three progressive stages, {totalHours} in total.",
+    "facts": {
+      "experience": "No prior experience is required.",
+      "delivery": "Hybrid: mainly live online, with in-person sessions at our premises.",
+      "kits": "Three robotics kits, one for each stage, delivered to your home. Your child keeps them.",
+      "mentor": "A dedicated mentor supports your child throughout. The mentor plans the pathway together with the family and monitors progress.",
+      "adapted": "Topics are adapted to each child's grade: younger children work through simpler, guided versions, and older students go deeper.",
+      "safety": "Safety first: every new tool and battery is explained before it is used.",
+      "requirements": "A laptop with basic specifications and a reliable high-speed internet connection, ready before the first class.",
+      "certificates": "A certificate for each stage, plus a project portfolio.",
+      "fees": "For details of the programme fee and applicable terms, please contact DS Inventek.",
+      "eventsStart": "Event training begins after Stage 1.",
+      "eventsExpenses": "All expenses associated with participation in robotics competitions, including competition-specific robot development, registration fees, travel, meals and accommodation, are borne by the student's family.",
+      "specialisation": "In Stage 3, your child chooses one option: Self-Balancing Robot, Drone or Own Project (Your Idea). The common seasons are taken by every child; Season 4 follows the option chosen.",
+      "ownProject": "Students who choose their own project receive advanced electronic boards from DS Inventek. Only the boards are provided; the student builds the rest, with their dedicated mentor guiding them from the initial idea to the completed project.",
+      "specialist": "Specialist Pathways are optional extra courses, separate from the {totalHours} of {programme}."
+    },
+    "glance": [
+      {
+        "icon": "graduation-cap",
+        "label": "{grades}",
+        "from": "experience"
+      },
+      {
+        "icon": "layers",
+        "label": "Three stages",
+        "from": "stages"
+      },
+      {
+        "icon": "package",
+        "label": "Three robotics kits",
+        "from": "kits"
+      },
+      {
+        "icon": "globe",
+        "label": "Hybrid delivery",
+        "from": "delivery"
+      },
+      {
+        "icon": "users",
+        "label": "Dedicated mentor",
+        "from": "mentor"
+      },
+      {
+        "icon": "sprout",
+        "label": "Personalised",
+        "from": "adapted"
+      }
+    ],
+    "outcomes": [
+      {
+        "icon": "circuit-board",
+        "title": "Electronics & Mechanics",
+        "text": "Explain circuits, sensors, motors and mechanisms, and build them safely."
+      },
+      {
+        "icon": "brain-circuit",
+        "title": "Artificial Intelligence (AI)",
+        "text": "Understand how machines see, learn and make decisions."
+      },
+      {
+        "icon": "microchip",
+        "title": "Coding",
+        "text": "Write, test and debug robot programs, from visual programming to C/C++."
+      },
+      {
+        "icon": "star",
+        "title": "Confidence & Presentation",
+        "text": "Present their work and solve problems collaboratively."
+      },
+      {
+        "icon": "bot",
+        "title": "Robotics",
+        "text": "Design, build and test robots that move and make decisions."
+      },
+      {
+        "icon": "file-text",
+        "title": "Portfolio",
+        "text": "Showcase working robots and projects at school and beyond."
+      }
+    ],
+    "specialisations": [
+      {
+        "icon": "gauge",
+        "title": "Self-Balancing Robot",
+        "short": "Self-balancing",
+        "text": "balance, speed and steering"
+      },
+      {
+        "icon": "drone",
+        "title": "Drone",
+        "short": "Drone",
+        "text": "how drones fly, safe flying and missions"
+      },
+      {
+        "icon": "lightbulb",
+        "title": "Own Project (Your Idea)",
+        "short": "Own project",
+        "text": "only advanced boards are provided; your child builds the rest"
+      }
+    ],
+    "events": [
+      {
+        "icon": "target",
+        "title": "Competition training",
+        "text": "Focused preparation in the technical and practical skills required for competitions, including formats, rules and judging; building, tuning and testing a robot; timed team runs and presenting to judges."
+      },
+      {
+        "icon": "trophy",
+        "title": "National-level competitions",
+        "text": "Opportunities to take part in suitable events, based on readiness and event requirements."
+      },
+      {
+        "icon": "globe",
+        "title": "International exposure",
+        "text": "The programme includes exposure to one international robotics event."
+      }
+    ],
+    "seasonSteps": [
+      {
+        "title": "Discover",
+        "text": "A real-world problem comes first, then the science behind it."
+      },
+      {
+        "title": "Build",
+        "text": "Your child builds, tests and explains a working project."
+      },
+      {
+        "title": "Challenge",
+        "text": "Each season ends with a practical challenge that shows what your child can do."
+      }
+    ],
+    "included": [
+      "kits",
+      "mentor",
+      "delivery",
+      "certificates",
+      "safety"
+    ],
+    "enrolment": [
+      {
+        "title": "Get in Touch",
+        "text": "Call or WhatsApp DS Inventek."
+      },
+      {
+        "title": "Mentor Consultation",
+        "text": "Discuss the student's grade and interests."
+      },
+      {
+        "title": "Pathway Planning",
+        "text": "Receive a personalised learning pathway."
+      },
+      {
+        "title": "Enrolment",
+        "text": "Review fees, complete enrolment and payment."
+      },
+      {
+        "title": "Programme Begins",
+        "text": "Receive the Stage 1 kit and start learning."
+      }
+    ],
+    "downloads": [
+      {
+        "id": "champion-pathway-curriculum",
+        "label": "Download Curriculum"
+      },
+      {
+        "id": "champion-pathway-proposal",
+        "label": "Download Proposal"
+      }
+    ]
+  },
   "courses": {
     "hero": {
       "title": "Build Real Robots. Not Simulations.",
-      "subtitle": "Real hardware in every course, taught by engineers who build competition robots. Students keep what they build."
-    },
-    "learningPath": {
-      "eyebrow": "The Learning Path",
-      "title": "From First Circuit to Competition Robot",
-      "stages": [
-        {
-          "stage": "Stage 1",
-          "title": "Explorer",
-          "courses": [
-            "Stage 1 Explorer"
-          ],
-          "desc": "Circuits, components, machines and sensors, then a first ESP32 program and a rover. 36 classes. No experience needed."
-        },
-        {
-          "stage": "Stage 2",
-          "title": "Builder",
-          "courses": [
-            "Stage 2 Builder"
-          ],
-          "desc": "One four-wheel-drive ESP32 robot, upgraded all year: C++, wireless control, PID, a gripper and robot soccer. 40 classes."
-        },
-        {
-          "stage": "Stage 3",
-          "title": "Competitor",
-          "courses": [
-            "Stage 3 Competitor"
-          ],
-          "desc": "Computer vision, ROS 2, path planning, drone simulation and a full competition season. 40 classes."
-        },
-        {
-          "stage": "Specialist",
-          "title": "Specialist Pathways",
-          "courses": [
-            "Balance Bot",
-            "Crazyflie Drone",
-            "DOGZILLA-Lite",
-            "MechDog"
-          ],
-          "desc": "A year on one advanced robot: 56 weekly classes after Stage 2 or Stage 3."
-        }
-      ]
+      "subtitle": "{programme}: {tagline}"
     },
     "specialist": {
-      "eyebrow": "After Stage 2 or 3",
+      "eyebrow": "Optional extra courses",
       "title": "Specialist Pathways",
-      "subtitle": "Year-long courses on one advanced robot each. They are optional: a student picks one after finishing Stage 2 or Stage 3."
+      "from": "specialist",
+      "subtitle": "Each is a year-long course on one advanced robot."
     },
     "faq": {
       "title": "Common Questions",
       "list": [
         {
-          "q": "What age is this for?",
-          "a": "All three stages are written for Grades 6 to 9, roughly 11 to 15 years old. Everyone starts with Stage 1, and each stage builds on the one before. Students who already know the basics can join a later stage after a short skills check."
+          "q": "Which grades is the programme for?",
+          "from": [
+            "forGrades",
+            "adapted"
+          ]
         },
         {
-          "q": "Do I need any prior experience?",
-          "a": "Not for Stage 1 Explorer. It starts from scratch and assumes no electronics or coding background."
+          "q": "Does my child need any prior experience?",
+          "from": [
+            "experience"
+          ]
         },
         {
-          "q": "How long does each course take?",
-          "a": "There is one class a week. Stage 1 has 36 classes and Stages 2 and 3 have 40 each, so each stage takes most of a school year. Classes are 75 minutes and Showdowns 90 minutes. Specialist Pathways run for 56 weeks."
+          "q": "How long is the programme?",
+          "from": [
+            "stages"
+          ]
         },
         {
-          "q": "What is a Showdown?",
-          "a": "The challenge at the end of every season. Students answer five theory questions (20 marks) and complete a practical challenge with what they built (80 marks)."
+          "q": "What does my child choose in Stage 3?",
+          "from": [
+            "specialisation",
+            "ownProject"
+          ]
         },
         {
-          "q": "How much does it cost, and when are the batches?",
-          "a": "Fees depend on the course and on whether you study online or at our Puducherry centre. Batches run on weekdays and weekends. Send an enquiry or message us on WhatsApp and we'll share the current fee and batch timings."
+          "q": "Is it online or in person?",
+          "from": [
+            "delivery"
+          ]
         },
         {
-          "q": "What hardware do I get to keep?",
-          "a": "Everything in your kit: the boards, sensors, motors and components. The robots you build are yours to keep."
+          "q": "Who guides my child?",
+          "from": [
+            "mentor"
+          ]
         },
         {
-          "q": "Do students get a certificate?",
-          "a": "Yes. Students who complete a course get a certificate from DS Inventek, a DPIIT-recognised startup."
+          "q": "Which kits are included?",
+          "from": [
+            "kits"
+          ]
         },
         {
-          "q": "Online or in-person?",
-          "a": "Both. Online students get the kit by post and join weekly live sessions. In-person classes run at our Puducherry centre."
+          "q": "What do we need at home?",
+          "from": [
+            "requirements"
+          ]
+        },
+        {
+          "q": "How does each season end?",
+          "from": [
+            "seasonEnd"
+          ]
+        },
+        {
+          "q": "Will my child receive a certificate?",
+          "from": [
+            "certificates"
+          ]
+        },
+        {
+          "q": "When does robotics event training begin?",
+          "from": [
+            "eventsStart",
+            "eventsExpenses"
+          ]
+        },
+        {
+          "q": "What are the fees?",
+          "from": [
+            "fees"
+          ]
+        },
+        {
+          "q": "Are the Specialist Pathways part of the programme?",
+          "from": [
+            "specialist"
+          ]
         }
       ]
     },
     "cta": {
       "title": "Ready to Build?",
-      "subtitle": "Register your interest and we'll help you choose the right course for your skill level.",
-      "primaryText": "Request a consultation →",
-      "primaryHref": "/contact",
+      "subtitle": "Talk to a mentor about your child's grade and interests, and plan the right pathway together.",
+      "primaryText": "Talk to a mentor →",
+      "primaryHref": "/contact?subject=talk",
       "secondaryText": "View solutions",
       "secondaryHref": "/services"
     },
@@ -649,194 +817,249 @@
       {
         "id": "basic-electronics",
         "shortName": "Stage 1 Explorer",
-        "name": "Stage 1 Explorer: Electronics & Robotics Foundation",
-        "level": "Level 1",
+        "name": "Stage 1 Explorer: Build the Foundation",
+        "level": "Stage 1",
         "track": "core",
-        "duration": "36 classes",
-        "desc": "Circuits, components, simple machines, sensors and a first program, ending with a rover each team builds and wires. For Grades 6–9. No experience needed.",
-        "longDesc": "Explorer is where every student starts. It runs as six seasons of six classes. In each season students learn five topics by building, then compete in a Showdown that tests what they built and what they understood. They start with simple battery circuits and a multimeter, move on to switches, buzzers, transistors and relays, then levers, pulleys and gears, then light, infrared, temperature and moisture sensors. In season five they write their first program on an ESP32 board. The course ends with each team building and wiring its own Explorer Rover. Stage 1 uses AA batteries only, with no mains power, soldering or lithium batteries, so it is safe to start in Grade 6.",
-        "modules": [
-          "Season 1 · Spark: voltage, current and resistance; build and measure circuits with a multimeter; find and fix planted faults",
-          "Season 2 · Components: LEDs, switches, buzzers, capacitors, diodes, transistors and relays; a working alarm circuit",
-          "Season 3 · Machines: structures, levers, pulleys, gear ratios and traction; a bridge load test and a simple rover chassis",
-          "Season 4 · Sense: light (LDR), infrared, temperature and soil-moisture sensors; an automatic night lamp and a smart sensor hub",
-          "Season 5 · Brain: algorithms, flowcharts, loops and conditions; a first guided program on an ESP32 board",
-          "Season 6 · Move & Compete: build, wire, test and improve the Explorer Rover"
-        ],
-        "facts": [
+        "duration": "40 hours",
+        "rule": "Compulsory",
+        "kitName": "Explorer Robotics Kit",
+        "desc": "Electronics, mechanical engineering and robotics foundation. Your child learns how electricity, machines, sensors and code come together, and finishes the stage by building and driving their own rover.",
+        "longDesc": "Explorer is where every child begins the pathway. It has six seasons, and each one ends with a season challenge. The stage includes an introduction to visual programming.",
+        "seasons": [
           {
-            "label": "Who it's for",
-            "value": "Grades 6–9 (about 11 to 15 years old)"
+            "number": 1,
+            "name": "Spark",
+            "theme": "Electrical engineering",
+            "topics": [
+              "What makes a robot a robot",
+              "Electricity, voltage, current and resistance",
+              "Series and parallel circuits",
+              "Reading circuit diagrams and finding faults"
+            ],
+            "builds": "Safe circuits, measured with a multimeter",
+            "challenge": "Smart Circuit Challenge"
           },
           {
-            "label": "Before you join",
-            "value": "Nothing. No electronics or coding background needed"
+            "number": 2,
+            "name": "Components",
+            "theme": "Electronic components and systems",
+            "topics": [
+              "Switches, LEDs and buzzers",
+              "DC motors and direction control",
+              "Batteries and power",
+              "Capacitors, diodes, transistors and relays"
+            ],
+            "builds": "A smart alarm and control system",
+            "challenge": "Smart Electronics Challenge"
           },
           {
-            "label": "Length",
-            "value": "36 classes over about 36 weeks (30 classes + 6 Showdowns)"
+            "number": 3,
+            "name": "Machines",
+            "theme": "Mechanical engineering",
+            "topics": [
+              "Structures and strength",
+              "Levers and mechanical advantage",
+              "Pulleys, gears and gear ratios",
+              "Friction, traction and rover design"
+            ],
+            "builds": "A bridge, a crane and a hill-climbing chassis",
+            "challenge": "Mechanical Engineering Challenge"
           },
           {
-            "label": "Class format",
-            "value": "One class a week: 75-minute classes, 90-minute Showdowns"
+            "number": 4,
+            "name": "Sense",
+            "theme": "Sensors and smart electronics",
+            "topics": [
+              "How sensors detect the world",
+              "Light sensing",
+              "Object detection",
+              "Temperature and moisture sensing"
+            ],
+            "builds": "An automatic night lamp and a smart security system",
+            "challenge": "Smart Sensing Challenge"
           },
           {
-            "label": "Teaching time",
-            "value": "46.5 hours of live classes"
+            "number": 5,
+            "name": "Brain",
+            "theme": "Programming and controllers",
+            "topics": [
+              "Computational thinking and flowcharts",
+              "Conditions, decisions and loops",
+              "The microcontroller board",
+              "First programs"
+            ],
+            "builds": "A programmable traffic light",
+            "challenge": "Programmable Gadget Challenge"
           },
           {
-            "label": "Final project",
-            "value": "Explorer Rover: a two-motor rover the team builds, wires and tests"
-          },
-          {
-            "label": "Assessment",
-            "value": "Every season ends with a Showdown: a 20-mark theory quiz and an 80-mark practical challenge."
-          },
-          {
-            "label": "Next step",
-            "value": "Stage 2 Builder (Quad Bot)"
+            "number": 6,
+            "name": "Move and compete",
+            "theme": "Integrated robotics engineering",
+            "topics": [
+              "Robot design and architecture",
+              "Motors and drive",
+              "Bringing electronics and mechanics together",
+              "Testing and improving a design"
+            ],
+            "builds": "The Explorer Rover, with automatic headlights",
+            "challenge": "DS Inventek Explorer Championship"
           }
         ],
-        "kit": [
-          "Breadboard, LEDs, resistors, push switches and jumper wires",
-          "Buzzers, capacitors, diodes, a transistor and a relay",
-          "Light, infrared, temperature and soil-moisture sensors",
-          "Gear set, pulleys and a rover chassis with two geared motors",
-          "ESP32 development board and USB cable",
-          "AA battery holders (Stage 1 uses AA cells only)",
-          "Engineering notebook for sketches, measurements and fixes"
-        ],
-        "kitNote": "Digital multimeters are shared in class.",
         "image": "/images/real/junior-smiling-while-building.jpg",
         "imageAlt": "A DS Robotics junior smiling while building a small robot, with a teammate beside him"
       },
       {
         "id": "quad-bot",
         "shortName": "Stage 2 Builder",
-        "name": "Stage 2 Builder: Quad Bot ESP32 Robot",
-        "level": "Level 2",
+        "name": "Stage 2 Builder: Develop Robotics Skills",
+        "level": "Stage 2",
         "track": "core",
-        "duration": "40 classes",
-        "desc": "Build one four-wheel-drive ESP32 robot and keep upgrading it: C++ firmware, wireless control, encoders and PID, a gripper and robot soccer. For Grades 6–9, after Explorer.",
-        "longDesc": "In Builder each student works on one robot for the whole course: the Quad Bot, a four-wheel-drive robot run by an ESP32 that steers by driving its left and right wheels at different speeds. Every new idea is tried on the bench first, then added to the same robot. Over five seasons students write C++ firmware, add an IR remote, a display and phone control over Wi-Fi, use wheel encoders and PID control to drive exact distances and follow a line, design and fit a gripper in CAD, and finish with robot soccer and an upgrade of their own design. Every upgrade has to keep a working emergency stop.",
-        "modules": [
-          "Season 1 · Embedded programming: C++, functions, GPIO, PWM and state machines; a drive base with a safe STOP (Showdown: Code Clash)",
-          "Season 2 · Communication: IR remote, displays, UART, I2C and SPI, and phone control over Wi-Fi and Bluetooth (Showdown: Smart Scoreboard)",
-          "Season 3 · Feedback control: wheel encoders, PID, line sensors and an IMU for heading (Showdown: Rescue Line Run)",
-          "Season 4 · Mechanisms and power: gear ratios, a CAD-designed gripper, power budgets, wiring and MQTT telemetry (Showdown: Mission Mat)",
-          "Season 5 · Competition: robot soccer strategy, teamwork and a student-designed upgrade (Showdown: Stage 2 Finals)"
-        ],
-        "facts": [
+        "duration": "60 hours",
+        "rule": "Compulsory",
+        "kitName": "Quad Bot Robotics Kit",
+        "desc": "From a rover you drive to a robot that thinks. Your child learns to code in C++ and builds a four-wheel robot that senses, decides and moves on its own.",
+        "longDesc": "In Builder, your child works on the Quad Bot, a four-wheel robot. The stage has five seasons, and each one ends with a season challenge.",
+        "seasons": [
           {
-            "label": "Who it's for",
-            "value": "Grades 6–9, after Stage 1 Explorer"
+            "number": 1,
+            "name": "Code like an engineer",
+            "theme": "Programming",
+            "topics": [
+              "Coding in C++",
+              "Functions and debugging",
+              "Using sensors, servos and remotes",
+              "Organising robot behaviour"
+            ],
+            "builds": "A robot that avoids obstacles",
+            "challenge": "Coding challenge"
           },
           {
-            "label": "Before you join",
-            "value": "Stage 1 Explorer, or a short skills check"
+            "number": 2,
+            "name": "Talk and remember",
+            "theme": "Communication",
+            "topics": [
+              "Robots that send and receive commands",
+              "Bluetooth control from a phone",
+              "Saving settings on the robot",
+              "Wi-Fi web control"
+            ],
+            "builds": "A phone-controlled robot",
+            "challenge": "Remote control challenge"
           },
           {
-            "label": "Length",
-            "value": "40 classes over about 40 weeks (35 classes + 5 Showdowns)"
+            "number": 3,
+            "name": "Feedback and sensing",
+            "theme": "Precise movement",
+            "topics": [
+              "Measuring wheel movement",
+              "Exact distances and turns",
+              "Line following"
+            ],
+            "builds": "A line-following robot",
+            "challenge": "Line and obstacle challenge"
           },
           {
-            "label": "Class format",
-            "value": "One class a week: 75-minute classes, 90-minute Showdowns"
+            "number": 4,
+            "name": "Mechanisms and IoT",
+            "theme": "Mechanisms and data",
+            "topics": [
+              "Gears, grippers and lifts",
+              "Designing a part in CAD",
+              "Power and wiring",
+              "Live data on a phone"
+            ],
+            "builds": "A pick-and-place robot",
+            "challenge": "Mission challenge"
           },
           {
-            "label": "Teaching time",
-            "value": "51.25 hours of live classes, plus about 20 hours of home tasks"
-          },
-          {
-            "label": "Final project",
-            "value": "A Quad Bot with wireless control, line following, a gripper and a soccer mode"
-          },
-          {
-            "label": "Assessment",
-            "value": "Every season ends with a Showdown: a 20-mark theory quiz and an 80-mark practical challenge."
-          },
-          {
-            "label": "Extra",
-            "value": "7 optional Pro Labs for students who want to go further"
-          },
-          {
-            "label": "Next step",
-            "value": "Stage 3 Competitor, or a Specialist Pathway"
+            "number": 5,
+            "name": "Team and innovation",
+            "theme": "Teamwork",
+            "topics": [
+              "Robot games in teams",
+              "Strategy and team roles",
+              "An innovation project",
+              "Presenting the work"
+            ],
+            "builds": "A team robot and an innovation prototype",
+            "challenge": "Team challenge and presentation"
           }
-        ],
-        "kit": [
-          "ESP32 development board",
-          "4WD chassis with four DC gear motors and a motor driver",
-          "IR remote and receiver, and an ultrasonic distance sensor",
-          "Display module and shift register",
-          "Wheel encoders, a line-sensor array and an IMU",
-          "Servo and a lightweight gripper",
-          "Protected battery pack, fuse and wiring harness"
         ],
         "image": "/images/real/juniors-building-together.jpg",
         "imageAlt": "DS Robotics juniors in red team hoodies building and wiring a small robot together at a pit table"
       },
       {
-        "id": "competitor",
-        "shortName": "Stage 3 Competitor",
-        "name": "Stage 3 Competitor: Vision, AI & Autonomous Robots",
-        "level": "Level 3",
+        "id": "advanced-robotics",
+        "shortName": "Stage 3 Advanced Robotics",
+        "name": "Stage 3 Advanced Robotics: Choose Your Specialisation",
+        "level": "Stage 3",
         "track": "core",
-        "duration": "40 classes",
-        "desc": "Computer vision, ROS 2, path planning, drones in simulation and a full competition season, using the Quad Bot from Stage 2. For Grades 6–9, after Builder.",
-        "longDesc": "Competitor is the stage closest to how our own competition team works. Students bring their Quad Bot from Stage 2 and give it a camera and a laptop as its brain, while the ESP32 keeps driving the motors. They learn image processing with Python and OpenCV, train a simple classifier, run ROS 2 on Linux, plan routes with BFS and A*, and tune wheel-speed PID. They study drone flight in a simulator and design a circuit board. The last season runs like a real competition: read the rules, plan the robot, test it until it scores every time, then explain the design to judges.",
-        "modules": [
-          "Season 1 · Seeing robots: Python, OpenCV, colour tracking, markers and a trained classifier (Showdown: Vision Fetch)",
-          "Season 2 · Robot brains: Linux, ROS 2 nodes and topics, BFS and A* path planning (Showdown: Autonomous City)",
-          "Season 3 · Control and motion maths: kinematics, waypoints, wheel-speed PID, robot-arm angles and how a balancing robot works (Showdown: Autonomous Navigation)",
-          "Season 4 · Flight and systems: drone physics in a simulator, mission planning and PCB design (Showdown: Design Review and Flight Challenge)",
-          "Season 5 · Competition season: rules, strategy, reliability testing and judging (Showdown: Finals)"
-        ],
-        "facts": [
+        "duration": "100 hours",
+        "rule": "Choose one option",
+        "kitName": "One Advanced Robotics Kit",
+        "desc": "Advanced robotics, including Artificial Intelligence (AI). Your child chooses one option: a self-balancing robot, a drone or their own project.",
+        "longDesc": "The stage has five seasons, and each one ends with a season challenge. Four seasons are common to every child. Season 4 follows the option your child chose.",
+        "seasons": [
           {
-            "label": "Who it's for",
-            "value": "Grades 6–9, after Stage 2 Builder"
+            "number": 1,
+            "name": "Seeing robots",
+            "theme": "Vision and AI",
+            "topics": [
+              "How computers see images",
+              "Colour and object tracking",
+              "Training a simple AI model",
+              "Robots that act on what they see"
+            ],
+            "builds": "A camera-guided robot",
+            "challenge": "Vision challenge"
           },
           {
-            "label": "Before you join",
-            "value": "Basic Python, C++ on the ESP32, sensors, motors and feedback control"
+            "number": 2,
+            "name": "Robot brains",
+            "theme": "Robot software",
+            "topics": [
+              "How real robots are programmed",
+              "Maze solving",
+              "Path planning",
+              "Robots that find their way"
+            ],
+            "builds": "A maze-solving robot",
+            "challenge": "Navigation challenge"
           },
           {
-            "label": "Length",
-            "value": "40 classes over about 40 weeks (35 classes + 5 Showdowns)"
+            "number": 3,
+            "name": "Control and motion",
+            "theme": "Advanced control",
+            "topics": [
+              "Knowing where the robot is",
+              "Smooth, accurate movement",
+              "Feedback control",
+              "Robot arm movement"
+            ],
+            "builds": "A robot that follows a planned path",
+            "challenge": "Precision challenge"
           },
           {
-            "label": "Class format",
-            "value": "One class a week: 75-minute classes, 90-minute Showdowns"
+            "number": 4,
+            "name": "Your robot",
+            "theme": "Self-balancing, drone or own project",
+            "topics": "specialisations",
+            "builds": "The advanced robot or project your child chose",
+            "challenge": "Robot demonstration"
           },
           {
-            "label": "Teaching time",
-            "value": "51.25 hours of live classes, plus about 20 hours of home tasks"
-          },
-          {
-            "label": "Final project",
-            "value": "A competition robot that scores on its own, run after run, with a test log and portfolio"
-          },
-          {
-            "label": "Assessment",
-            "value": "Every season ends with a Showdown: a 20-mark theory quiz and an 80-mark practical challenge."
-          },
-          {
-            "label": "Extra",
-            "value": "10 optional Pro Labs (12.5 hours): on-board computing, lidar mapping, robot dog, supervised drone flight, PCB assembly"
-          },
-          {
-            "label": "Next step",
-            "value": "One of the four Specialist Pathways"
+            "number": 5,
+            "name": "Capstone",
+            "theme": "Design, build and present",
+            "topics": [
+              "Planning a complete robotics project",
+              "Building, testing and improving it",
+              "Presenting it to an audience"
+            ],
+            "builds": "A capstone project and a project portfolio",
+            "challenge": "Capstone presentation"
           }
         ],
-        "kit": [
-          "The Quad Bot from Stage 2",
-          "A camera mounted on the robot",
-          "A laptop for Python, OpenCV and ROS 2",
-          "Shared in class: robot arm, competition arena and mission mats"
-        ],
-        "kitNote": "Drones are flown in a simulator. Real flights happen only in supervised Pro Labs, indoors.",
         "image": "/images/real/junior-driving-in-arena.jpg",
         "imageAlt": "A DS Robotics junior placing his robot in a competition arena before a match"
       },
@@ -862,7 +1085,7 @@
         "facts": [
           {
             "label": "Who it's for",
-            "value": "Grades 6–9 advanced students, after Stage 2 Builder (Stage 3 recommended)"
+            "value": "Advanced students, after Stage 2 Builder (Stage 3 recommended)"
           },
           {
             "label": "Length",
@@ -878,7 +1101,7 @@
           },
           {
             "label": "Assessment",
-            "value": "12 Showdowns built into the 56 weeks, each a 20-mark theory quiz and an 80-mark practical challenge."
+            "value": "12 challenges built into the 56 weeks."
           }
         ]
       },
@@ -904,7 +1127,7 @@
         "facts": [
           {
             "label": "Who it's for",
-            "value": "Grades 6–9 advanced students, after Stage 3 Competitor (Stage 2 graduates after a skills check)"
+            "value": "Advanced students, after Stage 3 Advanced Robotics (Stage 2 graduates after a skills check)"
           },
           {
             "label": "Length",
@@ -924,7 +1147,7 @@
           },
           {
             "label": "Assessment",
-            "value": "12 Showdowns built into the 56 weeks, each a 20-mark theory quiz and an 80-mark practical challenge."
+            "value": "12 challenges built into the 56 weeks."
           }
         ]
       },
@@ -950,7 +1173,7 @@
         "facts": [
           {
             "label": "Who it's for",
-            "value": "Grades 6–9 advanced students, after Stage 3 Competitor (Stage 2 graduates after a skills check)"
+            "value": "Advanced students, after Stage 3 Advanced Robotics (Stage 2 graduates after a skills check)"
           },
           {
             "label": "Length",
@@ -970,7 +1193,7 @@
           },
           {
             "label": "Assessment",
-            "value": "12 Showdowns built into the 56 weeks, each a 20-mark theory quiz and an 80-mark practical challenge."
+            "value": "12 challenges built into the 56 weeks."
           }
         ]
       },
@@ -998,7 +1221,7 @@
         "facts": [
           {
             "label": "Who it's for",
-            "value": "Grades 6–9, after Stage 1 and Stage 2 (Stage 3 recommended for the capstone)"
+            "value": "Advanced students, after Stage 1 and Stage 2 (Stage 3 recommended for the capstone)"
           },
           {
             "label": "Length",
@@ -1014,7 +1237,7 @@
           },
           {
             "label": "Assessment",
-            "value": "12 Showdowns built into the 56 weeks, each a 20-mark theory quiz and an 80-mark practical challenge."
+            "value": "12 challenges built into the 56 weeks."
           }
         ]
       }
@@ -1022,11 +1245,12 @@
   },
   "roboticsSports": {
     "slug": "robotics-sports-training",
-    "eyebrow": "Team & Individual Events",
+    "eyebrow": "After Stage 1",
     "title": "Robotics Sports Training",
-    "tagline": "Runs in parallel with the core curriculum, throughout the program.",
-    "overview": "Alongside the core courses, students train for robotics competitions. They design, build, tune and drive robots for events like Robo Soccer, Robo Sumo and Robo War, and learn to work as a team and fix problems against the clock. We add new events as the program grows.",
-    "moreEventsNote": "…with more competitive robotics events added to the program over time.",
+    "tagline": "Focused preparation for robotics competitions, beginning after Stage 1.",
+    "overview": "After Stage 1, students receive focused preparation in the technical and practical skills required for robotics competitions: understanding formats, rules and judging, building and tuning a robot, and working as a team in timed runs.",
+    "eventsIntro": "These are examples of robotics event types. Not every student trains in all ten.",
+    "moreEventsNote": "Opportunities to take part depend on the student's readiness and each event's requirements.",
     "image": "/images/real/juniors-repairing-robot-in-pits.jpg",
     "imageAlt": "DS Robotics juniors repairing their competition robot between fights in the pits",
     "events": [
