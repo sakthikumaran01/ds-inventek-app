@@ -9,7 +9,7 @@ import content from "@/data/content.json";
 const { email, phone, locations: address, legalName } = content.company;
 
 export const LEGAL_ENTITY = legalName;
-export const LAST_UPDATED = "25 November 2026";
+export const LAST_UPDATED = "22 December 2026";
 
 /**
  * The refund policy states commercial terms. Confirmed by the business on
@@ -36,7 +36,7 @@ export const privacy = {
       body: ["We only collect what you type into our forms:"],
       list: [
         "Contact form: your name, email, phone number (optional), subject, message and how you heard about us.",
-        "Course enrolment form: the parent or guardian's name, email, phone and city; the student's name, school grade and prior experience; the course and preferred batch.",
+        "Course enrolment form: the parent or guardian's name, email, phone and city; the student's name, school grade and prior experience; the course.",
         "Quotation form (schools and institutions): your name, organisation, email, phone, the service you're interested in, budget range and message.",
         "Job applications: your name, email, phone, the role, a link to your resume or profile, your skills and cover letter.",
       ],
@@ -55,7 +55,7 @@ export const privacy = {
     {
       heading: "Why we use it",
       list: [
-        "To reply to your enquiry and send what you asked for, such as course details, batch timings or a proposal.",
+        "To reply to your enquiry and send what you asked for, such as course details or a proposal.",
         "To enrol a student, arrange classes, deliver the hardware kit and issue certificates.",
         "To consider a job application.",
         "To keep our records, accounts and legal obligations in order.",
