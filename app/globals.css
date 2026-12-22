@@ -76,11 +76,17 @@
   --container: 80rem;
   --gutter: clamp(1rem, 4vw, 2rem);
   /* Space taken by the fixed header, for sticky bars and jump links. */
-  --header-h: 4.75rem;
+  --header-h: 5rem;
 
   /* ── BREAKPOINTS (reference only: @media needs literal px). Four steps:
      480 small phones · 640 phones · 860 menu button, stacked columns ·
      1024 tablets. Large screens need no step: see `html` below. */
+}
+
+@media (max-width: 860px) {
+  :root {
+    --header-h: 4rem;
+  }
 }
 
 ::selection {

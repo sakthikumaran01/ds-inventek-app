@@ -1,7 +1,5 @@
 .floatingBtn {
   position: fixed;
-  /* height is a fixed 56px icon-button diameter, not a layout width — it
-     never needs to shrink for smaller viewports. */
   bottom: calc(2rem + env(safe-area-inset-bottom));
   right: calc(2rem + env(safe-area-inset-right));
   z-index: 999;
@@ -23,10 +21,6 @@
   max-width: 3.5rem;
 }
 
-.whatsappIcon {
-  flex-shrink: 0;
-}
-
 .label {
   white-space: nowrap;
   opacity: 0;
@@ -44,9 +38,27 @@
   transform: translateX(0);
 }
 
-@media (max-width: 640px) {
+.floatingBtn:focus-visible {
+  max-width: 12.5rem;
+}
+
+.floatingBtn:focus-visible .label {
+  opacity: 1;
+  transform: none;
+}
+
+.floatingBtn > svg {
+  flex-shrink: 0;
+}
+
+/* Below this width there is no empty margin beside the content: the header
+   holds the link instead. */
+@media (max-width: 1499px) {
   .floatingBtn {
-    bottom: calc(1.5rem + env(safe-area-inset-bottom));
-    right: calc(1.5rem + env(safe-area-inset-right));
+    display: none;
   }
+}
+
+:global(html[data-field-focus]) .floatingBtn {
+  visibility: hidden;
 }

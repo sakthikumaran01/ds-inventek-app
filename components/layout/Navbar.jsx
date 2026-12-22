@@ -3,12 +3,13 @@
 import Link from "next/link";
 import Image from "next/image";
 import { usePathname } from "next/navigation";
-import { useState, useEffect } from "react";
+import { useCallback, useState, useEffect, useRef } from "react";
 import { createPortal } from "react-dom";
 import { motion, AnimatePresence } from "framer-motion";
 import { useScrollPosition } from "@/hooks/useScrollPosition";
 import styles from "./Navbar.module.css";
 import content from "@/data/content.json";
+import WhatsAppLink from "./WhatsAppLink";
 
 export default function Navbar() {
   const pathname = usePathname();
@@ -27,6 +28,50 @@ export default function Navbar() {
   useEffect(() => {
     setMobileMenuOpen(false);
   }, [pathname]);
+
+  const burgerRef = useRef(null);
+  const menuRef = useRef(null);
+
+  const closeMenu = useCallback(() => {
+    setMobileMenuOpen(false);
+    burgerRef.current?.focus();
+  }, []);
+
+  // While the menu is open: keep the page behind still, keep keyboard focus
+  // inside, close on Escape, and close if the full navigation reappears.
+  useEffect(() => {
+    if (!mobileMenuOpen) return undefined;
+    const { overflow } = document.body.style;
+    document.body.style.overflow = "hidden";
+    menuRef.current?.querySelector("button")?.focus();
+
+    const onKey = (e) => {
+      if (e.key === "Escape") closeMenu();
+      if (e.key !== "Tab" || !menuRef.current) return;
+      const items = menuRef.current.querySelectorAll("a[href], button");
+      const first = items[0];
+      const last = items[items.length - 1];
+      if (!menuRef.current.contains(document.activeElement)) {
+        e.preventDefault();
+        first.focus();
+      } else if (e.shiftKey && document.activeElement === first) {
+        e.preventDefault();
+        last.focus();
+      } else if (!e.shiftKey && document.activeElement === last) {
+        e.preventDefault();
+        first.focus();
+      }
+    };
+    const wide = window.matchMedia?.("(min-width: 861px)");
+    const onWide = (e) => e.matches && setMobileMenuOpen(false);
+    document.addEventListener("keydown", onKey);
+    wide?.addEventListener?.("change", onWide);
+    return () => {
+      document.body.style.overflow = overflow;
+      document.removeEventListener("keydown", onKey);
+      wide?.removeEventListener?.("change", onWide);
+    };
+  }, [mobileMenuOpen, closeMenu]);
 
   const navLinks = content.navigation.navLinks;
   const cta = content.navigation.ctaButton;
@@ -78,7 +123,10 @@ export default function Navbar() {
           ))}
         </ul>
 
+        <div className={styles.actions}>
+        <WhatsAppLink className={styles.whatsapp} location="header" />
         <motion.div
+          className={styles.ctaWrap}
           whileHover={{ scale: 1.02 }}
           whileTap={{ scale: 0.98 }}
         >
@@ -91,6 +139,7 @@ export default function Navbar() {
         </motion.div>
 
         <button
+          ref={burgerRef}
           className={styles.hamburger}
           onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
           aria-label="Toggle menu"
@@ -109,6 +158,7 @@ export default function Navbar() {
             <path d="M3 12h18M3 6h18M3 18h18" />
           </motion.svg>
         </button>
+        </div>
 
       </div>
     </motion.nav>
@@ -119,13 +169,17 @@ export default function Navbar() {
       <AnimatePresence>
         {mobileMenuOpen && (
           <motion.div
+            ref={menuRef}
             className={styles.mobileMenu}
+            role="dialog"
+            aria-modal="true"
+            aria-label="Menu"
             initial={{ opacity: 0, x: "100%" }}
             animate={{ opacity: 1, x: 0 }}
             exit={{ opacity: 0, x: "100%" }}
             transition={{ type: "spring", damping: 25, stiffness: 200 }}
           >
-            <button className={styles.mobileClose} onClick={() => setMobileMenuOpen(false)} aria-label="Close menu">
+            <button className={styles.mobileClose} onClick={closeMenu} aria-label="Close menu">
               <svg width="24" height="24" fill="none" stroke="currentColor" strokeWidth="2" viewBox="0 0 24 24">
                 <path d="M18 6 6 18M6 6l12 12" />
               </svg>
@@ -133,8 +187,8 @@ export default function Navbar() {
             {navLinks.map((link, idx) => (
               <motion.div
                 key={link.href}
-                initial={{ opacity: 0, x: 20 }}
-                animate={{ opacity: 1, x: 0 }}
+                initial={{ opacity: 0, y: 10 }}
+                animate={{ opacity: 1, y: 0 }}
                 transition={{ delay: idx * 0.05 }}
               >
                 <Link
@@ -150,7 +204,7 @@ export default function Navbar() {
               initial={{ opacity: 0, y: 20 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ delay: 0.3 }}
-              style={{ marginTop: "1.5rem" }}
+              className={styles.mobileCta}
             >
               <Link
                 href={content.navigation.ctaButton.href}

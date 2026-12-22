@@ -2,12 +2,12 @@
   position: relative;
   z-index: 1;
   border-top: 1px solid var(--border-hairline);
-  padding: 4rem 2rem 2rem;
+  padding: 4rem var(--gutter) 2rem;
   background: linear-gradient(180deg, rgba(3, 6, 15, 0.6), var(--bg-deep) 40%);
 }
 
 .footerInner {
-  max-width: 80rem;
+  max-width: calc(var(--container) - 2 * var(--gutter));
   margin: 0 auto;
 }
 
@@ -30,6 +30,8 @@
   color: var(--ink);
   text-decoration: none;
   letter-spacing: 0.01em;
+  align-self: flex-start;
+  min-height: var(--tap);
   display: flex;
   align-items: center;
   gap: 0.5rem;
@@ -81,7 +83,15 @@
   list-style: none;
   display: flex;
   flex-direction: column;
-  gap: 0.5rem;
+  gap: 0.15rem;
+}
+
+.footerLinks a,
+.legalLinks a,
+.footerBrand p a {
+  display: inline-flex;
+  align-items: center;
+  min-height: 2rem;
 }
 
 .footerLinks a {
@@ -98,9 +108,6 @@
 .footerBottom {
   border-top: 1px solid rgba(250, 248, 243, 0.12);
   padding-top: 1.5rem;
-  /* Keep clear of the floating WhatsApp button (56px, fixed bottom-right),
-     which otherwise covers the end of this row at the very bottom of the page. */
-  padding-right: calc(3.5rem + 1rem);
   display: flex;
   align-items: center;
   justify-content: space-between;
@@ -186,7 +193,7 @@
   }
 
   .footerLinks {
-    gap: 0.35rem;
+    gap: 0.1rem;
   }
 
   .footerBottom {
@@ -214,7 +221,7 @@
   }
 
   .footer {
-    padding: 2.5rem 1rem 1.5rem;
+    padding-top: 2.5rem;
   }
 }
 
