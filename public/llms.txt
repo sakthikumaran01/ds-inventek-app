@@ -1,29 +1,36 @@
 # DS Inventek
 
-> Robotics courses for students and robotics labs for schools, from the team that won the Battle of Robots at Games of the Future 2024 in Kazan. Based in Puducherry, working with schools across Tamil Nadu, with online classes across India.
+> Robotics courses for students and robotics labs for schools, from the team that won the Battle of Robots at Games of the Future 2024 in Kazan. Based in Puducherry, working with schools across Tamil Nadu, with a hybrid robotics and AI programme for Grades 4–12.
 
-DS Inventek is a DPIIT-recognized robotics and AI education company based in Puducherry, India, founded by combat-robotics World Champions (Games of the Future 2024, Kazan). It offers hands-on robotics courses for students, and turnkey robotics lab setup and curriculum (with teacher training included) for schools and colleges.
+DS Inventek is a DPIIT-recognised robotics and AI education company in India (Pondicherry · Chennai), founded by combat-robotics World Champions (Games of the Future 2024, Kazan). It offers hands-on robotics courses for students, and turnkey robotics lab setup and curriculum (with teacher training included) for schools and colleges.
 
-## Courses
+## The Champion Pathway
 
-- [Stage 1 Explorer: Electronics & Robotics Foundation](https://www.dsinventek.com/courses/basic-electronics): Circuits, components, simple machines, sensors and a first program, ending with a rover each team builds and wires. For Grades 6–9. No experience needed.
-- [Stage 2 Builder: Quad Bot ESP32 Robot](https://www.dsinventek.com/courses/quad-bot): Build one four-wheel-drive ESP32 robot and keep upgrading it: C++ firmware, wireless control, encoders and PID, a gripper and robot soccer. For Grades 6–9, after Explorer.
-- [Stage 3 Competitor: Vision, AI & Autonomous Robots](https://www.dsinventek.com/courses/competitor): Computer vision, ROS 2, path planning, drones in simulation and a full competition season, using the Quad Bot from Stage 2. For Grades 6–9, after Builder.
-- [Balance Bot: STM32 Self-Balancing Robot](https://www.dsinventek.com/courses/balance-bot): Program a two-wheeled self-balancing robot on the STM32: peripherals, sensor fusion, PID and cascade control, and an introduction to LQR. After Stage 2.
-- [Drone Engineering: Crazyflie 2.1+ Aerial Robotics](https://www.dsinventek.com/courses/crazyflie-drone): Program a 29-gram open-source drone: firmware, telemetry, Python missions, indoor positioning and swarms, with MATLAB and Simulink modelling. After Stage 3.
-- [DOGZILLA-Lite: AI Quadruped Robotics](https://www.dsinventek.com/courses/dogzilla): A four-legged robot with a camera and arm: gaits, OpenCV vision, object detection, voice and language-model task planning within safety limits. After Stage 3.
-- [MechDog: ESP32 Quadruped Robotics](https://www.dsinventek.com/courses/mechdog): Program an ESP32 robot dog in Python and Arduino C++: servos, gaits, sensors, ESP32-S3 vision, voice and wireless telemetry. After Stage 2.
+Personalised Robotics and Artificial Intelligence (AI) education in three progressive stages, 200 hours in total. For Grades 4–12. No prior experience is required. Hybrid: mainly live online, with in-person sessions at our premises. Three robotics kits, one for each stage, delivered to your home. Your child keeps them. Event training begins after Stage 1.
+
+- [Stage 1 Explorer: Build the Foundation](https://www.dsinventek.com/courses/basic-electronics) (40 hours, compulsory): Electronics, mechanical engineering and robotics foundation. Your child learns how electricity, machines, sensors and code come together, and finishes the stage by building and driving their own rover.
+- [Stage 2 Builder: Develop Robotics Skills](https://www.dsinventek.com/courses/quad-bot) (60 hours, compulsory): From a rover you drive to a robot that thinks. Your child learns to code in C++ and builds a four-wheel robot that senses, decides and moves on its own.
+- [Stage 3 Advanced Robotics: Choose Your Specialisation](https://www.dsinventek.com/courses/advanced-robotics) (100 hours, choose one option): Advanced robotics, including Artificial Intelligence (AI). Your child chooses one option: a self-balancing robot, a drone or their own project.
+
+## Specialist Pathways
+
+Specialist Pathways are optional extra courses, separate from the 200 hours of The Champion Pathway.
+
+- [Balance Bot: STM32 Self-Balancing Robot](https://www.dsinventek.com/courses/balance-bot) (56 weeks): Program a two-wheeled self-balancing robot on the STM32: peripherals, sensor fusion, PID and cascade control, and an introduction to LQR. After Stage 2.
+- [Drone Engineering: Crazyflie 2.1+ Aerial Robotics](https://www.dsinventek.com/courses/crazyflie-drone) (56 weeks): Program a 29-gram open-source drone: firmware, telemetry, Python missions, indoor positioning and swarms, with MATLAB and Simulink modelling. After Stage 3.
+- [DOGZILLA-Lite: AI Quadruped Robotics](https://www.dsinventek.com/courses/dogzilla) (56 weeks): A four-legged robot with a camera and arm: gaits, OpenCV vision, object detection, voice and language-model task planning within safety limits. After Stage 3.
+- [MechDog: ESP32 Quadruped Robotics](https://www.dsinventek.com/courses/mechdog) (56 weeks): Program an ESP32 robot dog in Python and Arduino C++: servos, gaits, sensors, ESP32-S3 vision, voice and wireless telemetry. After Stage 2.
 
 ## Services
 
 - [STEM Curriculum Integration](https://www.dsinventek.com/services/edutech-curriculum): A Grade 6–12 robotics curriculum aligned with NEP 2020, with textbooks, lab kits and teacher training.
 - [Turnkey Robotics Lab](https://www.dsinventek.com/services/robotics-lab-setup): We turn an empty classroom into a working robotics lab in about 30 days: layout, equipment, installation and teacher training.
 - [Interactive Experience Zones](https://www.dsinventek.com/services/experience-zone): Combat robot arenas, AI vision games and hands-on exhibits for malls, museums and corporate venues.
-- [Online Learning Platform](https://www.dsinventek.com/services/online-courses): Online classes from anywhere in India, with a hardware kit delivered to your home and a live session with our team every week.
-- [In-Person Training](https://www.dsinventek.com/services/inperson-training): Hands-on classes with our engineers at our Puducherry centre, with fabrication tools to use.
+- [Online Learning Platform](https://www.dsinventek.com/services/online-courses): The Champion Pathway is taught mainly live online, with in-person sessions at our premises. Robotics kits are delivered to your home.
+- [In-Person Training](https://www.dsinventek.com/services/inperson-training): In-person sessions at our premises, as part of the hybrid The Champion Pathway.
 
 ## Company
 
 - [About](https://www.dsinventek.com/about): Founders, mission, and track record.
-- [Contact](https://www.dsinventek.com/contact): info@dsinventek.com · +91 98946 64933
+- [Contact](https://www.dsinventek.com/contact): admin@dsinventek.com · +91 98946 64933
 - [Careers](https://www.dsinventek.com/careers): Open positions.

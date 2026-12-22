@@ -479,9 +479,21 @@
   position: relative;
   list-style: none;
   display: grid;
-  grid-template-columns: repeat(4, 1fr);
+  grid-template-columns: repeat(3, 1fr);
   gap: 1.25rem;
   padding: 0;
+}
+
+.pathNote,
+.eventsNote {
+  margin-top: 2.5rem;
+  color: var(--ink-muted);
+  font-size: 0.9rem;
+  line-height: 1.6;
+}
+
+.pathNote a {
+  color: var(--cyan);
 }
 
 /* Glowing circuit line running through the nodes */

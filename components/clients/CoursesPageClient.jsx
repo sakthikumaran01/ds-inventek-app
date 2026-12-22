@@ -1,17 +1,16 @@
 "use client";
 
-import Link from "next/link";
 import { motion } from "framer-motion";
 import PageHero from "@/components/ui/PageHero";
 import CoursesGrid from "@/components/sections/CoursesGrid";
 import SportsProgramCard from "@/components/cards/SportsProgramCard";
-import CourseCard from "@/components/cards/CourseCard";
 import Icon from "@/components/ui/Icon";
 import Testimonials from "@/components/sections/Testimonials";
 import { getPublishedTestimonials } from "@/lib/utils";
 import CtaBanner from "@/components/sections/CtaBanner";
 import styles from "@/app/courses/courses.module.css";
 import { getFaqJsonLd } from "@/lib/structuredData";
+import { STAGES, SPECIALIST_COURSES, getFact, getFaqList } from "@/lib/programme";
 
 const staggerContainer = {
   hidden: { opacity: 0 },
@@ -33,155 +32,192 @@ const fadeUp = {
   },
 };
 
+const capitalise = (text) => text.charAt(0).toUpperCase() + text.slice(1);
+
+function SectionIntro({ eyebrow, title, subtitle }) {
+  const reveal = (delay) => ({
+    initial: { opacity: 0, y: 20 },
+    whileInView: { opacity: 1, y: 0 },
+    viewport: { once: true },
+    transition: { duration: 0.5, delay },
+  });
+  return (
+    <>
+      {eyebrow && <motion.p className="section-eyebrow" {...reveal(0)}>{eyebrow}</motion.p>}
+      <motion.h2 className="section-title" {...reveal(0.1)}>{title}</motion.h2>
+      {subtitle && <p className={styles.sectionSubtitle}>{subtitle}</p>}
+    </>
+  );
+}
+
+/** Row of cards: { icon | step, title, text }. */
+function InfoCards({ items, className = "", as = "ul" }) {
+  const List = motion[as];
+  return (
+    <List
+      className={`${styles.infoGrid} ${className}`}
+      variants={staggerContainer}
+      initial="hidden"
+      whileInView="visible"
+      viewport={{ once: true, margin: "-50px" }}
+    >
+      {items.map((item) => (
+        <motion.li key={item.title} className={`glass-card ${styles.infoCard}`} variants={fadeUp}>
+          <span className={styles.infoIcon} aria-hidden="true">
+            {item.icon ? <Icon name={item.icon} tone="inherit" /> : item.step}
+          </span>
+          <h3 className={styles.infoTitle}>{item.title}</h3>
+          <p className={styles.infoText}>{item.text}</p>
+        </motion.li>
+      ))}
+    </List>
+  );
+}
+
+const numbered = (items) => items.map((item, i) => ({ ...item, step: i + 1 }));
+
 export default function CoursesPageClient({ content }) {
-  const courses = content.courses.list.filter((c) => c.track !== "specialist");
-  const specialistCourses = content.courses.list.filter((c) => c.track === "specialist");
-  const faqJsonLd = getFaqJsonLd(content.courses.faq.list);
+  const { programme, courses } = content;
+  const faqList = getFaqList();
+  const glance = programme.glance.map((g) => ({ icon: g.icon, title: g.label, text: getFact(g.from) }));
+  const options = programme.specialisations.map((o) => ({ ...o, text: `${capitalise(o.text)}.` }));
 
   return (
     <div>
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(faqJsonLd) }}
-      />
-      <PageHero
-        title={content.courses.hero.title}
-        subtitle={content.courses.hero.subtitle}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(getFaqJsonLd(faqList)) }}
       />
 
-      {/* Courses Grid Container */}
-      <section className="section">
+      {/* 1. Intro and programme at a glance */}
+      <PageHero title={courses.hero.title} subtitle={courses.hero.subtitle} />
+      <section className="section" id="at-a-glance">
         <div className="container">
-          <div className={styles.pdfCallout}>
+          <SectionIntro eyebrow={programme.name} title="The programme at a glance" />
+          <InfoCards items={glance} />
+          <h3 className={styles.subheading}>What your child will learn</h3>
+          <InfoCards items={programme.outcomes} />
+        </div>
+      </section>
+
+      <div className="divider"></div>
+
+      {/* 2. The three stages */}
+      <section className="section" id="stages">
+        <div className="container">
+          <SectionIntro
+            eyebrow={programme.totalHours}
+            title="The three stages"
+            subtitle={getFact("stages")}
+          />
+          <div className={`${styles.pdfCallout} ${styles.calloutSpaced}`}>
             <span className={styles.pdfIcon} aria-hidden="true"><Icon name="file-text" tone="inherit" /></span>
             <div>
               <strong>Free curriculum PDFs</strong>
-              <p>Open any course to see its summary. Fill one short form to unlock every course&apos;s full syllabus and download it as a PDF.</p>
+              <p>Open any stage to see its summary. Fill one short form to unlock every season&apos;s details and download the curriculum as a PDF.</p>
             </div>
           </div>
-          <CoursesGrid
-            courses={courses}
-            showFilter={true}
-            extraItem={<SportsProgramCard program={content.roboticsSports} />}
-          />
+          <CoursesGrid courses={STAGES} />
         </div>
       </section>
 
       <div className="divider"></div>
 
-      {/* Specialist Pathways */}
-      {specialistCourses.length > 0 && (
-        <>
-          <section className="section" id="specialist-pathways">
-            <div className="container">
-              <motion.p
-                className="section-eyebrow"
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5 }}
-              >
-                {content.courses.specialist.eyebrow}
-              </motion.p>
-              <motion.h2
-                className="section-title"
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: 0.1 }}
-              >
-                {content.courses.specialist.title}
-              </motion.h2>
-              <p className={styles.sectionSubtitle}>{content.courses.specialist.subtitle}</p>
-
-              <motion.div
-                className={styles.specialistGrid}
-                variants={staggerContainer}
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true, margin: "-50px" }}
-              >
-                {specialistCourses.map((course, idx) => (
-                  <CourseCard
-                    key={course.id}
-                    id={course.id}
-                    name={course.name}
-                    shortName={course.shortName}
-                    desc={course.desc}
-                    level={course.level}
-                    duration={course.duration}
-                    image={course.image}
-                    imageAlt={course.imageAlt}
-                    delay={`${(idx % 4) * 0.08}`}
-                  />
-                ))}
-              </motion.div>
-            </div>
-          </section>
-
-          <div className="divider"></div>
-        </>
-      )}
-
-      {/* Learning Path */}
-      <section className="section">
+      {/* 3. Stage 3 options */}
+      <section className="section" id="stage-3-options">
         <div className="container">
-          <motion.p
-            className="section-eyebrow"
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
-          >
-            {content.courses.learningPath.eyebrow}
-          </motion.p>
-          <motion.h2
-            className="section-title"
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: 0.1 }}
-          >
-            {content.courses.learningPath.title}
-          </motion.h2>
-
-          <motion.div
-            className={styles.pathContainer}
-            variants={staggerContainer}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, margin: "-50px" }}
-          >
-            {content.courses.learningPath.stages.map((path, idx) => (
-              <motion.div
-                key={idx}
-                className={`glass-card ${styles.pathCard}`}
-                variants={fadeUp}
-                whileHover={{ 
-                  y: -8, 
-                  boxShadow: "0 20px 40px rgba(0, 212, 255, 0.15)",
-                  transition: { duration: 0.3 }
-                }}
-              >
-                <div className={`${styles.pathStage} level-${Math.min(idx + 1, 3)}`}>{path.stage}</div>
-                <h3 className={styles.pathTitle}>{path.title}</h3>
-                <p className={styles.pathDesc}>{path.desc}</p>
-                <div className={styles.pathCourses}>
-                  {path.courses.map((courseName, cidx) => (
-                    <span key={cidx} className={styles.courseBadge}>
-                      {courseName}
-                    </span>
-                  ))}
-                </div>
-              </motion.div>
-            ))}
-          </motion.div>
+          <SectionIntro
+            eyebrow={STAGES[STAGES.length - 1].shortName}
+            title="Choose your specialisation"
+            subtitle={getFact("specialisation")}
+          />
+          <InfoCards items={options} />
+          <p className={styles.note}><strong>Personal project support:</strong> {getFact("ownProject")}</p>
         </div>
       </section>
 
       <div className="divider"></div>
 
-      {/* Testimonials */}
+      {/* 4. Robotics events and international exposure */}
+      <section className="section" id="robotics-events">
+        <div className="container">
+          <SectionIntro
+            eyebrow="After Stage 1"
+            title="Robotics events and international exposure"
+            subtitle={getFact("eventsStart")}
+          />
+          <div className={styles.eventsLayout}>
+            <SportsProgramCard program={content.roboticsSports} />
+            <InfoCards items={programme.events} className={styles.infoStack} />
+          </div>
+          <p className={styles.note}>{getFact("eventsExpenses")}</p>
+        </div>
+      </section>
+
+      <div className="divider"></div>
+
+      {/* 5. How every season works */}
+      <section className="section" id="how-seasons-work">
+        <div className="container">
+          <SectionIntro title="How every season works" />
+          <InfoCards items={numbered(programme.seasonSteps)} as="ol" />
+        </div>
+      </section>
+
+      <div className="divider"></div>
+
+      {/* 6. What is included, and what you need at home */}
+      <section className="section" id="included">
+        <div className="container">
+          <SectionIntro title="What is included, and what you need at home" />
+          <div className={styles.includedGrid}>
+            <div className={`glass-card ${styles.includedCard}`}>
+              <h3 className={styles.infoTitle}>What is included</h3>
+              <ul>
+                {programme.included.map((key) => (
+                  <li key={key}><Icon name="circle-check" tone="inherit" /> <span>{getFact(key)}</span></li>
+                ))}
+              </ul>
+            </div>
+            <div className={`glass-card ${styles.includedCard}`}>
+              <h3 className={styles.infoTitle}>What you need at home</h3>
+              <ul>
+                <li><Icon name="wifi" tone="inherit" /> <span>{getFact("requirements")}</span></li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <div className="divider"></div>
+
+      {/* 7. Specialist Pathways */}
+      <section className="section" id="specialist-pathways">
+        <div className="container">
+          <SectionIntro
+            eyebrow={courses.specialist.eyebrow}
+            title={courses.specialist.title}
+            subtitle={`${getFact("specialist")} ${courses.specialist.subtitle}`}
+          />
+          <div className={styles.gridSpaced}>
+            <CoursesGrid courses={SPECIALIST_COURSES} wide />
+          </div>
+        </div>
+      </section>
+
+      <div className="divider"></div>
+
+      {/* 8. Enrolment journey */}
+      <section className="section" id="enrolment">
+        <div className="container">
+          <SectionIntro eyebrow="Enrolment" title="Your enrolment journey" subtitle={getFact("fees")} />
+          <InfoCards items={numbered(programme.enrolment)} as="ol" className={styles.infoGridFive} />
+        </div>
+      </section>
+
+      <div className="divider"></div>
+
+      {/* 9. Testimonials */}
       {getPublishedTestimonials(content.testimonials).length > 0 && (
         <>
           <Testimonials />
@@ -189,7 +225,7 @@ export default function CoursesPageClient({ content }) {
         </>
       )}
 
-      {/* FAQ */}
+      {/* 10. FAQ */}
       <section className="section">
         <div className="container">
           <motion.h2
@@ -200,7 +236,7 @@ export default function CoursesPageClient({ content }) {
             viewport={{ once: true }}
             transition={{ duration: 0.5 }}
           >
-            {content.courses.faq.title}
+            {courses.faq.title}
           </motion.h2>
 
           <motion.div
@@ -210,12 +246,12 @@ export default function CoursesPageClient({ content }) {
             whileInView="visible"
             viewport={{ once: true, margin: "-50px" }}
           >
-            {content.courses.faq.list.map((faq, idx) => (
+            {faqList.map((faq) => (
               <motion.div
-                key={idx}
+                key={faq.q}
                 className={`glass-card ${styles.faqCard}`}
                 variants={fadeUp}
-                whileHover={{ 
+                whileHover={{
                   scale: 1.02,
                   transition: { duration: 0.2 }
                 }}
@@ -230,14 +266,14 @@ export default function CoursesPageClient({ content }) {
 
       <div className="divider"></div>
 
-      {/* FAQ CTA */}
+      {/* 11. Contact call to action */}
       <CtaBanner
-        title={content.courses.cta.title}
-        subtitle={content.courses.cta.subtitle}
-        primaryText={content.courses.cta.primaryText}
-        primaryHref={content.courses.cta.primaryHref}
-        secondaryText={content.courses.cta.secondaryText}
-        secondaryHref={content.courses.cta.secondaryHref}
+        title={courses.cta.title}
+        subtitle={courses.cta.subtitle}
+        primaryText={courses.cta.primaryText}
+        primaryHref={courses.cta.primaryHref}
+        secondaryText={courses.cta.secondaryText}
+        secondaryHref={courses.cta.secondaryHref}
         primaryBtnClass="btn-primary"
       />
     </div>

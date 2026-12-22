@@ -1,5 +1,5 @@
 import HomePageClient from "@/components/clients/HomePageClient";
-import content from "@/data/content.json";
+import { siteContent as content } from "@/lib/programme";
 
 export const metadata = {
   title: content.meta.home.title,

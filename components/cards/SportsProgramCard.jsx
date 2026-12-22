@@ -17,10 +17,10 @@ const cardVariants = {
 };
 
 /**
- * Card for the "Robotics Sports Training" parallel program on the
+ * Card for the "Robotics Sports Training" programme on the
  * /courses listing page. Deliberately does not use CourseCard or any
- * level-filtering logic — this program has no level and must never read
- * as "Level 4" alongside the Explorer/Builder/Competitor stages. It uses the
+ * stage logic — it has no stage and must never read
+ * as "Stage 4" alongside the three stages of the programme. It uses the
  * same markup and CourseCard.module.css classes so it matches in size and look.
  */
 export default function SportsProgramCard({ program, delay = 0 }) {
@@ -56,7 +56,7 @@ export default function SportsProgramCard({ program, delay = 0 }) {
           {program.tagline && <p className={styles.courseDesc}>{program.tagline}</p>}
           <div className={styles.courseMeta}>
             <span className={styles.courseDuration}>
-              <Icon name="layers" tone="inherit" /> {program.events.length} events
+              <Icon name="layers" tone="inherit" /> {program.events.length} event types
             </span>
             <span className={styles.courseCta}>
               Details <Icon name="arrow-right" tone="inherit" />

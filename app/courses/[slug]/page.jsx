@@ -4,7 +4,7 @@ import Link from "next/link";
 import CourseDetailClient from "@/components/clients/CourseDetailClient";
 import CurriculumGate from "@/components/courses/CurriculumGate";
 import styles from "./detail.module.css";
-import content from "@/data/content.json";
+import { siteContent as content, getFact, getSeasonTopics, getStageFacts } from "@/lib/programme";
 import { SITE_URL, getLevelBadgeClass, getLevelIconName } from "@/lib/utils";
 import Icon from "@/components/ui/Icon";
 import { getCourseJsonLd, getBreadcrumbJsonLd } from "@/lib/structuredData";
@@ -19,10 +19,12 @@ export async function generateMetadata({ params }) {
   const course = content.courses.list.find(c => c.id === params.slug);
   if (!course) return {};
 
+  const audience = course.seasons ? `, robotics for ${content.programme.grades}` : "";
+
   return {
     title: `${course.name} Course | DS Inventek`,
     description: course.desc,
-    keywords: `robotics, ${course.name}, STEM courses, robotics classes Puducherry, online robotics course India, robotics for Grades 6 to 9`,
+    keywords: `robotics, ${course.name}, STEM courses, robotics classes Puducherry, online robotics course India${audience}`,
     alternates: {
       canonical: `/courses/${course.id}`,
     },
@@ -67,11 +69,16 @@ export default function CourseDetailPage({ params }) {
     { name: course.name, url: `${SITE_URL}/courses/${course.id}` },
   ]);
 
+  // The three stages of the programme have seasons; specialist courses have modules.
+  const isStage = Boolean(course.seasons);
+  const facts = isStage ? getStageFacts(course) : course.facts || [];
   const highlights = HIGHLIGHT_FACTS
-    .map((h) => ({ ...h, value: course.facts?.find((f) => f.label === h.label)?.value }))
+    .map((h) => ({ ...h, value: facts.find((f) => f.label === h.label)?.value }))
     .filter((h) => h.value);
-  const modules = course.modules.map(splitModule);
-  const whatsappText = encodeURIComponent(`Hi DS Inventek, I'd like to know the fee and batch timings for ${course.shortName}.`);
+  const modules = isStage
+    ? course.seasons.map((s) => ({ title: `Season ${s.number} · ${s.name}`, season: s }))
+    : course.modules.map(splitModule);
+  const whatsappText = encodeURIComponent(`Hi DS Inventek, I'd like to know more about ${course.shortName} and the programme fee.`);
 
   return (
     <div className={styles.wrapper}>
@@ -100,11 +107,14 @@ export default function CourseDetailPage({ params }) {
                   {course.level}
                 </span>
                 <span className={styles.chip}><Icon name="clock" tone="inherit" /> {course.duration}</span>
-                {course.kit?.length > 0 && (
-                  <span className={styles.chip}><Icon name="package" tone="inherit" /> Hardware kit included</span>
+                {isStage && (
+                  <>
+                    <span className={styles.chip}><Icon name="circle-check" tone="inherit" /> {course.rule}</span>
+                    <span className={styles.chip}><Icon name="package" tone="inherit" /> {course.kitName}</span>
+                  </>
                 )}
                 {course.track === "specialist" && (
-                  <span className={styles.chip}><Icon name="microchip" tone="inherit" /> Specialist pathway</span>
+                  <span className={styles.chip}><Icon name="microchip" tone="inherit" /> Optional extra course</span>
                 )}
               </div>
               <h1 className={styles.title}>{course.name}</h1>
@@ -171,6 +181,14 @@ export default function CourseDetailPage({ params }) {
               <p className="section-eyebrow">Overview</p>
               <h2 className={styles.sectionHeader}>What students do in this course</h2>
               <p className={styles.longDesc}>{course.longDesc}</p>
+              {isStage && (
+                <p className={`${styles.longDesc} ${styles.adapted}`}>
+                  {getFact("adapted")} {getFact("safety")}
+                </p>
+              )}
+              {!isStage && (
+                <p className={`${styles.longDesc} ${styles.adapted}`}>{getFact("specialist")}</p>
+              )}
             </div>
             <div className={`glass-card ${styles.journeyCard}`}>
               <h3><Icon name="route" tone="inherit" /> The journey at a glance</h3>
@@ -187,8 +205,13 @@ export default function CourseDetailPage({ params }) {
 
           <div className={styles.gateSection}>
             <p className="section-eyebrow">Full curriculum</p>
-            <h2 className={styles.sectionHeader}>Every season, skill and Showdown</h2>
-            <CurriculumGate courseId={course.id} courseName={course.shortName}>
+            <h2 className={styles.sectionHeader}>{isStage ? "Every season, build and challenge" : "Every phase, skill and challenge"}</h2>
+            <CurriculumGate
+              courseId={course.id}
+              courseName={course.shortName}
+              isStage={isStage}
+              downloads={isStage ? content.programme.downloads : [{ id: course.id, label: "Download PDF" }]}
+            >
               <div className={styles.fullGrid}>
                 <div className={`glass-card ${styles.modulesCard}`}>
                   <h3>Detailed syllabus</h3>
@@ -199,6 +222,14 @@ export default function CourseDetailPage({ params }) {
                         <span>
                           <strong>{m.title}</strong>
                           {m.detail && <> — {m.detail}</>}
+                          {m.season && (
+                            <>
+                              {" "}— {m.season.theme}
+                              <span className={styles.seasonRow}><b>Topics:</b> {getSeasonTopics(m.season).join("; ")}</span>
+                              <span className={styles.seasonRow}><b>Builds:</b> {m.season.builds}</span>
+                              <span className={styles.seasonRow}><b>Season challenge:</b> {m.season.challenge}</span>
+                            </>
+                          )}
                         </span>
                       </li>
                     ))}
@@ -206,32 +237,17 @@ export default function CourseDetailPage({ params }) {
                 </div>
 
                 <div className={styles.sideStack}>
-                  {course.facts?.length > 0 && (
+                  {facts.length > 0 && (
                     <div className={`glass-card ${styles.factsCard}`}>
-                      <h3>Course at a glance</h3>
+                      <h3>{isStage ? "Stage at a glance" : "Course at a glance"}</h3>
                       <dl className={styles.factsList}>
-                        {course.facts.map((fact) => (
+                        {facts.map((fact) => (
                           <div key={fact.label} className={styles.factRow}>
                             <dt>{fact.label}</dt>
                             <dd>{fact.value}</dd>
                           </div>
                         ))}
                       </dl>
-                    </div>
-                  )}
-
-                  {course.kit?.length > 0 && (
-                    <div className={`glass-card ${styles.factsCard}`}>
-                      <h3>What&apos;s in the kit</h3>
-                      <ul className={styles.modulesList}>
-                        {course.kit.map((item) => (
-                          <li key={item} className={styles.moduleItem}>
-                            <span className={styles.bullet}><Icon name="circle-check" tone="inherit" /></span>
-                            <span>{item}</span>
-                          </li>
-                        ))}
-                      </ul>
-                      {course.kitNote && <p className={styles.kitNote}>{course.kitNote}</p>}
                     </div>
                   )}
                 </div>
@@ -241,14 +257,14 @@ export default function CourseDetailPage({ params }) {
 
           <div className={`glass-card ${styles.trustCard}`}>
             <div>
-              <h4><Icon name="shield-check" tone="inherit" /> Reserve a seat with no payment today</h4>
-              <p>Register your interest and we&apos;ll call within 24 hours with the fee, batch timings and a free demo slot.</p>
+              <h4><Icon name="shield-check" tone="inherit" /> Talk to a mentor</h4>
+              <p>Register your interest and we&apos;ll contact you within 24 hours to discuss the student&apos;s grade and interests. {getFact("fees")}</p>
             </div>
             <div className={styles.trustStrip}>
               <span><Icon name="badge-check" tone="inherit" /> DPIIT recognised</span>
               <span><Icon name="trophy" tone="inherit" /> Taught by world champions</span>
-              <span><Icon name="award" tone="inherit" /> Completion certificate</span>
-              {course.kit?.length > 0 && <span><Icon name="package" tone="inherit" /> Kit is yours to keep</span>}
+              <span><Icon name="award" tone="inherit" /> {isStage ? "Certificate for each stage" : "Completion certificate"}</span>
+              {isStage && <span><Icon name="package" tone="inherit" /> Kit is yours to keep</span>}
             </div>
           </div>
         </div>

@@ -11,6 +11,7 @@ import CtaBanner from "@/components/sections/CtaBanner";
 import AnimatedCounter from "@/components/ui/AnimatedCounter";
 import styles from "@/app/page.module.css";
 import Icon from "@/components/ui/Icon";
+import { STAGES, stageLength, getFact } from "@/lib/programme";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 30 },
@@ -22,7 +23,7 @@ const stagger = {
   visible: { opacity: 1, transition: { staggerChildren: 0.1, delayChildren: 0.15 } },
 };
 
-const STAGE_ICONS = ["lightbulb", "wrench", "brain-circuit", "microchip"];
+const STAGE_ICONS = ["lightbulb", "wrench", "brain-circuit"];
 
 function SectionHeading({ eyebrow, title, subtitle, center = false }) {
   return (
@@ -59,8 +60,7 @@ export default function HomePageClient({ content }) {
     slug: s.id,
     ctaBadge: s.ctaBadge,
   }));
-  const featuredCourses = content.courses.list.filter((c) => c.track !== "specialist");
-  const stages = content.courses.learningPath.stages;
+  const stages = STAGES;
 
   return (
     <MotionConfig reducedMotion="user">
@@ -99,7 +99,7 @@ export default function HomePageClient({ content }) {
                   {hero.primaryCta.text} <Icon name="arrow-right" tone="inherit" />
                 </Link>
                 <Link href={content.navigation.ctaButton.href} className="btn-ghost">
-                  <Icon name="calendar" tone="inherit" /> {content.navigation.ctaButton.text}
+                  <Icon name="message-circle" tone="inherit" /> {content.navigation.ctaButton.text}
                 </Link>
               </motion.div>
 
@@ -201,14 +201,18 @@ export default function HomePageClient({ content }) {
               viewport={{ once: true, margin: "-80px" }}
             >
               {stages.map((s, i) => (
-                <motion.li key={s.stage} className={styles.pathNode} variants={fadeUp} transition={{ duration: 0.5 }}>
+                <motion.li key={s.id} className={styles.pathNode} variants={fadeUp} transition={{ duration: 0.5 }}>
                   <div className={styles.pathIcon}><Icon name={STAGE_ICONS[i] || "bot"} tone="inherit" /></div>
-                  <span className="mono-label">{s.stage}</span>
-                  <h3>{s.title}</h3>
-                  <p>{s.desc}</p>
+                  <span className="mono-label">{s.level}</span>
+                  <h3>{s.shortName.replace(`${s.level} `, "")}</h3>
+                  <p>{s.name.split(": ")[1]}. {stageLength(s)}.</p>
                 </motion.li>
               ))}
             </motion.ol>
+            <p className={styles.pathNote}>
+              {getFact("specialist")}{" "}
+              <Link href="/courses#specialist-pathways">See the Specialist Pathways</Link>
+            </p>
           </div>
         </section>
 
@@ -220,7 +224,7 @@ export default function HomePageClient({ content }) {
               title={content.home.featuredCourses.title}
               subtitle={content.home.featuredCourses.subtitle}
             />
-            <CourseSlider courses={featuredCourses} />
+            <CourseSlider courses={stages} />
             <div className={styles.centerCta}>
               <Link href="/courses" className="btn-primary">
                 {content.home.browseAllCourses} <Icon name="arrow-right" tone="inherit" />
@@ -253,6 +257,7 @@ export default function HomePageClient({ content }) {
                 ))}
               </motion.ul>
             </div>
+            <p className={styles.eventsNote}>{getFact("eventsExpenses")}</p>
             <div className={styles.centerCta}>
               <Link href={content.home.sportsTeaser.ctaHref} className="btn-ghost">
                 {content.home.sportsTeaser.ctaText} <Icon name="arrow-right" tone="inherit" />

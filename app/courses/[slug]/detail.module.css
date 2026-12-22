@@ -414,11 +414,18 @@
   color: var(--ink-muted);
 }
 
-.kitNote {
+.adapted {
   margin-top: 1rem;
-  font-size: 0.84rem;
-  color: var(--ink-faint);
-  font-style: italic;
+}
+
+.seasonRow {
+  display: block;
+  margin-top: 0.3rem;
+}
+
+.seasonRow b {
+  color: var(--cyan);
+  font-weight: 600;
 }
 
 .trustCard {

@@ -3,6 +3,7 @@
 import { motion } from "framer-motion";
 import { usePathname } from "next/navigation";
 import styles from "./PageHero.module.css";
+import { siteContent } from "@/lib/programme";
 
 // Eyebrow label per section, so every inner page gets one without passing it.
 // (Icons are kept in the data for callers that still pass them, but the
@@ -10,7 +11,7 @@ import styles from "./PageHero.module.css";
 const SECTION_META = {
   "/about": { eyebrow: "About DS Inventek", icon: "trophy" },
   "/services": { eyebrow: "For Schools & Institutions", icon: "school" },
-  "/courses": { eyebrow: "Courses · Grades 6–9", icon: "bot" },
+  "/courses": { eyebrow: `Courses · ${siteContent.programme.grades}`, icon: "bot" },
   "/careers": { eyebrow: "Join the Team", icon: "rocket" },
   "/contact": { eyebrow: "Get in Touch", icon: "satellite" },
 };
