@@ -124,40 +124,40 @@ export default function Navbar() {
         </ul>
 
         <div className={styles.actions}>
-        <WhatsAppLink className={styles.whatsapp} location="header" />
-        <motion.div
-          className={styles.ctaWrap}
-          whileHover={{ scale: 1.02 }}
-          whileTap={{ scale: 0.98 }}
-        >
-          <Link href={cta.href} className={`btn-primary btn-accent ${styles.ctaButton}`}>
-            {cta.text}
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
-              <path d="M5 12h14M12 5l7 7-7 7"/>
-            </svg>
-          </Link>
-        </motion.div>
-
-        <button
-          ref={burgerRef}
-          className={styles.hamburger}
-          onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
-          aria-label="Toggle menu"
-          aria-expanded={mobileMenuOpen}
-        >
-          <motion.svg 
-            width="24" 
-            height="24" 
-            fill="none" 
-            stroke="currentColor" 
-            strokeWidth="2" 
-            viewBox="0 0 24 24"
-            animate={{ rotate: mobileMenuOpen ? 90 : 0 }}
-            transition={{ duration: 0.2 }}
+          <WhatsAppLink className={styles.whatsapp} location="header" />
+          <motion.div
+            className={styles.ctaWrap}
+            whileHover={{ scale: 1.02 }}
+            whileTap={{ scale: 0.98 }}
           >
-            <path d="M3 12h18M3 6h18M3 18h18" />
-          </motion.svg>
-        </button>
+            <Link href={cta.href} className={`btn-primary btn-accent ${styles.ctaButton}`}>
+              {cta.text}
+              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2">
+                <path d="M5 12h14M12 5l7 7-7 7"/>
+              </svg>
+            </Link>
+          </motion.div>
+
+          <button
+            ref={burgerRef}
+            className={styles.hamburger}
+            onClick={() => setMobileMenuOpen(!mobileMenuOpen)}
+            aria-label="Toggle menu"
+            aria-expanded={mobileMenuOpen}
+          >
+            <motion.svg 
+              width="24" 
+              height="24" 
+              fill="none" 
+              stroke="currentColor" 
+              strokeWidth="2" 
+              viewBox="0 0 24 24"
+              animate={{ rotate: mobileMenuOpen ? 90 : 0 }}
+              transition={{ duration: 0.2 }}
+            >
+              <path d="M3 12h18M3 6h18M3 18h18" />
+            </motion.svg>
+          </button>
         </div>
 
       </div>

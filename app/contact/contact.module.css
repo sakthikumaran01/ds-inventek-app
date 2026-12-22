@@ -57,6 +57,7 @@
 }
 
 .quickCard {
+  height: 100%;
   text-align: center;
   padding: 2rem !important;
   text-decoration: none;

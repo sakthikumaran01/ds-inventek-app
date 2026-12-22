@@ -68,6 +68,7 @@ export default function ServicesPageClient({ content }) {
           </motion.h2>
           <motion.p
             className="section-subtitle"
+            style={{ marginInline: "auto", textAlign: "center" }}
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
