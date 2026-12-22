@@ -15,10 +15,9 @@ const FIELDS = "input, select, textarea";
 export default function FloatingWhatsApp() {
   useEffect(() => {
     const root = document.documentElement;
-    const update = (e) => {
-      const target = e.type === "focusin" ? e.target : e.relatedTarget;
-      root.toggleAttribute("data-field-focus", Boolean(target?.matches?.(FIELDS)));
-    };
+    const mark = (el) => root.toggleAttribute("data-field-focus", Boolean(el?.matches?.(FIELDS)));
+    const update = (e) => mark(e.type === "focusin" ? e.target : e.relatedTarget);
+    mark(document.activeElement); // a field may be in use before this script starts
     document.addEventListener("focusin", update);
     document.addEventListener("focusout", update);
     return () => {

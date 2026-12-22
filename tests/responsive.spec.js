@@ -1,5 +1,18 @@
 import { test, expect } from "@playwright/test";
 
+// Same layouts as pages in PAGES, so a shorter list of sizes is enough.
+const SIMILAR_PAGES = [
+  "/courses/balance-bot",
+  "/courses/crazyflie-drone",
+  "/courses/mechdog",
+  "/services/edutech-curriculum",
+  "/services/experience-zone",
+  "/services/online-courses",
+  "/services/inperson-training",
+  "/terms",
+  "/refund-policy",
+];
+
 const PAGES = [
   "/",
   "/about",
@@ -31,6 +44,8 @@ const SIZES = {
     [1920, 1080], [2560, 1440], [3440, 1440], [3840, 2160],
   ],
 };
+
+const SIMILAR_SIZES = [[320, 568], [360, 640], [768, 1024], [1024, 768], [1440, 900], [1920, 1080]];
 
 /**
  * Everything wrong with the layout at the current size. Looks at each element's
@@ -82,35 +97,39 @@ function findLayoutProblems() {
   return [...problems];
 }
 
-for (const path of PAGES) {
-  for (const [group, sizes] of Object.entries(SIZES)) {
-    test(`${path} fits ${group}`, async ({ page }) => {
-      await page.emulateMedia({ reducedMotion: "reduce" });
-      // The 3D drawing is decoration and very slow to resize in a test browser.
-      await page.addInitScript(() => {
-        const getContext = HTMLCanvasElement.prototype.getContext;
-        HTMLCanvasElement.prototype.getContext = function (type, ...rest) {
-          return /webgl/.test(type) ? null : getContext.call(this, type, ...rest);
-        };
-      });
-      await page.setViewportSize({ width: sizes[0][0], height: sizes[0][1] });
-      await page.goto(path);
-      await page.waitForTimeout(700); // entrance animations
-      const failures = [];
-      for (const [width, height] of sizes) {
-        await page.setViewportSize({ width, height });
-        await page.waitForFunction((w) => window.innerWidth === w, width);
-        let problems = await page.evaluate(findLayoutProblems);
-        // Something may still be sliding into place: only what stays wrong counts.
-        for (let look = 0; problems.length && look < 5; look++) {
-          await page.waitForTimeout(500);
-          problems = await page.evaluate(findLayoutProblems);
-        }
-        failures.push(...problems.map((p) => `${width}x${height}: ${p}`));
-      }
-      expect(failures).toEqual([]);
+const CASES = [
+  ...PAGES.flatMap((path) => Object.entries(SIZES).map(([group, sizes]) => [path, group, sizes])),
+  ...SIMILAR_PAGES.map((path) => [path, "the main sizes", SIMILAR_SIZES]),
+];
+
+for (const [path, group, sizes] of CASES) {
+  test(`${path} fits ${group}`, async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "reduce" });
+    // The 3D drawing is decoration and very slow to resize in a test browser.
+    await page.addInitScript(() => {
+      const getContext = HTMLCanvasElement.prototype.getContext;
+      HTMLCanvasElement.prototype.getContext = function (type, ...rest) {
+        return /webgl/.test(type) ? null : getContext.call(this, type, ...rest);
+      };
     });
-  }
+    await page.setViewportSize({ width: sizes[0][0], height: sizes[0][1] });
+    // Photo areas are reserved, so there is no need to wait for the photos.
+    expect((await page.goto(path, { waitUntil: "domcontentloaded" })).status()).toBe(200);
+    await page.waitForTimeout(700); // entrance animations
+    const failures = [];
+    for (const [width, height] of sizes) {
+      await page.setViewportSize({ width, height });
+      await page.waitForFunction((w) => window.innerWidth === w, width);
+      let problems = await page.evaluate(findLayoutProblems);
+      // Something may still be sliding into place: only what stays wrong counts.
+      for (let look = 0; problems.length && look < 5; look++) {
+        await page.waitForTimeout(500);
+        problems = await page.evaluate(findLayoutProblems);
+      }
+      failures.push(...problems.map((p) => `${width}x${height}: ${p}`));
+    }
+    expect(failures).toEqual([]);
+  });
 }
 
 test("no page hides sideways overflow on html or body", async ({ page }) => {
@@ -180,6 +199,15 @@ test.describe("Courses page", () => {
     await page.setViewportSize({ width: 844, height: 390 });
     await page.goto("/courses");
     await expect(page.locator("nav[aria-label='On this page']")).toBeHidden();
+  });
+
+  test("on phones no robot drawing sits behind the text, and photo cards are never blank", async ({ page }) => {
+    await page.route("**/_next/image**", (route) => route.abort()); // photos that never arrive
+    await page.setViewportSize({ width: 375, height: 812 });
+    await page.goto("/courses");
+    await expect(page.locator("[class*=BlueprintRobot_wrap]")).toBeHidden();
+    const cards = page.locator("a[class*=courseCardBg]");
+    for (const card of await cards.all()) await expect(card.locator("[class*=holo] svg")).toBeVisible();
   });
 
   test("FAQ answers open by keyboard and are complete", async ({ page }) => {
