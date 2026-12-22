@@ -37,7 +37,7 @@
 
 .formRow {
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.5rem), 1fr));
   gap: 1rem;
   margin-bottom: 1.25rem;
 }
@@ -104,8 +104,3 @@
   font-size: var(--text-body);
 }
 
-@media (max-width: 480px) {
-  .formRow {
-    grid-template-columns: 1fr;
-  }
-}

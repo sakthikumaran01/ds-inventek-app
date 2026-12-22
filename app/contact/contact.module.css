@@ -1,7 +1,7 @@
 .contactLayout {
   display: grid;
-  grid-template-columns: 1fr 1.4fr;
-  gap: 3rem;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+  gap: clamp(1.5rem, 4vw, 3rem);
   align-items: start;
   margin-top: 3rem;
 }
@@ -91,10 +91,8 @@
   line-height: 1.6;
 }
 
-@media (max-width: 860px) {
+@media (max-width: 640px) {
   .contactLayout {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
-
 }
-
