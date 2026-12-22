@@ -1,13 +1,19 @@
 import { notFound } from "next/navigation";
 import Image from "next/image";
-import Link from "next/link";
 import CourseDetailClient from "@/components/clients/CourseDetailClient";
 import CurriculumGate from "@/components/courses/CurriculumGate";
 import styles from "./detail.module.css";
 import { siteContent as content, getFact, getSeasonTopics, getStageFacts } from "@/lib/programme";
-import { SITE_URL, getLevelBadgeClass, getLevelIconName } from "@/lib/utils";
+import { getLevelBadgeClass, getLevelIconName } from "@/lib/utils";
 import Icon from "@/components/ui/Icon";
-import { getCourseJsonLd, getBreadcrumbJsonLd } from "@/lib/structuredData";
+import Breadcrumbs from "@/components/ui/Breadcrumbs";
+import JsonLd from "@/components/ui/JsonLd";
+import LastUpdated from "@/components/ui/LastUpdated";
+import RelatedLinks from "@/components/ui/RelatedLinks";
+import Questions from "@/components/sections/Questions";
+import { getPage, pageMetadata } from "@/lib/pages";
+import { getCourseJsonLd } from "@/lib/structuredData";
+import { whatsappHref } from "@/lib/whatsapp";
 
 export async function generateStaticParams() {
   return content.courses.list.map((course) => ({
@@ -17,18 +23,7 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }) {
   const course = content.courses.list.find(c => c.id === params.slug);
-  if (!course) return {};
-
-  const audience = course.seasons ? `, robotics for ${content.programme.grades}` : "";
-
-  return {
-    title: `${course.name} Course | DS Inventek`,
-    description: course.desc,
-    keywords: `robotics, ${course.name}, STEM courses, robotics classes Puducherry, online robotics course India${audience}`,
-    alternates: {
-      canonical: `/courses/${course.id}`,
-    },
-  };
+  return course ? pageMetadata(`/courses/${course.id}`) : {};
 }
 
 // The high-level facts shown to everyone; the rest sit behind the form.
@@ -62,12 +57,8 @@ export default function CourseDetailPage({ params }) {
     notFound();
   }
 
-  const courseJsonLd = getCourseJsonLd(course);
-  const breadcrumbJsonLd = getBreadcrumbJsonLd([
-    { name: "Home", url: SITE_URL },
-    { name: "Courses", url: `${SITE_URL}/courses` },
-    { name: course.name, url: `${SITE_URL}/courses/${course.id}` },
-  ]);
+  const path = `/courses/${course.id}`;
+  const { intro } = getPage(path);
 
   // The three stages of the programme have seasons; specialist courses have modules.
   const isStage = Boolean(course.seasons);
@@ -78,26 +69,14 @@ export default function CourseDetailPage({ params }) {
   const modules = isStage
     ? course.seasons.map((s) => ({ title: `Season ${s.number} · ${s.name}`, season: s }))
     : course.modules.map(splitModule);
-  const whatsappText = encodeURIComponent(`Hi DS Inventek, I'd like to know more about ${course.shortName} and the programme fee.`);
 
   return (
     <div className={styles.wrapper}>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(courseJsonLd) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
-      />
+      <JsonLd data={getCourseJsonLd(course)} />
       <section className={styles.heroSection}>
         <div className={styles.heroGlow} aria-hidden="true" />
         <div className="container">
-          <nav className={styles.navBreadcrumb} aria-label="Breadcrumb">
-            <Link href="/courses">Courses</Link>
-            <span aria-hidden="true">/</span>
-            <span>{course.shortName}</span>
-          </nav>
+          <Breadcrumbs path={path} />
 
           <div className={styles.heroGrid}>
             <div className={styles.heroContent}>
@@ -118,7 +97,7 @@ export default function CourseDetailPage({ params }) {
                 )}
               </div>
               <h1 className={styles.title}>{course.name}</h1>
-              <p className={styles.introText}>{course.desc}</p>
+              <p className={styles.introText}>{intro} {course.desc}</p>
 
               <div className={styles.ctaWrapper}>
                 <CourseDetailClient courseName={course.name} />
@@ -126,10 +105,11 @@ export default function CourseDetailPage({ params }) {
                   <Icon name="file-text" tone="inherit" /> Full curriculum (PDF)
                 </a>
                 <a
-                  href={`https://wa.me/${content.company.whatsappNumber}?text=${whatsappText}`}
+                  href={whatsappHref(`Hi DS Inventek, I'd like to know more about ${course.shortName} and the ${isStage ? "programme" : "course"} fee.`)}
                   className={styles.waLink}
                   target="_blank"
                   rel="noopener noreferrer"
+                  data-location="course_page"
                 >
                   <Icon name="message-circle" tone="inherit" /> Ask fee on WhatsApp
                 </a>
@@ -267,7 +247,7 @@ export default function CourseDetailPage({ params }) {
 
           <div className={`glass-card ${styles.trustCard}`}>
             <div>
-              <h4><Icon name="shield-check" tone="inherit" /> Talk to a mentor</h4>
+              <h2><Icon name="shield-check" tone="inherit" /> Talk to a mentor</h2>
               <p>Register your interest and we&apos;ll contact you within 24 hours to discuss the student&apos;s grade and interests. {getFact("fees")}</p>
             </div>
             <div className={styles.trustStrip}>
@@ -277,8 +257,18 @@ export default function CourseDetailPage({ params }) {
               {isStage && <span><Icon name="package" tone="inherit" /> Kit is yours to keep</span>}
             </div>
           </div>
+          <RelatedLinks path={path} />
+          {!isStage && <LastUpdated path={path} />}
         </div>
       </section>
+
+      {isStage && (
+        <>
+          <div className="divider"></div>
+          <Questions path={path} />
+          <div className="container"><LastUpdated path={path} /></div>
+        </>
+      )}
     </div>
   );
 }

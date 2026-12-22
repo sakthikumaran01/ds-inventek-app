@@ -37,7 +37,7 @@ const fadeRight = {
   },
 };
 
-export default function ContactPageClient({ content }) {
+export default function ContactPageClient({ content, breadcrumbs }) {
   const quickLinks = content.contact.quickLinks;
 
   return (
@@ -45,6 +45,7 @@ export default function ContactPageClient({ content }) {
       <PageHero
         title={content.contact.hero.title}
         subtitle={content.contact.hero.subtitle}
+        breadcrumbs={breadcrumbs}
       />
 
       {/* Contact Section */}

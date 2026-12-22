@@ -1,22 +1,20 @@
 import Image from "next/image";
-import Link from "next/link";
 import CourseDetailClient from "@/components/clients/CourseDetailClient";
 // Same layout as the course pages, plus a few styles of its own for the events grid.
 import detail from "../[slug]/detail.module.css";
 import styles from "./roboticsSports.module.css";
 import { siteContent as content, getFact } from "@/lib/programme";
-import { SITE_URL } from "@/lib/utils";
 import Icon from "@/components/ui/Icon";
-import { getBreadcrumbJsonLd } from "@/lib/structuredData";
+import Breadcrumbs from "@/components/ui/Breadcrumbs";
+import LastUpdated from "@/components/ui/LastUpdated";
+import RelatedLinks from "@/components/ui/RelatedLinks";
+import Questions from "@/components/sections/Questions";
+import { pageMetadata } from "@/lib/pages";
+import { whatsappHref, whatsappMessage } from "@/lib/whatsapp";
 
-export const metadata = {
-  title: content.meta.roboticsSports.title,
-  description: content.meta.roboticsSports.description,
-  keywords: content.meta.roboticsSports.keywords,
-  alternates: {
-    canonical: "/courses/robotics-sports-training",
-  },
-};
+const PATH = "/courses/robotics-sports-training";
+
+export const metadata = pageMetadata(PATH);
 
 const FLAGSHIP_ID = "robo-war";
 
@@ -24,14 +22,6 @@ export default function RoboticsSportsTrainingPage() {
   const program = content.roboticsSports;
   const flagship = program.events.find((e) => e.id === FLAGSHIP_ID);
   const others = program.events.filter((e) => e.id !== FLAGSHIP_ID);
-
-  const breadcrumbJsonLd = getBreadcrumbJsonLd([
-    { name: "Home", url: SITE_URL },
-    { name: "Courses", url: `${SITE_URL}/courses` },
-    { name: program.title, url: `${SITE_URL}/courses/${program.slug}` },
-  ]);
-
-  const whatsappText = encodeURIComponent(`Hi DS Inventek, I'd like to know more about ${program.title}.`);
 
   const highlights = [
     { icon: "users", label: "Who it's for", value: "Students who have completed Stage 1" },
@@ -42,17 +32,9 @@ export default function RoboticsSportsTrainingPage() {
 
   return (
     <div className={detail.wrapper}>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
-      />
       <section className={detail.heroSection}>
         <div className="container">
-          <nav className={detail.navBreadcrumb} aria-label="Breadcrumb">
-            <Link href="/courses">Courses</Link>
-            <span aria-hidden="true">/</span>
-            <span>{program.title}</span>
-          </nav>
+          <Breadcrumbs path={PATH} />
 
           <div className={detail.heroGrid}>
             <div className={detail.heroContent}>
@@ -74,10 +56,11 @@ export default function RoboticsSportsTrainingPage() {
                   <Icon name="target" tone="inherit" /> See the events
                 </a>
                 <a
-                  href={`https://wa.me/${content.company.whatsappNumber}?text=${whatsappText}`}
+                  href={whatsappHref(whatsappMessage(PATH))}
                   className={detail.waLink}
                   target="_blank"
                   rel="noopener noreferrer"
+                  data-location="course_page"
                 >
                   <Icon name="message-circle" tone="inherit" /> Ask on WhatsApp
                 </a>
@@ -172,7 +155,7 @@ export default function RoboticsSportsTrainingPage() {
 
           <div className={`glass-card ${detail.trustCard}`}>
             <div>
-              <h4><Icon name="shield-check" tone="inherit" /> Talk to a mentor</h4>
+              <h2><Icon name="shield-check" tone="inherit" /> Talk to a mentor</h2>
               <p>Register your interest and we&apos;ll contact you within 24 hours to discuss the student&apos;s grade and interests. {getFact("fees")}</p>
             </div>
             <div className={detail.trustStrip}>
@@ -180,8 +163,13 @@ export default function RoboticsSportsTrainingPage() {
               <span><Icon name="trophy" tone="inherit" /> From the 2024 world-champion team</span>
             </div>
           </div>
+          <RelatedLinks path={PATH} />
         </div>
       </section>
+
+      <div className="divider"></div>
+      <Questions path={PATH} />
+      <div className="container"><LastUpdated path={PATH} /></div>
     </div>
   );
 }

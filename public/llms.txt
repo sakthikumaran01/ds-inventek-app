@@ -1,12 +1,12 @@
 # DS Inventek
 
-> Robotics courses for students and robotics labs for schools, from the team that won the Battle of Robots at Games of the Future 2024 in Kazan. Based in Puducherry, working with schools across Tamil Nadu, with a hybrid robotics and AI programme for Grades 4–12.
+> DS Inventek (Down South Inventek Pvt. Ltd.) is a robotics and AI education company in Pondicherry, India, for students in Grades 4–12. Its founders compete as Team DS Robotics, World Champions in the Battle of Robots at Games of the Future 2024, Kazan.
 
-DS Inventek is a DPIIT-recognised robotics and AI education company in India (Pondicherry · Chennai), founded by combat-robotics World Champions (Games of the Future 2024, Kazan). It offers hands-on robotics courses for students, and turnkey robotics lab setup and curriculum (with teacher training included) for schools and colleges.
+DS Inventek is recognised by DPIIT as a startup. It teaches students, and sets up robotics labs and curriculum with teacher training for schools and colleges. Public locations: Pondicherry · Chennai. DS Robotics is the competition team of its founders, not another name for the company.
 
 ## The Champion Pathway
 
-Personalised Robotics and Artificial Intelligence (AI) education in three progressive stages, 200 hours in total. For Grades 4–12. No prior experience is required. Hybrid: mainly live online, with in-person sessions at our premises. Three robotics kits, one for each stage, delivered to your home. Your child keeps them. Event training begins after Stage 1.
+Personalised Robotics and Artificial Intelligence (AI) education in three progressive stages, 200 hours in total. For Grades 4–12. No prior experience is required. Hybrid: mainly live online, with in-person sessions at our premises. Three robotics kits, one for each stage, delivered to your home. Your child keeps them. Event training begins after Stage 1. The fee is shared after a mentor consultation: https://www.dsinventek.com/courses#fees
 
 - [Stage 1 Explorer: Build the Foundation](https://www.dsinventek.com/courses/basic-electronics) (40 hours, compulsory): Electronics, mechanical engineering and robotics foundation. Your child learns how electricity, machines, sensors and code come together, and finishes the stage by building and driving their own rover.
 - [Stage 2 Builder: Develop Robotics Skills](https://www.dsinventek.com/courses/quad-bot) (60 hours, compulsory): From a rover you drive to a robot that thinks. Your child learns to code in C++ and builds a four-wheel robot that senses, decides and moves on its own.
@@ -23,14 +23,14 @@ Specialist Pathways are optional extra courses, separate from the 200 hours of T
 
 ## Services
 
-- [STEM Curriculum Integration](https://www.dsinventek.com/services/edutech-curriculum): A Grade 6–12 robotics curriculum aligned with NEP 2020, with textbooks, lab kits and teacher training.
-- [Turnkey Robotics Lab](https://www.dsinventek.com/services/robotics-lab-setup): We turn an empty classroom into a working robotics lab in about 30 days: layout, equipment, installation and teacher training.
-- [Interactive Experience Zones](https://www.dsinventek.com/services/experience-zone): Combat robot arenas, AI vision games and hands-on exhibits for malls, museums and corporate venues.
-- [Online Learning Platform](https://www.dsinventek.com/services/online-courses): The Champion Pathway is taught mainly live online, with in-person sessions at our premises. Robotics kits are delivered to your home.
-- [In-Person Training](https://www.dsinventek.com/services/inperson-training): In-person sessions at our premises, as part of The Champion Pathway, our hybrid programme.
+- [Robotics Curriculum for Schools](https://www.dsinventek.com/services/edutech-curriculum): A Grade 6–12 robotics curriculum aligned with NEP 2020, with textbooks, lab kits and teacher training.
+- [Robotics Lab Setup](https://www.dsinventek.com/services/robotics-lab-setup): We turn an empty classroom into a working robotics lab in about 30 days: layout, equipment, installation and teacher training.
+- [Robotics Experience Zones](https://www.dsinventek.com/services/experience-zone): Combat robot arenas, AI vision games and hands-on exhibits for malls, museums and corporate venues.
+- [Live Online Robotics Classes](https://www.dsinventek.com/services/online-courses): The Champion Pathway is taught mainly live online, with in-person sessions at our premises. Robotics kits are delivered to your home.
+- [In-Person Robotics Classes](https://www.dsinventek.com/services/inperson-training): In-person sessions at our premises, as part of The Champion Pathway, our hybrid programme.
 
 ## Company
 
-- [About](https://www.dsinventek.com/about): Founders, mission, and track record.
+- [About](https://www.dsinventek.com/about): Company, competition team and competition record.
 - [Contact](https://www.dsinventek.com/contact): admin@dsinventek.com · +91 98946 64933
 - [Careers](https://www.dsinventek.com/careers): Open positions.

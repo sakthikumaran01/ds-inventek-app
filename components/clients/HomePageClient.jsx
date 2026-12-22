@@ -48,7 +48,7 @@ function SectionHeading({ eyebrow, title, subtitle, center = false }) {
   );
 }
 
-export default function HomePageClient({ content }) {
+export default function HomePageClient({ content, questions }) {
   const { hero } = content.home;
   const featuredServices = content.services.list.slice(0, 3).map((s) => ({
     icon: s.icon,
@@ -157,6 +157,7 @@ export default function HomePageClient({ content }) {
         {/* ── AUDIENCE SEGMENTATION ── */}
         <section className={`${styles.segmentation} cv-auto`}>
           <div className="container">
+            <h2 className="sr-only">Who we teach</h2>
             <motion.div
               className={styles.segmentationGrid}
               variants={stagger}
@@ -282,6 +283,8 @@ export default function HomePageClient({ content }) {
             </div>
           </div>
         </section>
+
+        {questions}
 
         {getPublishedTestimonials(content.testimonials).length > 0 && <Testimonials />}
 

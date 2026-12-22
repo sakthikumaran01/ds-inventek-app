@@ -54,7 +54,7 @@ function TestimonialCardContent({ t }) {
       <div className={styles.footerRow}>
         <div className={styles.avatar}>{t.name[0]}</div>
         <div>
-          <h4 className={styles.name}>{t.name}</h4>
+          <h3 className={styles.name}>{t.name}</h3>
           <span className={styles.meta}>{getTestimonialMeta(t)}</span>
         </div>
       </div>
@@ -95,7 +95,7 @@ export default function Testimonials({ testimonials: all = content.testimonials 
   if (!testimonials.length) return null;
 
   return (
-    <section className={styles.testimonialsSection}>
+    <section className={styles.testimonialsSection} id="testimonials">
       <div className="container">
         <motion.div
           className="section-eyebrow"

@@ -250,6 +250,16 @@
   color: var(--ink);
 }
 
+.note a {
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.feeButton {
+  margin-top: 1.75rem;
+}
+
 .calloutSpaced,
 .gridSpaced {
   margin-top: 2.5rem;

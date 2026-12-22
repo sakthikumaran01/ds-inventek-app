@@ -38,7 +38,8 @@ const SECTION_LINKS = [
   { label: "At a glance", ids: ["at-a-glance"] },
   { label: "Stages", ids: ["stages", "stage-3-options"] },
   { label: "Events", ids: ["robotics-events"] },
-  { label: "How it works", ids: ["how-seasons-work", "included"] },
+  { label: "How it works", ids: ["how-seasons-work", "included", "who-it-suits"] },
+  { label: "Fees", ids: ["fees"] },
   { label: "Specialist Pathways", ids: ["specialist-pathways"] },
   { label: "Enrolment", ids: ["enrolment"] },
   { label: "FAQ", ids: ["faq"] },
@@ -90,7 +91,7 @@ function InfoCards({ items, className = "card-grid", as = "ul" }) {
 
 const numbered = (items) => items.map((item, i) => ({ ...item, step: i + 1 }));
 
-export default function CoursesPageClient({ content }) {
+export default function CoursesPageClient({ content, breadcrumbs, feesAndFit, lastUpdated }) {
   const { programme, courses } = content;
   const faqList = getFaqList();
   const glance = programme.glance.map((g) => ({ icon: g.icon, title: g.label, text: getFact(g.from) }));
@@ -104,13 +105,14 @@ export default function CoursesPageClient({ content }) {
       />
 
       {/* 1. Intro and programme at a glance */}
-      <PageHero title={courses.hero.title} subtitle={courses.hero.subtitle} />
+      <PageHero title={courses.hero.title} subtitle={courses.hero.subtitle} breadcrumbs={breadcrumbs} />
       <SectionLinks links={SECTION_LINKS} label="On this page" />
       <section className="section" id="at-a-glance">
         <div className="container">
           <SectionIntro eyebrow={programme.name} title="The programme at a glance" />
           <InfoCards items={glance} />
-          <h3 className={styles.subheading}>What your child will learn</h3>
+          <h3 className={styles.subheading}>{programme.learn.question}</h3>
+          <p className={styles.sectionSubtitle}>{programme.learn.answer}</p>
           <InfoCards items={programme.outcomes} />
         </div>
       </section>
@@ -206,6 +208,11 @@ export default function CoursesPageClient({ content }) {
 
       <div className="divider"></div>
 
+      {/* Who it suits, and the fees */}
+      {feesAndFit}
+
+      <div className="divider"></div>
+
       {/* 7. Specialist Pathways */}
       <section className="section" id="specialist-pathways">
         <div className="container">
@@ -264,13 +271,14 @@ export default function CoursesPageClient({ content }) {
             {faqList.map((faq, i) => (
               <motion.details key={faq.q} className={`glass-card ${styles.faqCard}`} variants={fadeUp}>
                 <summary>
-                  <h4 className={styles.faqQ}>{faq.q}</h4>
+                  <h3 className={styles.faqQ}>{faq.q}</h3>
                   <Icon name="chevron-down" tone="inherit" />
                 </summary>
                 <p className={styles.faqA} id={`faq-${i + 1}`}>{faq.a}</p>
               </motion.details>
             ))}
           </motion.div>
+          {lastUpdated}
         </div>
       </section>
 

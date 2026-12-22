@@ -21,31 +21,6 @@
   pointer-events: none;
 }
 
-.navBreadcrumb {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  font-size: var(--text-small);
-  color: var(--ink-muted);
-  margin-bottom: 2rem;
-  font-family: var(--font-mono), monospace;
-  letter-spacing: 0.04em;
-}
-
-.navBreadcrumb a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 2rem;
-  color: var(--accent);
-  text-decoration: none;
-}
-
-.navBreadcrumb a:hover {
-  text-decoration: underline;
-}
-
 .heroGrid {
   position: relative;
   z-index: 1;
@@ -481,7 +456,7 @@ li:last-child > .season {
   background: linear-gradient(120deg, rgb(var(--orange-rgb) / 0.1), rgb(var(--accent-rgb) / 0.06)) !important;
 }
 
-.trustCard h4 {
+.trustCard h2 {
   display: flex;
   align-items: center;
   gap: 0.5rem;

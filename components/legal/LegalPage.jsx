@@ -1,4 +1,5 @@
 import PageHero from "@/components/ui/PageHero";
+import Breadcrumbs from "@/components/ui/Breadcrumbs";
 import { LAST_UPDATED } from "@/data/legal";
 import styles from "./LegalPage.module.css";
 
@@ -14,7 +15,7 @@ function Paragraphs({ items }) {
 export default function LegalPage({ doc }) {
   return (
     <div>
-      <PageHero title={doc.title} subtitle={doc.summary} />
+      <PageHero title={doc.title} subtitle={doc.summary} breadcrumbs={<Breadcrumbs path={`/${doc.slug}`} />} />
       <section className="section">
         <div className={`container ${styles.wrapper}`}>
           <p className={styles.updated}>Last updated: {LAST_UPDATED}</p>

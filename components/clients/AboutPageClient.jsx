@@ -41,7 +41,7 @@ const fadeLeft = {
 // intact. To re-enable, set this back to true.
 const showFoundingTeam = false;
 
-export default function AboutPageClient({ content }) {
+export default function AboutPageClient({ content, breadcrumbs, questions }) {
   const timeline = content.about.timeline;
   const team = content.about.team;
 
@@ -50,7 +50,13 @@ export default function AboutPageClient({ content }) {
       <PageHero
         title={content.about.hero.title}
         subtitle={content.about.hero.subtitle}
+        breadcrumbs={breadcrumbs}
       />
+
+      {/* The company and the competition team */}
+      {questions}
+
+      <div className="divider"></div>
 
       {/* Mission & Vision */}
       <section className="section">
@@ -161,6 +167,17 @@ export default function AboutPageClient({ content }) {
               </motion.div>
             ))}
           </motion.div>
+
+          {/* Independent reports of the results above */}
+          <h3 className={styles.sourcesTitle}>{content.about.sources.title}</h3>
+          <ul className={styles.sources}>
+            {content.about.sources.list.map((source) => (
+              <li key={source.href}>
+                <a href={source.href} target="_blank" rel="noopener noreferrer">{source.text}</a>
+                <span>{source.publisher}</span>
+              </li>
+            ))}
+          </ul>
         </div>
       </section>
 

@@ -44,7 +44,7 @@ const VALID = {
     organisationName: "Example School",
     email: "asha@example.com",
     phone: "9876543210",
-    serviceInterest: "Turnkey Robotics Lab",
+    serviceInterest: "Robotics Lab Setup",
     budgetRange: "Prefer to discuss",
     message: "We need a robotics lab for two hundred students.",
     consent: true,

@@ -11,31 +11,6 @@
   margin-top: 0;
 }
 
-.navBreadcrumb {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  font-size: var(--text-small);
-  color: var(--ink-muted);
-  margin-bottom: 2rem;
-  font-family: var(--font-inter), sans-serif;
-}
-
-.navBreadcrumb a {
-  display: inline-flex;
-  align-items: center;
-  min-height: 2rem;
-  color: var(--ink-muted);
-  text-decoration: none;
-  transition: color 0.2s;
-}
-
-.navBreadcrumb a:hover {
-  color: var(--accent);
-}
-
 .heroContent {
   position: relative;
   z-index: 1;
@@ -68,14 +43,6 @@
 
 .titleIcon {
   color: var(--accent);
-}
-
-.priceTag {
-  font-family: var(--font-inter), sans-serif;
-  font-size: 1.1rem;
-  color: var(--accent);
-  font-weight: 700;
-  margin-bottom: 1.5rem;
 }
 
 .introText {
@@ -178,7 +145,7 @@
   border-radius: 12px;
 }
 
-.trustCard h4 {
+.trustCard h3 {
   font-size: 1rem;
   color: var(--accent);
   margin-bottom: 1rem;

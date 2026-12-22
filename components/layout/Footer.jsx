@@ -24,7 +24,9 @@ export default function Footer() {
         href: `/courses/${c.id}`,
       }))
       .concat([
+        { label: "Robotics competition training", href: `/courses/${content.roboticsSports.slug}` },
         { label: "Specialist Pathways", href: "/courses#specialist-pathways" },
+        { label: "Fees", href: "/courses#fees" },
         { label: "View all courses →", href: "/courses" },
       ]),
   };

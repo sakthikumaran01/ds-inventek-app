@@ -8,7 +8,7 @@ import styles from "@/app/careers/careers.module.css";
 import Icon from "@/components/ui/Icon";
 import { FORM_FAILURE_MESSAGE, getSubmissionErrorMessage } from "@/lib/utils";
 
-export default function CareersPageClient({ content }) {
+export default function CareersPageClient({ content, breadcrumbs }) {
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -84,6 +84,7 @@ export default function CareersPageClient({ content }) {
       <PageHero
         title={content.careers.hero.title}
         subtitle={content.careers.hero.subtitle}
+        breadcrumbs={breadcrumbs}
       />
 
       <section className="section">

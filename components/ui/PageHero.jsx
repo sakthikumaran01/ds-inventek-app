@@ -16,7 +16,7 @@ const SECTION_META = {
   "/contact": { eyebrow: "Get in Touch", icon: "satellite" },
 };
 
-export default function PageHero({ title, subtitle, eyebrow, icon, visual }) {
+export default function PageHero({ title, subtitle, eyebrow, visual, breadcrumbs }) {
   const pathname = usePathname() || "";
   const meta = SECTION_META[Object.keys(SECTION_META).find((k) => pathname.startsWith(k))] || {};
   const label = eyebrow || meta.eyebrow;
@@ -25,6 +25,7 @@ export default function PageHero({ title, subtitle, eyebrow, icon, visual }) {
     <section className={styles.hero}>
       <div className={`container ${styles.inner} ${visual ? styles.withVisual : ""}`}>
         <div className={styles.text}>
+          {breadcrumbs}
           {label && (
             <motion.p
               className="section-eyebrow"

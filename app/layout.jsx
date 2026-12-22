@@ -11,7 +11,9 @@ import Analytics from "@/components/analytics/Analytics";
 import { SITE_URL } from "@/lib/utils";
 import { THEME_COLORS, THEME_SCRIPT } from "@/lib/theme";
 import { getOrganizationJsonLd } from "@/lib/structuredData";
-import content from "@/data/content.json";
+import { siteContent } from "@/lib/programme";
+import { pageMetadata } from "@/lib/pages";
+import JsonLd from "@/components/ui/JsonLd";
 
 // Body text: Exo 2, a techy face that still reads well in paragraphs.
 // The CSS variable keeps its old name (--font-inter) because ~40 modules use it.
@@ -39,8 +41,6 @@ const mono = Share_Tech_Mono({
   display: "swap",
 });
 
-const siteUrl = SITE_URL;
-
 export const viewport = {
   width: "device-width",
   initialScale: 1,
@@ -53,26 +53,23 @@ export const viewport = {
   ],
 };
 
+// Pages without metadata of their own (none today) fall back to Home's.
+const { title, description, openGraph, twitter } = pageMetadata("/");
+
 export const metadata = {
-  metadataBase: new URL(siteUrl),
-  title: "DS Inventek — Robotics & AI Education | World Champion Team",
-  description: "Hands-on robotics courses, school and college lab setups, and robotics experience zones from the team that won the Battle of Robots at Games of the Future 2024.",
-  keywords: "robotics education, artificial intelligence training, STEM robotics school, next-generation AI robotics, school robotics lab setup, CBSE robotics curriculum, World Champion robotics team, robotics Chennai, robotics Pondicherry, Bitva Robotov, Games of the Future champion, STEM India",
-  authors: [{ name: "DS Inventek Team" }],
+  metadataBase: new URL(SITE_URL),
+  title,
+  description,
+  openGraph,
+  twitter,
+  authors: [{ name: "DS Inventek" }],
   creator: "DS Inventek",
   publisher: "DS Inventek",
-  openGraph: {
-    title: "DS Inventek — Robotics & AI Education | World Champion Team",
-    description: "Hands-on robotics courses, school and college lab setups, and robotics experience zones from the team that won the Battle of Robots at Games of the Future 2024.",
-    url: siteUrl,
-    siteName: "DS Inventek",
-    locale: "en_US",
-    type: "website",
-    images: [{ url: '/og-image.jpg', width: 1200, height: 630, alt: 'DS Inventek — Robotics Education' }]
-  },
-  twitter: {
-    card: 'summary_large_image',
-    images: ['/og-image.jpg'],
+  // Ownership codes for Google Search Console and Bing Webmaster Tools, set in
+  // the hosting settings. Without them no tag is added.
+  verification: {
+    google: process.env.GOOGLE_SITE_VERIFICATION,
+    other: process.env.BING_SITE_VERIFICATION ? { "msvalidate.01": process.env.BING_SITE_VERIFICATION } : undefined,
   },
   robots: {
     index: true,
@@ -87,20 +84,19 @@ export const metadata = {
   },
 };
 
-export default function RootLayout({ children }) {
-  const organizationJsonLd = getOrganizationJsonLd(content.company);
+// Text that slides in starts invisible. Without JavaScript it must simply show.
+const NO_SCRIPT_STYLE = `[style*="opacity:0"]{opacity:1!important;transform:none!important}`;
 
+export default function RootLayout({ children }) {
   return (
     // The script below adds data-theme before React starts: hence suppressHydrationWarning.
-    <html lang="en" className={`${body.variable} ${display.variable} ${mono.variable}`} suppressHydrationWarning>
+    <html lang="en-IN" className={`${body.variable} ${display.variable} ${mono.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
+        <noscript><style dangerouslySetInnerHTML={{ __html: NO_SCRIPT_STYLE }} /></noscript>
       </head>
       <body>
-        <script
-          type="application/ld+json"
-          dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationJsonLd) }}
-        />
+        <JsonLd data={getOrganizationJsonLd(siteContent.company)} />
         <FuturisticBackground />
         <ScrollReveal />
         <Navbar />
@@ -109,9 +105,7 @@ export default function RootLayout({ children }) {
         <FloatingWhatsApp />
         <BackToTop />
         <Analytics />
-      </body >
-    </html >
+      </body>
+    </html>
   );
 }
-
-

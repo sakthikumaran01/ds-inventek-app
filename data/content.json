@@ -9,6 +9,7 @@
     "responseTimeLabel": "Response Time",
     "responseTimeText": "We usually reply within 24 hours. For anything urgent, message us on WhatsApp.",
     "legalName": "Down South Inventek Pvt. Ltd.",
+    "identity": "DS Inventek (Down South Inventek Pvt. Ltd.) is a robotics and AI education company in Pondicherry, India, for students in {grades}. Its founders compete as Team DS Robotics, World Champions in the Battle of Robots at Games of the Future 2024, Kazan.",
     "locations": "Pondicherry · Chennai",
     "socialLinks": {
       "linkedin": "https://www.linkedin.com/company/downsouth-inventek",
@@ -40,43 +41,6 @@
       ]
     }
   },
-  "meta": {
-    "home": {
-      "title": "World Champion Robotics Education | DS Inventek, Puducherry & Tamil Nadu",
-      "description": "Robotics courses for students and robotics labs for schools, from the team that won the Battle of Robots at Games of the Future 2024 in Kazan. Based in Puducherry, working with schools across Tamil Nadu, with a hybrid robotics and AI programme for {grades}.",
-      "keywords": "robotics training Chennai, robotics classes Puducherry, World Champion robotics India, STEM lab setup CBSE NEP 2020, combat robotics education, DPIIT robotics startup, Games of the Future champions"
-    },
-    "courses": {
-      "title": "The Champion Pathway: Robotics & AI Courses | DS Inventek",
-      "description": "{programme} for {grades}: personalised robotics and AI education in three stages, {totalHours} in total, with three robotics kits, a dedicated mentor and hybrid delivery.",
-      "keywords": "robotics courses Chennai, online robotics courses India, STM32 training India, ESP32 robotics, PID control course, autonomous robot building, STEM courses Puducherry, Arduino to STM32"
-    },
-    "roboticsSports": {
-      "title": "Robotics Sports Training | DS Inventek",
-      "description": "Robotics event training after Stage 1 of {programme}: competition skills, national-level opportunities and exposure to one international robotics event.",
-      "keywords": "robotics sports training, robo soccer, robo sumo, robo war combat robotics, drone racing India, line follower robot, maze solver robot, rover challenge"
-    },
-    "services": {
-      "title": "Institutional Robotics Solutions & Lab Setup | DS Inventek",
-      "description": "Robotics lab setup, a Grade 6–12 curriculum aligned with NEP 2020, and teacher training for schools and colleges, plus robotics experience zones for public venues.",
-      "keywords": "robotics lab setup NEP 2020, CBSE robotics curriculum, school STEM lab India, Atal Tinkering Lab setup, robotics teacher training, experience zone setup"
-    },
-    "about": {
-      "title": "About DS Inventek | World Champion Robotics Team",
-      "description": "DS Inventek was founded by the team that won the Battle of Robots at Games of the Future 2024 in Kazan. Meet the six founders and see our competition record.",
-      "keywords": "DS Inventek founders, Games of the Future 2024 Kazan champions, combat robotics India, Bitva Robotov winners, DPIIT robotics startup"
-    },
-    "careers": {
-      "title": "Careers at DS Inventek | Join the Champions",
-      "description": "Open roles for robotics instructors and embedded systems developers in Puducherry and Tamil Nadu. Work with the team that won the Battle of Robots at Games of the Future 2024.",
-      "keywords": "robotics instructor jobs Chennai, embedded systems developer India, STEM educator vacancy, edtech startup careers, World Champion robotics team"
-    },
-    "contact": {
-      "title": "Contact Us — Robotics Lab Setup & Courses | Puducherry & Tamil Nadu",
-      "description": "Get in touch to discuss school robotics curriculums, college lab setups, student workshops, and partnership opportunities. We respond within 24 hours.",
-      "keywords": "contact robotics India, partner school STEM lab, register robotics workshop Chennai, school lab setups Puducherry, robotics course registration, Chennai and Puducherry robotics"
-    }
-  },
   "govBadges": {
     "label": "Recognised & Certified By",
     "items": [
@@ -92,7 +56,7 @@
     "hero": {
       "titleLine1": "Engineer the Future.",
       "titleLine2": "Learn From World Champions.",
-      "subtitle": "We're the team that won the Battle of Robots at Games of the Future 2024 in Kazan, Russia. Now we teach students to design, build and program robots of their own: mainly live online, with in-person sessions at our premises.",
+      "subtitle": "Robotics and AI classes from the team that won the Battle of Robots at Games of the Future 2024 in Kazan, Russia. Based in Pondicherry, we teach students in {grades} to build and program robots of their own: mainly live online, with in-person sessions at our premises.",
       "championshipBadge": {
         "trophyIcon": "trophy",
         "title": "World Champions",
@@ -211,6 +175,14 @@
         "type": "milestone"
       }
     ],
+    "sources": {
+      "title": "Read about it elsewhere",
+      "list": [
+        { "text": "Games of the Future 2024: “Indian team won Battle of Robots”", "publisher": "SB.by, reporting TASS, in English", "href": "https://www.sb.by/en/indian-team-won-battle-of-robots-at-games-of-future.html" },
+        { "text": "Games of the Future 2024: results of the Battle of Robots", "publisher": "Kazan sports and social projects directorate, in Russian", "href": "https://dspkazan.com/en/media/ring-v-ogne-itogi-bitvy-robotov-na-igrax-budushhego" },
+        { "text": "Games of the Future 2025: Battle of Robots results", "publisher": "Official event website", "href": "https://abudhabi2025.gofuture.games/en/news/item/fierce-roc-crowned-battle-of-robots-champions-at-gotf-2025/" }
+      ]
+    },
     "gallery": {
       "eyebrow": "Photos",
       "title": "From Our Competitions",
@@ -354,8 +326,8 @@
   },
   "services": {
     "hero": {
-      "title": "Enterprise Solutions That Deliver",
-      "subtitle": "Five services, from a single robotics lab to a full Grade 6–12 curriculum with teacher training included."
+      "title": "Robotics Labs and Curriculum for Schools",
+      "subtitle": "Robotics lab setup, a Grade 6–12 curriculum with teacher training, and robotics experience zones for public venues. Parents will find our online and in-person classes here too."
     },
     "processSection": {
       "eyebrow": "The Roadmap",
@@ -440,7 +412,7 @@
       {
         "id": "edutech-curriculum",
         "icon": "book-open",
-        "title": "STEM Curriculum Integration",
+        "title": "Robotics Curriculum for Schools",
         "audience": "Schools · CBSE / State Board / ICSE",
         "ctaBadge": "Get Custom Quote",
         "desc": "A Grade 6–12 robotics curriculum aligned with NEP 2020, with textbooks, lab kits and teacher training.",
@@ -459,7 +431,7 @@
       {
         "id": "robotics-lab-setup",
         "icon": "cpu",
-        "title": "Turnkey Robotics Lab",
+        "title": "Robotics Lab Setup",
         "audience": "Schools · Colleges · Makerspaces",
         "ctaBadge": "Request Pricing",
         "desc": "We turn an empty classroom into a working robotics lab in about 30 days: layout, equipment, installation and teacher training.",
@@ -478,7 +450,7 @@
       {
         "id": "experience-zone",
         "icon": "sparkles",
-        "title": "Interactive Experience Zones",
+        "title": "Robotics Experience Zones",
         "audience": "Malls · Museums · Corporate Venues",
         "ctaBadge": "Request Custom Quote",
         "desc": "Combat robot arenas, AI vision games and hands-on exhibits for malls, museums and corporate venues.",
@@ -498,7 +470,7 @@
         "id": "online-courses",
         "forParents": true,
         "icon": "globe",
-        "title": "Online Learning Platform",
+        "title": "Live Online Robotics Classes",
         "audience": "Students · {grades}",
         "ctaBadge": "Get Course Details",
         "desc": "{programme} is taught mainly live online, with in-person sessions at our premises. Robotics kits are delivered to your home.",
@@ -518,7 +490,7 @@
         "id": "inperson-training",
         "forParents": true,
         "icon": "users",
-        "title": "In-Person Training",
+        "title": "In-Person Robotics Classes",
         "audience": "Students · {grades}",
         "ctaBadge": "Talk to a Mentor",
         "desc": "In-person sessions at our premises, as part of {programme}, our hybrid programme.",
@@ -555,6 +527,43 @@
       "specialisation": "In Stage 3, your child chooses one option: Self-Balancing Robot, Drone or Own Project (Your Idea). The common seasons are taken by every child; Season 4 follows the option chosen.",
       "ownProject": "Students who choose their own project receive advanced electronic boards from DS Inventek. Only the boards are provided; the student builds the rest, with their dedicated mentor guiding them from the initial idea to the completed project.",
       "specialist": "Specialist Pathways are optional extra courses, separate from the {totalHours} of {programme}."
+    },
+    "learn": {
+      "question": "What does a child learn in a robotics course?",
+      "answer": "With DS Inventek, your child learns electronics, mechanics, coding and Artificial Intelligence (AI) by building working robots, and learns to explain that work to others."
+    },
+    "fit": {
+      "title": "Who this programme suits, and who it may not suit",
+      "suits": [
+        "Your child is in {gradesLong}, even with no experience.",
+        "Your child likes to build things, take them apart and find out why they stopped working.",
+        "Your family is happy with classes that are mainly live online.",
+        "You want a long, step-by-step programme: {stagesWord} stages, {totalHours} in total.",
+        "Your child would like to train for robotics competitions after Stage 1."
+      ],
+      "mayNotSuit": [
+        "Your child has not reached Grade 4 yet.",
+        "You want only offline classes. In-person sessions are one part of the programme.",
+        "You do not have a laptop and reliable high-speed internet at home.",
+        "You are looking for a short workshop. Stages 1 and 2 are compulsory and take {stage1Hours} and {stage2Hours}.",
+        "Your child only wants to make apps or games on a screen."
+      ]
+    },
+    "fees": {
+      "question": "How much do robotics classes cost, and what should be included?",
+      "answer": "Fees for robotics classes in India depend on the hours, the kit and who teaches, so compare what you get and not only the price. Before you pay, ask how many hours are included, whether your child keeps the kit, who the mentor is and what costs extra. DS Inventek shares the programme fee after a mentor consultation about your child's grade and interests.",
+      "includes": [
+        "The complete {stagesWord}-stage programme: {totalHours}, with a dedicated mentor.",
+        "Three robotics kits, one for each stage, delivered to your home. Your child keeps them.",
+        "Focused training for robotics competitions, after Stage 1.",
+        "Exposure to one international robotics event. The expenses of the event are separate.",
+        "A certificate for each stage and a project portfolio."
+      ],
+      "separate": [
+        "All expenses of taking part in robotics competitions: competition-specific robot development, registration fees, travel, meals and accommodation.",
+        "A laptop with basic specifications and a reliable high-speed internet connection.",
+        "Parts for an own project in Stage 3. We provide the advanced electronic boards only."
+      ]
     },
     "glance": [
       {
@@ -713,8 +722,8 @@
   },
   "courses": {
     "hero": {
-      "title": "Build Real Robots. Not Simulations.",
-      "subtitle": "{programme}: {tagline}"
+      "title": "Robotics & AI Courses for Kids and Teens",
+      "subtitle": "{programme} is a robotics and AI programme for {gradesLong}: three stages, {totalHours} in total. Your child builds real robots, keeps the kits and has a dedicated mentor throughout."
     },
     "specialist": {
       "eyebrow": "Optional extra courses",
@@ -739,10 +748,14 @@
           ]
         },
         {
-          "q": "How long is the programme?",
+          "q": "How many hours does it take to learn robotics from beginner to advanced?",
           "from": [
             "stages"
           ]
+        },
+        {
+          "q": "What is a good robotics course for a 10th standard student?",
+          "a": "One that goes beyond kits and reaches real coding and AI. A 10th standard student can join {programme} with no experience. Older students go deeper into every topic: circuits and first programs in Stage 1, C++ in Stage 2, then computer vision and AI in Stage 3. Tell the mentor about board exams, so the pathway is planned around them."
         },
         {
           "q": "What does my child choose in Stage 3?",
@@ -1347,14 +1360,14 @@
     ],
     "openPositions": [
       {
-        "title": "Robotics Instructor (Chennai & Puducherry)",
+        "title": "Robotics Instructor (Chennai & Pondicherry)",
         "type": "Full-Time / Part-Time",
         "desc": "Educate and inspire students by delivering CBSE-aligned and advanced robotics curriculums.",
         "reqs": [
           "Strong fundamentals in basic electronics, Arduino, and sensors",
           "Excellent communication skills and passion for teaching children & young adults",
           "Prior experience teaching STEM / Robotics is a plus",
-          "Willingness to travel to partner schools in Chennai/Puducherry"
+          "Willingness to travel to partner schools in Chennai/Pondicherry"
         ]
       },
       {
@@ -1372,7 +1385,7 @@
   },
   "contact": {
     "hero": {
-      "title": "Let's Build Together",
+      "title": "Talk to DS Inventek",
       "subtitle": "Students, parents, schools and colleges: tell us what you need and we'll get back to you within 24 hours."
     },
     "quickLinks": [

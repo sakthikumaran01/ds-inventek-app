@@ -4,8 +4,13 @@ import Link from "next/link";
 import ServiceDetailClient from "@/components/clients/ServiceDetailClient";
 import styles from "./detail.module.css";
 import { siteContent as content } from "@/lib/programme";
-import { SITE_URL } from "@/lib/utils";
-import { getServiceJsonLd, getBreadcrumbJsonLd } from "@/lib/structuredData";
+import { getServiceJsonLd } from "@/lib/structuredData";
+import { pageMetadata } from "@/lib/pages";
+import Breadcrumbs from "@/components/ui/Breadcrumbs";
+import JsonLd from "@/components/ui/JsonLd";
+import LastUpdated from "@/components/ui/LastUpdated";
+import RelatedLinks from "@/components/ui/RelatedLinks";
+import Questions from "@/components/sections/Questions";
 import Icon from "@/components/ui/Icon";
 
 export async function generateStaticParams() {
@@ -16,16 +21,7 @@ export async function generateStaticParams() {
 
 export async function generateMetadata({ params }) {
   const service = content.services.list.find(s => s.id === params.slug);
-  if (!service) return {};
-
-  return {
-    title: `${service.title} | DS Inventek`,
-    description: service.desc,
-    keywords: `robotics, ${service.title}, school robotics, lab setup Chennai, lab setup Puducherry, STEM South India, Pondicherry`,
-    alternates: {
-      canonical: `/services/${service.id}`,
-    },
-  };
+  return service ? pageMetadata(`/services/${service.id}`) : {};
 }
 
 export default function ServiceDetailPage({ params }) {
@@ -35,37 +31,20 @@ export default function ServiceDetailPage({ params }) {
     notFound();
   }
 
-  const serviceJsonLd = getServiceJsonLd(service);
-  const breadcrumbJsonLd = getBreadcrumbJsonLd([
-    { name: "Home", url: SITE_URL },
-    { name: "Services", url: `${SITE_URL}/services` },
-    { name: service.title, url: `${SITE_URL}/services/${service.id}` },
-  ]);
+  const path = `/services/${service.id}`;
 
   return (
     <div className={styles.wrapper}>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(serviceJsonLd) }}
-      />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
-      />
+      <JsonLd data={getServiceJsonLd(service)} />
       <section className={styles.heroSection}>
         <div className="container">
-          <div className={styles.navBreadcrumb}>
-            <Link href="/services">Services</Link>
-            <span aria-hidden="true">/</span>
-            <span>{service.title}</span>
-          </div>
+          <Breadcrumbs path={path} />
 
           <div className={styles.heroContent}>
             <span className={styles.audienceBadge}>{service.audience}</span>
             <h1 className={styles.title}>
               <span aria-hidden="true" className={styles.titleIcon}><Icon name={service.icon} /></span> {service.title}
             </h1>
-            <p className={styles.priceTag}>{service.priceInfo}</p>
             <p className={styles.introText}>{service.desc}</p>
             
             <div className={styles.ctaWrapper}>
@@ -99,7 +78,7 @@ export default function ServiceDetailPage({ params }) {
               <p className={styles.longDesc}>{service.longDesc}</p>
               
               <div className={`glass-card ${styles.trustCard}`}>
-                <h4>Why partner with DS Inventek?</h4>
+                <h3>{service.forParents ? "Why learn with DS Inventek?" : "Why partner with DS Inventek?"}</h3>
                 <ul>
                   <li>✓ Work with the team that won the Battle of Robots at Games of the Future 2024, Kazan</li>
                   {!service.forParents && (
@@ -123,7 +102,7 @@ export default function ServiceDetailPage({ params }) {
               </div>
 
               <div className={`glass-card ${styles.featuresCard}`}>
-                <h3>Core Features Included:</h3>
+                <h3>What is included</h3>
                 <ul className={styles.featuresList}>
                   {service.features.map((feature, idx) => (
                     <li key={idx} className={styles.featureItem}>
@@ -135,8 +114,12 @@ export default function ServiceDetailPage({ params }) {
               </div>
             </div>
           </div>
+          <RelatedLinks path={path} />
         </div>
       </section>
+
+      <Questions path={path} />
+      <div className="container"><LastUpdated path={path} /></div>
     </div>
   );
 }

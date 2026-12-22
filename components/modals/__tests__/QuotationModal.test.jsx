@@ -10,7 +10,7 @@ function renderModal(props = {}) {
     <QuotationModal
       isOpen
       onClose={() => {}}
-      selectedService="Turnkey Robotics Lab"
+      selectedService="Robotics Lab Setup"
       serviceOptions={SERVICE_TITLES}
       {...props}
     />
@@ -58,7 +58,7 @@ describe("QuotationModal", () => {
     fireEvent.click(screen.getByRole("button", { name: /submit quotation request/i }));
 
     await waitFor(() => expect(fetch).toHaveBeenCalledTimes(1));
-    expect(JSON.parse(fetch.mock.calls[0][1].body).serviceInterest).toBe("Turnkey Robotics Lab");
+    expect(JSON.parse(fetch.mock.calls[0][1].body).serviceInterest).toBe("Robotics Lab Setup");
   });
 
   it("sends the visitor's Privacy Policy consent and links to the policy", async () => {
@@ -81,7 +81,7 @@ describe("QuotationModal", () => {
     const title = await screen.findByText(/request received/i);
     const screenText = title.parentElement.textContent;
     expect(screenText).toContain("Thank you, Meera Nair.");
-    expect(screenText).toContain("for Turnkey Robotics Lab.");
+    expect(screenText).toContain("for Robotics Lab Setup.");
     expect(screenText).not.toMatch(/\bthere\b/);
   });
 
@@ -91,7 +91,7 @@ describe("QuotationModal", () => {
     fireEvent.click(screen.getByRole("button", { name: /submit quotation request/i }));
     await screen.findByText(/request received/i);
 
-    const props = { onClose: () => {}, selectedService: "Turnkey Robotics Lab", serviceOptions: SERVICE_TITLES };
+    const props = { onClose: () => {}, selectedService: "Robotics Lab Setup", serviceOptions: SERVICE_TITLES };
     rerender(<QuotationModal isOpen={false} {...props} />);
     rerender(<QuotationModal isOpen {...props} />);
 

@@ -9,7 +9,7 @@ import styles from "@/app/services/services.module.css";
 import { fadeUp, staggerContainer } from "@/lib/animations";
 import Icon from "@/components/ui/Icon";
 
-export default function ServicesPageClient({ content }) {
+export default function ServicesPageClient({ content, breadcrumbs }) {
   const services = content.services.list;
   const processSteps = content.services.process;
 
@@ -18,11 +18,13 @@ export default function ServicesPageClient({ content }) {
       <PageHero
         title={content.services.hero.title}
         subtitle={content.services.hero.subtitle}
+        breadcrumbs={breadcrumbs}
       />
 
       {/* Services Grid */}
       <section className="section">
         <div className="container">
+          <h2 className="sr-only">Our services</h2>
           <div className="card-grid">
             {services.map((service, idx) => (
               <ServiceCard
