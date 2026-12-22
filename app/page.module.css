@@ -3,11 +3,12 @@
   position: relative;
   background: var(--bg-page);   /* opaque: the background blueprint arm must not show through the hero */
   min-height: 100vh;
+  min-height: 100svh; /* the height with mobile browser bars showing */
   display: flex;
   align-items: center;
   overflow: hidden;
   z-index: 1;
-  padding: 7rem 0 5rem;
+  padding: calc(var(--header-h) + 1.25rem) 0 3rem;
 }
 
 /* The champion photo, dimmed and tinted, as an ambient backdrop */
@@ -25,7 +26,7 @@
   position: relative;
   z-index: 2;
   display: grid;
-  grid-template-columns: 1.1fr 0.9fr;
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 0.8fr);
   gap: clamp(2rem, 5vw, 4rem);
   align-items: center;
   width: 100%;
@@ -64,11 +65,12 @@
 
 .heroTitle {
   font-family: var(--font-display), sans-serif;
-  font-size: clamp(2.3rem, 5.5vw, 4.3rem);
+  /* The vh part keeps the main button on the first screen of short laptops. */
+  font-size: clamp(1.75rem, min(4.7vw, 8vh), 4.3rem);
   font-weight: 700;
   line-height: 1.1;
   letter-spacing: -0.035em;
-  margin-bottom: 1.5rem;
+  margin-bottom: clamp(0.85rem, 2.4vh, 1.5rem);
 }
 
 .line1,
@@ -84,8 +86,8 @@
   font-size: 1.1rem;
   color: var(--ink-muted);
   max-width: 35rem;
-  line-height: 1.75;
-  margin-bottom: 2.25rem;
+  line-height: 1.65;
+  margin-bottom: clamp(1.25rem, 3.6vh, 2.25rem);
 }
 
 .heroCtas {
@@ -119,7 +121,7 @@
   position: relative;
   aspect-ratio: 1;
   width: 100%;
-  max-width: 31.25rem;
+  max-width: min(31.25rem, 62vh);
   justify-self: center;
   display: grid;
   place-items: center;
@@ -341,11 +343,11 @@
 .stats {
   position: relative;
   z-index: 1;
-  padding: 4.5rem 2rem 2rem;
+  padding: 4.5rem var(--gutter) 2rem;
 }
 
 .statsInner {
-  max-width: 80rem;
+  max-width: calc(var(--container) - 2 * var(--gutter));
   margin: 0 auto 2rem;
   display: grid;
   grid-template-columns: repeat(4, 1fr);
@@ -394,7 +396,7 @@
 
 /* ── AUDIENCE SEGMENTATION ── */
 .segmentation {
-  padding: 3rem 2rem 4rem;
+  padding: 3rem 0 4rem;
   position: relative;
   z-index: 1;
 }
@@ -472,7 +474,7 @@
 .pathSection {
   position: relative;
   z-index: 1;
-  padding: 5rem 2rem;
+  padding: 5rem 0;
 }
 
 .path {
@@ -557,7 +559,7 @@
 .featuredCourses {
   position: relative;
   z-index: 1;
-  padding: 5rem 2rem;
+  padding: 5rem 0;
 }
 
 .centerCta {
@@ -569,7 +571,7 @@
 .sports {
   position: relative;
   z-index: 1;
-  padding: 5rem 2rem;
+  padding: 5rem 0;
   background: linear-gradient(180deg, transparent, rgba(139, 92, 246, 0.06), transparent);
 }
 
@@ -583,7 +585,8 @@
 .eventTiles {
   list-style: none;
   display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(8.125rem, 1fr));
+  /* Ten events: rows of five, or of two, so none is left alone. */
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 0.85rem;
 }
 
@@ -632,28 +635,16 @@
   margin-inline: auto;
 }
 
+@media (min-width: 641px) and (max-width: 1024px), (min-width: 1360px) {
+  .eventTiles {
+    grid-template-columns: repeat(5, minmax(0, 1fr));
+  }
+}
+
 /* ── RESPONSIVE ── */
 @media (max-width: 1024px) {
-  .heroGrid {
-    grid-template-columns: 1fr;
-  }
-
-  .heroVisual {
-    max-width: 23.75rem;
-    order: -1;
-  }
-
   .statsInner {
     grid-template-columns: repeat(2, 1fr);
-  }
-
-  .path {
-    grid-template-columns: repeat(2, 1fr);
-    row-gap: 2.5rem;
-  }
-
-  .path::before {
-    display: none;
   }
 
   .sportsGrid {
@@ -664,8 +655,24 @@
 
 @media (max-width: 640px) {
   .hero {
-    min-height: auto;
-    padding: 6.5rem 0 4rem;
+    min-height: 0;
+    padding-bottom: 2.5rem;
+  }
+
+  /* Phones: headline, text and buttons first, then the photo, whose top
+     half still shows on the first screen of most phones. */
+  .heroGrid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.5rem;
+  }
+
+  .heroTitle {
+    font-size: clamp(1.6rem, 8.2vw, 2.75rem);
+  }
+
+  .heroSub {
+    font-size: var(--text-body);
+    line-height: 1.5;
   }
 
   .heroVisual {
@@ -685,7 +692,7 @@
   }
 
   .segmentCard {
-    padding: 2rem !important;
+    padding: 1.5rem !important;
   }
 
   .statsInner {
@@ -703,6 +710,11 @@
 
   .path {
     grid-template-columns: 1fr;
+    gap: 1.75rem;
+  }
+
+  .path::before {
+    display: none;
   }
 }
 
