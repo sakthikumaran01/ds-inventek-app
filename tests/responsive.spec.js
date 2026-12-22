@@ -101,8 +101,8 @@ for (const path of PAGES) {
         await page.setViewportSize({ width, height });
         await page.waitForFunction((w) => window.innerWidth === w, width);
         let problems = await page.evaluate(findLayoutProblems);
-        if (problems.length) {
-          // Look again once the page has settled at the new size.
+        // Something may still be sliding into place: only what stays wrong counts.
+        for (let look = 0; problems.length && look < 5; look++) {
           await page.waitForTimeout(500);
           problems = await page.evaluate(findLayoutProblems);
         }

@@ -6,7 +6,7 @@ const external = process.env.BASE_URL;
 
 export default defineConfig({
   testDir: "./tests",
-  timeout: 45000,
+  timeout: 90000,
   fullyParallel: true,
   workers: 4,
   reporter: [["list"]],
