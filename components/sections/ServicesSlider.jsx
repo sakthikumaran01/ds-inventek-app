@@ -2,46 +2,23 @@
 
 import { useRef } from "react";
 import ServiceCard from "@/components/cards/ServiceCard";
+import SliderControls from "@/components/ui/SliderControls";
+import { useSlider } from "@/hooks/useSlider";
 import styles from "./ServicesSlider.module.css";
 
 /**
- * ServicesSlider — desktop renders a 3-col grid; mobile becomes a
+ * ServicesSlider — desktop renders a 3-col grid; tablets and phones get a
  * horizontal scroll slider with prev/next controls (same UX as CourseSlider).
  */
 export default function ServicesSlider({ services }) {
   const sliderRef = useRef(null);
 
-  const scroll = (direction) => {
-    if (sliderRef.current) {
-      sliderRef.current.scrollBy({
-        left: direction === "left" ? -320 : 320,
-        behavior: "smooth",
-      });
-    }
-  };
+  const slider = useSlider(sliderRef);
 
   return (
     <div className={styles.wrapper}>
-      {/* Mobile-only slider controls */}
-      <div className={styles.controls}>
-        <button
-          onClick={() => scroll("left")}
-          className={styles.controlBtn}
-          aria-label="Previous service"
-        >
-          <span aria-hidden="true">←</span>
-        </button>
-        <button
-          onClick={() => scroll("right")}
-          className={styles.controlBtn}
-          aria-label="Next service"
-        >
-          <span aria-hidden="true">→</span>
-        </button>
-      </div>
-
-      {/* Desktop: grid layout / Mobile: horizontal scroll */}
-      <div className={styles.track} ref={sliderRef}>
+      {/* Desktop: grid layout / tablets and phones: horizontal scroll */}
+      <div className={styles.track} ref={sliderRef} tabIndex={0} role="group" aria-label="Services">
         {services.map((service, idx) => (
           <div key={idx} className={styles.slide}>
             <ServiceCard
@@ -59,6 +36,7 @@ export default function ServicesSlider({ services }) {
           </div>
         ))}
       </div>
+      <SliderControls slider={slider} prevLabel="Previous service" nextLabel="Next service" />
     </div>
   );
 }

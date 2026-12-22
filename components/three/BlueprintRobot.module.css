@@ -17,9 +17,9 @@
   height: 100%;
 }
 
-/* On phones the drawing sits behind the text, so keep it quieter. */
+/* On phones the drawing sits behind the text, so keep it faint. */
 @media (max-width: 860px) {
   .wrap[data-ready="true"] {
-    opacity: calc(var(--fade) * 0.7);
+    opacity: calc(var(--fade) * 0.3);
   }
 }

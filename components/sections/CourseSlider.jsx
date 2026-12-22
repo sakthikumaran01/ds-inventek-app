@@ -2,43 +2,19 @@
 
 import { useRef } from "react";
 import CourseCard from "@/components/cards/CourseCard";
+import SliderControls from "@/components/ui/SliderControls";
+import { useSlider } from "@/hooks/useSlider";
 import styles from "./CourseSlider.module.css";
 
 export default function CourseSlider({ courses }) {
   const sliderRef = useRef(null);
 
-  const scroll = (direction) => {
-    if (sliderRef.current) {
-      const scrollAmount = direction === "left" ? -340 : 340;
-      sliderRef.current.scrollBy({
-        left: scrollAmount,
-        behavior: "smooth",
-      });
-    }
-  };
+  const slider = useSlider(sliderRef);
 
   return (
     <div className={styles.sliderContainer}>
-      {/* Navigation Controls */}
-      <div className={styles.controls}>
-        <button
-          onClick={() => scroll("left")}
-          className={styles.controlBtn}
-          aria-label="Scroll left"
-        >
-          <span aria-hidden="true">←</span>
-        </button>
-        <button
-          onClick={() => scroll("right")}
-          className={styles.controlBtn}
-          aria-label="Scroll right"
-        >
-          <span aria-hidden="true">→</span>
-        </button>
-      </div>
-
-      {/* Slider Viewport */}
-      <div className={styles.sliderViewport} ref={sliderRef}>
+      {/* Scrolls by touch, trackpad, arrow keys (once focused) and the buttons */}
+      <div className={styles.sliderViewport} ref={sliderRef} tabIndex={0} role="group" aria-label="Courses">
         {courses.map((course, idx) => (
           <div key={course.id || idx} className={styles.slide}>
             <CourseCard
@@ -57,6 +33,7 @@ export default function CourseSlider({ courses }) {
           </div>
         ))}
       </div>
+      <SliderControls slider={slider} prevLabel="Scroll left" nextLabel="Scroll right" />
     </div>
   );
 }

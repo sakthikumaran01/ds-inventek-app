@@ -1,8 +1,9 @@
 "use client";
 
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { motion } from "framer-motion";
-import Icon from "@/components/ui/Icon";
+import SliderControls from "@/components/ui/SliderControls";
+import { useSlider } from "@/hooks/useSlider";
 import styles from "./Testimonials.module.css";
 import content from "@/data/content.json";
 import { getPublishedTestimonials, getTestimonialMeta } from "@/lib/utils";
@@ -65,36 +66,8 @@ export default function Testimonials({ testimonials: all = content.testimonials 
   // Only quotes the named person has approved are shown. With none
   // approved the section is left out rather than shown empty.
   const trackRef = useRef(null);
-  const [canPrev, setCanPrev] = useState(false);
-  const [canNext, setCanNext] = useState(false);
-
-  // Arrow buttons only enable when there is somewhere to scroll to.
-  const update = useCallback(() => {
-    const el = trackRef.current;
-    if (!el) return;
-    setCanPrev(el.scrollLeft > 4);
-    setCanNext(el.scrollLeft + el.clientWidth < el.scrollWidth - 4);
-  }, []);
-
-  useEffect(() => {
-    const el = trackRef.current;
-    if (!el) return undefined;
-    update();
-    el.addEventListener("scroll", update, { passive: true });
-    window.addEventListener("resize", update);
-    return () => {
-      el.removeEventListener("scroll", update);
-      window.removeEventListener("resize", update);
-    };
-  }, [update]);
-
-  const scrollByCard = useCallback((dir) => {
-    const el = trackRef.current;
-    if (!el) return;
-    const card = el.querySelector("li");
-    const step = card ? card.getBoundingClientRect().width + 16 : el.clientWidth * 0.8;
-    el.scrollBy({ left: dir * step, behavior: "smooth" });
-  }, []);
+  const slider = useSlider(trackRef);
+  const { scrollByCard } = slider;
 
   // Auto-scroll: one card every 4 s, back to the start after the last one.
   // Pauses while the reader hovers, focuses or touches the carousel, while it
@@ -177,16 +150,7 @@ export default function Testimonials({ testimonials: all = content.testimonials 
             ))}
           </motion.ul>
 
-          {(canPrev || canNext) && (
-            <div className={styles.controls}>
-              <button type="button" className={styles.navBtn} onClick={() => scrollByCard(-1)} disabled={!canPrev} aria-label="Previous testimonials">
-                <Icon name="chevron-left" tone="inherit" />
-              </button>
-              <button type="button" className={styles.navBtn} onClick={() => scrollByCard(1)} disabled={!canNext} aria-label="Next testimonials">
-                <Icon name="chevron-right" tone="inherit" />
-              </button>
-            </div>
-          )}
+          <SliderControls slider={slider} prevLabel="Previous testimonials" nextLabel="Next testimonials" />
         </div>
       </div>
     </section>
