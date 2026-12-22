@@ -265,7 +265,7 @@ Built for DS Inventek © 2024
 ## 🤝 Support
 
 For questions or issues:
-- Email: sakthikumaran.dsinventek@gmail.com
+- Email: admin@dsinventek.com
 - Location: Chennai / Pondicherry, India
 
 ---

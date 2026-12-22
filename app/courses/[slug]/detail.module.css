@@ -244,6 +244,12 @@
   margin-bottom: 5rem;
 }
 
+/* Large text wraps inside its column instead of widening the page. */
+.overviewGrid > *,
+.fullGrid > * {
+  min-width: 0;
+}
+
 .sectionHeader {
   font-family: var(--font-display), sans-serif;
   font-size: clamp(1.45rem, 3vw, 2rem);

@@ -109,6 +109,39 @@ textarea:focus-visible,
   box-shadow: 0 0 0 0.5rem rgb(var(--accent-rgb) / calc(0.25 * var(--glow)));
 }
 
+/* Focus goes here from the skip link and "Back to top"; it is not a control. */
+main[tabindex]:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+
+/* A word longer than its line breaks (large text settings on small phones). */
+main,
+dialog {
+  overflow-wrap: break-word;
+}
+
+/* First stop for the Tab key: jumps over the menu. */
+.skip-link {
+  position: fixed;
+  top: 0.5rem;
+  left: 0.5rem;
+  z-index: 1100;
+  padding: 0.75rem 1.25rem;
+  border-radius: 8px;
+  background: var(--bg-card);
+  color: var(--ink);
+  border: 1px solid var(--border-strong);
+}
+
+.skip-link:not(:focus) {
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+}
+
 html {
   /* Every size on the site is in rem, so growing the root size makes text,
      spacing and container width grow together. 100% (the visitor's own

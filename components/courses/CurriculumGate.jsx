@@ -1,12 +1,13 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import ConsentCheckbox from "@/components/forms/ConsentCheckbox";
 import HoneypotField, { readHoneypot } from "@/components/forms/HoneypotField";
 import { ArrowRight, CircleAlert, Download, Lock, LockOpen, ShieldCheck } from "lucide-react";
 import Glyph from "@/components/ui/Glyph";
 import { trackEvent } from "@/lib/analytics";
 import { GRADE_OPTIONS } from "@/lib/grades";
+import { MOBILE_HINT, MOBILE_PATTERN } from "@/lib/phone";
 import styles from "./CurriculumGate.module.css";
 
 const GRADES = [...GRADE_OPTIONS, "Parent / school enquiry"];
@@ -17,13 +18,14 @@ const GRADES = [...GRADE_OPTIONS, "Parent / school enquiry"];
  * PDFs in `downloads` ({ id, label }, main one first) can be downloaded. The unlock is a signed cookie set by
  * /api/course-access and covers every course for 180 days on this browser.
  */
-export default function CurriculumGate({ courseId, courseName, isStage, downloads, children }) {
+export default function CurriculumGate({ courseId, courseName, isStage, downloads, phone, children }) {
   const [unlocked, setUnlocked] = useState(false);
   const [checking, setChecking] = useState(true);
   const [form, setForm] = useState({ name: "", phone: "", email: "", grade: "" });
   const [consent, setConsent] = useState(false);
   const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState("");
+  const [leadLost, setLeadLost] = useState(false);
 
   useEffect(() => {
     let alive = true;
@@ -36,6 +38,13 @@ export default function CurriculumGate({ courseId, courseName, isStage, download
       alive = false;
     };
   }, []);
+
+  // The form disappears once it is sent: move on to what it unlocked.
+  const sentRef = useRef(false);
+  const unlockedRef = useRef(null);
+  useEffect(() => {
+    if (unlocked && sentRef.current) unlockedRef.current?.focus();
+  }, [unlocked]);
 
   const update = (e) => setForm((p) => ({ ...p, [e.target.name]: e.target.value }));
 
@@ -55,6 +64,8 @@ export default function CurriculumGate({ courseId, courseName, isStage, download
         return;
       }
       trackEvent("generate_lead", { form: "curriculum", course: courseId });
+      sentRef.current = true;
+      setLeadLost(data.leadSent === false);
       setUnlocked(true);
     } catch {
       setError("Network problem. Please check your connection and try again.");
@@ -65,7 +76,7 @@ export default function CurriculumGate({ courseId, courseName, isStage, download
 
   if (unlocked) {
     return (
-      <div className={styles.unlocked} id="curriculum">
+      <div className={styles.unlocked} id="curriculum" ref={unlockedRef} tabIndex={-1} role="group" aria-label="Full curriculum unlocked">
         <div className={styles.downloadBar}>
           <div>
             <span className={styles.badge}><Glyph icon={LockOpen} tone="inherit" /> Full curriculum unlocked</span>
@@ -85,6 +96,11 @@ export default function CurriculumGate({ courseId, courseName, isStage, download
             ))}
           </div>
         </div>
+        {leadLost && (
+          <p className={styles.error}>
+            <Glyph icon={CircleAlert} tone="inherit" /> The curriculum is open, but your details did not reach our team. To hear from a mentor, please WhatsApp us at {phone}.
+          </p>
+        )}
         {children}
       </div>
     );
@@ -113,7 +129,7 @@ export default function CurriculumGate({ courseId, courseName, isStage, download
             </label>
             <label className={styles.field}>
               <span>WhatsApp / phone *</span>
-              <input name="phone" type="tel" required inputMode="numeric" pattern="(\+?91)?[6-9][0-9]{9}" placeholder="10-digit mobile" value={form.phone} onChange={update} autoComplete="tel" />
+              <input name="phone" type="tel" required inputMode="tel" pattern={MOBILE_PATTERN} title={MOBILE_HINT} placeholder="10-digit mobile" value={form.phone} onChange={update} autoComplete="tel" />
             </label>
             <label className={styles.field}>
               <span>Email *</span>

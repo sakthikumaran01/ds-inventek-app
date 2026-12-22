@@ -1,0 +1,79 @@
+/* The <dialog> itself is the dark layer over the page, so the browser's own
+   size limits, border and backdrop are switched off. */
+.overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  width: 100%;
+  max-width: none;
+  height: 100%;
+  max-height: none;
+  margin: 0;
+  padding: 1rem;
+  border: 0;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--ink);
+  background: var(--scrim);
+  backdrop-filter: blur(6px);
+  animation: fadeIn 0.3s ease-out;
+}
+
+.overlay::backdrop {
+  background: none;
+}
+
+.content {
+  width: 100%;
+  max-width: 37.5rem;
+  position: relative;
+  max-height: 90vh;
+  max-height: calc(100dvh - 2rem);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  padding: clamp(1.25rem, 5vw, 2.25rem) !important;
+  background: var(--modal) !important;
+  border: 1px solid var(--border-strong) !important;
+  border-radius: 1.25rem !important;
+  box-shadow: 0 30px 90px rgb(var(--shadow-rgb) / calc(0.6 * var(--shadow))), 0 0 50px rgb(var(--accent-rgb) / calc(0.15 * var(--glow))) !important;
+  animation: scaleUp 0.3s ease;
+}
+
+/* The heading only receives focus so that it is read out; it is not a control. */
+.content h3[tabindex]:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+
+.closeBtn {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  width: var(--tap);
+  height: var(--tap);
+  background: transparent;
+  border: none;
+  color: var(--ink-muted);
+  font-size: 1.2rem;
+  cursor: pointer;
+  transition: color 0.2s;
+  padding: 0.5rem;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.closeBtn:hover {
+  color: var(--ink);
+}
+
+@keyframes fadeIn {
+  from { opacity: 0; }
+  to { opacity: 1; }
+}
+
+@keyframes scaleUp {
+  from { transform: scale(0.97); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
+}

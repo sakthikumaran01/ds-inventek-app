@@ -1,18 +1,19 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import styles from "./ContactForm.module.css";
 import HoneypotField, { readHoneypot } from "./HoneypotField";
 import ConsentCheckbox from "@/components/forms/ConsentCheckbox";
+import { CircleAlert } from "lucide-react";
+import Glyph from "@/components/ui/Glyph";
 import { trackEvent } from "@/lib/analytics";
+import { CONTACT_SUBJECTS, DEMO_SUBJECT, TALK_SUBJECT } from "@/lib/contactSubjects";
+import { missingFieldMessage } from "@/lib/requiredFields";
 import { FORM_FAILURE_MESSAGE, getSubmissionErrorMessage } from "@/lib/utils";
 
 // Links such as /contact?subject=talk arrive with the subject already chosen.
 // "demo" keeps older "Book a demo" links working.
-const SUBJECT_BY_PARAM = {
-  talk: "Talk to us",
-  demo: "Book a Demo (Schools & Institutions)",
-};
+const SUBJECT_BY_PARAM = { talk: TALK_SUBJECT, demo: DEMO_SUBJECT };
 
 export default function ContactForm() {
   const [formData, setFormData] = useState({
@@ -26,6 +27,13 @@ export default function ContactForm() {
   const [consent, setConsent] = useState(false);
   const [submitted, setSubmitted] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [error, setError] = useState("");
+
+  // The thank-you message sits above the form, off screen on a phone.
+  const successRef = useRef(null);
+  useEffect(() => {
+    if (submitted) successRef.current?.focus();
+  }, [submitted]);
 
   useEffect(() => {
     const params = new URLSearchParams(window.location.search);
@@ -43,8 +51,11 @@ export default function ContactForm() {
   const handleSubmit = async (e) => {
     e.preventDefault();
     const honeypot = readHoneypot(e);
-    if (!formData.name || !formData.email || !formData.message) {
-      alert("Please fill in all required fields");
+    setError("");
+    setSubmitted(false);
+    const missing = missingFieldMessage("contact", formData);
+    if (missing) {
+      setError(missing);
       return;
     }
 
@@ -69,15 +80,14 @@ export default function ContactForm() {
           message: "",
           source: "",
         });
-        setTimeout(() => setSubmitted(false), 3000);
       } else {
         const errorData = await response.json().catch(() => ({}));
-        alert(getSubmissionErrorMessage(response.status, errorData));
+        setError(getSubmissionErrorMessage(response.status, errorData));
         console.error("API Error:", errorData);
       }
     } catch (error) {
       console.error("Error sending message:", error);
-      alert(FORM_FAILURE_MESSAGE);
+      setError(FORM_FAILURE_MESSAGE);
     } finally {
       setIsSubmitting(false);
     }
@@ -86,8 +96,8 @@ export default function ContactForm() {
   return (
     <div id="contact-form" className={`glass-card ${styles.contactForm}`}>
       {submitted && (
-        <div className={styles.successMessage}>
-          <div className={styles.successIcon}>✓</div>
+        <div ref={successRef} tabIndex={-1} role="status" className={styles.successMessage}>
+          <div className={styles.successIcon} aria-hidden="true">✓</div>
           <p>Message sent successfully! We'll respond within 24 hours.</p>
         </div>
       )}
@@ -114,14 +124,7 @@ export default function ContactForm() {
           <label htmlFor="subject">Subject *</label>
           <select id="subject" name="subject" value={formData.subject} onChange={handleChange} required>
             <option value="">Select a subject</option>
-            <option>{SUBJECT_BY_PARAM.talk}</option>
-            <option>Course Enquiry</option>
-            <option>{SUBJECT_BY_PARAM.demo}</option>
-            <option>Service Enquiry (Schools & Institutions)</option>
-            <option>Quotation Request</option>
-            <option>Careers</option>
-            <option>General Inquiry</option>
-            <option>Other</option>
+            {CONTACT_SUBJECTS.map((subject) => <option key={subject}>{subject}</option>)}
           </select>
         </div>
 
@@ -144,6 +147,12 @@ export default function ContactForm() {
         </div>
 
         <ConsentCheckbox id="contact-consent" checked={consent} onChange={setConsent} />
+
+        {error && (
+          <p className={styles.errorMessage} role="alert">
+            <Glyph icon={CircleAlert} tone="inherit" /> {error}
+          </p>
+        )}
 
         <button type="submit" disabled={isSubmitting} className={`btn-primary ${styles.formSubmit}`}>
           {isSubmitting ? (

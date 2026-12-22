@@ -1,6 +1,7 @@
 // @vitest-environment node
 import { describe, it, expect, vi, beforeEach } from "vitest";
-import { HONEYPOT_FIELD, resetRateLimits } from "@/lib/formSecurity";
+import content from "@/data/content.json";
+import { HONEYPOT_FIELD, escapeHtml, resetRateLimits } from "@/lib/formSecurity";
 
 const { sendMail, createTransport } = vi.hoisted(() => {
   const sendMail = vi.fn();
@@ -154,6 +155,35 @@ describe.each(Object.keys(ROUTES))("/api/%s", (name) => {
     expect(sendMail).not.toHaveBeenCalled();
   });
 
+  it("never repeats free text in the auto-reply, which goes to an address the sender typed", async () => {
+    const LINK = "Your account is locked, verify at https://evil.example/login";
+    const hostile = Object.fromEntries(Object.keys(valid).map((key) => [key, LINK]));
+
+    const res = await post(handler, { ...hostile, email: valid.email, consent: true });
+
+    expect(res.status).toBe(200);
+    const [lead, reply] = sendMail.mock.calls.map(([mail]) => mail);
+    expect(lead.html).toContain("evil.example"); // the office still sees everything
+    expect(reply.subject + reply.html).not.toMatch(/evil\.example|account is locked/);
+  });
+
+  it("says which field is missing", async () => {
+    const field = Object.keys(valid).find((key) => /name$/i.test(key) && key !== "courseName");
+    const res = await post(handler, { ...valid, [field]: "   " });
+
+    expect(res.status).toBe(400);
+    expect((await res.json()).error).toMatch(/^Please enter .*name\.$/);
+  });
+
+  it("refuses posts made by another website", async () => {
+    const send = (headers) =>
+      handler(new Request("http://localhost/api/form", { method: "POST", headers, body: JSON.stringify(valid) }));
+
+    expect((await send({ "Content-Type": "text/plain" })).status).toBe(415);
+    expect((await send({ "Content-Type": "application/json", "Sec-Fetch-Site": "cross-site" })).status).toBe(403);
+    expect(sendMail).not.toHaveBeenCalled();
+  });
+
   it("silently drops a submission that fills the honeypot", async () => {
     const res = await post(handler, { ...valid, [HONEYPOT_FIELD]: "http://spam.example" });
 
@@ -163,13 +193,13 @@ describe.each(Object.keys(ROUTES))("/api/%s", (name) => {
 
   it("rate-limits repeated submissions from one IP", async () => {
     const statuses = [];
-    for (let i = 0; i < 6; i++) {
+    for (let i = 0; i < 16; i++) {
       // a different recipient each time, so only the per-IP limit is in play
       const res = await post(handler, { ...valid, email: `user${i}@example.com` });
       statuses.push(res.status);
     }
 
-    expect(statuses).toEqual([200, 200, 200, 200, 200, 429]);
+    expect(statuses).toEqual([...Array(15).fill(200), 429]);
   });
 
   it("stops auto-replying to one address after 3 mails but still delivers the lead", async () => {
@@ -226,6 +256,32 @@ describe("/api/careers portfolio link", () => {
   });
 });
 
+describe("auto-replies", () => {
+  it("name the course, service, position or subject when it is one of ours", async () => {
+    for (const [handler, body, text] of [
+      [enroll, { ...VALID.enroll, courseName: content.courses.list[1].name }, content.courses.list[1].name],
+      [enroll, { ...VALID.enroll, courseName: content.roboticsSports.title }, content.roboticsSports.title],
+      [quotation, VALID.quotation, "Robotics Lab Setup"],
+      [careers, VALID.careers, "Robotics Instructor"],
+      [contact, { ...VALID.contact, subject: "Course Enquiry" }, "Course Enquiry"],
+    ]) {
+      sendMail.mockClear();
+      resetRateLimits();
+      await post(handler, body);
+      expect(sendMail.mock.calls[1][0].html).toContain(escapeHtml(text));
+    }
+  });
+
+  it("do not keep the visitor waiting when the mail server hangs", async () => {
+    vi.useFakeTimers();
+    sendMail.mockResolvedValueOnce({}).mockReturnValueOnce(new Promise(() => {}));
+    const answer = post(contact, VALID.contact);
+    await vi.advanceTimersByTimeAsync(9000);
+    expect((await answer).status).toBe(200);
+    vi.useRealTimers();
+  });
+});
+
 describe("SMTP connection", () => {
   it("uses implicit TLS on port 465 and STARTTLS on 587", async () => {
     vi.stubEnv("SMTP_PORT", "465");
@@ -273,6 +329,21 @@ describe("/api/course-access and /api/course-pdf", () => {
     expect(res.status).toBe(200);
     expect(sentHtml()).not.toMatch(/Prefers|Puducherry centre|demo/i);
     expect(sentHtml()).toContain("talk to a mentor");
+  });
+
+  it("unlocks but says so when the lead could not be emailed", async () => {
+    expect(await (await post(courseAccess, lead)).json()).toEqual({ success: true, leadSent: true });
+
+    sendMail.mockRejectedValue(new Error("connect ECONNREFUSED"));
+    const res = await post(courseAccess, lead);
+    expect(res.headers.get("set-cookie")).toContain("dsi_course_access=");
+    expect((await res.json()).leadSent).toBe(false);
+  });
+
+  it("does not accept a cookie signed with the published fallback key on the live site", async () => {
+    const forged = (await post(courseAccess, lead)).headers.get("set-cookie").split(";")[0];
+    vi.stubEnv("SMTP_PASSWORD", "set-on-the-live-site");
+    expect((await getPdf("quad-bot", forged)).status).toBe(401);
   });
 
   it("still refuses a lead without consent or a grade", async () => {

@@ -1,14 +1,17 @@
 import { sendLeadEmails, getRecipient } from "@/lib/mailer";
+import content from "@/data/content.json";
 import {
   readSubmission,
   sanitizeFields,
   isValidEmail,
   displayName,
   escapeHtml,
+  ownText,
   safeHttpUrl,
   jsonResponse,
   errorResponse,
 } from "@/lib/formSecurity";
+import { missingFieldMessage } from "@/lib/requiredFields";
 
 export async function POST(request) {
   try {
@@ -28,14 +31,14 @@ export async function POST(request) {
     });
 
     // Validate required fields
-    if (!f.name || !f.email || !f.phone || !f.position || !f.skills || !f.coverLetter) {
-      return jsonResponse({ error: "Missing required fields" }, 400);
-    }
+    const missing = missingFieldMessage("careers", f);
+    if (missing) return jsonResponse({ error: missing }, 400);
     if (!isValidEmail(f.email)) {
       return jsonResponse({ error: "Please enter a valid email address" }, 400);
     }
 
     const greetingName = escapeHtml(displayName(f.name));
+    const position = ownText(f.position, content.careers.positionOptions.map((o) => o.value));
     // One ID per submission, shown in both emails so a visitor quoting it
     // can be matched to the lead in the inbox.
     const referenceId = `DSI-CAR-${Date.now().toString().slice(-6)}`;
@@ -92,18 +95,18 @@ export async function POST(request) {
     const userMailOptions = {
       from: process.env.SMTP_USER,
       to: f.email,
-      subject: `Application Received — ${f.position} | DS Inventek`,
+      subject: "Application received | DS Inventek",
       html: `
         <div style="font-family: 'Inter', sans-serif; background: #06040f; color: #f8fafc; padding: 2rem; border-radius: 12px; max-width: 600px; margin: 0 auto;">
           <h2 style="color: #7c3aed; margin-bottom: 1.5rem;">Thank you for applying${greetingName ? `, ${greetingName}` : ""}!</h2>
 
           <p style="line-height: 1.6; margin-bottom: 1.5rem;">
-            We have received your job application for the <strong>${h.position}</strong> position. Our recruiting team will review your skillsets and qualifications and reach out if there is a potential match.
+            We have received your job application ${position ? `for the <strong>${position}</strong> position` : ""}. Our recruiting team will review your skillsets and qualifications and reach out if there is a potential match.
           </p>
 
           <div style="background: rgba(124, 58, 237, 0.1); border-left: 4px solid #7c3aed; padding: 1.5rem; margin-bottom: 2rem; border-radius: 8px;">
             <h3 style="color: #7c3aed; margin-top: 0;">Application Overview:</h3>
-            <p style="margin: 0.5rem 0;"><strong>Applied Position:</strong> ${h.position}</p>
+            ${position ? `<p style="margin: 0.5rem 0;"><strong>Applied Position:</strong> ${position}</p>` : ""}
             <p style="margin: 0.5rem 0;"><strong>Status:</strong> Under Review</p>
             <p style="margin: 0.5rem 0;"><strong>Reference ID:</strong> ${referenceId}</p>
           </div>

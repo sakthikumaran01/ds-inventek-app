@@ -13,6 +13,15 @@
   margin-bottom: 2rem;
 }
 
+/* Large text wraps inside its column instead of widening the page. */
+.contactInfoItem > * {
+  min-width: 0;
+}
+
+.contactInfoItem a {
+  overflow-wrap: anywhere;
+}
+
 .contactIcon {
   width: 3rem;
   height: 3rem;

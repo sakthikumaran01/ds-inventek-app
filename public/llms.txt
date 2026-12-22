@@ -8,6 +8,8 @@ DS Inventek is recognised by DPIIT as a startup. It teaches students, and sets u
 
 Personalised Robotics and Artificial Intelligence (AI) education in three progressive stages, 200 hours in total. For Grades 4–12. No prior experience is required. Hybrid: mainly live online, with in-person sessions at our premises. Three robotics kits, one for each stage, delivered to your home. Your child keeps them. Event training begins after Stage 1. For the programme fee, contact DS Inventek: https://www.dsinventek.com/courses#fees
 
+All courses: https://www.dsinventek.com/courses
+
 - [Stage 1 Explorer: Build the Foundation](https://www.dsinventek.com/courses/basic-electronics) (40 hours, compulsory): Electronics, mechanical engineering and robotics foundation. Your child learns how electricity, machines, sensors and code come together, and finishes the stage by building and driving their own rover.
 - [Stage 2 Builder: Develop Robotics Skills](https://www.dsinventek.com/courses/quad-bot) (60 hours, compulsory): From a rover you drive to a robot that thinks. Your child learns to code in C++ and builds a four-wheel robot that senses, decides and moves on its own.
 - [Stage 3 Advanced Robotics: Choose Your Specialisation](https://www.dsinventek.com/courses/advanced-robotics) (100 hours, choose one option): Advanced robotics, including Artificial Intelligence (AI). Your child chooses one option: a self-balancing robot, a drone or their own project.
@@ -21,7 +23,13 @@ Specialist Pathways are optional extra courses, separate from the 200 hours of T
 - [DOGZILLA-Lite: AI Quadruped Robotics](https://www.dsinventek.com/courses/dogzilla) (56 weeks): A four-legged robot with a camera and arm: gaits, OpenCV vision, object detection, voice and language-model task planning within safety limits. After Stage 3.
 - [MechDog: ESP32 Quadruped Robotics](https://www.dsinventek.com/courses/mechdog) (56 weeks): Program an ESP32 robot dog in Python and Arduino C++: servos, gaits, sensors, ESP32-S3 vision, voice and wireless telemetry. After Stage 2.
 
+## Competition training
+
+- [Robotics Sports Training](https://www.dsinventek.com/courses/robotics-sports-training): Focused preparation for robotics competitions, beginning after Stage 1.
+
 ## Services
+
+All services: https://www.dsinventek.com/services
 
 - [Robotics Curriculum for Schools](https://www.dsinventek.com/services/edutech-curriculum): A Grade 6–12 robotics curriculum aligned with NEP 2020, with textbooks, lab kits and teacher training.
 - [Robotics Lab Setup](https://www.dsinventek.com/services/robotics-lab-setup): We turn an empty classroom into a working robotics lab in about 30 days: layout, equipment, installation and teacher training.

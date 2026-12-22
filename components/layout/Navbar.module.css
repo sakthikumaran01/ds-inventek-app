@@ -231,6 +231,12 @@
   color: var(--accent);
 }
 
+.activeMobile {
+  text-decoration: underline;
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.35em;
+}
+
 .ctaButton {
   min-height: var(--tap);
   padding: 0.55rem 1.2rem;

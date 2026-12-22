@@ -25,6 +25,8 @@ export default function robots() {
       ...AI_BOTS.map((userAgent) => ({
         userAgent,
         allow: "/",
+        // A crawler with a group of its own ignores the "*" group.
+        disallow: "/api/",
       })),
     ],
     sitemap: `${SITE_URL}/sitemap.xml`,

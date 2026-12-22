@@ -6,9 +6,11 @@ import {
   isValidEmail,
   displayName,
   escapeHtml,
+  ownText,
   jsonResponse,
   errorResponse,
 } from "@/lib/formSecurity";
+import { missingFieldMessage } from "@/lib/requiredFields";
 
 export async function POST(request) {
   try {
@@ -28,9 +30,8 @@ export async function POST(request) {
     });
 
     // Validate required fields
-    if (!f.fullName || !f.email || !f.phone || !f.serviceInterest || !f.budgetRange || !f.message) {
-      return jsonResponse({ error: "Missing required fields" }, 400);
-    }
+    const missing = missingFieldMessage("quotation", f);
+    if (missing) return jsonResponse({ error: missing }, 400);
 
     if (f.fullName.length < 2) {
       return jsonResponse({ error: "Full Name must be at least 2 characters" }, 400);
@@ -45,6 +46,7 @@ export async function POST(request) {
     }
 
     const greetingName = escapeHtml(displayName(f.fullName));
+    const service = ownText(f.serviceInterest, content.services.list.map((s) => s.title));
     // One ID per submission, shown in both emails so a visitor quoting it
     // can be matched to the lead in the inbox.
     const referenceId = `QUO-${Date.now()}`;
@@ -88,14 +90,14 @@ export async function POST(request) {
     const userMailOptions = {
       from: process.env.SMTP_USER,
       to: f.email,
-      subject: `Quotation Request Received: ${f.serviceInterest} | DS Inventek`,
+      subject: "Quotation request received | DS Inventek",
       html: `
         <div style="font-family: 'Inter', sans-serif; background: #06040f; color: #f8fafc; padding: 2rem; border-radius: 12px; max-width: 600px; margin: 0 auto;">
           <h2 style="color: #06b6d4; margin-bottom: 1.5rem;">Quotation Request Acknowledged</h2>
 
           <p style="line-height: 1.6; margin-bottom: 1.5rem;">
             Hello${greetingName ? ` ${greetingName}` : ""},<br/>
-            Thank you for requesting a quotation for <strong>${h.serviceInterest}</strong>. Our consulting team has received your brief and is currently preparing a custom scope response based on your requirements.
+            Thank you for requesting a quotation${service ? ` for <strong>${service}</strong>` : ""}. Our consulting team has received your brief and is currently preparing a custom scope response based on your requirements.
           </p>
 
           <p style="line-height: 1.6; margin-bottom: 1.5rem;">
@@ -104,7 +106,7 @@ export async function POST(request) {
 
           <div style="background: rgba(6, 182, 212, 0.1); border-left: 4px solid #06b6d4; padding: 1.5rem; margin-bottom: 2rem; border-radius: 8px;">
             <h3 style="color: #06b6d4; margin-top: 0;">Inquiry Reference:</h3>
-            <p style="margin: 0.5rem 0;"><strong>Requested Service:</strong> ${h.serviceInterest}</p>
+            ${service ? `<p style="margin: 0.5rem 0;"><strong>Requested Service:</strong> ${service}</p>` : ""}
             <p style="margin: 0.5rem 0;"><strong>Reference ID:</strong> ${referenceId}</p>
           </div>
 

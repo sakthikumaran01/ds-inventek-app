@@ -53,12 +53,16 @@ export default function TestimonialCarousel({ testimonials, title }) {
 
   // Auto-scroll: one card every 4 s, back to the start after the last one.
   // Pauses while the reader hovers, focuses or touches the carousel, while it
-  // is off screen, and never runs for people who prefer reduced motion.
+  // is off screen, or for good with the pause button. Never runs for people who
+  // prefer reduced motion (`auto` stays null, so there is no button either).
+  const [auto, setAuto] = useState(null);
+  useEffect(() => {
+    if (!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) setAuto(true);
+  }, []);
   const pausedRef = useRef(false);
   useEffect(() => {
     const el = trackRef.current;
-    if (!el || typeof IntersectionObserver === "undefined") return undefined;
-    if (window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) return undefined;
+    if (!auto || !el || typeof IntersectionObserver === "undefined") return undefined;
     let visible = false;
     const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; }, { threshold: 0.3 });
     io.observe(el);
@@ -68,7 +72,7 @@ export default function TestimonialCarousel({ testimonials, title }) {
       else scrollByCard(1);
     }, 4000);
     return () => { window.clearInterval(id); io.disconnect(); };
-  }, [scrollByCard]);
+  }, [auto, scrollByCard]);
 
   const pause = () => { pausedRef.current = true; };
   const resume = () => { pausedRef.current = false; };
@@ -92,7 +96,8 @@ export default function TestimonialCarousel({ testimonials, title }) {
         ))}
       </ul>
 
-      <SliderControls slider={slider} prevLabel="Previous testimonials" nextLabel="Next testimonials" />
+      <SliderControls slider={slider} prevLabel="Previous testimonials" nextLabel="Next testimonials"
+                      autoplay={auto === null ? undefined : { on: auto, toggle: () => setAuto((on) => !on) }} />
     </div>
   );
 }

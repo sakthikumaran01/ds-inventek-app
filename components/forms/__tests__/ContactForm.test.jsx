@@ -4,7 +4,6 @@ import ContactForm from "../ContactForm";
 
 describe("ContactForm", () => {
   beforeEach(() => {
-    vi.stubGlobal("alert", vi.fn());
     vi.stubGlobal(
       "fetch",
       vi.fn().mockResolvedValue({
@@ -19,7 +18,7 @@ describe("ContactForm", () => {
 
     fireEvent.submit(container.querySelector("form"));
 
-    expect(window.alert).toHaveBeenCalledWith("Please fill in all required fields");
+    expect(screen.getByRole("alert")).toHaveTextContent("Please enter your full name.");
     expect(window.fetch).not.toHaveBeenCalled();
   });
 

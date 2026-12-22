@@ -94,10 +94,11 @@ export default function RootLayout({ children }) {
       </head>
       <body>
         <JsonLd data={getOrganizationJsonLd(siteContent.company)} />
+        <a className="skip-link" href="#main">Skip to main content</a>
         <FuturisticBackground />
         <ScrollReveal />
         <Navbar navigation={siteContent.navigation} chat={WHATSAPP_CHAT} />
-        <main>{children}</main>
+        <main id="main" tabIndex={-1}>{children}</main>
         <Footer />
         <FloatingWhatsApp chat={WHATSAPP_CHAT} />
         <BackToTop />

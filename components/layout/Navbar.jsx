@@ -138,7 +138,8 @@ export default function Navbar({ navigation, chat }) {
           <div key={link.href}>
             <Link
               href={link.href}
-              className={`${styles.mobileLink} ${pathname === link.href ? styles.activeMobile : ""}`}
+              className={`${styles.mobileLink} ${isActive(link.href) ? styles.activeMobile : ""}`}
+              aria-current={isActive(link.href) ? "page" : undefined}
               onClick={() => setMobileMenuOpen(false)}
             >
               {link.label}

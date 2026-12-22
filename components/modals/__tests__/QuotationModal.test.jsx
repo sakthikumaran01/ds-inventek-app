@@ -30,7 +30,6 @@ function fillValidForm() {
 }
 
 beforeEach(() => {
-  vi.stubGlobal("alert", vi.fn());
   vi.stubGlobal(
     "fetch",
     vi.fn().mockResolvedValue({ ok: true, json: async () => ({ success: true }) })

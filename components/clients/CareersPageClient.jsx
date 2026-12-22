@@ -1,11 +1,12 @@
 "use client";
 
-import { useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import HoneypotField, { readHoneypot } from "@/components/forms/HoneypotField";
 import ConsentCheckbox from "@/components/forms/ConsentCheckbox";
 import styles from "@/app/careers/careers.module.css";
 import { CircleAlert, CircleCheck } from "lucide-react";
 import Glyph from "@/components/ui/Glyph";
+import { missingFieldMessage } from "@/lib/requiredFields";
 import { FORM_FAILURE_MESSAGE, getSubmissionErrorMessage } from "@/lib/utils";
 
 export default function CareersPageClient({ careers, header }) {
@@ -22,6 +23,12 @@ export default function CareersPageClient({ careers, header }) {
   const [status, setStatus] = useState({ type: "", message: "" });
   const [submitting, setSubmitting] = useState(false);
 
+  // The confirmation sits above a long form, off screen for whoever just sent it.
+  const doneRef = useRef(null);
+  useEffect(() => {
+    if (status.type === "success") doneRef.current?.focus();
+  }, [status]);
+
   const openPositions = careers.openPositions;
 
   const handleChange = (e) => {
@@ -34,8 +41,9 @@ export default function CareersPageClient({ careers, header }) {
   const handleSubmit = async (e) => {
     e.preventDefault();
     const honeypot = readHoneypot(e);
-    if (!formData.name || !formData.email || !formData.phone || !formData.position || !formData.skills || !formData.coverLetter) {
-      setStatus({ type: "error", message: "Please fill in all required fields." });
+    const missing = missingFieldMessage("careers", formData);
+    if (missing) {
+      setStatus({ type: "error", message: missing });
       return;
     }
 
@@ -120,9 +128,9 @@ export default function CareersPageClient({ careers, header }) {
                 <h3 className={styles.formTitle}>{careers.formTitle}</h3>
                 <p className={styles.formSubtitle}>{careers.formSubtitle}</p>
 
-                {status.message && (
-                  <div role={status.type === "success" ? "status" : "alert"} className={`${styles.statusBox} ${status.type === "success" ? styles.successBox : styles.errorBox}`}>
-                    <Glyph icon={status.type === "success" ? CircleCheck : CircleAlert} tone="inherit" /> {status.message}
+                {status.type === "success" && (
+                  <div ref={doneRef} tabIndex={-1} role="status" className={`${styles.statusBox} ${styles.successBox}`}>
+                    <Glyph icon={CircleCheck} tone="inherit" /> {status.message}
                   </div>
                 )}
 
@@ -228,6 +236,12 @@ export default function CareersPageClient({ careers, header }) {
                   </div>
 
                   <ConsentCheckbox id="careers-consent" checked={consent} onChange={setConsent} />
+
+                  {status.type === "error" && (
+                    <div role="alert" className={`${styles.statusBox} ${styles.errorBox}`}>
+                      <Glyph icon={CircleAlert} tone="inherit" /> {status.message}
+                    </div>
+                  )}
 
                   <button type="submit" disabled={submitting} className={`btn-primary ${styles.submitBtn}`}>
                     {submitting ? (

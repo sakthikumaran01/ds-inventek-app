@@ -15,7 +15,7 @@ export default function Slider({ className, trackClassName, label, prevLabel, ne
 
   return (
     <div className={className}>
-      <div className={trackClassName} ref={trackRef} tabIndex={0} role="group" aria-label={label} data-reveal-row>
+      <div className={trackClassName} ref={trackRef} tabIndex={slider.canPrev || slider.canNext ? 0 : undefined} role="group" aria-label={label} data-reveal-row>
         {children}
       </div>
       <SliderControls slider={slider} prevLabel={prevLabel} nextLabel={nextLabel} />

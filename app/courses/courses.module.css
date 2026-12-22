@@ -21,6 +21,11 @@
   scroll-margin-top: var(--tap);
 }
 
+/* The Tab key must not stop at something hidden behind the links bar. */
+.page section :is(a, button, summary) {
+  scroll-margin-top: calc(var(--tap) + 0.75rem);
+}
+
 .faqList {
   max-width: 60rem;
   margin: 2.5rem auto 0;
@@ -205,6 +210,10 @@
 
 .infoCard {
   padding: 1.5rem !important;
+}
+
+.infoCard > * {
+  min-width: 0;
 }
 
 .infoIcon {

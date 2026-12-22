@@ -193,6 +193,7 @@ export default function CourseDetailPage({ params }) {
               courseId={course.id}
               courseName={course.shortName}
               isStage={isStage}
+              phone={content.company.phone}
               downloads={isStage ? content.programme.downloads : [{ id: course.id, label: "Download PDF" }]}
             >
               <div className={styles.fullGrid}>

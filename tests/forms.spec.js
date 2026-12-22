@@ -1,0 +1,123 @@
+import { test, expect } from "@playwright/test";
+
+// Every answer of the form addresses is made up here, so nothing is ever sent.
+const answer = (page, path, status, body) =>
+  page.route(`**${path}`, (route) =>
+    route.request().method() === "POST" ? route.fulfill({ status, json: body }) : route.continue());
+
+const inDialog = (page) => page.evaluate(() => Boolean(document.activeElement?.closest("dialog")));
+
+test("the enrolment window works by keyboard and keeps focus inside", async ({ page, browserName }) => {
+  await page.goto("/courses/basic-electronics");
+  const opener = page.getByRole("button", { name: /enrol now/i }).first();
+  await opener.focus();
+  await page.keyboard.press("Enter");
+
+  const dialog = page.getByRole("dialog", { name: "Register Interest" });
+  await expect(dialog).toBeVisible();
+  await expect(dialog.getByRole("heading", { name: "Register Interest" })).toBeFocused();
+
+  // Safari only tabs to links and buttons when its own setting is on.
+  if (browserName !== "webkit") {
+    for (let i = 0; i < 20; i++) {
+      await page.keyboard.press("Tab");
+      // Leaving the window for the browser's own bar (body) is allowed; the page behind is not.
+      expect(await page.evaluate(() => document.activeElement === document.body) || await inDialog(page)).toBe(true);
+    }
+  }
+
+  await page.keyboard.press("Escape");
+  await expect(dialog).toBeHidden();
+  await expect(opener).toBeFocused();
+});
+
+test("the enrolment form accepts +91 numbers, explains a mistake and confirms", async ({ page }) => {
+  await answer(page, "/api/enroll", 429, { error: "Too many requests. Please try again in a few minutes." });
+  await page.goto("/courses/basic-electronics");
+  await page.getByRole("button", { name: /enrol now/i }).first().click();
+  const dialog = page.getByRole("dialog");
+  await dialog.getByLabel(/parent \/ guardian name/i).fill("Test Parent");
+  await dialog.getByLabel(/student name/i).fill("Test Student");
+  await dialog.getByLabel(/student's grade/i).selectOption({ index: 1 });
+  await dialog.getByLabel(/parent's email/i).fill("test@example.com");
+  await dialog.getByLabel(/parent's mobile/i).fill("+91 98765 43210");
+  await dialog.getByLabel(/city/i).fill("Puducherry");
+  await dialog.getByLabel(/i am the student's parent/i).check();
+  const send = dialog.getByRole("button", { name: /send enrolment request/i });
+  await send.click();
+  await expect(dialog.getByRole("alert")).toContainText("Too many requests");
+
+  await page.unroute("**/api/enroll");
+  await answer(page, "/api/enroll", 200, { success: true });
+  const [request] = await Promise.all([page.waitForRequest("**/api/enroll"), send.click()]);
+  expect(request.postDataJSON().phone).toBe("9876543210");
+  await expect(page.getByRole("dialog").getByRole("heading")).toBeFocused();
+  await expect(page.getByRole("dialog")).toContainText("Registration Request Received");
+});
+
+test("Contact brings the visitor to the confirmation, and it stays", async ({ page }) => {
+  await answer(page, "/api/contact", 200, { success: true });
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/contact?subject=talk");
+  await page.getByLabel(/full name/i).fill("Test Parent");
+  await page.getByLabel(/email address/i).fill("test@example.com");
+  await page.getByLabel(/^message/i).fill("Which stage suits Grade 5?");
+  await page.getByLabel(/i agree/i).check();
+  await page.getByRole("button", { name: /send message/i }).click();
+  const done = page.getByRole("status").filter({ hasText: "Message sent successfully" });
+  await expect(done).toBeFocused();
+  await expect(done).toBeInViewport();
+  await page.waitForTimeout(3500);
+  await expect(done).toBeVisible();
+});
+
+test("the curriculum form moves on to what it unlocks", async ({ page }) => {
+  await answer(page, "/api/course-access", 200, { success: true });
+  await page.goto("/courses/quad-bot");
+  await page.locator("input[name=name]").fill("Test Parent");
+  await page.locator("input[name=phone]").fill("098765 43210");
+  await page.locator("input[name=email]").fill("test@example.com");
+  await page.locator("select[name=grade]").selectOption({ index: 1 });
+  await page.getByLabel(/i agree/i).check();
+  await page.getByRole("button", { name: /unlock curriculum/i }).click();
+  await expect(page.locator("#curriculum")).toBeFocused();
+  await expect(page.getByRole("link", { name: /pdf/i }).first()).toBeVisible();
+});
+
+test("the first Tab stop jumps over the menu", async ({ page, browserName }) => {
+  test.skip(browserName === "webkit", "Safari only tabs to links when its own setting is on");
+  await page.goto("/about");
+  await page.keyboard.press("Tab");
+  const skip = page.getByRole("link", { name: "Skip to main content" });
+  await expect(skip).toBeFocused();
+  await expect(skip).toBeInViewport();
+  await page.keyboard.press("Enter");
+  await expect(page.locator("main")).toBeFocused();
+});
+
+test("testimonials can be stopped, and stay still with reduced motion", async ({ page }) => {
+  await page.goto("/courses");
+  const stop = page.getByRole("button", { name: "Stop moving automatically" });
+  await stop.click();
+  await expect(page.getByRole("button", { name: "Move automatically" })).toBeVisible();
+
+  await page.emulateMedia({ reducedMotion: "reduce" });
+  await page.reload();
+  await expect(page.getByRole("button", { name: "Next testimonials" })).toBeVisible();
+  await expect(stop).toHaveCount(0);
+});
+
+test("the content security policy blocks nothing the site needs", async ({ page }) => {
+  const blocked = [];
+  page.on("console", (m) => /content.security.policy|refused to/i.test(m.text()) && blocked.push(m.text()));
+  for (const path of ["/", "/courses", "/courses/basic-electronics", "/about", "/services/robotics-lab-setup", "/contact"]) {
+    const res = await page.goto(path);
+    if (!process.env.BASE_URL) continue; // `next dev` sends no policy
+    expect(res.headers()["content-security-policy"], path).toContain("default-src 'self'");
+    expect(res.headers()["x-content-type-options"]).toBe("nosniff");
+    expect(res.headers()["x-powered-by"]).toBeUndefined();
+    await page.mouse.wheel(0, 4000);
+    await page.waitForTimeout(500);
+  }
+  expect(blocked).toEqual([]);
+});

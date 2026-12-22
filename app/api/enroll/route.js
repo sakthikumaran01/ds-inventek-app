@@ -6,9 +6,12 @@ import {
   isValidEmail,
   displayName,
   escapeHtml,
+  ownText,
   jsonResponse,
   errorResponse,
 } from "@/lib/formSecurity";
+import { GRADE_OPTIONS } from "@/lib/grades";
+import { missingFieldMessage } from "@/lib/requiredFields";
 
 export async function POST(request) {
   try {
@@ -31,14 +34,18 @@ export async function POST(request) {
     });
 
     // Validate required fields
-    if (!f.courseName || !f.parentName || !f.studentName || !f.studentGrade || !f.email || !f.phone || !f.city || !f.priorExperience) {
-      return jsonResponse({ error: "Missing required fields" }, 400);
-    }
+    const missing = missingFieldMessage("enroll", f);
+    if (missing) return jsonResponse({ error: missing }, 400);
     if (!isValidEmail(f.email)) {
       return jsonResponse({ error: "Please enter a valid email address" }, 400);
     }
 
     const greetingName = escapeHtml(displayName(f.parentName));
+    const courseName = ownText(f.courseName, [
+      ...content.courses.list.map((c) => c.name),
+      content.roboticsSports.title,
+    ]);
+    const grade = ownText(f.studentGrade, GRADE_OPTIONS);
     // One ID per submission, shown in both emails so a visitor quoting it
     // can be matched to the lead in the inbox.
     const referenceId = `ENR-${Date.now()}`;
@@ -79,19 +86,19 @@ export async function POST(request) {
     const userMailOptions = {
       from: process.env.SMTP_USER,
       to: f.email,
-      subject: `Enrolment Request Received: ${f.courseName} | DS Inventek`,
+      subject: "Enrolment request received | DS Inventek",
       html: `
         <div style="font-family: 'Inter', sans-serif; background: #06040f; color: #f8fafc; padding: 2rem; border-radius: 12px; max-width: 600px; margin: 0 auto;">
           <h2 style="color: #7c3aed; margin-bottom: 1.5rem;">Thank you${greetingName ? `, ${greetingName}` : ""}!</h2>
 
           <p style="line-height: 1.6; margin-bottom: 1.5rem;">
-            We have received your enrolment request for <strong>${h.courseName}</strong>. A team member will contact you within <strong>24 hours</strong> to discuss the student's grade and interests, the programme fee and the next steps.
+            We have received your enrolment request${courseName ? ` for <strong>${courseName}</strong>` : ""}. A team member will contact you within <strong>24 hours</strong> to discuss the student's grade and interests, the programme fee and the next steps.
           </p>
 
           <div style="background: rgba(124, 58, 237, 0.1); border-left: 4px solid #7c3aed; padding: 1.5rem; margin-bottom: 2rem; border-radius: 8px;">
             <h3 style="color: #7c3aed; margin-top: 0;">Enrolment Summary:</h3>
-            <p style="margin: 0.5rem 0;"><strong>Course:</strong> ${h.courseName}</p>
-            <p style="margin: 0.5rem 0;"><strong>Student:</strong> ${h.studentName} · ${h.studentGrade}</p>
+            ${courseName ? `<p style="margin: 0.5rem 0;"><strong>Course:</strong> ${courseName}</p>` : ""}
+            ${grade ? `<p style="margin: 0.5rem 0;"><strong>Student:</strong> ${grade}</p>` : ""}
             <p style="margin: 0.5rem 0;"><strong>Reference ID:</strong> ${referenceId}</p>
           </div>
 

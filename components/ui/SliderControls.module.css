@@ -20,12 +20,12 @@
   transition: border-color 0.2s ease, color 0.2s ease, opacity 0.2s ease;
 }
 
-.navBtn:hover:not(:disabled) {
+.navBtn:hover:not([aria-disabled="true"]) {
   border-color: var(--accent);
   color: var(--accent);
 }
 
-.navBtn:disabled {
+.navBtn[aria-disabled="true"] {
   opacity: 0.35;
   cursor: default;
 }

@@ -71,7 +71,7 @@
       { "num": "2", "label": "International Titles (2023, 2024)" },
       { "num": "{stages}", "label": "Stages · {totalHours}" },
       { "num": "10", "label": "Robotics Event Types" },
-      { "num": "5", "label": "Services for Institutions" }
+      { "num": "3", "label": "Services for Institutions" }
     ],
     "segmentation": [
       {
@@ -1389,7 +1389,7 @@
     "quickLinks": [
       { "icon": "book-open", "title": "Browse Courses", "desc": "Explore our full range of robotics courses.", "href": "/courses" },
       { "icon": "wrench", "title": "Our Services", "desc": "Robotics labs, curriculum and teacher training.", "href": "/services" },
-      { "icon": "trophy", "title": "About Us", "desc": "Meet the team behind DS Inventek.", "href": "/about" }
+      { "icon": "trophy", "title": "About Us", "desc": "Who we are and our competition record.", "href": "/about" }
     ]
   },
   "testimonials": [

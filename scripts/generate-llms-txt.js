@@ -39,6 +39,8 @@ ${company.name} is recognised by DPIIT as a startup. It teaches students, and se
 
 ${programme.tagline} For ${programme.grades}. ${programme.facts.experience} ${programme.facts.delivery} ${programme.facts.kits} ${programme.facts.eventsStart} For the programme fee, contact ${company.name}: ${SITE_URL}/courses#fees
 
+All courses: ${SITE_URL}/courses
+
 ${courseLines("core")}
 
 ## ${content.courses.specialist.title}
@@ -47,7 +49,13 @@ ${programme.facts.specialist}
 
 ${courseLines("specialist")}
 
+## Competition training
+
+- [${content.roboticsSports.title}](${SITE_URL}/courses/${content.roboticsSports.slug}): ${content.roboticsSports.tagline}
+
 ## Services
+
+All services: ${SITE_URL}/services
 
 ${serviceLines}
 

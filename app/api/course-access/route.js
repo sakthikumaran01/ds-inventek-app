@@ -8,6 +8,7 @@ import {
   jsonResponse,
 } from "@/lib/formSecurity";
 import { createAccessToken, accessCookieHeader, isValidAccessToken, readAccessCookie } from "@/lib/courseAccess";
+import { indianMobile } from "@/lib/phone";
 import content from "@/data/content.json";
 
 export const dynamic = "force-dynamic";
@@ -24,8 +25,8 @@ export async function GET(request) {
 /**
  * Lead form that unlocks the full curriculum and PDF downloads.
  * The lead is emailed to the business inbox; the visitor gets the access
- * cookie even if the email fails, so a mail outage never blocks them
- * (the failure is logged on the server).
+ * cookie even if the email fails, so a mail outage never blocks them. The
+ * answer then says `leadSent: false`, and the page asks for a WhatsApp message.
  */
 export async function POST(request) {
   const { body, response } = await readSubmission(request, "course-access");
@@ -44,7 +45,7 @@ export async function POST(request) {
   if (f.name.length < 2 || !f.grade) {
     return jsonResponse({ error: "Please fill in your name and the student's grade." }, 400);
   }
-  if (!/^[6-9]\d{9}$/.test(f.phone.replace(/[\s-]/g, "").replace(/^\+?91/, ""))) {
+  if (!indianMobile(f.phone)) {
     return jsonResponse({ error: "Please enter a valid 10-digit Indian mobile number." }, 400);
   }
   if (!isValidEmail(f.email)) {
@@ -57,6 +58,7 @@ export async function POST(request) {
   const box = "background:#0f1b3d;border-left:4px solid #F26522;padding:1.25rem 1.5rem;margin-bottom:1.5rem;border-radius:8px;";
   const wrap = "font-family:Inter,Arial,sans-serif;background:#060b1a;color:#e8eefc;padding:2rem;border-radius:12px;max-width:600px;margin:0 auto;";
 
+  let leadSent = true;
   try {
     await sendLeadEmails({
       lead: {
@@ -93,10 +95,11 @@ export async function POST(request) {
       },
     });
   } catch (error) {
-    console.error("Curriculum lead email failed (access still granted):", error);
+    leadSent = false;
+    console.error(`Curriculum lead ${referenceId} was not emailed (access still granted):`, error);
   }
 
-  return jsonResponse({ success: true }, 200, {
+  return jsonResponse({ success: true, leadSent }, 200, {
     "Set-Cookie": accessCookieHeader(createAccessToken()),
   });
 }

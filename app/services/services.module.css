@@ -33,6 +33,11 @@
   margin-top: 3rem;
 }
 
+/* Large text wraps inside its column instead of widening the page. */
+.processGrid > * {
+  min-width: 0;
+}
+
 .processCard {
   text-align: left;
   padding: 2rem !important;

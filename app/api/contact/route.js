@@ -6,9 +6,12 @@ import {
   isValidEmail,
   displayName,
   escapeHtml,
+  ownText,
   jsonResponse,
   errorResponse,
 } from "@/lib/formSecurity";
+import { CONTACT_SUBJECTS } from "@/lib/contactSubjects";
+import { missingFieldMessage } from "@/lib/requiredFields";
 
 export async function POST(request) {
   try {
@@ -27,9 +30,8 @@ export async function POST(request) {
     });
 
     // Validate required fields
-    if (!f.name || !f.email || !f.message) {
-      return jsonResponse({ error: "Missing required fields" }, 400);
-    }
+    const missing = missingFieldMessage("contact", f);
+    if (missing) return jsonResponse({ error: missing }, 400);
     if (!isValidEmail(f.email)) {
       return jsonResponse({ error: "Please enter a valid email address" }, 400);
     }
@@ -81,12 +83,12 @@ export async function POST(request) {
           <h2 style="color: #7c3aed; margin-bottom: 1.5rem;">Thank you${greetingName ? `, ${greetingName}` : ""}!</h2>
 
           <p style="line-height: 1.6; margin-bottom: 1.5rem;">
-            We have received your message and appreciate your interest in DS Inventek. Our team typically responds within <strong>24 hours</strong> on business days.
+            We have received your message and appreciate your interest in DS Inventek. Our team typically responds within <strong>24 hours</strong>.
           </p>
 
           <div style="background: rgba(124, 58, 237, 0.1); border-left: 4px solid #7c3aed; padding: 1.5rem; margin-bottom: 2rem; border-radius: 8px;">
             <h3 style="color: #7c3aed; margin-top: 0;">Your Message Summary:</h3>
-            <p style="margin: 0.5rem 0;"><strong>Subject:</strong> ${h.subject || "General Inquiry"}</p>
+            <p style="margin: 0.5rem 0;"><strong>Subject:</strong> ${ownText(f.subject, CONTACT_SUBJECTS) || "General Inquiry"}</p>
             <p style="margin: 0.5rem 0;"><strong>Reference ID:</strong> ${referenceId}</p>
           </div>
 
