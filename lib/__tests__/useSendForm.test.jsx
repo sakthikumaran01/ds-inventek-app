@@ -66,6 +66,16 @@ describe("when a form cannot be sent", () => {
 });
 
 describe("describeForm", () => {
+  it("names the course, which is not a field, and never cuts an emoji in half", () => {
+    document.body.innerHTML = `<form><label for="m">Message *</label><textarea id="m" name="message"></textarea></form>`;
+    const form = document.querySelector("form");
+    for (let i = 1380; i < 1500; i++) {
+      form.elements.message.value = `${"a".repeat(i)}🤖🤖🤖`;
+      expect(() => encodeURIComponent(describeForm(form, "Enrolment for: Stage 1"))).not.toThrow();
+    }
+    expect(describeForm(form, "Enrolment for: Stage 1")).toMatch(/details:\nEnrolment for: Stage 1\nMessage: aaa/);
+  });
+
   it("uses the label's own words, and leaves out the trap field, the tick and empty fields", () => {
     document.body.innerHTML = `<form>
       <label>Leave empty <input name="${HONEYPOT_FIELD}" value="bot"></label>

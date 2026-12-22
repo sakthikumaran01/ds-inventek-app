@@ -224,7 +224,7 @@ export default function QuotationModal({ isOpen, onClose, selectedService, servi
 
           <ConsentCheckbox id="quote-consent" checked={consent} onChange={setConsent} />
 
-          <FormProblem problem={problem} sending={sending} />
+          <FormProblem problem={problem} sending={sending} about="Quotation request" />
 
           <button type="submit" disabled={sending} className={`btn-primary ${styles.submitBtn}`}>
             {sending ? (

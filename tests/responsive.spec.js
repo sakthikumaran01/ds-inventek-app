@@ -195,6 +195,18 @@ test.describe("Courses page", () => {
     expect(bar.y + bar.height).toBeLessThanOrEqual(568 * 0.2);
   });
 
+  for (const width of [390, 912, 1280]) {
+    test(`the section links stick right below the header at ${width}px`, async ({ page }) => {
+      await page.emulateMedia({ reducedMotion: "reduce" });
+      await page.setViewportSize({ width, height: 900 });
+      await page.goto("/courses#faq");
+      await page.waitForTimeout(800);
+      const links = await page.getByRole("navigation", { name: "On this page" }).boundingBox();
+      const header = await page.locator("[class*=navInner]").boundingBox();
+      expect(Math.abs(links.y - (header.y + header.height))).toBeLessThan(6);
+    });
+  }
+
   test("section links are hidden on a phone held sideways", async ({ page }) => {
     await page.setViewportSize({ width: 844, height: 390 });
     await page.goto("/courses");

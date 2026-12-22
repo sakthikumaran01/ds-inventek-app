@@ -35,7 +35,14 @@
   border-color: currentColor;
 }
 
-.actions .whatsapp {
+.actions button:hover {
+  color: var(--error-box-ink);
+  border-color: currentColor;
+  box-shadow: none;
+}
+
+.actions .whatsapp,
+.actions .whatsapp:hover {
   color: var(--on-whatsapp);
   background: var(--whatsapp);
   border-color: transparent;

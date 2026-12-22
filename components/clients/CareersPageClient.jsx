@@ -186,7 +186,7 @@ export default function CareersPageClient({ careers, header }) {
 
                   <FormNeedsScripts ready={ready} />
 
-                  <FormProblem problem={problem} sending={sending} />
+                  <FormProblem problem={problem} sending={sending} about="Job application" />
 
                   <button type="submit" disabled={!ready || sending} className={`btn-primary ${styles.submitBtn}`}>
                     {sending ? (

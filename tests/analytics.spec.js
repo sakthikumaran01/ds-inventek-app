@@ -120,11 +120,12 @@ test("WhatsApp and phone presses are counted once, and never hold typed text", a
   expect(await page.evaluate(() => [...document.links].map((a) => a.href).join(" "))).not.toMatch(/Secret/);
 });
 
-test("real speed is sent once per page load, with no address details", async ({ page }) => {
+test("real speed is sent once, for the page that was loaded", async ({ page }) => {
   await open(page, "/courses?utm_source=test");
   await page.mouse.wheel(0, 400);
   await page.waitForTimeout(500);
-  await page.getByRole("heading", { level: 2 }).first().click();
+  await page.locator("nav").first().getByRole("link", { name: "Contact", exact: true }).click();
+  await page.waitForURL("**/contact");
   await page.evaluate(() => { // what a browser does when the visitor leaves
     Object.defineProperty(document, "visibilityState", { value: "hidden", configurable: true });
     document.dispatchEvent(new Event("visibilitychange", { bubbles: true }));

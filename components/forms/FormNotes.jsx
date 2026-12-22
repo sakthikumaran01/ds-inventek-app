@@ -31,6 +31,7 @@ export function FormNeedsScripts({ ready }) {
   return (
     <>
       <noscript>
+        <style>{`.${styles.late}{display:none}`}</style>
         <p className={styles.note}>
           This form needs JavaScript, which is switched off in your browser. Please {whatsapp}{" "}
           instead, or use the phone number and email address at the end of the page.

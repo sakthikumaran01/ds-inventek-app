@@ -6,7 +6,7 @@ Built with Next.js (App Router), React and CSS Modules. No database: enquiries a
 
 ## Start
 
-Needs Node.js 20.9 or newer.
+Needs Node.js 22.13 or newer. For the browser tests also Google Chrome and, once per computer, `npx playwright install webkit firefox` (`npm run check` needs only Chrome).
 
 ```bash
 npm install

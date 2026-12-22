@@ -135,7 +135,7 @@ export default function CurriculumGate({ courseId, courseName, isStage, download
           </div>
           <ConsentCheckbox id={`curriculum-consent-${courseId}`} />
           <FormNeedsScripts ready={ready} />
-          <FormProblem problem={problem} sending={sending} />
+          <FormProblem problem={problem} sending={sending} about={`Curriculum of: ${courseName}`} />
           <button type="submit" className={`btn-primary ${styles.submit}`} disabled={sending || checking}>
             {sending ? <><span className="btn-spinner" aria-hidden="true" /> Unlocking…</> : <>Unlock curriculum <Glyph icon={ArrowRight} tone="inherit" /></>}
           </button>

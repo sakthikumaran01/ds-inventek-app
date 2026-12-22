@@ -33,7 +33,8 @@
      Large screens need no step: see `html` below. */
 }
 
-@media (max-width: 860px) {
+/* The lower header with the menu button (Navbar.module.css). */
+@media (max-width: 960px) {
   :root {
     --header-h: 4rem;
   }

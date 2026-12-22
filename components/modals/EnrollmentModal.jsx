@@ -233,7 +233,7 @@ export default function EnrollmentModal({ isOpen, onClose, course }) {
 
           <ConsentCheckbox id="enroll-consent" checked={consent} onChange={setConsent} forChild />
 
-          <FormProblem problem={problem} sending={sending} />
+          <FormProblem problem={problem} sending={sending} about={`Enrolment for: ${course.name}`} />
 
           <button type="submit" disabled={sending} className={`btn-primary ${styles.submitBtn}`}>
             {sending ? (
