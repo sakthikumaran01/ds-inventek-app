@@ -18,8 +18,9 @@ const nextConfig = {
       { source: "/courses/gyro-bot", destination: "/courses/balance-bot", permanent: true },
       // Stage 3 is now Advanced Robotics.
       { source: "/courses/competitor", destination: "/courses/advanced-robotics", permanent: true },
-      // The Faculty Certification Program was discontinued (Dec 2026).
-      { source: "/services/trainer-certification", destination: "/services", permanent: true },
+      // The Faculty Certification Program was discontinued (Dec 2026). Teacher
+      // training is now part of the school curriculum service.
+      { source: "/services/trainer-certification", destination: "/services/edutech-curriculum", permanent: true },
     ];
   },
 };
