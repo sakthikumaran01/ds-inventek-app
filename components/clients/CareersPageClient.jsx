@@ -1,14 +1,14 @@
 "use client";
 
 import { useState } from "react";
-import PageHero from "@/components/ui/PageHero";
 import HoneypotField, { readHoneypot } from "@/components/forms/HoneypotField";
 import ConsentCheckbox from "@/components/forms/ConsentCheckbox";
 import styles from "@/app/careers/careers.module.css";
-import Icon from "@/components/ui/Icon";
+import { CircleAlert, CircleCheck } from "lucide-react";
+import Glyph from "@/components/ui/Glyph";
 import { FORM_FAILURE_MESSAGE, getSubmissionErrorMessage } from "@/lib/utils";
 
-export default function CareersPageClient({ content, breadcrumbs }) {
+export default function CareersPageClient({ careers, header }) {
   const [formData, setFormData] = useState({
     name: "",
     email: "",
@@ -22,7 +22,7 @@ export default function CareersPageClient({ content, breadcrumbs }) {
   const [status, setStatus] = useState({ type: "", message: "" });
   const [submitting, setSubmitting] = useState(false);
 
-  const openPositions = content.careers.openPositions;
+  const openPositions = careers.openPositions;
 
   const handleChange = (e) => {
     setFormData({
@@ -81,32 +81,28 @@ export default function CareersPageClient({ content, breadcrumbs }) {
 
   return (
     <div>
-      <PageHero
-        title={content.careers.hero.title}
-        subtitle={content.careers.hero.subtitle}
-        breadcrumbs={breadcrumbs}
-      />
+      {header}
 
       <section className="section">
         <div className="container">
           <div className={styles.careersGrid}>
             {/* Left Column: Job Postings */}
             <div className={styles.opportunities}>
-              <h2 className={styles.sectionHeading}>{content.careers.sectionHeading}</h2>
+              <h2 className={styles.sectionHeading}>{careers.sectionHeading}</h2>
               <p className={styles.introText}>
-                {content.careers.introText}
+                {careers.introText}
               </p>
 
               <div className={styles.positionsList}>
                 {openPositions.map((pos, idx) => (
-                  <div key={idx} className={`glass-card ${styles.positionCard} reveal-item`} style={{ transitionDelay: `${idx * 0.1}s` }}>
+                  <div key={idx} className={`glass-card ${styles.positionCard}`} data-reveal>
                     <div className={styles.posMeta}>
                       <span className={styles.posType}>{pos.type}</span>
                     </div>
                     <h3 className={styles.posTitle}>{pos.title}</h3>
                     <p className={styles.posDesc}>{pos.desc}</p>
                     <div className={styles.requirements}>
-                      <h4>{content.careers.requirementsLabel}</h4>
+                      <h4>{careers.requirementsLabel}</h4>
                       <ul>
                         {pos.reqs.map((req, rIdx) => (
                           <li key={rIdx}>{req}</li>
@@ -119,14 +115,14 @@ export default function CareersPageClient({ content, breadcrumbs }) {
             </div>
 
             {/* Right Column: Application Form */}
-            <div className="reveal-item" style={{ transitionDelay: "0.2s" }}>
+            <div data-reveal>
               <div className={`glass-card ${styles.formCard}`}>
-                <h3 className={styles.formTitle}>{content.careers.formTitle}</h3>
-                <p className={styles.formSubtitle}>{content.careers.formSubtitle}</p>
+                <h3 className={styles.formTitle}>{careers.formTitle}</h3>
+                <p className={styles.formSubtitle}>{careers.formSubtitle}</p>
 
                 {status.message && (
                   <div role={status.type === "success" ? "status" : "alert"} className={`${styles.statusBox} ${status.type === "success" ? styles.successBox : styles.errorBox}`}>
-                    <Icon name={status.type === "success" ? "circle-check" : "circle-alert"} tone="inherit" /> {status.message}
+                    <Glyph icon={status.type === "success" ? CircleCheck : CircleAlert} tone="inherit" /> {status.message}
                   </div>
                 )}
 
@@ -186,7 +182,7 @@ export default function CareersPageClient({ content, breadcrumbs }) {
                       required
                     >
                       <option value="">Select a position</option>
-                      {content.careers.positionOptions.map((opt) => (
+                      {careers.positionOptions.map((opt) => (
                         <option key={opt.value} value={opt.value}>{opt.label}</option>
                       ))}
                     </select>

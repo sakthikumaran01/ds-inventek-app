@@ -2,18 +2,18 @@
 
 import { usePathname } from "next/navigation";
 import WhatsAppIcon from "@/components/ui/WhatsAppIcon";
-import { whatsappHref, whatsappMessage } from "@/lib/whatsapp";
+import { chatHref, chatMessage } from "@/lib/whatsappChat";
 
 /**
  * WhatsApp chat link used in the header and in the corner of wide screens. The
  * message names the page the visitor is on. `data-location` is read by
- * components/analytics/LinkEvents.jsx.
+ * components/analytics/LinkEvents.jsx. `chat`: WHATSAPP_CHAT.
  */
-export default function WhatsAppLink({ className, location, children }) {
+export default function WhatsAppLink({ chat, className, location, children }) {
   const pathname = usePathname();
   return (
     <a
-      href={whatsappHref(whatsappMessage(pathname))}
+      href={chatHref(chat, chatMessage(chat, pathname))}
       target="_blank"
       rel="noopener noreferrer"
       className={className}

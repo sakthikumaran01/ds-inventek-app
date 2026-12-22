@@ -1,21 +1,16 @@
-"use client";
-
-import Link from "next/link";
-import { motion } from "framer-motion";
 import PageHero from "@/components/ui/PageHero";
 import ServiceCard from "@/components/cards/ServiceCard";
 import CtaBanner from "@/components/sections/CtaBanner";
 import styles from "@/app/services/services.module.css";
-import { fadeUp, staggerContainer } from "@/lib/animations";
 import Icon from "@/components/ui/Icon";
 
-export default function ServicesPageClient({ content, breadcrumbs }) {
+export default function ServicesPage({ content, breadcrumbs }) {
   const services = content.services.list;
   const processSteps = content.services.process;
 
   return (
     <div>
-      <PageHero
+      <PageHero section="services"
         title={content.services.hero.title}
         subtitle={content.services.hero.subtitle}
         breadcrumbs={breadcrumbs}
@@ -26,7 +21,7 @@ export default function ServicesPageClient({ content, breadcrumbs }) {
         <div className="container">
           <h2 className="sr-only">Our services</h2>
           <div className="card-grid">
-            {services.map((service, idx) => (
+            {services.map((service) => (
               <ServiceCard
                 key={service.id}
                 id={service.id}
@@ -38,7 +33,6 @@ export default function ServicesPageClient({ content, breadcrumbs }) {
                 features={service.features}
                 image={service.image}
                 imageAlt={service.imageAlt}
-                delay={`${(idx % 3) * 0.1}`}
               />
             ))}
           </div>
@@ -50,55 +44,25 @@ export default function ServicesPageClient({ content, breadcrumbs }) {
       {/* How It Works */}
       <section className="section">
         <div className="container" style={{ textAlign: "center" }}>
-          <motion.p
-            className="section-eyebrow"
-            style={{ margin: "0 auto 1rem", justifyContent: "center" }}
-            initial={{ opacity: 0, x: -20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-          >
+          <p className="section-eyebrow" style={{ margin: "0 auto 1rem", justifyContent: "center" }} data-reveal="left">
             {content.services.processSection.eyebrow}
-          </motion.p>
-          <motion.h2
-            className="section-title"
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.1 }}
-          >
+          </p>
+          <h2 className="section-title" data-reveal>
             {content.services.processSection.title}
-          </motion.h2>
-          <motion.p
-            className="section-subtitle"
-            style={{ marginInline: "auto", textAlign: "center" }}
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.2 }}
-          >
+          </h2>
+          <p className="section-subtitle" style={{ marginInline: "auto", textAlign: "center" }} data-reveal>
             {content.services.processSection.subtitle}
-          </motion.p>
+          </p>
 
-          <motion.div
-            className={styles.processGrid}
-            variants={staggerContainer}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, margin: "-50px" }}
-          >
+          <div className={styles.processGrid}>
             {processSteps.map((step, idx) => (
-              <motion.div
-                key={idx}
-                className={`glass-card ${styles.processCard}`}
-                variants={fadeUp}
-                whileHover={{ y: -4 }}
-              >
+              <div key={idx} className={`glass-card ${styles.processCard}`} data-reveal>
                 <div className={styles.processStep}>{step.step}</div>
                 <h3 className={styles.processTitle}>{step.title}</h3>
                 <p className={styles.processDesc}>{step.desc}</p>
-              </motion.div>
+              </div>
             ))}
-          </motion.div>
+          </div>
         </div>
       </section>
 
@@ -108,31 +72,13 @@ export default function ServicesPageClient({ content, breadcrumbs }) {
       {content.services.caseStudy.quote && (
       <section className="section">
         <div className="container" style={{ textAlign: "center" }}>
-          <motion.p
-            className="section-eyebrow"
-            style={{ margin: "0 auto 1rem", justifyContent: "center" }}
-            initial={{ opacity: 0, x: -20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-          >
+          <p className="section-eyebrow" style={{ margin: "0 auto 1rem", justifyContent: "center" }} data-reveal="left">
             {content.services.caseStudy.eyebrow}
-          </motion.p>
-          <motion.h2
-            className="section-title"
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.1 }}
-          >
+          </p>
+          <h2 className="section-title" data-reveal>
             {content.services.caseStudy.title}
-          </motion.h2>
-          <motion.div
-            className={`glass-card ${styles.caseStudyCard}`}
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.2, duration: 0.5 }}
-          >
+          </h2>
+          <div className={`glass-card ${styles.caseStudyCard}`} data-reveal>
             <div className={styles.caseStudyMeta}>
               <span className={styles.caseStudySchool}>{content.services.caseStudy.school}</span>
               <span>{content.services.caseStudy.meta}</span>
@@ -143,7 +89,7 @@ export default function ServicesPageClient({ content, breadcrumbs }) {
                 <Icon name="trending-up" /> {content.services.caseStudy.outcome}
               </div>
             )}
-          </motion.div>
+          </div>
         </div>
       </section>
       )}
@@ -153,43 +99,21 @@ export default function ServicesPageClient({ content, breadcrumbs }) {
       {/* Why Choose Us */}
       <section className="section">
         <div className="container">
-          <motion.p
-            className="section-eyebrow"
-            initial={{ opacity: 0, x: -20 }}
-            whileInView={{ opacity: 1, x: 0 }}
-            viewport={{ once: true }}
-          >
+          <p className="section-eyebrow" data-reveal="left">
             {content.services.whyChooseUs.eyebrow}
-          </motion.p>
-          <motion.h2
-            className="section-title"
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ delay: 0.1 }}
-          >
+          </p>
+          <h2 className="section-title" data-reveal>
             {content.services.whyChooseUs.title}
-          </motion.h2>
-          <motion.div
-            className={`card-grid ${styles.whyGrid}`}
-            variants={staggerContainer}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, margin: "-50px" }}
-          >
+          </h2>
+          <div className={`card-grid ${styles.whyGrid}`}>
             {content.services.whyChooseUs.list.map((item, idx) => (
-              <motion.div
-                key={idx}
-                className={`glass-card ${styles.whyCard}`}
-                variants={fadeUp}
-                whileHover={{ y: -4 }}
-              >
+              <div key={idx} className={`glass-card ${styles.whyCard}`} data-reveal>
                 <div className={styles.whyIcon} aria-hidden="true"><Icon name={item.icon} /></div>
                 <h3 className={styles.whyTitle}>{item.title}</h3>
                 <p className={styles.whyDesc}>{item.desc}</p>
-              </motion.div>
+              </div>
             ))}
-          </motion.div>
+          </div>
         </div>
       </section>
 

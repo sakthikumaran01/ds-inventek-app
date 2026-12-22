@@ -11,6 +11,18 @@ const nextConfig = {
   swcMinify: true,
   images: {
     formats: ["image/avif", "image/webp"],
+    // Converted photos are kept for 30 days. A changed photo needs a new file name.
+    minimumCacheTTL: 60 * 60 * 24 * 30,
+  },
+  async headers() {
+    return [
+      {
+        // Pictures served as they are (link previews, robot drawings, logo).
+        // Next.js already caches its own hashed files for a year.
+        source: "/:folder(images|og)/:file*",
+        headers: [{ key: "Cache-Control", value: "public, max-age=2592000, stale-while-revalidate=86400" }],
+      },
+    ];
   },
   async redirects() {
     return [

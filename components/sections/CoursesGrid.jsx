@@ -1,5 +1,3 @@
-"use client";
-
 import CourseCard from "@/components/cards/CourseCard";
 import styles from "@/app/courses/courses.module.css";
 
@@ -7,7 +5,7 @@ import styles from "@/app/courses/courses.module.css";
 export default function CoursesGrid({ courses, wide = false }) {
   return (
     <div className={`${styles.coursesGrid} ${wide ? styles.coursesGridQuad : ""}`}>
-      {courses.map((course, idx) => (
+      {courses.map((course) => (
         <CourseCard
           key={course.id}
           id={course.id}
@@ -18,7 +16,6 @@ export default function CoursesGrid({ courses, wide = false }) {
           duration={course.duration}
           image={course.image}
           imageAlt={course.imageAlt}
-          delay={`${idx * 0.08}`}
         />
       ))}
     </div>

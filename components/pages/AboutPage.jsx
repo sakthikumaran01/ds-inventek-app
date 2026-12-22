@@ -1,53 +1,21 @@
-"use client";
-
 import Image from "next/image";
-import { motion } from "framer-motion";
 import PageHero from "@/components/ui/PageHero";
 import CtaBanner from "@/components/sections/CtaBanner";
 import styles from "@/app/about/about.module.css";
 import Icon from "@/components/ui/Icon";
-
-const staggerContainer = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: {
-      staggerChildren: 0.12,
-      delayChildren: 0.1,
-    },
-  },
-};
-
-const fadeUp = {
-  hidden: { opacity: 0, y: 30 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.6, ease: [0.25, 0.46, 0.45, 0.94] },
-  },
-};
-
-const fadeLeft = {
-  hidden: { opacity: 0, x: -30 },
-  visible: {
-    opacity: 1,
-    x: 0,
-    transition: { duration: 0.6, ease: [0.25, 0.46, 0.45, 0.94] },
-  },
-};
 
 // Founding Team section ("Six Champions. One Mission.") temporarily
 // hidden per request — JSX and content.json's `about.team` data are left
 // intact. To re-enable, set this back to true.
 const showFoundingTeam = false;
 
-export default function AboutPageClient({ content, breadcrumbs, questions }) {
+export default function AboutPage({ content, breadcrumbs, questions }) {
   const timeline = content.about.timeline;
   const team = content.about.team;
 
   return (
     <div>
-      <PageHero
+      <PageHero section="about"
         title={content.about.hero.title}
         subtitle={content.about.hero.subtitle}
         breadcrumbs={breadcrumbs}
@@ -61,34 +29,26 @@ export default function AboutPageClient({ content, breadcrumbs, questions }) {
       {/* Mission & Vision */}
       <section className="section">
         <div className="container">
-          <motion.div
-            className={styles.missionGrid}
-            variants={staggerContainer}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true }}
-          >
-            <motion.div
+          <div className={styles.missionGrid}>
+            <div
               className={`glass-card ${styles.missionCard}`}
               style={{ borderLeft: "3px solid var(--accent)" }}
-              variants={fadeUp}
-              whileHover={{ y: -4, transition: { duration: 0.2 } }}
+              data-reveal
             >
               <div className={styles.cardLabel}>{content.about.mission.label}</div>
               <p className={styles.cardText}>{content.about.mission.text}</p>
-            </motion.div>
-            <motion.div
+            </div>
+            <div
               className={`glass-card ${styles.missionCard}`}
               style={{ borderLeft: "3px solid var(--accent)" }}
-              variants={fadeUp}
-              whileHover={{ y: -4, transition: { duration: 0.2 } }}
+              data-reveal
             >
               <div className={styles.cardLabel} style={{ color: "var(--accent)" }}>
                 {content.about.vision.label}
               </div>
               <p className={styles.cardText}>{content.about.vision.text}</p>
-            </motion.div>
-          </motion.div>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -97,44 +57,22 @@ export default function AboutPageClient({ content, breadcrumbs, questions }) {
       {/* Timeline */}
       <section className="section">
         <div className="container">
-          <motion.p
-            className="section-eyebrow"
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
-          >
+          <p className="section-eyebrow" data-reveal>
             {content.about.timelineEyebrow}
-          </motion.p>
-          <motion.h2
-            className="section-title"
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5, delay: 0.1 }}
-          >
+          </p>
+          <h2 className="section-title" data-reveal>
             {content.about.timelineTitle.split("\n").map((line, idx) => (
               <span key={idx}>
                 {line}
                 {idx === 0 && <br />}
               </span>
             ))}
-          </motion.h2>
+          </h2>
 
-          <motion.div
-            className={styles.timeline}
-            variants={staggerContainer}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, margin: "-50px" }}
-          >
+          <div className={styles.timeline}>
             {timeline.map((item, idx) => (
-              <motion.div
-                key={idx}
-                className={styles.timelineItem}
-                variants={fadeLeft}
-              >
-                <motion.div
+              <div key={idx} className={styles.timelineItem} data-reveal="left">
+                <div
                   className={`${styles.timelineDot} ${
                     item.type === "champion"
                       ? styles.champion
@@ -142,15 +80,10 @@ export default function AboutPageClient({ content, breadcrumbs, questions }) {
                       ? styles.podium
                       : ""
                   }`}
-                  initial={{ scale: 0 }}
-                  whileInView={{ scale: 1 }}
-                  viewport={{ once: true }}
-                  transition={{ duration: 0.4, delay: idx * 0.1 }}
                 />
-                <motion.div
+                <div
                   className={`glass-card ${styles.timelineCard} ${item.type === "champion" ? styles.championCard : ""}`}
                   style={{ flex: 1 }}
-                  whileHover={{ x: 8, transition: { duration: 0.3 } }}
                 >
                   <div className={styles.timelineYear}>{item.year}</div>
                   <div
@@ -163,10 +96,10 @@ export default function AboutPageClient({ content, breadcrumbs, questions }) {
                     {item.event}
                   </div>
                   <div className={styles.timelineResult}>{item.result}</div>
-                </motion.div>
-              </motion.div>
+                </div>
+              </div>
             ))}
-          </motion.div>
+          </div>
 
           {/* Independent reports of the results above */}
           <h3 className={styles.sourcesTitle}>{content.about.sources.title}</h3>
@@ -189,15 +122,9 @@ export default function AboutPageClient({ content, breadcrumbs, questions }) {
             <div className="container">
               <p className="section-eyebrow">{content.about.gallery.eyebrow}</p>
               <h2 className="section-title">{content.about.gallery.title}</h2>
-              <motion.div
-                className={`card-grid ${styles.galleryGrid}`}
-                variants={staggerContainer}
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true, margin: "-50px" }}
-              >
+              <div className={`card-grid ${styles.galleryGrid}`}>
                 {content.about.gallery.photos.map((photo) => (
-                  <motion.figure key={photo.src} className={styles.galleryItem} variants={fadeUp}>
+                  <figure key={photo.src} className={styles.galleryItem} data-reveal>
                     <div className={styles.galleryImage}>
                       <Image
                         src={photo.src}
@@ -205,12 +132,12 @@ export default function AboutPageClient({ content, breadcrumbs, questions }) {
                         fill
                         sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
                         className={styles.galleryImg}
-                      />
+                />
                     </div>
                     <figcaption className={styles.galleryCaption}>{photo.caption}</figcaption>
-                  </motion.figure>
+                  </figure>
                 ))}
-              </motion.div>
+              </div>
             </div>
           </section>
         </>
@@ -223,46 +150,19 @@ export default function AboutPageClient({ content, breadcrumbs, questions }) {
           {/* Team */}
           <section className="section cv-auto">
             <div className="container">
-              <motion.p
-                className="section-eyebrow"
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5 }}
-              >
+              <p className="section-eyebrow" data-reveal>
                 {content.about.teamEyebrow}
-              </motion.p>
-              <motion.h2
-                className="section-title"
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: 0.1 }}
-              >
+              </p>
+              <h2 className="section-title" data-reveal>
                 {content.about.teamTitle}
-              </motion.h2>
+              </h2>
 
-              <motion.div
-                className={styles.teamGrid}
-                variants={staggerContainer}
-                initial="hidden"
-                whileInView="visible"
-                viewport={{ once: true, margin: "-50px" }}
-              >
+              <div className={styles.teamGrid}>
                 {team.map((member, idx) => (
-                  <motion.div
-                    key={idx}
-                    className={`glass-card ${styles.teamCard}`}
-                    variants={fadeUp}
-                    whileHover={{ y: -10, transition: { duration: 0.3 } }}
-                  >
-                    <motion.div
-                      className={styles.teamAvatar}
-                      style={{ background: member.gradient }}
-                      whileHover={{ scale: 1.1, transition: { duration: 0.3 } }}
-                    >
+                  <div key={idx} className={`glass-card ${styles.teamCard}`} data-reveal>
+                    <div className={styles.teamAvatar} style={{ background: member.gradient }}>
                       {member.initials}
-                    </motion.div>
+                    </div>
                     <div className={styles.teamRole}>{member.role}</div>
                     <div className={styles.teamName}>{member.name}</div>
                     <p className={styles.teamBio}>{member.bio}</p>
@@ -274,9 +174,9 @@ export default function AboutPageClient({ content, breadcrumbs, questions }) {
                         {member.specialization}
                       </span>
                     </div>
-                  </motion.div>
+                  </div>
                 ))}
-              </motion.div>
+              </div>
             </div>
           </section>
         </>
@@ -287,47 +187,21 @@ export default function AboutPageClient({ content, breadcrumbs, questions }) {
       {/* Why Us */}
       <section className="section cv-auto">
         <div className="container">
-          <motion.h2
-            className="section-title"
-            style={{ textAlign: "center", marginBottom: "3rem" }}
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
-          >
+          <h2 className="section-title" style={{ textAlign: "center", marginBottom: "3rem" }} data-reveal>
             {content.about.whyUsTitle}
-          </motion.h2>
+          </h2>
 
-          <motion.div
-            className="card-grid"
-            variants={staggerContainer}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, margin: "-50px" }}
-          >
+          <div className="card-grid">
             {content.about.whyUs.map((item, idx) => (
-              <motion.div
-                key={idx}
-                className={`glass-card ${styles.whyCard}`}
-                variants={fadeUp}
-                whileHover={{
-                  y: -8,
-                  scale: 1.02,
-                  transition: { duration: 0.3 },
-                }}
-              >
-                <motion.div
-                  className={styles.whyIcon}
-                  aria-hidden="true"
-                  whileHover={{ scale: 1.2, rotate: 10, transition: { duration: 0.3 } }}
-                >
+              <div key={idx} className={`glass-card ${styles.whyCard}`} data-reveal>
+                <div className={styles.whyIcon} aria-hidden="true">
                   <Icon name={item.icon} />
-                </motion.div>
+                </div>
                 <h3 className={styles.whyTitle}>{item.title}</h3>
                 <p className={styles.whyDesc}>{item.desc}</p>
-              </motion.div>
+              </div>
             ))}
-          </motion.div>
+          </div>
         </div>
       </section>
 

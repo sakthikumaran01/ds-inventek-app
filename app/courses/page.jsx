@@ -1,4 +1,4 @@
-import CoursesPageClient from "@/components/clients/CoursesPageClient";
+import CoursesContent from "@/components/pages/CoursesPage";
 import Breadcrumbs from "@/components/ui/Breadcrumbs";
 import JsonLd from "@/components/ui/JsonLd";
 import LastUpdated from "@/components/ui/LastUpdated";
@@ -13,7 +13,7 @@ export default function CoursesPage() {
   return (
     <>
       <JsonLd data={getCourseListJsonLd([...STAGES, ...SPECIALIST_COURSES])} />
-      <CoursesPageClient
+      <CoursesContent
         content={content}
         breadcrumbs={<Breadcrumbs path="/courses" />}
         feesAndFit={<FeesAndFit />}

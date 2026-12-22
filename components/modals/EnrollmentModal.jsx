@@ -6,9 +6,10 @@ import styles from "./EnrollmentModal.module.css";
 import HoneypotField, { readHoneypot } from "@/components/forms/HoneypotField";
 import ConsentCheckbox from "@/components/forms/ConsentCheckbox";
 import { trackEvent } from "@/lib/analytics";
-import Icon from "@/components/ui/Icon";
+import { CircleAlert, Lock, PartyPopper } from "lucide-react";
+import Glyph from "@/components/ui/Glyph";
 import { FORM_FAILURE_MESSAGE, getSubmissionErrorMessage } from "@/lib/utils";
-import { GRADE_OPTIONS } from "@/lib/programme";
+import { GRADE_OPTIONS } from "@/lib/grades";
 
 const EMPTY_FORM = {
   parentName: "",
@@ -107,7 +108,7 @@ export default function EnrollmentModal({ isOpen, onClose, course }) {
 
         {submitStatus === "success" ? (
           <div className={styles.successScreen}>
-            <div className={styles.successIcon} aria-hidden="true"><Icon name="party-popper" /></div>
+            <div className={styles.successIcon} aria-hidden="true"><Glyph icon={PartyPopper} /></div>
             <h3 className={styles.successTitle}>Registration Request Received!</h3>
             <p className={styles.successText}>
               Thank you for your interest in <strong>{course.name}</strong>!
@@ -270,7 +271,7 @@ export default function EnrollmentModal({ isOpen, onClose, course }) {
 
             {submitStatus === "error" && (
               <p className={styles.errorMessage} role="alert">
-                <Icon name="circle-alert" tone="inherit" /> {errorMessage}
+                <Glyph icon={CircleAlert} tone="inherit" /> {errorMessage}
               </p>
             )}
 
@@ -284,7 +285,7 @@ export default function EnrollmentModal({ isOpen, onClose, course }) {
               )}
             </button>
             <p className={styles.securePrompt}>
-              <Icon name="lock" tone="inherit" /> Secure form · We reply within 24 hours
+              <Glyph icon={Lock} tone="inherit" /> Secure form · We reply within 24 hours
             </p>
           </form>
         )}

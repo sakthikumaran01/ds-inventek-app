@@ -1,4 +1,4 @@
-import HomePageClient from "@/components/clients/HomePageClient";
+import HomeContent from "@/components/pages/HomePage";
 import Questions from "@/components/sections/Questions";
 import JsonLd from "@/components/ui/JsonLd";
 import { pageMetadata } from "@/lib/pages";
@@ -11,7 +11,7 @@ export default function Home() {
   return (
     <>
       <JsonLd data={getWebSiteJsonLd(content.company)} />
-      <HomePageClient content={content} questions={<Questions path="/" />} />
+      <HomeContent content={content} questions={<Questions path="/" />} />
     </>
   );
 }

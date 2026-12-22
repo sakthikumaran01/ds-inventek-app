@@ -7,11 +7,8 @@
  * (e.g. "icon": "trophy"). They size to the surrounding font-size (1em),
  * so existing CSS that sized the old emoji keeps working.
  *
- * tone: "accent"  brand orange, for light backgrounds (default)
- *       "bright"  lighter brand orange, for dark backgrounds and photos
- *       "inherit" the surrounding text colour
- *
- * Works in both server and client components (no hooks).
+ * For server-rendered parts. In a "use client" file use `Glyph` with the icon
+ * itself, so the browser does not download the whole set. `tone`: see Glyph.
  */
 import {
   Award,
@@ -82,6 +79,7 @@ import {
   Moon,
   Smartphone,
 } from "lucide-react";
+import Glyph from "./Glyph";
 
 export const ICONS = {
   "lock-open": LockOpen,
@@ -153,23 +151,13 @@ export const ICONS = {
   wrench: Wrench,
 };
 
-export default function Icon({ name, tone = "accent", className = "", strokeWidth = 1.75, ...rest }) {
-  const Glyph = ICONS[name];
-  if (!Glyph) {
+export default function Icon({ name, ...rest }) {
+  const Shape = ICONS[name];
+  if (!Shape) {
     // Unknown name: show it as text rather than nothing, so a typo in
     // content.json is visible instead of silently dropping the icon.
-    return name ? <span className={className}>{name}</span> : null;
+    return name ? <span className={rest.className}>{name}</span> : null;
   }
 
-  const toneClass = tone === "inherit" ? "" : `ds-icon--${tone}`;
-  return (
-    <Glyph
-      size="1em"
-      strokeWidth={strokeWidth}
-      aria-hidden="true"
-      focusable="false"
-      className={`ds-icon ${toneClass} ${className}`.trim()}
-      {...rest}
-    />
-  );
+  return <Glyph icon={Shape} {...rest} />;
 }

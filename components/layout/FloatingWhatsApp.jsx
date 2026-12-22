@@ -12,7 +12,7 @@ const FIELDS = "input, select, textarea";
  * smaller screens the same link sits in the header instead (see Navbar).
  * Both are hidden while the visitor is filling in a form field.
  */
-export default function FloatingWhatsApp() {
+export default function FloatingWhatsApp({ chat }) {
   useEffect(() => {
     const root = document.documentElement;
     const mark = (el) => root.toggleAttribute("data-field-focus", Boolean(el?.matches?.(FIELDS)));
@@ -28,7 +28,7 @@ export default function FloatingWhatsApp() {
   }, []);
 
   return (
-    <WhatsAppLink className={styles.floatingBtn} location="floating_button">
+    <WhatsAppLink chat={chat} className={styles.floatingBtn} location="floating_button">
       <span className={styles.label}>Chat with Us</span>
     </WhatsAppLink>
   );

@@ -69,6 +69,11 @@
   background-color: var(--logo-plate);
   padding: 2px;
   box-shadow: 0 0 14px rgb(var(--orange-rgb) / calc(0.35 * var(--glow)));
+  transition: transform 0.25s ease;
+}
+
+.navLogo:hover .logoIcon {
+  transform: scale(1.05);
 }
 
 .navLinks {
@@ -104,7 +109,7 @@
   color: var(--ink);
 }
 
-/* Glowing pill behind the active link (animated between links) */
+/* Glowing pill behind the active link */
 .activeIndicator {
   position: absolute;
   inset: 0;
@@ -171,6 +176,11 @@
     max(1.25rem, env(safe-area-inset-bottom)) max(2rem, env(safe-area-inset-left));
   overflow-y: auto;
   overscroll-behavior: contain;
+  animation: menu-in 0.3s cubic-bezier(0.2, 0.8, 0.2, 1);
+}
+
+@keyframes menu-in {
+  from { opacity: 0; transform: translateX(100%); }
 }
 
 /* Auto margins centre the items when they fit. Unlike justify-content, they

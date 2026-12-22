@@ -3,9 +3,10 @@
 import { useEffect, useState } from "react";
 import ConsentCheckbox from "@/components/forms/ConsentCheckbox";
 import HoneypotField, { readHoneypot } from "@/components/forms/HoneypotField";
-import Icon from "@/components/ui/Icon";
+import { ArrowRight, CircleAlert, Download, Lock, LockOpen, ShieldCheck } from "lucide-react";
+import Glyph from "@/components/ui/Glyph";
 import { trackEvent } from "@/lib/analytics";
-import { GRADE_OPTIONS } from "@/lib/programme";
+import { GRADE_OPTIONS } from "@/lib/grades";
 import styles from "./CurriculumGate.module.css";
 
 const GRADES = [...GRADE_OPTIONS, "Parent / school enquiry"];
@@ -67,7 +68,7 @@ export default function CurriculumGate({ courseId, courseName, isStage, download
       <div className={styles.unlocked} id="curriculum">
         <div className={styles.downloadBar}>
           <div>
-            <span className={styles.badge}><Icon name="lock-open" tone="inherit" /> Full curriculum unlocked</span>
+            <span className={styles.badge}><Glyph icon={LockOpen} tone="inherit" /> Full curriculum unlocked</span>
             <p>{isStage ? "Topics, builds and the challenge for every season of" : "Weekly plan, kit list and challenges for"} {courseName}.</p>
           </div>
           <div className={styles.downloads}>
@@ -79,7 +80,7 @@ export default function CurriculumGate({ courseId, courseName, isStage, download
                 download
                 onClick={() => trackEvent("file_download", { file: `${d.id}.pdf` })}
               >
-                <Icon name="download" tone="inherit" /> {d.label}
+                <Glyph icon={Download} tone="inherit" /> {d.label}
               </a>
             ))}
           </div>
@@ -97,7 +98,7 @@ export default function CurriculumGate({ courseId, courseName, isStage, download
       <div className={styles.overlay}>
         <form className={styles.card} onSubmit={submit}>
           <HoneypotField />
-          <span className={styles.badge}><Icon name="lock" tone="inherit" /> Full curriculum + PDF</span>
+          <span className={styles.badge}><Glyph icon={Lock} tone="inherit" /> Full curriculum + PDF</span>
           <h3 className={styles.title}>See the complete {courseName} syllabus</h3>
           <p className={styles.sub}>
             {isStage
@@ -127,11 +128,11 @@ export default function CurriculumGate({ courseId, courseName, isStage, download
             </label>
           </div>
           <ConsentCheckbox id={`curriculum-consent-${courseId}`} checked={consent} onChange={setConsent} />
-          {error && <p className={styles.error} role="alert"><Icon name="circle-alert" tone="inherit" /> {error}</p>}
+          {error && <p className={styles.error} role="alert"><Glyph icon={CircleAlert} tone="inherit" /> {error}</p>}
           <button type="submit" className={`btn-primary ${styles.submit}`} disabled={submitting || checking}>
-            {submitting ? <><span className="btn-spinner" aria-hidden="true" /> Unlocking…</> : <>Unlock curriculum <Icon name="arrow-right" tone="inherit" /></>}
+            {submitting ? <><span className="btn-spinner" aria-hidden="true" /> Unlocking…</> : <>Unlock curriculum <Glyph icon={ArrowRight} tone="inherit" /></>}
           </button>
-          <p className={styles.fine}><Icon name="shield-check" tone="inherit" /> No spam. One form unlocks every course.</p>
+          <p className={styles.fine}><Glyph icon={ShieldCheck} tone="inherit" /> No spam. One form unlocks every course.</p>
         </form>
       </div>
     </div>

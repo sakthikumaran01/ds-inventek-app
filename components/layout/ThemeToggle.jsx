@@ -1,7 +1,8 @@
 "use client";
 
 import { useEffect, useState } from "react";
-import Icon from "@/components/ui/Icon";
+import { CircleCheck, Moon, Smartphone, Sun } from "lucide-react";
+import Glyph from "@/components/ui/Glyph";
 import { THEME_EVENT, chooseTheme, getSavedTheme, watchTheme } from "@/lib/theme";
 import styles from "./ThemeToggle.module.css";
 
@@ -17,11 +18,11 @@ export default function ThemeToggle() {
   return (
     <button type="button" className={styles.toggle} onClick={toggle}>
       <span className={styles.whenDark}>
-        <Icon name="sun" tone="inherit" />
+        <Glyph icon={Sun} tone="inherit" />
         <span className="sr-only">Switch to light mode</span>
       </span>
       <span className={styles.whenLight}>
-        <Icon name="moon" tone="inherit" />
+        <Glyph icon={Moon} tone="inherit" />
         <span className="sr-only">Switch to dark mode</span>
       </span>
     </button>
@@ -41,7 +42,7 @@ export function UseDeviceTheme() {
 
   return (
     <button type="button" className={styles.device} aria-pressed={followsDevice} onClick={() => chooseTheme(null)}>
-      <Icon name={followsDevice ? "circle-check" : "smartphone"} tone="inherit" />
+      <Glyph icon={followsDevice ? CircleCheck : Smartphone} tone="inherit" />
       Use device setting
     </button>
   );

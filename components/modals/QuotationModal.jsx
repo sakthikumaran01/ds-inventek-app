@@ -6,7 +6,8 @@ import styles from "./QuotationModal.module.css";
 import HoneypotField, { readHoneypot } from "@/components/forms/HoneypotField";
 import ConsentCheckbox from "@/components/forms/ConsentCheckbox";
 import { trackEvent } from "@/lib/analytics";
-import Icon from "@/components/ui/Icon";
+import { CircleAlert, CircleCheck, Lightbulb, Lock } from "lucide-react";
+import Glyph from "@/components/ui/Glyph";
 import { FORM_FAILURE_MESSAGE, getSubmissionErrorMessage } from "@/lib/utils";
 
 export default function QuotationModal({ isOpen, onClose, selectedService, serviceOptions = [] }) {
@@ -131,7 +132,7 @@ export default function QuotationModal({ isOpen, onClose, selectedService, servi
 
         {submitStatus === "success" ? (
           <div className={styles.successScreen}>
-            <div className={styles.successIcon} aria-hidden="true"><Icon name="circle-check" /></div>
+            <div className={styles.successIcon} aria-hidden="true"><Glyph icon={CircleCheck} /></div>
             <h3 className={styles.successTitle}>Request Received!</h3>
             <p className={styles.successText}>
               Thank you{submitted.name && <>, <strong>{submitted.name}</strong></>}. We&apos;ve received your inquiry
@@ -153,7 +154,7 @@ export default function QuotationModal({ isOpen, onClose, selectedService, servi
             </p>
 
             <div className={styles.pricingNote}>
-              <span className={styles.noteIcon} aria-hidden="true"><Icon name="lightbulb" /></span>
+              <span className={styles.noteIcon} aria-hidden="true"><Glyph icon={Lightbulb} /></span>
               <span>Our pricing is customized based on your specific needs, scale, and requirements.</span>
             </div>
 
@@ -276,7 +277,7 @@ export default function QuotationModal({ isOpen, onClose, selectedService, servi
 
             {submitStatus === "error" && (
               <p className={styles.errorMessage} role="alert">
-                <Icon name="circle-alert" tone="inherit" /> {errorMessage}
+                <Glyph icon={CircleAlert} tone="inherit" /> {errorMessage}
               </p>
             )}
 
@@ -290,7 +291,7 @@ export default function QuotationModal({ isOpen, onClose, selectedService, servi
               )}
             </button>
             <p className={styles.securePrompt}>
-              <Icon name="lock" tone="inherit" /> Confidential request · Response within 24 hours
+              <Glyph icon={Lock} tone="inherit" /> Confidential request · Response within 24 hours
             </p>
           </form>
         )}

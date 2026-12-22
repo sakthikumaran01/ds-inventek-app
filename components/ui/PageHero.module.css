@@ -20,21 +20,6 @@
   display: block;
 }
 
-/* Optional visual (e.g. an interactive 3D robot) beside the text */
-.withVisual {
-  display: grid;
-  grid-template-columns: 1fr minmax(0, 0.95fr);
-  gap: clamp(1.5rem, 4vw, 3rem);
-  align-items: center;
-}
-
-.visual {
-  position: relative;
-  width: 100%;
-  aspect-ratio: 1.15;
-  max-width: 37.5rem;
-  justify-self: end;
-}
 
 .text {
   max-width: 47.5rem;
@@ -54,17 +39,6 @@
   color: var(--ink-muted);
   max-width: 38.75rem;
   line-height: 1.75;
-}
-
-@media (max-width: 1024px) {
-  .withVisual {
-    grid-template-columns: 1fr;
-  }
-
-  .visual {
-    max-width: 28.75rem;
-    justify-self: center;
-  }
 }
 
 @media (max-width: 640px) {

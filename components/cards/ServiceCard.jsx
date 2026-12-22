@@ -1,38 +1,11 @@
-"use client";
-
 import Link from "next/link";
 import Image from "next/image";
-import { motion } from "framer-motion";
 import styles from "./ServiceCard.module.css";
-import { usePointerFine } from "@/hooks/usePointerFine";
 import Icon from "@/components/ui/Icon";
 
-const cardVariants = {
-  hidden: { opacity: 0, y: 40, scale: 0.95 },
-  visible: { 
-    opacity: 1, 
-    y: 0, 
-    scale: 1,
-    transition: { 
-      duration: 0.5, 
-      ease: [0.25, 0.46, 0.45, 0.94] 
-    }
-  }
-};
-
-export default function ServiceCard({ icon, title, badge, desc, image, imageAlt, delay, id, features, ctaBadge, slug }) {
-  const isPointerFine = usePointerFine();
-
+export default function ServiceCard({ icon, title, badge, desc, image, imageAlt, id, features, ctaBadge, slug }) {
   return (
-    <motion.div
-      variants={cardVariants}
-      initial="hidden"
-      whileInView="visible"
-      viewport={{ once: true, margin: "-50px" }}
-      transition={{ delay: parseFloat(delay) || 0 }}
-      whileHover={isPointerFine ? { y: -4 } : undefined}
-      className={styles.cardWrapper}
-    >
+    <div className={styles.cardWrapper} data-reveal>
       <Link
         id={id}
         href={`/services/${slug || id}`}
@@ -72,6 +45,6 @@ export default function ServiceCard({ icon, title, badge, desc, image, imageAlt,
           </svg>
         </div>
       </Link>
-    </motion.div>
+    </div>
   );
 }

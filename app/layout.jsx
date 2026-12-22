@@ -12,14 +12,16 @@ import { SITE_URL } from "@/lib/utils";
 import { THEME_COLORS, THEME_SCRIPT } from "@/lib/theme";
 import { getOrganizationJsonLd } from "@/lib/structuredData";
 import { siteContent } from "@/lib/programme";
+import { WHATSAPP_CHAT } from "@/lib/whatsapp";
 import { pageMetadata } from "@/lib/pages";
 import JsonLd from "@/components/ui/JsonLd";
+
+// Exo 2 and Oxanium are variable fonts: one small file holds every weight.
 
 // Body text: Exo 2, a techy face that still reads well in paragraphs.
 // The CSS variable keeps its old name (--font-inter) because ~40 modules use it.
 const body = Exo_2({
   subsets: ["latin"],
-  weight: ["400", "500", "600", "700"],
   variable: "--font-inter",
   display: "swap",
 });
@@ -28,7 +30,6 @@ const body = Exo_2({
 // globals.css points that at this font too.
 const display = Oxanium({
   subsets: ["latin"],
-  weight: ["500", "600", "700", "800"],
   variable: "--font-display",
   display: "swap",
 });
@@ -84,25 +85,21 @@ export const metadata = {
   },
 };
 
-// Text that slides in starts invisible. Without JavaScript it must simply show.
-const NO_SCRIPT_STYLE = `[style*="opacity:0"]{opacity:1!important;transform:none!important}`;
-
 export default function RootLayout({ children }) {
   return (
     // The script below adds data-theme before React starts: hence suppressHydrationWarning.
     <html lang="en-IN" className={`${body.variable} ${display.variable} ${mono.variable}`} suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
-        <noscript><style dangerouslySetInnerHTML={{ __html: NO_SCRIPT_STYLE }} /></noscript>
       </head>
       <body>
         <JsonLd data={getOrganizationJsonLd(siteContent.company)} />
         <FuturisticBackground />
         <ScrollReveal />
-        <Navbar />
+        <Navbar navigation={siteContent.navigation} chat={WHATSAPP_CHAT} />
         <main>{children}</main>
         <Footer />
-        <FloatingWhatsApp />
+        <FloatingWhatsApp chat={WHATSAPP_CHAT} />
         <BackToTop />
         <Analytics />
       </body>

@@ -1,20 +1,7 @@
-"use client";
-
 import Link from "next/link";
 import Image from "next/image";
-import { motion } from "framer-motion";
 import styles from "./CourseCard.module.css";
-import { usePointerFine } from "@/hooks/usePointerFine";
 import Icon from "@/components/ui/Icon";
-
-const cardVariants = {
-  hidden: { opacity: 0, y: 40 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.5, ease: [0.25, 0.46, 0.45, 0.94] },
-  },
-};
 
 /**
  * Card for the "Robotics Sports Training" programme on the
@@ -23,19 +10,9 @@ const cardVariants = {
  * as "Stage 4" alongside the three stages of the programme. It uses the
  * same markup and CourseCard.module.css classes so it matches in size and look.
  */
-export default function SportsProgramCard({ program, delay = 0 }) {
-  const isPointerFine = usePointerFine();
-
+export default function SportsProgramCard({ program }) {
   return (
-    <motion.div
-      className={styles.courseCard}
-      variants={cardVariants}
-      initial="hidden"
-      whileInView="visible"
-      viewport={{ once: true, margin: "-50px" }}
-      transition={{ delay: parseFloat(delay) || 0 }}
-      whileHover={isPointerFine ? { y: -6, transition: { duration: 0.25, ease: "easeOut" } } : undefined}
-    >
+    <div className={styles.courseCard} data-reveal>
       <Link href={`/courses/${program.slug}`} className={styles.courseCardBg}>
         <div className={styles.media}>
           {/* Behind the photo, so the card is never blank while it loads */}
@@ -69,6 +46,6 @@ export default function SportsProgramCard({ program, delay = 0 }) {
           </div>
         </div>
       </Link>
-    </motion.div>
+    </div>
   );
 }

@@ -1,7 +1,7 @@
 import "@testing-library/jest-dom/vitest";
 
-// jsdom has no IntersectionObserver — framer-motion's useInView/whileInView
-// need a stub so components using it don't throw during tests. Instances are
+// jsdom has no IntersectionObserver: components that wait until they scroll into
+// view need a stub. Instances are
 // tracked on `global.__intersectionObserverInstances` so tests can manually
 // fire a callback to simulate an element scrolling into view.
 global.__intersectionObserverInstances = [];

@@ -1,37 +1,13 @@
-"use client";
-
-import { motion } from "framer-motion";
 import PageHero from "@/components/ui/PageHero";
 import SectionLinks from "@/components/courses/SectionLinks";
 import CoursesGrid from "@/components/sections/CoursesGrid";
 import SportsProgramCard from "@/components/cards/SportsProgramCard";
 import Icon from "@/components/ui/Icon";
 import Testimonials from "@/components/sections/Testimonials";
-import { getPublishedTestimonials } from "@/lib/utils";
 import CtaBanner from "@/components/sections/CtaBanner";
 import styles from "@/app/courses/courses.module.css";
 import { getFaqJsonLd } from "@/lib/structuredData";
 import { STAGES, SPECIALIST_COURSES, getFact, getFaqList } from "@/lib/programme";
-
-const staggerContainer = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: {
-      staggerChildren: 0.15,
-      delayChildren: 0.1,
-    },
-  },
-};
-
-const fadeUp = {
-  hidden: { opacity: 0, y: 30 },
-  visible: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.6, ease: [0.25, 0.46, 0.45, 0.94] },
-  },
-};
 
 // Jump links under the header. Each one covers the sections in `ids`.
 const SECTION_LINKS = [
@@ -48,34 +24,21 @@ const SECTION_LINKS = [
 const capitalise = (text) => text.charAt(0).toUpperCase() + text.slice(1);
 
 function SectionIntro({ eyebrow, title, subtitle }) {
-  const reveal = (delay) => ({
-    initial: { opacity: 0, y: 20 },
-    whileInView: { opacity: 1, y: 0 },
-    viewport: { once: true },
-    transition: { duration: 0.5, delay },
-  });
   return (
     <>
-      {eyebrow && <motion.p className="section-eyebrow" {...reveal(0)}>{eyebrow}</motion.p>}
-      <motion.h2 className="section-title" {...reveal(0.1)}>{title}</motion.h2>
+      {eyebrow && <p className="section-eyebrow" data-reveal>{eyebrow}</p>}
+      <h2 className="section-title" data-reveal>{title}</h2>
       {subtitle && <p className={styles.sectionSubtitle}>{subtitle}</p>}
     </>
   );
 }
 
 /** Row of cards: { icon | step, title, text }. */
-function InfoCards({ items, className = "card-grid", as = "ul" }) {
-  const List = motion[as];
+function InfoCards({ items, className = "card-grid", as: List = "ul" }) {
   return (
-    <List
-      className={`${styles.infoGrid} ${className}`}
-      variants={staggerContainer}
-      initial="hidden"
-      whileInView="visible"
-      viewport={{ once: true, margin: "-50px" }}
-    >
+    <List className={`${styles.infoGrid} ${className}`}>
       {items.map((item) => (
-        <motion.li key={item.title} className={`glass-card ${styles.infoCard}`} variants={fadeUp}>
+        <li key={item.title} className={`glass-card ${styles.infoCard}`} data-reveal>
           <span className={styles.infoIcon} aria-hidden="true">
             {item.icon ? <Icon name={item.icon} tone="inherit" /> : item.step}
           </span>
@@ -83,7 +46,7 @@ function InfoCards({ items, className = "card-grid", as = "ul" }) {
             <h3 className={styles.infoTitle}>{item.title}</h3>
             <p className={styles.infoText}>{item.text}</p>
           </div>
-        </motion.li>
+        </li>
       ))}
     </List>
   );
@@ -91,7 +54,7 @@ function InfoCards({ items, className = "card-grid", as = "ul" }) {
 
 const numbered = (items) => items.map((item, i) => ({ ...item, step: i + 1 }));
 
-export default function CoursesPageClient({ content, breadcrumbs, feesAndFit, lastUpdated }) {
+export default function CoursesPage({ content, breadcrumbs, feesAndFit, lastUpdated }) {
   const { programme, courses } = content;
   const faqList = getFaqList();
   const glance = programme.glance.map((g) => ({ icon: g.icon, title: g.label, text: getFact(g.from) }));
@@ -105,7 +68,7 @@ export default function CoursesPageClient({ content, breadcrumbs, feesAndFit, la
       />
 
       {/* 1. Intro and programme at a glance */}
-      <PageHero title={courses.hero.title} subtitle={courses.hero.subtitle} breadcrumbs={breadcrumbs} />
+      <PageHero section="courses" title={courses.hero.title} subtitle={courses.hero.subtitle} breadcrumbs={breadcrumbs} />
       <SectionLinks links={SECTION_LINKS} label="On this page" />
       <section className="section" id="at-a-glance">
         <div className="container">
@@ -240,44 +203,27 @@ export default function CoursesPageClient({ content, breadcrumbs, feesAndFit, la
       <div className="divider"></div>
 
       {/* 9. Testimonials */}
-      {getPublishedTestimonials(content.testimonials).length > 0 && (
-        <>
-          <Testimonials />
-          <div className="divider"></div>
-        </>
-      )}
+      <Testimonials />
+      <div className="divider"></div>
 
       {/* 10. FAQ */}
       <section className="section" id="faq">
         <div className="container">
-          <motion.h2
-            className="section-title"
-            style={{ textAlign: "center" }}
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.5 }}
-          >
+          <h2 className="section-title" style={{ textAlign: "center" }} data-reveal>
             {courses.faq.title}
-          </motion.h2>
+          </h2>
 
-          <motion.div
-            className={styles.faqList}
-            variants={staggerContainer}
-            initial="hidden"
-            whileInView="visible"
-            viewport={{ once: true, margin: "-50px" }}
-          >
+          <div className={styles.faqList}>
             {faqList.map((faq, i) => (
-              <motion.details key={faq.q} className={`glass-card ${styles.faqCard}`} variants={fadeUp}>
+              <details key={faq.q} className={`glass-card ${styles.faqCard}`} data-reveal>
                 <summary>
                   <h3 className={styles.faqQ}>{faq.q}</h3>
                   <Icon name="chevron-down" tone="inherit" />
                 </summary>
                 <p className={styles.faqA} id={`faq-${i + 1}`}>{faq.a}</p>
-              </motion.details>
+              </details>
             ))}
-          </motion.div>
+          </div>
           {lastUpdated}
         </div>
       </section>

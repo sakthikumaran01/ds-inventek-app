@@ -182,7 +182,6 @@ a.glass-card:hover {
 
 /* ── BUTTONS ── */
 .btn-primary,
-.btn-secondary,
 .btn-ghost,
 .btn-white {
   position: relative;
@@ -244,23 +243,6 @@ a.glass-card:hover {
   box-shadow: 0 0 0 1px rgb(var(--orange-rgb) / calc(0.7 * var(--glow))), 0 12px 34px rgb(var(--orange-rgb) / calc(0.45 * var(--glow))) !important;
 }
 
-.btn-secondary {
-  background: rgb(var(--fill-rgb) / 0.05);
-  color: var(--ink);
-  border: 1px solid var(--border-hairline);
-  backdrop-filter: blur(8px);
-}
-
-.btn-secondary:hover {
-  transform: translateY(-2px);
-  border-color: var(--border-strong);
-  box-shadow: 0 0 24px rgb(var(--accent-rgb) / calc(0.35 * var(--glow)));
-}
-
-.btn-secondary:active {
-  transform: translateY(0) scale(0.97);
-}
-
 .btn-ghost {
   background: transparent;
   color: var(--ink);
@@ -296,7 +278,6 @@ a.glass-card:hover {
 }
 
 .btn-primary:disabled,
-.btn-secondary:disabled,
 .btn-ghost:disabled,
 .btn-white:disabled {
   opacity: 0.6;
@@ -338,51 +319,30 @@ a.glass-card:hover {
   color: var(--accent);
 }
 
-/* ── ANIMATIONS ── */
-@keyframes fadeUp {
-  from { opacity: 0; transform: translateY(30px); }
-  to { opacity: 1; transform: translateY(0); }
-}
-
-@keyframes fadeIn {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
-
-@keyframes slideInLeft {
-  from { opacity: 0; transform: translateX(-40px); }
-  to { opacity: 1; transform: translateX(0); }
-}
-
-@keyframes slideInRight {
-  from { opacity: 0; transform: translateX(40px); }
-  to { opacity: 1; transform: translateX(0); }
-}
-
-@keyframes pulseGlow {
-  0%, 100% { box-shadow: 0 0 0 0 rgb(var(--accent-rgb) / calc(0.45 * var(--glow))); }
-  50% { box-shadow: 0 0 0 10px rgb(var(--accent-rgb) / calc(0 * var(--glow))); }
-}
-
-@keyframes borderFlow {
-  to { background-position: 200% 0; }
-}
-
-.reveal-item {
+/* ── SCROLL REVEAL ── (data-reveal, driven by components/layout/ScrollReveal.jsx) */
+[data-reveal-state="wait"] {
   opacity: 0;
-  transform: translateY(30px);
-  transition: opacity 0.7s ease, transform 0.7s ease;
 }
 
-.reveal-item.visible {
-  opacity: 1;
-  transform: translateY(0);
+[data-reveal-state="in"] {
+  animation: reveal-up 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94) var(--reveal-delay, 0ms) backwards;
 }
 
-.reveal-delay-1 { transition-delay: 0.1s; }
-.reveal-delay-2 { transition-delay: 0.2s; }
-.reveal-delay-3 { transition-delay: 0.3s; }
-.reveal-delay-4 { transition-delay: 0.4s; }
+[data-reveal="left"][data-reveal-state="in"] {
+  animation-name: reveal-left;
+}
+
+@keyframes reveal-up {
+  from { opacity: 0; transform: translateY(28px); }
+}
+
+@keyframes reveal-left {
+  from { opacity: 0; transform: translateX(-28px); }
+}
+
+@media print {
+  [data-reveal-state="wait"] { opacity: 1; }
+}
 
 /* ── OFFSCREEN RENDER DEFERRAL ── */
 .cv-auto {
@@ -500,29 +460,6 @@ a.glass-card:hover {
   background: linear-gradient(90deg, transparent, rgb(var(--accent-rgb) / 0.45), rgb(var(--orange-rgb) / 0.35), transparent);
 }
 
-/* ── TOAST ── */
-.toast {
-  position: fixed;
-  bottom: 2rem;
-  right: 2rem;
-  background: var(--bg-elevated);
-  border: 1px solid var(--border-strong);
-  border-radius: 12px;
-  padding: 1rem 1.5rem;
-  color: var(--ink);
-  font-weight: 500;
-  font-size: var(--text-small);
-  z-index: 1000;
-  transform: translateX(200%);
-  transition: transform 0.4s ease;
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-}
-
-.toast.show {
-  transform: translateX(0);
-}
 
 /* ── RESPONSIVE ── */
 @media (max-width: 640px) {
@@ -533,7 +470,6 @@ a.glass-card:hover {
 
 @media (max-width: 480px) {
   .btn-primary,
-  .btn-secondary,
   .btn-ghost,
   .btn-white {
     padding: 0.75rem 1.4rem;
@@ -542,6 +478,14 @@ a.glass-card:hover {
 
   .glass-card {
     padding: 1.25rem;
+  }
+}
+
+/* Blurring what is behind every card is costly on phones and hardly visible there. */
+@media (max-width: 860px) {
+  .glass-card {
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
   }
 }
 

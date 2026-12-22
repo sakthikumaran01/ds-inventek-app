@@ -1,7 +1,13 @@
 .courseCard {
   container-type: inline-size;
   height: 100%;
-  will-change: transform;
+  transition: transform 0.25s ease-out;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .courseCard:hover {
+    transform: translateY(-6px);
+  }
 }
 
 .courseCardBg {
@@ -180,6 +186,10 @@
 
 .courseCard:hover .courseCta :global(.ds-icon) {
   transform: translateX(4px);
+}
+
+@media (max-width: 860px) {
+  .courseCardBg { backdrop-filter: none; }
 }
 
 @media (max-width: 640px) {

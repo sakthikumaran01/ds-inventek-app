@@ -1,4 +1,4 @@
-import AboutPageClient from "@/components/clients/AboutPageClient";
+import AboutContent from "@/components/pages/AboutPage";
 import Questions from "@/components/sections/Questions";
 import Breadcrumbs from "@/components/ui/Breadcrumbs";
 import { pageMetadata } from "@/lib/pages";
@@ -8,7 +8,7 @@ export const metadata = pageMetadata("/about");
 
 export default function AboutPage() {
   return (
-    <AboutPageClient
+    <AboutContent
       content={content}
       breadcrumbs={<Breadcrumbs path="/about" />}
       questions={<Questions path="/about" />}

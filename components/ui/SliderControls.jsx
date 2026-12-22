@@ -1,6 +1,7 @@
 "use client";
 
-import Icon from "@/components/ui/Icon";
+import { ChevronLeft, ChevronRight } from "lucide-react";
+import Glyph from "@/components/ui/Glyph";
 import styles from "./SliderControls.module.css";
 
 /** Arrow buttons under a sideways-scrolling row. Hidden when every card fits. */
@@ -11,10 +12,10 @@ export default function SliderControls({ slider, prevLabel, nextLabel }) {
   return (
     <div className={styles.controls}>
       <button type="button" className={styles.navBtn} onClick={() => scrollByCard(-1)} disabled={!canPrev} aria-label={prevLabel}>
-        <Icon name="chevron-left" tone="inherit" />
+        <Glyph icon={ChevronLeft} tone="inherit" />
       </button>
       <button type="button" className={styles.navBtn} onClick={() => scrollByCard(1)} disabled={!canNext} aria-label={nextLabel}>
-        <Icon name="chevron-right" tone="inherit" />
+        <Glyph icon={ChevronRight} tone="inherit" />
       </button>
     </div>
   );
