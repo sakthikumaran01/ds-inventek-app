@@ -2,6 +2,20 @@
    come from the course page styles (../[slug]/detail.module.css); this file
    only adds the events grid and the flagship (Robo War) card. */
 
+.expensesNote {
+  margin: 1.5rem 0 4rem;
+  padding: 1rem 1.25rem;
+  border-left: 2px solid var(--brand-orange);
+  color: var(--ink-muted);
+  font-size: 0.9rem;
+  line-height: 1.65;
+}
+
+.eventsIntro {
+  color: var(--ink-muted);
+  line-height: 1.7;
+}
+
 .flagship {
   display: grid;
   grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);

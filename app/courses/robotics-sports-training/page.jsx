@@ -4,7 +4,7 @@ import CourseDetailClient from "@/components/clients/CourseDetailClient";
 // Same layout as the course pages, plus a few styles of its own for the events grid.
 import detail from "../[slug]/detail.module.css";
 import styles from "./roboticsSports.module.css";
-import content from "@/data/content.json";
+import { siteContent as content, getFact } from "@/lib/programme";
 import { SITE_URL } from "@/lib/utils";
 import Icon from "@/components/ui/Icon";
 import { getBreadcrumbJsonLd } from "@/lib/structuredData";
@@ -34,9 +34,9 @@ export default function RoboticsSportsTrainingPage() {
   const whatsappText = encodeURIComponent(`Hi DS Inventek, I'd like to know more about ${program.title}.`);
 
   const highlights = [
-    { icon: "users", label: "Who it's for", value: "Students on any stage, alongside their course" },
-    { icon: "calendar", label: "When", value: "Runs in parallel with the core curriculum, all year" },
-    { icon: "swords", label: "Format", value: "Team and individual events, practised in a real arena" },
+    { icon: "users", label: "Who it's for", value: "Students who have completed Stage 1" },
+    { icon: "calendar", label: "When", value: getFact("eventsStart") },
+    { icon: "globe", label: "Beyond training", value: content.programme.events[2].text },
     { icon: "trophy", label: "Flagship", value: "Robo War, the event our founders won the world title in" },
   ];
 
@@ -62,7 +62,7 @@ export default function RoboticsSportsTrainingPage() {
                   {program.eyebrow}
                 </span>
                 <span className={detail.chip}>
-                  <Icon name="layers" tone="inherit" /> {program.events.length} events
+                  <Icon name="layers" tone="inherit" /> {program.events.length} event types
                 </span>
               </div>
               <h1 className={detail.title}>{program.title}</h1>
@@ -113,8 +113,24 @@ export default function RoboticsSportsTrainingPage() {
 
       <section className={detail.contentSection} id="events">
         <div className="container">
-          <p className="section-eyebrow">The events</p>
-          <h2 className={detail.sectionHeader}>What students train for</h2>
+          <p className="section-eyebrow">The training</p>
+          <h2 className={detail.sectionHeader}>Robotics events and international exposure</h2>
+          <ul className={styles.eventGrid}>
+            {content.programme.events.map((item) => (
+              <li key={item.title} className={`glass-card ${styles.eventTile}`}>
+                <span className={styles.eventIcon} aria-hidden="true">
+                  <Icon name={item.icon} tone="inherit" />
+                </span>
+                <h3 className={styles.eventName}>{item.title}</h3>
+                <p className={styles.eventDesc}>{item.text}</p>
+              </li>
+            ))}
+          </ul>
+          <p className={styles.expensesNote}>{getFact("eventsExpenses")}</p>
+
+          <p className="section-eyebrow">Event types</p>
+          <h2 className={detail.sectionHeader}>Examples of robotics events</h2>
+          <p className={styles.eventsIntro}>{program.eventsIntro}</p>
 
           {flagship && (
             <article className={`glass-card ${styles.flagship}`}>
@@ -156,13 +172,12 @@ export default function RoboticsSportsTrainingPage() {
 
           <div className={`glass-card ${detail.trustCard}`}>
             <div>
-              <h4><Icon name="shield-check" tone="inherit" /> Reserve a seat with no payment today</h4>
-              <p>Register your interest and we&apos;ll call within 24 hours with the fee, training times and a free demo slot.</p>
+              <h4><Icon name="shield-check" tone="inherit" /> Talk to a mentor</h4>
+              <p>Register your interest and we&apos;ll contact you within 24 hours to discuss the student&apos;s grade and interests. {getFact("fees")}</p>
             </div>
             <div className={detail.trustStrip}>
               <span><Icon name="badge-check" tone="inherit" /> DPIIT recognised</span>
               <span><Icon name="trophy" tone="inherit" /> From the 2024 world-champion team</span>
-              <span><Icon name="award" tone="inherit" /> Completion certificate</span>
             </div>
           </div>
         </div>

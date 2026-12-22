@@ -1,5 +1,5 @@
 ﻿import ServicesPageClient from "@/components/clients/ServicesPageClient";
-import content from "@/data/content.json";
+import { siteContent as content } from "@/lib/programme";
 import { SITE_URL } from "@/lib/utils";
 import { getBreadcrumbJsonLd } from "@/lib/structuredData";
 

@@ -3,7 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import ServiceDetailClient from "@/components/clients/ServiceDetailClient";
 import styles from "./detail.module.css";
-import content from "@/data/content.json";
+import { siteContent as content } from "@/lib/programme";
 import { SITE_URL } from "@/lib/utils";
 import { getServiceJsonLd, getBreadcrumbJsonLd } from "@/lib/structuredData";
 import Icon from "@/components/ui/Icon";
