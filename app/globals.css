@@ -28,8 +28,9 @@
   --header-h: 5rem;
 
   /* ── BREAKPOINTS (reference only: @media needs literal px). Four steps:
-     480 small phones · 640 phones · 860 menu button, stacked columns ·
-     1024 tablets. Large screens need no step: see `html` below. */
+     480 small phones · 640 phones · 860 stacked columns · 1024 tablets.
+     The menu button has its own: 960, where the full menu no longer fits.
+     Large screens need no step: see `html` below. */
 }
 
 @media (max-width: 860px) {
@@ -225,6 +226,7 @@ a.glass-card:hover {
   min-height: 2.875rem;
   padding: 0.85rem 1.9rem;
   border-radius: 999px;
+  font-family: inherit; /* <button> does not take the page's font by itself */
   font-size: var(--text-small);
   font-weight: 600;
   text-decoration: none;
