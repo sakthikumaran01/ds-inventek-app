@@ -16,7 +16,7 @@
   position: absolute;
   inset: 0;
   background:
-    linear-gradient(90deg, rgba(5, 10, 24, 0.97) 0%, rgba(5, 10, 24, 0.86) 45%, rgba(5, 10, 24, 0.7) 100%),
+    linear-gradient(90deg, rgb(var(--page-rgb) / 0.97) 0%, rgb(var(--page-rgb) / 0.86) 45%, rgb(var(--page-rgb) / 0.7) 100%),
     linear-gradient(0deg, var(--bg-page) 0%, transparent 30%),
     url("/images/homescreen.jpeg") center right / cover no-repeat;
   opacity: 0.9;
@@ -40,8 +40,8 @@
   display: inline-flex;
   align-items: center;
   gap: 0.6rem;
-  background: rgba(34, 211, 238, 0.08);
-  border: 1px solid rgba(34, 211, 238, 0.35);
+  background: rgb(var(--accent-rgb) / 0.08);
+  border: 1px solid rgb(var(--accent-rgb) / 0.35);
   border-radius: 999px;
   padding: 0.5rem 1.1rem;
   font-family: var(--font-mono), monospace;
@@ -51,14 +51,14 @@
   letter-spacing: 0.12em;
   text-transform: uppercase;
   margin-bottom: 1.75rem;
-  box-shadow: inset 0 0 20px rgba(34, 211, 238, 0.08);
+  box-shadow: inset 0 0 20px rgb(var(--accent-rgb) / calc(0.08 * var(--glow)));
 }
 
 .liveDot {
   width: 7px;
   height: 7px;
   border-radius: 50%;
-  background: var(--cyan);
+  background: var(--accent);
   animation: pulseGlow 2s ease-out infinite;
   flex: none;
 }
@@ -79,7 +79,7 @@
 }
 
 .line1 {
-  color: #fff;
+  color: var(--ink-strong);
 }
 
 .heroSub {
@@ -113,7 +113,7 @@
 }
 
 .heroTrust :global(.ds-icon) {
-  color: var(--cyan);
+  color: var(--accent);
 }
 
 /* HUD visual */
@@ -136,7 +136,7 @@
 
 .ringOuter {
   inset: 0;
-  border: 1px dashed rgba(34, 211, 238, 0.4);
+  border: 1px dashed rgb(var(--accent-rgb) / 0.4);
   animation: spin 40s linear infinite;
 }
 
@@ -147,8 +147,8 @@
   width: 12px;
   height: 12px;
   border-radius: 50%;
-  background: var(--cyan);
-  box-shadow: 0 0 16px var(--cyan);
+  background: var(--accent);
+  box-shadow: 0 0 16px var(--accent);
   top: -6px;
   left: calc(50% - 6px);
 }
@@ -163,8 +163,8 @@
 .ringInner {
   inset: 7%;
   border: 2px solid transparent;
-  border-top-color: rgba(242, 101, 34, 0.8);
-  border-left-color: rgba(34, 211, 238, 0.5);
+  border-top-color: rgb(var(--orange-rgb) / 0.8);
+  border-left-color: rgb(var(--accent-rgb) / 0.5);
   animation: spin 14s linear infinite reverse;
 }
 
@@ -179,7 +179,7 @@
   border-radius: 50%;
   overflow: hidden;
   border: 1px solid var(--border-strong);
-  box-shadow: 0 0 0 8px rgba(34, 211, 238, 0.05), 0 0 80px rgba(34, 211, 238, 0.25);
+  box-shadow: 0 0 0 8px rgb(var(--accent-rgb) / calc(0.05 * var(--glow))), 0 0 80px rgb(var(--accent-rgb) / calc(0.25 * var(--glow)));
 }
 
 .photo {
@@ -190,7 +190,7 @@
 .photoScan {
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, transparent 0%, rgba(34, 211, 238, 0.22) 50%, transparent 52%);
+  background: linear-gradient(180deg, transparent 0%, rgb(var(--accent-rgb) / 0.22) 50%, transparent 52%);
   background-size: 100% 220%;
   animation: photoScan 4.5s ease-in-out infinite;
   mix-blend-mode: screen;
@@ -208,10 +208,10 @@
   gap: 0.6rem;
   padding: 0.6rem 0.9rem;
   border-radius: 12px;
-  background: rgba(6, 12, 30, 0.82);
+  background: rgb(var(--bar-rgb) / 0.82);
   border: 1px solid var(--border-strong);
   backdrop-filter: blur(10px);
-  box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+  box-shadow: 0 10px 30px rgb(var(--shadow-rgb) / calc(0.4 * var(--shadow)));
   animation: hudFloat 6s ease-in-out infinite;
 }
 
@@ -224,7 +224,7 @@
   bottom: 6%;
   right: -2%;
   animation-delay: -3s;
-  border-color: rgba(242, 101, 34, 0.55);
+  border-color: rgb(var(--orange-rgb) / 0.55);
 }
 
 .hudTagBottom :global(.ds-icon) {
@@ -235,7 +235,7 @@
   display: block;
   font-family: var(--font-display), sans-serif;
   font-size: var(--text-body);
-  color: #fff;
+  color: var(--ink-strong);
 }
 
 .hudTagBottom span {
@@ -259,7 +259,7 @@
 .scrollMouse {
   width: 1.5rem;
   height: 2.5rem;
-  border: 2px solid rgba(34, 211, 238, 0.45);
+  border: 2px solid rgb(var(--accent-rgb) / 0.45);
   border-radius: 12px;
   display: flex;
   justify-content: center;
@@ -269,7 +269,7 @@
 .scrollWheel {
   width: 4px;
   height: 8px;
-  background: var(--cyan);
+  background: var(--accent);
   border-radius: 2px;
   animation: scrollWheel 2s ease-in-out infinite;
 }
@@ -286,7 +286,7 @@
   overflow: hidden;
   border-top: 1px solid var(--border-hairline);
   border-bottom: 1px solid var(--border-hairline);
-  background: rgba(8, 15, 36, 0.7);
+  background: rgb(var(--bar-rgb) / 0.7);
   padding: 1rem 0;
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
   mask-image: linear-gradient(90deg, transparent, #000 8%, #000 92%, transparent);
@@ -316,7 +316,7 @@
 }
 
 .tickerItem :global(.ds-icon) {
-  color: var(--cyan);
+  color: var(--accent);
   opacity: 0.7;
 }
 
@@ -359,7 +359,7 @@
   text-align: center;
   padding: 2rem 1rem;
   border-radius: 1rem;
-  background: linear-gradient(160deg, rgba(20, 34, 72, 0.5), rgba(8, 14, 34, 0.5));
+  background: linear-gradient(160deg, rgb(var(--panel-rgb) / 0.5), rgb(var(--panel-end-rgb) / 0.5));
   border: 1px solid var(--border-hairline);
   overflow: hidden;
 }
@@ -371,7 +371,7 @@
   left: 20%;
   right: 20%;
   height: 2px;
-  background: linear-gradient(90deg, transparent, var(--cyan), transparent);
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
 }
 
 .statNum {
@@ -380,7 +380,7 @@
   font-weight: 700;
   letter-spacing: -0.03em;
   display: block;
-  background: linear-gradient(180deg, #fff, #7dd3fc);
+  background: var(--stat-gradient);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
@@ -429,11 +429,11 @@
 }
 
 .studentCard::after {
-  background: radial-gradient(circle, rgba(34, 211, 238, 0.22), transparent 70%);
+  background: radial-gradient(circle, rgb(var(--accent-rgb) / 0.22), transparent 70%);
 }
 
 .institutionCard::after {
-  background: radial-gradient(circle, rgba(242, 101, 34, 0.2), transparent 70%);
+  background: radial-gradient(circle, rgb(var(--orange-rgb) / 0.2), transparent 70%);
 }
 
 .segmentIcon {
@@ -444,15 +444,15 @@
   border-radius: 0.875rem;
   font-size: 1.6rem;
   margin-bottom: 1.5rem;
-  color: var(--cyan);
-  background: rgba(34, 211, 238, 0.1);
-  border: 1px solid rgba(34, 211, 238, 0.3);
+  color: var(--accent);
+  background: rgb(var(--accent-rgb) / 0.1);
+  border: 1px solid rgb(var(--accent-rgb) / 0.3);
 }
 
 .institutionCard .segmentIcon {
   color: var(--brand-orange-ink);
-  background: rgba(242, 101, 34, 0.1);
-  border-color: rgba(242, 101, 34, 0.35);
+  background: rgb(var(--orange-rgb) / 0.1);
+  border-color: rgb(var(--orange-rgb) / 0.35);
 }
 
 .segmentTitle {
@@ -495,7 +495,7 @@
 }
 
 .pathNote a {
-  color: var(--cyan);
+  color: var(--accent);
 }
 
 /* Glowing circuit line running through the nodes */
@@ -506,10 +506,10 @@
   left: 6%;
   right: 6%;
   height: 2px;
-  background: linear-gradient(90deg, var(--level-1-ink), var(--level-2-ink), var(--level-3-ink), var(--cyan));
+  background: linear-gradient(90deg, var(--level-1-ink), var(--level-2-ink), var(--level-3-ink), var(--accent));
   background-size: 200% 100%;
   animation: borderFlow 6s linear infinite;
-  box-shadow: 0 0 12px rgba(34, 211, 238, 0.5);
+  box-shadow: 0 0 12px rgb(var(--accent-rgb) / calc(0.5 * var(--glow)));
   opacity: 0.7;
 }
 
@@ -526,10 +526,10 @@
   place-items: center;
   border-radius: 1.125rem;
   font-size: 1.7rem;
-  color: var(--cyan);
+  color: var(--accent);
   background: var(--bg-page);
   border: 1px solid var(--border-strong);
-  box-shadow: 0 0 24px rgba(34, 211, 238, 0.25);
+  box-shadow: 0 0 24px rgb(var(--accent-rgb) / calc(0.25 * var(--glow)));
   margin-bottom: 1.25rem;
   transform: rotate(45deg);
 }
@@ -538,9 +538,9 @@
   transform: rotate(-45deg);
 }
 
-.pathNode:nth-child(1) .pathIcon { color: var(--level-1-ink); border-color: rgba(74, 222, 128, 0.45); }
-.pathNode:nth-child(2) .pathIcon { color: var(--level-2-ink); border-color: rgba(125, 180, 255, 0.45); }
-.pathNode:nth-child(3) .pathIcon { color: var(--level-3-ink); border-color: rgba(255, 154, 92, 0.45); }
+.pathNode:nth-child(1) .pathIcon { color: var(--level-1-ink); border-color: rgb(var(--level-1-rgb) / 0.45); }
+.pathNode:nth-child(2) .pathIcon { color: var(--level-2-ink); border-color: rgb(var(--level-2-rgb) / 0.45); }
+.pathNode:nth-child(3) .pathIcon { color: var(--level-3-ink); border-color: rgb(var(--level-3-rgb) / 0.45); }
 
 .pathNode h3 {
   font-size: 1.25rem;
@@ -572,7 +572,7 @@
   position: relative;
   z-index: 1;
   padding: 5rem 0;
-  background: linear-gradient(180deg, transparent, rgba(139, 92, 246, 0.06), transparent);
+  background: linear-gradient(180deg, transparent, rgb(var(--violet-rgb) / 0.06), transparent);
 }
 
 .sportsGrid {
@@ -600,7 +600,7 @@
   padding: 1.25rem 0.75rem;
   border-radius: 0.875rem;
   border: 1px solid var(--border-hairline);
-  background: rgba(12, 20, 46, 0.65);
+  background: rgb(var(--tile-rgb) / 0.65);
   font-size: var(--text-small);
   font-weight: 500;
   color: var(--ink);
@@ -614,13 +614,13 @@
 
 .eventTiles li:hover {
   transform: translateY(-4px);
-  border-color: rgba(196, 165, 255, 0.5);
-  box-shadow: 0 0 24px rgba(139, 92, 246, 0.25);
+  border-color: rgb(var(--level-sports-rgb) / 0.5);
+  box-shadow: 0 0 24px rgb(var(--violet-rgb) / calc(0.25 * var(--glow)));
 }
 
 .eventFlagship {
-  border-color: rgba(242, 101, 34, 0.55) !important;
-  background: linear-gradient(160deg, rgba(242, 101, 34, 0.16), rgba(12, 20, 46, 0.7)) !important;
+  border-color: rgb(var(--orange-rgb) / 0.55) !important;
+  background: linear-gradient(160deg, rgb(var(--orange-rgb) / 0.16), rgb(var(--tile-rgb) / 0.7)) !important;
 }
 
 .eventFlagship :global(.ds-icon) {

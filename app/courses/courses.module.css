@@ -30,7 +30,7 @@
 
 .faqCard {
   padding: 0 !important;
-  border-left: 2px solid rgba(34, 211, 238, 0.5) !important;
+  border-left: 2px solid rgb(var(--accent-rgb) / 0.5) !important;
 }
 
 .faqCard summary {
@@ -43,7 +43,7 @@
   border-radius: 1rem;
   cursor: pointer;
   list-style: none;
-  color: var(--cyan);
+  color: var(--accent);
 }
 
 .faqCard summary::-webkit-details-marker {
@@ -102,8 +102,8 @@
   padding: 1.1rem 1.4rem;
   margin-bottom: 2.5rem;
   border-radius: 1rem;
-  border: 1px solid rgba(34, 211, 238, 0.35);
-  background: linear-gradient(120deg, rgba(34, 211, 238, 0.1), rgba(242, 101, 34, 0.07));
+  border: 1px solid rgb(var(--accent-rgb) / 0.35);
+  background: linear-gradient(120deg, rgb(var(--accent-rgb) / 0.1), rgb(var(--orange-rgb) / 0.07));
 }
 
 .pdfCallout strong {
@@ -126,9 +126,9 @@
   height: 2.875rem;
   border-radius: 12px;
   font-size: 1.3rem;
-  color: var(--cyan);
-  background: rgba(34, 211, 238, 0.12);
-  border: 1px solid rgba(34, 211, 238, 0.4);
+  color: var(--accent);
+  background: rgb(var(--accent-rgb) / 0.12);
+  border: 1px solid rgb(var(--accent-rgb) / 0.4);
 }
 
 /* ── Champion Pathway sections ── */
@@ -173,7 +173,7 @@
   left: 2.75rem;
   width: calc(100% - 1.75rem); /* to the next number, over the gap */
   height: 2px;
-  background: linear-gradient(90deg, var(--cyan), rgba(242, 101, 34, 0.7));
+  background: linear-gradient(90deg, var(--accent), rgb(var(--orange-rgb) / 0.7));
 }
 
 @media (max-width: 1024px) {
@@ -199,7 +199,7 @@
     left: 1.3125rem;
     width: 2px;
     height: auto;
-    background: linear-gradient(var(--cyan), rgba(242, 101, 34, 0.7));
+    background: linear-gradient(var(--accent), rgb(var(--orange-rgb) / 0.7));
   }
 }
 
@@ -217,9 +217,9 @@
   border-radius: 12px;
   font-family: var(--font-mono), monospace;
   font-size: 1.2rem;
-  color: var(--cyan);
-  background: rgba(34, 211, 238, 0.12);
-  border: 1px solid rgba(34, 211, 238, 0.4);
+  color: var(--accent);
+  background: rgb(var(--accent-rgb) / 0.12);
+  border: 1px solid rgb(var(--accent-rgb) / 0.4);
 }
 
 .infoTitle {
@@ -306,7 +306,7 @@
 .includedCard li > :first-child {
   flex: none;
   margin-top: 0.3rem;
-  color: var(--cyan);
+  color: var(--accent);
 }
 
 @media (max-width: 860px) {

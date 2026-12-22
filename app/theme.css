@@ -1,0 +1,269 @@
+/* ── THEME COLOURS ──
+   Dark is the default. Light only lists what differs. Every colour on the site
+   comes from here, so a new theme or a colour change happens in this file.
+
+   - "…-rgb" tokens hold "R G B", for colours used at several strengths:
+     rgb(var(--accent-rgb) / 0.35).
+   - .theme-dark keeps one area dark in both themes (the Home hero).
+   - The light block is written twice: once for the visitor's own choice, once
+     for the device setting when JavaScript is off. A test keeps them equal. */
+
+:root,
+.theme-dark {
+  color-scheme: dark;
+
+  /* Surfaces */
+  --page-rgb: 5 10 24;
+  --deep-rgb: 3 6 15;
+  --panel-rgb: 20 34 72;
+  --panel-end-rgb: 8 14 34;
+  --tile-rgb: 12 20 46;
+  --bar-rgb: 6 12 30;
+  --bg-page: rgb(var(--page-rgb));
+  --bg-deep: rgb(var(--deep-rgb));
+  --bg-card: rgb(14 24 52 / 0.72);
+  --bg-elevated: #0A1430;
+  --field: rgb(var(--page-rgb));
+  --page-top: #0B1A40;      /* soft light at the top of every page */
+  --label-solid: #071029;   /* behind labels on photos */
+  --holo: #071029;          /* behind the icon that stands in for a photo */
+  --modal: linear-gradient(160deg, #0F1D42, #070D22);
+  --console: linear-gradient(160deg, #0B1838, #060C20);
+  --scrim: rgb(2 5 14 / 0.78);
+
+  /* Text (ink ~16:1, muted ~8:1, faint ~5.5:1 on the page) */
+  --ink-strong: #FFFFFF;
+  --ink: #EAF0FF;
+  --ink-muted: #A3B3D6;
+  --ink-faint: #8394B9;
+  --ink-placeholder: #8394B9;
+  --footer-ink: rgb(250 248 243 / 0.6);
+  --footer-ink-strong: rgb(250 248 243 / 0.75);
+  --headline-gradient: linear-gradient(100deg, #22D3EE 0%, #7DD3FC 40%, #FF8A4C 100%);
+  --title-gradient: linear-gradient(100deg, #FFFFFF 30%, #9FE8F6 70%, #FFB487);
+  --stat-gradient: linear-gradient(180deg, #FFFFFF, #7DD3FC);
+
+  /* Lines and tints. Input borders reach 3:1 against the field (WCAG 1.4.11). */
+  --border-hairline: rgb(130 170 255 / 0.14);
+  --border-strong: rgb(34 211 238 / 0.42);
+  --border-input: #4A5F93;
+  --line-rgb: 250 248 243;
+  --fill-rgb: 255 255 255;
+
+  /* Accent: links, small highlights, focus rings */
+  --accent-rgb: 34 211 238;
+  --accent: rgb(var(--accent-rgb));
+  --on-accent: #031018;
+
+  /* Logo orange: --brand-orange for icons and rules, the ink tone for text */
+  --orange-rgb: 242 101 34;
+  --brand-orange: #F26522;
+  --brand-orange-ink: #FF8A4C;
+  --violet-rgb: 139 92 246;
+  --gold-rgb: 255 215 0;
+
+  /* Buttons: main action, the orange call to action, and the button on panels */
+  --action: linear-gradient(135deg, #22D3EE, #38BDF8);
+  --action-rgb: 34 211 238;
+  --on-action: #031018;
+  --cta: linear-gradient(135deg, #FF7A35, #F26522);
+  --on-cta: #1A0800;
+  --action-invert: #F4F8FF;
+  --action-invert-hover: #FFFFFF;
+  --on-action-invert: #06102A;
+  --whatsapp: #0E8244;      /* white on it reaches 4.9:1 */
+  --on-whatsapp: #FFFFFF;
+
+  /* Course levels: one colour per step of the learning path */
+  --level-1-rgb: 74 222 128;
+  --level-2-rgb: 125 180 255;
+  --level-3-rgb: 255 154 92;
+  --level-sports-rgb: 196 165 255;
+  --level-1-ink: rgb(var(--level-1-rgb));
+  --level-2-ink: rgb(var(--level-2-rgb));
+  --level-3-ink: rgb(var(--level-3-rgb));
+  --level-sports-ink: rgb(var(--level-sports-rgb));
+
+  /* Messages */
+  --error: #FF8A8A;
+  --error-box: #FBECEB;
+  --error-box-line: #E8B4B0;
+  --error-box-ink: #93231B;
+
+  /* Browser details */
+  --selection-ink: #FFFFFF;
+  --scroll-thumb: #1B3A6B;
+  --logo-plate: #FFFFFF;
+  --select-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2322D3EE' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+
+  /* The wireframe robots (read by lib/robot3d/core.js) */
+  --robot-line: #7DD3FC;
+  --robot-accent: #FF8A4C;
+  --robot-target: #22D3EE;
+
+  /* Strengths: multiply the glows, shadows and the shading on photos */
+  --glow: 1;
+  --shadow-rgb: 0 0 0;
+  --shadow: 1;
+  --shade: 1;
+}
+
+.theme-dark {
+  color: var(--ink);
+}
+
+:root[data-theme="light"] {
+  color-scheme: light;
+
+  /* Surfaces: white cards on a very light blue-grey page. */
+  --page-rgb: 245 248 253;
+  --deep-rgb: 226 234 246;
+  --panel-rgb: 255 255 255;
+  --panel-end-rgb: 255 255 255;
+  --tile-rgb: 255 255 255;
+  --bar-rgb: 255 255 255;
+  --bg-card: rgb(255 255 255 / 0.92);
+  --bg-elevated: #E8EFF9;
+  --field: #FFFFFF;
+  --page-top: #DCE9FA;
+  --label-solid: #FFFFFF;
+  --holo: #E3EDFA;
+  --modal: linear-gradient(160deg, #FFFFFF, #F1F6FD);
+  --console: linear-gradient(160deg, #FFFFFF, #E6EFFB);
+  --scrim: rgb(6 24 70 / 0.45);
+
+  /* Text: the logo's navy. */
+  --ink-strong: #061846;
+  --ink: #061846;
+  --ink-muted: #3D4C74;
+  --ink-faint: #54628A;
+  --ink-placeholder: #5A688E;
+  --footer-ink: #44527A;
+  --footer-ink-strong: #2B3A66;
+  --headline-gradient: linear-gradient(100deg, #0A5FA8, #AD3A05);
+  --title-gradient: linear-gradient(100deg, #061846 30%, #0A5FA8 70%, #AD3A05);
+  --stat-gradient: linear-gradient(180deg, #061846, #0A5FA8);
+
+  /* Lines and tints. */
+  --border-hairline: rgb(16 56 130 / 0.16);
+  --border-strong: rgb(10 95 168 / 0.45);
+  --border-input: #6B7FA8;
+  --line-rgb: 6 24 70;
+  --fill-rgb: 6 24 70;
+
+  /* Accent: a deep blue, because cyan cannot be read on white. */
+  --accent-rgb: 10 95 168;
+  --on-accent: #FFFFFF;
+
+  /* Orange carries the main actions; its text tone is deeper. */
+  --brand-orange: #E04F0F;
+  --brand-orange-ink: #AD3A05;
+  --action: linear-gradient(135deg, #FF7A35, #F26522);
+  --action-rgb: 242 101 34;
+  --on-action: #1A0800;
+  --action-invert: linear-gradient(135deg, #FF7A35, #F26522);
+  --action-invert-hover: linear-gradient(135deg, #FF8A4C, #FF7A35);
+  --on-action-invert: #1A0800;
+
+  --level-1-rgb: 10 112 55;
+  --level-2-rgb: 29 86 201;
+  --level-3-rgb: 173 58 5;
+  --level-sports-rgb: 107 63 203;
+
+  --error: #B3261E;
+  --selection-ink: #061846;
+  --scroll-thumb: #9DB2D6;
+  --select-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230A5FA8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  --robot-line: #2F7DBD;
+  --robot-accent: #E04F0F;
+  --robot-target: #0A5FA8;
+
+  /* Strengths: glows, shadows and photo shading are quieter on white. */
+  --glow: 0.35;
+  --shadow-rgb: 6 24 70;
+  --shadow: 0.3;
+  --shade: 0.3;
+}
+
+@media (prefers-color-scheme: light) {
+  :root:not([data-theme]) {
+    color-scheme: light;
+
+    /* Surfaces: white cards on a very light blue-grey page. */
+    --page-rgb: 245 248 253;
+    --deep-rgb: 226 234 246;
+    --panel-rgb: 255 255 255;
+    --panel-end-rgb: 255 255 255;
+    --tile-rgb: 255 255 255;
+    --bar-rgb: 255 255 255;
+    --bg-card: rgb(255 255 255 / 0.92);
+    --bg-elevated: #E8EFF9;
+    --field: #FFFFFF;
+    --page-top: #DCE9FA;
+    --label-solid: #FFFFFF;
+    --holo: #E3EDFA;
+    --modal: linear-gradient(160deg, #FFFFFF, #F1F6FD);
+    --console: linear-gradient(160deg, #FFFFFF, #E6EFFB);
+    --scrim: rgb(6 24 70 / 0.45);
+
+    /* Text: the logo's navy. */
+    --ink-strong: #061846;
+    --ink: #061846;
+    --ink-muted: #3D4C74;
+    --ink-faint: #54628A;
+    --ink-placeholder: #5A688E;
+    --footer-ink: #44527A;
+    --footer-ink-strong: #2B3A66;
+    --headline-gradient: linear-gradient(100deg, #0A5FA8, #AD3A05);
+    --title-gradient: linear-gradient(100deg, #061846 30%, #0A5FA8 70%, #AD3A05);
+    --stat-gradient: linear-gradient(180deg, #061846, #0A5FA8);
+
+    /* Lines and tints. */
+    --border-hairline: rgb(16 56 130 / 0.16);
+    --border-strong: rgb(10 95 168 / 0.45);
+    --border-input: #6B7FA8;
+    --line-rgb: 6 24 70;
+    --fill-rgb: 6 24 70;
+
+    /* Accent: a deep blue, because cyan cannot be read on white. */
+    --accent-rgb: 10 95 168;
+    --on-accent: #FFFFFF;
+
+    /* Orange carries the main actions; its text tone is deeper. */
+    --brand-orange: #E04F0F;
+    --brand-orange-ink: #AD3A05;
+    --action: linear-gradient(135deg, #FF7A35, #F26522);
+    --action-rgb: 242 101 34;
+    --on-action: #1A0800;
+    --action-invert: linear-gradient(135deg, #FF7A35, #F26522);
+    --action-invert-hover: linear-gradient(135deg, #FF8A4C, #FF7A35);
+    --on-action-invert: #1A0800;
+
+    --level-1-rgb: 10 112 55;
+    --level-2-rgb: 29 86 201;
+    --level-3-rgb: 173 58 5;
+    --level-sports-rgb: 107 63 203;
+
+    --error: #B3261E;
+    --selection-ink: #061846;
+    --scroll-thumb: #9DB2D6;
+    --select-arrow: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%230A5FA8' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+    --robot-line: #2F7DBD;
+    --robot-accent: #E04F0F;
+    --robot-target: #0A5FA8;
+
+    /* Strengths: glows, shadows and photo shading are quieter on white. */
+    --glow: 0.35;
+    --shadow-rgb: 6 24 70;
+    --shadow: 0.3;
+    --shade: 0.3;
+  }
+}
+
+/* While the theme changes, everything switches at once instead of fading at
+   different speeds. */
+html[data-theme-switching] *,
+html[data-theme-switching] *::before,
+html[data-theme-switching] *::after {
+  transition: none !important;
+}

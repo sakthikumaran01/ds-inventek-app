@@ -78,6 +78,14 @@
   background: var(--bg-card);
 }
 
+.timelineCard:hover {
+  box-shadow: 0 8px 32px rgb(var(--accent-rgb) / calc(0.15 * var(--glow)));
+}
+
+.championCard:hover {
+  box-shadow: 0 8px 32px rgb(var(--gold-rgb) / 0.3);
+}
+
 .timelineYear {
   font-family: var(--font-inter), sans-serif;
   font-size: var(--text-label);
@@ -115,6 +123,10 @@
   align-items: flex-start;
   text-align: left;
   padding: 2.5rem !important;
+}
+
+.teamCard:hover {
+  box-shadow: 0 20px 40px rgb(var(--accent-rgb) / calc(0.2 * var(--glow)));
 }
 
 .teamAvatar {
@@ -244,7 +256,11 @@
     padding: 1.5rem !important;
   }
 
-  .teamAvatar {
+  .teamCard:hover {
+  box-shadow: 0 20px 40px rgb(var(--accent-rgb) / calc(0.2 * var(--glow)));
+}
+
+.teamAvatar {
     width: 5rem;
     height: 5rem;
     font-size: 1.4rem;

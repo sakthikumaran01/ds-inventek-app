@@ -72,6 +72,14 @@
   border-color: var(--border-strong);
 }
 
+.quickInner {
+  transition: box-shadow 0.3s ease;
+}
+
+.quickInner:hover {
+  box-shadow: 0 16px 32px rgb(var(--accent-rgb) / calc(0.15 * var(--glow)));
+}
+
 .quickIcon {
   font-size: 2.5rem;
   margin-bottom: 1rem;

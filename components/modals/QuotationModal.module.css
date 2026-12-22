@@ -1,7 +1,7 @@
 .modalOverlay {
   position: fixed;
   inset: 0;
-  background-color: rgba(2, 5, 14, 0.78);
+  background-color: var(--scrim);
   z-index: 1000;
   display: flex;
   align-items: center;
@@ -109,7 +109,7 @@
   width: 100%;
   min-width: 0;
   min-height: var(--tap);
-  background-color: var(--bg-page);
+  background-color: var(--field);
   border: 1px solid var(--border-input);
   border-radius: 8px;
   padding: 0.75rem 1rem;
@@ -143,7 +143,7 @@
 }
 
 .errorMessage {
-  color: #FF8A8A;
+  color: var(--error);
   font-size: var(--text-body);
   text-align: center;
 }
@@ -204,9 +204,9 @@
 
 /* Dec 2026 redesign: solid dark panel with neon edge */
 .modalContent {
-  background: linear-gradient(160deg, #0F1D42, #070D22) !important;
+  background: var(--modal) !important;
   border: 1px solid var(--border-strong) !important;
-  box-shadow: 0 30px 90px rgba(0, 0, 0, 0.6), 0 0 50px rgba(34, 211, 238, 0.15) !important;
+  box-shadow: 0 30px 90px rgb(var(--shadow-rgb) / calc(0.6 * var(--shadow))), 0 0 50px rgb(var(--accent-rgb) / calc(0.15 * var(--glow))) !important;
   border-radius: 1.25rem !important;
 }
 

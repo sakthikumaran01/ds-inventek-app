@@ -39,10 +39,10 @@ export default function Footer() {
               DS <span>INVENTEK</span>
             </Link>
             <p>{content.footer.desc}</p>
-            <p style={{ fontSize: "var(--text-small)", marginTop: "0.5rem", color: "rgba(250, 248, 243, 0.6)" }}>
+            <p style={{ fontSize: "var(--text-small)", marginTop: "0.5rem", color: "var(--footer-ink)" }}>
               <Icon name="mail" tone="bright" /> <a href={`mailto:${content.company.email}`} style={{ color: "var(--ink)", textDecoration: "none" }}>{content.company.email}</a>
             </p>
-            <p style={{ fontSize: "var(--text-small)", marginTop: "0.4rem", color: "rgba(250, 248, 243, 0.6)" }}>
+            <p style={{ fontSize: "var(--text-small)", marginTop: "0.4rem", color: "var(--footer-ink)" }}>
               <Icon name="phone" tone="bright" /> <a href={`tel:${content.company.phoneRaw}`} style={{ color: "var(--ink)", textDecoration: "none" }}>{content.company.phone}</a>
             </p>
             <address className={styles.footerAddress}>
@@ -85,7 +85,7 @@ export default function Footer() {
         </div>
 
         {/* Government Recognition Badges */}
-        <div style={{ marginTop: "2rem", borderTop: "1px solid rgba(255, 255, 255, 0.05)", paddingTop: "1rem" }}>
+        <div style={{ marginTop: "2rem", borderTop: "1px solid rgb(var(--line-rgb) / 0.05)", paddingTop: "1rem" }}>
           <GovBadges variant="dark" />
         </div>
 

@@ -21,8 +21,8 @@
 }
 
 .navBtn:hover:not(:disabled) {
-  border-color: var(--cyan);
-  color: var(--cyan);
+  border-color: var(--accent);
+  color: var(--accent);
 }
 
 .navBtn:disabled {

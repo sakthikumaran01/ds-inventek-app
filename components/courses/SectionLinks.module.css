@@ -43,8 +43,8 @@
 }
 
 .link[aria-current] {
-  color: var(--cyan);
-  border-bottom-color: var(--cyan);
+  color: var(--accent);
+  border-bottom-color: var(--accent);
 }
 
 /* The row clips anything outside it, so draw the focus ring inside. */

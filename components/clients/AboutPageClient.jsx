@@ -142,15 +142,9 @@ export default function AboutPageClient({ content }) {
                   transition={{ duration: 0.4, delay: idx * 0.1 }}
                 />
                 <motion.div
-                  className="glass-card"
+                  className={`glass-card ${styles.timelineCard} ${item.type === "champion" ? styles.championCard : ""}`}
                   style={{ flex: 1 }}
-                  whileHover={{
-                    x: 8,
-                    boxShadow: item.type === "champion" 
-                      ? "0 8px 32px rgba(255, 215, 0, 0.3)" 
-                      : "0 8px 32px rgba(0, 212, 255, 0.15)",
-                    transition: { duration: 0.3 },
-                  }}
+                  whileHover={{ x: 8, transition: { duration: 0.3 } }}
                 >
                   <div className={styles.timelineYear}>{item.year}</div>
                   <div
@@ -243,11 +237,7 @@ export default function AboutPageClient({ content }) {
                     key={idx}
                     className={`glass-card ${styles.teamCard}`}
                     variants={fadeUp}
-                    whileHover={{
-                      y: -10,
-                      boxShadow: "0 20px 40px rgba(0, 212, 255, 0.2)",
-                      transition: { duration: 0.3 },
-                    }}
+                    whileHover={{ y: -10, transition: { duration: 0.3 } }}
                   >
                     <motion.div
                       className={styles.teamAvatar}

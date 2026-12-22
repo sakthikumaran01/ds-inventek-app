@@ -12,7 +12,7 @@
   overflow: hidden;
   border-radius: 1.125rem;
   border: 1px solid var(--border-hairline);
-  background: linear-gradient(165deg, rgba(20, 34, 72, 0.7), rgba(7, 13, 32, 0.85));
+  background: linear-gradient(165deg, rgb(var(--panel-rgb) / 0.7), rgb(var(--panel-end-rgb) / 0.85));
   backdrop-filter: blur(12px);
   text-decoration: none;
   color: inherit;
@@ -26,7 +26,7 @@
   inset: 0;
   border-radius: inherit;
   padding: 1px;
-  background: linear-gradient(120deg, var(--cyan), transparent 40%, transparent 60%, var(--brand-orange));
+  background: linear-gradient(120deg, var(--accent), transparent 40%, transparent 60%, var(--brand-orange));
   -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
   -webkit-mask-composite: xor;
   mask-composite: exclude;
@@ -38,7 +38,7 @@
 
 .courseCard:hover .courseCardBg {
   border-color: transparent;
-  box-shadow: 0 20px 50px rgba(0, 0, 0, 0.45), 0 0 34px rgba(34, 211, 238, 0.14);
+  box-shadow: 0 20px 50px rgb(var(--shadow-rgb) / calc(0.45 * var(--shadow))), 0 0 34px rgb(var(--accent-rgb) / calc(0.14 * var(--glow)));
 }
 
 .courseCard:hover .courseCardBg::before {
@@ -65,7 +65,7 @@
 .courseCardOverlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(180deg, rgba(5, 10, 24, 0.1) 0%, rgba(5, 10, 24, 0.85) 100%);
+  background: linear-gradient(180deg, rgb(5 10 24 / calc(0.1 * var(--shade))) 0%, rgb(5 10 24 / calc(0.85 * var(--shade))) 100%);
 }
 
 .holo {
@@ -74,16 +74,16 @@
   display: grid;
   place-items: center;
   font-size: 4.5rem;
-  color: var(--cyan);
+  color: var(--accent);
   background:
-    radial-gradient(circle, rgba(34, 211, 238, 0.22), transparent 60%),
-    repeating-linear-gradient(0deg, rgba(34, 211, 238, 0.06) 0 1px, transparent 1px 22px),
-    repeating-linear-gradient(90deg, rgba(34, 211, 238, 0.06) 0 1px, transparent 1px 22px),
-    #071029;
+    radial-gradient(circle, rgb(var(--accent-rgb) / 0.22), transparent 60%),
+    repeating-linear-gradient(0deg, rgb(var(--accent-rgb) / 0.06) 0 1px, transparent 1px 22px),
+    repeating-linear-gradient(90deg, rgb(var(--accent-rgb) / 0.06) 0 1px, transparent 1px 22px),
+    var(--holo);
 }
 
 .holo :global(.ds-icon) {
-  filter: drop-shadow(0 0 18px rgba(34, 211, 238, 0.6));
+  filter: drop-shadow(0 0 18px rgb(var(--accent-rgb) / calc(0.6 * var(--glow))));
   transition: transform 0.6s ease;
 }
 
@@ -110,7 +110,7 @@
 
 /* Solid, so the label reads the same on any photo. Its colour is the level's. */
 .media .courseLevel {
-  background: #071029;
+  background: var(--label-solid);
   border-color: currentColor !important;
 }
 
@@ -133,7 +133,7 @@
 
 .courseSubtitle {
   font-size: var(--text-small);
-  color: var(--cyan);
+  color: var(--accent);
   margin-bottom: 0.75rem;
   font-weight: 500;
 }
@@ -168,7 +168,7 @@
 .courseCta {
   font-size: var(--text-small);
   font-weight: 600;
-  color: var(--cyan);
+  color: var(--accent);
   display: inline-flex;
   align-items: center;
   gap: 0.35rem;

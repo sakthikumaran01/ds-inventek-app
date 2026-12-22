@@ -7,11 +7,11 @@
   align-items: center;
   gap: 0.5rem;
   height: 3.5rem;
-  background: #25d366;
+  background: var(--whatsapp);
   border-radius: 6.25rem;
   padding: 0 1.25rem;
-  box-shadow: 0 4px 14px rgba(28, 27, 24, 0.18);
-  color: #ffffff;
+  box-shadow: 0 4px 14px rgb(var(--shadow-rgb) / calc(0.18 * var(--shadow)));
+  color: var(--on-whatsapp);
   text-decoration: none;
   font-family: var(--font-inter), sans-serif;
   font-weight: 600;
@@ -30,7 +30,7 @@
 
 .floatingBtn:hover {
   max-width: 12.5rem;
-  box-shadow: 0 6px 18px rgba(28, 27, 24, 0.24);
+  box-shadow: 0 6px 18px rgb(var(--shadow-rgb) / calc(0.24 * var(--shadow)));
 }
 
 .floatingBtn:hover .label {

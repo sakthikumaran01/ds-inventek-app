@@ -25,17 +25,17 @@
   align-items: center;
   justify-content: center;
   padding: clamp(0.75rem, 4vw, 1.5rem);
-  background: radial-gradient(ellipse at center, rgba(5, 10, 24, 0.55), rgba(5, 10, 24, 0.92) 75%);
+  background: radial-gradient(ellipse at center, rgb(var(--page-rgb) / 0.55), rgb(var(--page-rgb) / 0.92) 75%);
 }
 
 .card {
   width: 100%;
   max-width: 35rem;
-  background: linear-gradient(160deg, rgba(18, 32, 68, 0.95), rgba(8, 14, 34, 0.97));
+  background: linear-gradient(160deg, rgb(var(--panel-rgb) / 0.95), rgb(var(--panel-end-rgb) / 0.97));
   border: 1px solid var(--border-strong);
   border-radius: 1.125rem;
   padding: 2rem;
-  box-shadow: 0 0 0 1px rgba(34, 211, 238, 0.08), 0 30px 80px rgba(0, 0, 0, 0.55), 0 0 60px rgba(34, 211, 238, 0.12);
+  box-shadow: 0 0 0 1px rgb(var(--accent-rgb) / calc(0.08 * var(--glow))), 0 30px 80px rgb(var(--shadow-rgb) / calc(0.55 * var(--shadow))), 0 0 60px rgb(var(--accent-rgb) / calc(0.12 * var(--glow)));
 }
 
 .badge {
@@ -46,9 +46,9 @@
   font-weight: 600;
   letter-spacing: 0.08em;
   text-transform: uppercase;
-  color: var(--cyan);
-  background: rgba(34, 211, 238, 0.1);
-  border: 1px solid rgba(34, 211, 238, 0.3);
+  color: var(--accent);
+  background: rgb(var(--accent-rgb) / 0.1);
+  border: 1px solid rgb(var(--accent-rgb) / 0.3);
   padding: 0.3rem 0.7rem;
   border-radius: 999px;
 }
@@ -91,7 +91,7 @@
   padding: 0.65rem 0.8rem;
   border-radius: 10px;
   border: 1px solid var(--border-input);
-  background-color: rgba(5, 10, 24, 0.6);
+  background-color: rgb(var(--page-rgb) / 0.6);
   color: var(--ink);
   font: inherit;
   font-size: var(--text-body);
@@ -101,15 +101,15 @@
 .field input:focus,
 .field select:focus {
   outline: none;
-  border-color: var(--cyan);
-  box-shadow: 0 0 0 3px rgba(34, 211, 238, 0.18);
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px rgb(var(--accent-rgb) / calc(0.18 * var(--glow)));
 }
 
 .error {
   display: flex;
   gap: 0.4rem;
   align-items: center;
-  color: #ff8a8a;
+  color: var(--error);
   font-size: var(--text-body);
   margin: 0.5rem 0;
 }
@@ -143,8 +143,8 @@
   flex-wrap: wrap;
   padding: 1.25rem 1.5rem;
   border-radius: 1rem;
-  border: 1px solid rgba(34, 211, 238, 0.35);
-  background: linear-gradient(120deg, rgba(34, 211, 238, 0.1), rgba(242, 101, 34, 0.08));
+  border: 1px solid rgb(var(--accent-rgb) / 0.35);
+  background: linear-gradient(120deg, rgb(var(--accent-rgb) / 0.1), rgb(var(--orange-rgb) / 0.08));
 }
 
 .downloads {

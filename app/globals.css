@@ -5,63 +5,12 @@
 }
 
 :root {
-  /* ── THEME: dark futuristic (Dec 2026 redesign). Deep space navy base,
-     electric cyan for interaction, the logo's orange for energy. */
-  color-scheme: dark;
+  /* Colours are in theme.css. */
 
   /* Fonts: --font-display (Oxanium) for headings, --font-inter (Exo 2) for
      body text, --font-mono (Share Tech Mono) for
      labels. Older modules use --font-serif, which points at the display face. */
   --font-serif: var(--font-display);
-
-  /* ── BACKGROUNDS */
-  --bg-page: #050A18;
-  --bg-card: rgba(14, 24, 52, 0.72);
-  --bg-elevated: #0A1430;
-  --bg-deep: #03060F;
-
-  /* ── TEXT (ink ~16:1, muted ~8:1, faint ~5.5:1 on --bg-page) */
-  --ink: #EAF0FF;
-  --ink-muted: #A3B3D6;
-  --ink-faint: #8394B9;
-
-  /* ── BORDERS */
-  --border-hairline: rgba(130, 170, 255, 0.14);
-  --border-strong: rgba(34, 211, 238, 0.42);
-
-  /* ── NEON */
-  --cyan: #22D3EE;
-  --cyan-soft: rgba(34, 211, 238, 0.14);
-  --violet: #8B5CF6;
-  --glow-cyan: 0 0 24px rgba(34, 211, 238, 0.35);
-  --glow-orange: 0 0 24px rgba(242, 101, 34, 0.35);
-
-  /* ── ACCENT: electric cyan. Buttons put dark text on it (~11:1). */
-  --accent: #22D3EE;
-  --accent-hover: #5EE4F7;
-  --accent-active: #0FB5CF;
-  --on-accent: #031018;
-
-  /* ── BRAND: the logo's orange. On dark, the brighter "ink" tone is used
-     for text (7:1); the base tone for rules, glows and fills. */
-  --brand-orange: #F26522;
-  --brand-orange-ink: #FF8A4C;
-  --brand-orange-ink-hover: #FFA26E;
-  --brand-orange-tint: rgba(242, 101, 34, 0.14);
-
-  /* ── COURSE LEVELS: one colour per step of the learning path. */
-  --level-1-ink: #4ADE80;
-  --level-1-tint: rgba(74, 222, 128, 0.12);
-  --level-2-ink: #7DB4FF;
-  --level-2-tint: rgba(125, 180, 255, 0.13);
-  --level-3-ink: #FF9A5C;
-  --level-3-tint: rgba(255, 154, 92, 0.13);
-  --level-sports-ink: #C4A5FF;
-  --level-sports-tint: rgba(196, 165, 255, 0.13);
-
-  /* ── FORM FIELDS: borders reach 3:1 against the field (WCAG 1.4.11). */
-  --border-input: #4A5F93;
-  --ink-placeholder: #8394B9;
 
   /* ── TYPE SCALE (rem, so browser text zoom works). Paragraphs never go below
      --text-body; --text-label is the smallest size used anywhere. */
@@ -90,8 +39,8 @@
 }
 
 ::selection {
-  background: rgba(34, 211, 238, 0.35);
-  color: #fff;
+  background: rgb(var(--accent-rgb) / 0.35);
+  color: var(--selection-ink);
 }
 
 ::placeholder {
@@ -113,29 +62,39 @@
   color: var(--brand-orange);
 }
 
+/* Read by screen readers, not shown. */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
 /* ── LEVEL BADGES: shared by course cards and course detail pages. */
 .level-1 {
-  background: var(--level-1-tint);
+  background: rgb(var(--level-1-rgb) / 0.12);
   color: var(--level-1-ink);
-  border-color: rgba(74, 222, 128, 0.3) !important;
+  border-color: rgb(var(--level-1-rgb) / 0.3) !important;
 }
 
 .level-2 {
-  background: var(--level-2-tint);
+  background: rgb(var(--level-2-rgb) / 0.13);
   color: var(--level-2-ink);
-  border-color: rgba(125, 180, 255, 0.3) !important;
+  border-color: rgb(var(--level-2-rgb) / 0.3) !important;
 }
 
 .level-3 {
-  background: var(--level-3-tint);
+  background: rgb(var(--level-3-rgb) / 0.13);
   color: var(--level-3-ink);
-  border-color: rgba(255, 154, 92, 0.3) !important;
+  border-color: rgb(var(--level-3-rgb) / 0.3) !important;
 }
 
 .level-sports {
-  background: var(--level-sports-tint);
+  background: rgb(var(--level-sports-rgb) / 0.13);
   color: var(--level-sports-ink);
-  border-color: rgba(196, 165, 255, 0.3) !important;
+  border-color: rgb(var(--level-sports-rgb) / 0.3) !important;
 }
 
 a:focus-visible,
@@ -145,9 +104,9 @@ input:focus-visible,
 select:focus-visible,
 textarea:focus-visible,
 [tabindex]:focus-visible {
-  outline: max(3px, 0.1875rem) solid var(--cyan);
+  outline: max(3px, 0.1875rem) solid var(--accent);
   outline-offset: max(3px, 0.1875rem);
-  box-shadow: 0 0 0 0.5rem rgba(34, 211, 238, 0.25);
+  box-shadow: 0 0 0 0.5rem rgb(var(--accent-rgb) / calc(0.25 * var(--glow)));
 }
 
 html {
@@ -180,32 +139,28 @@ h1, h2, h3, h4 {
   text-wrap: balance; /* no single words left on the last line, where supported */
 }
 
-input, select, textarea {
-  color-scheme: dark;
-}
-
 /* Drawn arrow instead of the browser's own control: Safari ignores height and
    padding on the latter. */
 select {
   -webkit-appearance: none;
   appearance: none;
   padding-inline-end: 2.5rem !important;
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%2322D3EE' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E");
+  background-image: var(--select-arrow);
   background-repeat: no-repeat;
   background-position: right 0.85rem center;
   background-size: 1.1rem;
 }
 
-/* Native <select> popups and form controls on dark */
+/* Native <select> popups */
 select option {
-  background: #0A1430;
+  background: var(--bg-elevated);
   color: var(--ink);
 }
 
 /* ── GLASS CARD ── */
 .glass-card {
   position: relative;
-  background: linear-gradient(160deg, rgba(20, 34, 72, 0.62), rgba(8, 14, 34, 0.7));
+  background: linear-gradient(160deg, rgb(var(--panel-rgb) / 0.62), rgb(var(--panel-end-rgb) / 0.7));
   border: 1px solid var(--border-hairline);
   border-radius: 1rem;
   padding: 1.75rem;
@@ -222,7 +177,7 @@ select option {
 
 a.glass-card:hover {
   transform: translateY(-4px);
-  box-shadow: 0 18px 50px rgba(0, 0, 0, 0.45);
+  box-shadow: 0 18px 50px rgb(var(--shadow-rgb) / calc(0.45 * var(--shadow)));
 }
 
 /* ── BUTTONS ── */
@@ -249,10 +204,10 @@ a.glass-card:hover {
 }
 
 .btn-primary {
-  background: linear-gradient(135deg, #22D3EE, #38BDF8);
-  color: var(--on-accent);
+  background: var(--action);
+  color: var(--on-action);
   border: none;
-  box-shadow: 0 0 0 1px rgba(34, 211, 238, 0.4), 0 8px 26px rgba(34, 211, 238, 0.28);
+  box-shadow: 0 0 0 1px rgb(var(--action-rgb) / calc(0.4 * var(--glow))), 0 8px 26px rgb(var(--action-rgb) / calc(0.28 * var(--glow)));
 }
 
 /* Light sweep across primary buttons on hover */
@@ -261,14 +216,14 @@ a.glass-card:hover {
   position: absolute;
   inset: 0;
   z-index: -1;
-  background: linear-gradient(110deg, transparent 30%, rgba(255, 255, 255, 0.55) 50%, transparent 70%);
+  background: linear-gradient(110deg, transparent 30%, rgb(255 255 255 / 0.55) 50%, transparent 70%);
   transform: translateX(-120%);
   transition: transform 0.6s ease;
 }
 
 .btn-primary:hover {
   transform: translateY(-2px);
-  box-shadow: 0 0 0 1px rgba(34, 211, 238, 0.6), 0 12px 34px rgba(34, 211, 238, 0.45);
+  box-shadow: 0 0 0 1px rgb(var(--action-rgb) / calc(0.6 * var(--glow))), 0 12px 34px rgb(var(--action-rgb) / calc(0.45 * var(--glow)));
 }
 
 .btn-primary:hover::after {
@@ -280,17 +235,17 @@ a.glass-card:hover {
 }
 
 .btn-accent {
-  background: linear-gradient(135deg, #FF7A35, #F26522) !important;
-  color: #1A0800 !important;
-  box-shadow: 0 0 0 1px rgba(242, 101, 34, 0.5), 0 8px 26px rgba(242, 101, 34, 0.3) !important;
+  background: var(--cta) !important;
+  color: var(--on-cta) !important;
+  box-shadow: 0 0 0 1px rgb(var(--orange-rgb) / calc(0.5 * var(--glow))), 0 8px 26px rgb(var(--orange-rgb) / calc(0.3 * var(--glow))) !important;
 }
 
 .btn-accent:hover {
-  box-shadow: 0 0 0 1px rgba(242, 101, 34, 0.7), 0 12px 34px rgba(242, 101, 34, 0.45) !important;
+  box-shadow: 0 0 0 1px rgb(var(--orange-rgb) / calc(0.7 * var(--glow))), 0 12px 34px rgb(var(--orange-rgb) / calc(0.45 * var(--glow))) !important;
 }
 
 .btn-secondary {
-  background: rgba(255, 255, 255, 0.05);
+  background: rgb(var(--fill-rgb) / 0.05);
   color: var(--ink);
   border: 1px solid var(--border-hairline);
   backdrop-filter: blur(8px);
@@ -299,7 +254,7 @@ a.glass-card:hover {
 .btn-secondary:hover {
   transform: translateY(-2px);
   border-color: var(--border-strong);
-  box-shadow: var(--glow-cyan);
+  box-shadow: 0 0 24px rgb(var(--accent-rgb) / calc(0.35 * var(--glow)));
 }
 
 .btn-secondary:active {
@@ -309,31 +264,31 @@ a.glass-card:hover {
 .btn-ghost {
   background: transparent;
   color: var(--ink);
-  border: 1px solid rgba(34, 211, 238, 0.4);
+  border: 1px solid rgb(var(--accent-rgb) / 0.4);
 }
 
 .btn-ghost:hover {
-  border-color: var(--cyan);
-  color: var(--cyan);
+  border-color: var(--accent);
+  color: var(--accent);
   transform: translateY(-2px);
-  box-shadow: var(--glow-cyan);
+  box-shadow: 0 0 24px rgb(var(--accent-rgb) / calc(0.35 * var(--glow)));
 }
 
 .btn-ghost:active {
   transform: translateY(0) scale(0.97);
-  background: rgba(34, 211, 238, 0.08);
+  background: rgb(var(--accent-rgb) / 0.08);
 }
 
 .btn-white {
-  background: #F4F8FF;
-  color: #06102A;
+  background: var(--action-invert);
+  color: var(--on-action-invert);
   border: 1px solid transparent;
 }
 
 .btn-white:hover {
   transform: translateY(-2px);
-  background: #ffffff;
-  box-shadow: 0 10px 30px rgba(255, 255, 255, 0.2);
+  background: var(--action-invert-hover);
+  box-shadow:  0 10px 30px rgb(255 255 255 / 0.2);
 }
 
 .btn-white:active {
@@ -369,14 +324,10 @@ a.glass-card:hover {
 
 /* ── TEXT EFFECTS ── */
 .text-gradient {
-  background: linear-gradient(100deg, #22D3EE 0%, #7DD3FC 40%, #FF8A4C 100%);
+  background: var(--headline-gradient);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
-}
-
-.text-glow {
-  text-shadow: 0 0 24px rgba(34, 211, 238, 0.45);
 }
 
 .mono-label {
@@ -384,7 +335,7 @@ a.glass-card:hover {
   font-size: var(--text-label);
   letter-spacing: 0.12em;
   text-transform: uppercase;
-  color: var(--cyan);
+  color: var(--accent);
 }
 
 /* ── ANIMATIONS ── */
@@ -409,8 +360,8 @@ a.glass-card:hover {
 }
 
 @keyframes pulseGlow {
-  0%, 100% { box-shadow: 0 0 0 0 rgba(34, 211, 238, 0.45); }
-  50% { box-shadow: 0 0 0 10px rgba(34, 211, 238, 0); }
+  0%, 100% { box-shadow: 0 0 0 0 rgb(var(--accent-rgb) / calc(0.45 * var(--glow))); }
+  50% { box-shadow: 0 0 0 10px rgb(var(--accent-rgb) / calc(0 * var(--glow))); }
 }
 
 @keyframes borderFlow {
@@ -508,7 +459,7 @@ a.glass-card:hover {
   font-family: var(--font-mono), monospace;
   font-size: var(--text-label);
   font-weight: 500;
-  color: var(--cyan);
+  color: var(--accent);
   letter-spacing: 0.16em;
   text-transform: uppercase;
   display: flex;
@@ -546,7 +497,7 @@ a.glass-card:hover {
 .divider {
   width: 100%;
   height: 1px;
-  background: linear-gradient(90deg, transparent, rgba(34, 211, 238, 0.45), rgba(242, 101, 34, 0.35), transparent);
+  background: linear-gradient(90deg, transparent, rgb(var(--accent-rgb) / 0.45), rgb(var(--orange-rgb) / 0.35), transparent);
 }
 
 /* ── TOAST ── */
@@ -614,19 +565,19 @@ a.glass-card:hover {
 }
 
 ::-webkit-scrollbar-thumb {
-  background: linear-gradient(#1b3a6b, #14335c);
+  background: var(--scroll-thumb);
   border-radius: 6.25rem;
   border: 2px solid var(--bg-deep);
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--cyan);
+  background: var(--accent);
 }
 
 @supports (scrollbar-color: auto) {
   * {
     scrollbar-width: thin;
-    scrollbar-color: #1b3a6b var(--bg-deep);
+    scrollbar-color: var(--scroll-thumb) var(--bg-deep);
   }
 }
 

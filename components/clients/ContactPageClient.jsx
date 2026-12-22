@@ -205,10 +205,8 @@ export default function ContactPageClient({ content }) {
                   style={{ display: "block" }}
                 >
                   <motion.div
-                    whileHover={{
-                      y: -8,
-                      boxShadow: "0 16px 32px rgba(0, 212, 255, 0.15)",
-                    }}
+                    className={styles.quickInner}
+                    whileHover={{ y: -8 }}
                     transition={{ duration: 0.3 }}
                     style={{ height: "100%" }}
                   >

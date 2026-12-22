@@ -59,8 +59,8 @@
   letter-spacing: 0.12em;
   text-transform: uppercase;
   color: var(--brand-orange-ink);
-  background: rgba(242, 101, 34, 0.12);
-  border: 1px solid rgba(242, 101, 34, 0.35);
+  background: rgb(var(--orange-rgb) / 0.12);
+  border: 1px solid rgb(var(--orange-rgb) / 0.35);
 }
 
 .flagshipName {
@@ -92,7 +92,7 @@
 }
 
 .eventTile:hover {
-  border-color: rgba(34, 211, 238, 0.45);
+  border-color: rgb(var(--accent-rgb) / 0.45);
   transform: translateY(-3px);
 }
 
@@ -103,9 +103,9 @@
   height: 2.625rem;
   border-radius: 10px;
   font-size: 1.2rem;
-  color: var(--cyan);
-  background: rgba(34, 211, 238, 0.08);
-  border: 1px solid rgba(34, 211, 238, 0.28);
+  color: var(--accent);
+  background: rgb(var(--accent-rgb) / 0.08);
+  border: 1px solid rgb(var(--accent-rgb) / 0.28);
 }
 
 .eventName {

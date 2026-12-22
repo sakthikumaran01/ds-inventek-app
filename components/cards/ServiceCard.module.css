@@ -41,7 +41,7 @@
 .imageOverlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(to top, rgba(5, 10, 24, 0.75) 0%, transparent 50%);
+  background: linear-gradient(to top, rgb(5 10 24 / calc(0.75 * var(--shade))) 0%, transparent 50%);
   pointer-events: none;
 }
 
@@ -49,9 +49,9 @@
   position: absolute;
   bottom: 0.75rem;
   left: 0.75rem;
-  background: rgba(6, 12, 30, 0.85);
+  background: rgb(var(--bar-rgb) / 0.85);
   backdrop-filter: blur(8px);
-  color: var(--cyan);
+  color: var(--accent);
   border: 1px solid var(--border-hairline);
   border-radius: 50%;
   width: 3rem;
@@ -73,7 +73,7 @@
   font-family: var(--font-inter), sans-serif;
   font-size: var(--text-label);
   color: var(--ink-muted);
-  background: rgba(255, 255, 255, 0.04);
+  background: rgb(var(--fill-rgb) / 0.04);
   border: 1px solid var(--border-hairline);
   border-radius: 6px;
   padding: 0.3rem 0.7rem;
@@ -103,7 +103,7 @@
   font-family: var(--font-inter), sans-serif;
   font-size: var(--text-label);
   color: var(--brand-orange-ink);
-  background: rgba(242, 101, 34, 0.1);
+  background: rgb(var(--orange-rgb) / 0.1);
   border: 1px solid var(--border-hairline);
   border-radius: 1.25rem;
   padding: 0.35rem 0.85rem;

@@ -149,7 +149,7 @@
   width: 100%;
   min-width: 0;
   min-height: var(--tap);
-  background-color: var(--bg-page);
+  background-color: var(--field);
   border: 1px solid var(--border-input);
   border-radius: 8px;
   padding: 0.75rem 1rem;
@@ -202,9 +202,9 @@
 }
 
 .errorBox {
-  background: #fbeceb;
-  border: 1px solid #e8b4b0;
-  color: #93231b;
+  background: var(--error-box);
+  border: 1px solid var(--error-box-line);
+  color: var(--error-box-ink);
 }
 
 /* ── RESPONSIVE ── */

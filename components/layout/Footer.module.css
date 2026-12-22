@@ -3,7 +3,7 @@
   z-index: 1;
   border-top: 1px solid var(--border-hairline);
   padding: 4rem var(--gutter) 2rem;
-  background: linear-gradient(180deg, rgba(3, 6, 15, 0.6), var(--bg-deep) 40%);
+  background: linear-gradient(180deg, rgb(var(--deep-rgb) / 0.6), var(--bg-deep) 40%);
 }
 
 .footerInner {
@@ -48,9 +48,9 @@
   height: 1.875rem;
   object-fit: contain;
   border-radius: 5px;
-  background-color: var(--ink);
+  background-color: var(--logo-plate);
   padding: 2.5px;
-  border: 1px solid rgba(250, 248, 243, 0.15);
+  border: 1px solid rgb(var(--line-rgb) / 0.15);
   transition: opacity 0.25s ease;
 }
 
@@ -64,7 +64,7 @@
 
 .footerBrand p {
   font-size: var(--text-small);
-  color: rgba(250, 248, 243, 0.6);
+  color: var(--footer-ink);
   line-height: 1.7;
   max-width: 16.25rem;
 }
@@ -96,17 +96,17 @@
 
 .footerLinks a {
   font-size: var(--text-small);
-  color: rgba(250, 248, 243, 0.6);
+  color: var(--footer-ink);
   text-decoration: none;
   transition: color 0.25s ease;
 }
 
 .footerLinks a:hover {
-  color: var(--cyan);
+  color: var(--accent);
 }
 
 .footerBottom {
-  border-top: 1px solid rgba(250, 248, 243, 0.12);
+  border-top: 1px solid rgb(var(--line-rgb) / 0.12);
   padding-top: 1.5rem;
   display: flex;
   align-items: center;
@@ -120,7 +120,7 @@
   font-size: var(--text-small);
   line-height: 1.5;
   margin-top: 0.4rem;
-  color: rgba(250, 248, 243, 0.6);
+  color: var(--footer-ink);
 }
 
 .legalLinks {
@@ -132,7 +132,7 @@
 
 .legalLinks a {
   font-size: var(--text-small);
-  color: rgba(250, 248, 243, 0.75);
+  color: var(--footer-ink-strong);
   text-decoration: none;
 }
 
@@ -144,14 +144,14 @@
 
 .footerBottom p {
   font-size: var(--text-small);
-  color: rgba(250, 248, 243, 0.6);
+  color: var(--footer-ink);
 }
 
 .footerBadge {
   font-family: var(--font-inter), sans-serif;
   font-size: var(--text-label);
   letter-spacing: 0.03em;
-  color: rgba(250, 248, 243, 0.6);
+  color: var(--footer-ink);
 }
 
 @media (max-width: 860px) {
@@ -233,15 +233,15 @@
   left: 0;
   right: 0;
   height: 1px;
-  background: linear-gradient(90deg, transparent, var(--cyan), var(--brand-orange), transparent);
+  background: linear-gradient(90deg, transparent, var(--accent), var(--brand-orange), transparent);
   opacity: 0.6;
 }
 
 .footerLogo span {
-  color: var(--cyan) !important;
+  color: var(--accent) !important;
 }
 
 .footerColTitle {
   font-family: var(--font-mono), monospace !important;
-  color: var(--cyan) !important;
+  color: var(--accent) !important;
 }
