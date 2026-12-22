@@ -152,7 +152,6 @@ html {
   font-size: max(100%, calc(4px + 0.729 * min(1vw, 2vh)));
   scroll-padding-top: var(--header-h);
   scroll-behavior: smooth;
-  overflow-x: hidden;
   background: var(--bg-page);
 }
 
@@ -160,7 +159,6 @@ body {
   font-family: var(--font-inter), sans-serif;
   background: var(--bg-page);
   color: var(--ink);
-  overflow-x: hidden;
   min-height: 100vh;
   -webkit-font-smoothing: antialiased;
 }

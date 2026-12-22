@@ -118,7 +118,7 @@ export default function CareersPageClient({ content }) {
             </div>
 
             {/* Right Column: Application Form */}
-            <div className={`${styles.applicationContainer} reveal-item`} style={{ transitionDelay: "0.2s" }}>
+            <div className="reveal-item" style={{ transitionDelay: "0.2s" }}>
               <div className={`glass-card ${styles.formCard}`}>
                 <h3 className={styles.formTitle}>{content.careers.formTitle}</h3>
                 <p className={styles.formSubtitle}>{content.careers.formSubtitle}</p>

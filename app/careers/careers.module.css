@@ -1,6 +1,8 @@
 .careersGrid {
   display: grid;
-  grid-template-columns: 1.2fr 1fr;
+  /* minmax(0, …): a plain 1fr column cannot get narrower than the longest
+     option in the form's select, which pushed the page past small screens. */
+  grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
   gap: 3.5rem;
   align-items: start;
 }
@@ -27,7 +29,7 @@
 }
 
 .positionCard {
-  padding: 2rem !important;
+  padding: clamp(1.25rem, 5vw, 2rem) !important;
   border-radius: 12px;
   border: 1px solid var(--border-hairline);
   transition: border-color 0.25s ease;
@@ -102,13 +104,8 @@
   font-weight: bold;
 }
 
-.applicationContainer {
-  position: sticky;
-  top: 6.25rem;
-}
-
 .formCard {
-  padding: 2.5rem !important;
+  padding: clamp(1.25rem, 5vw, 2.5rem) !important;
 }
 
 .formTitle {
@@ -127,7 +124,7 @@
 
 .formRow {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
   gap: 1.25rem;
 }
 
@@ -149,6 +146,9 @@
 .formGroup input,
 .formGroup select,
 .formGroup textarea {
+  width: 100%;
+  min-width: 0;
+  min-height: var(--tap);
   background: var(--bg-page);
   border: 1px solid var(--border-input);
   border-radius: 8px;
@@ -210,18 +210,14 @@
 /* ── RESPONSIVE ── */
 @media (max-width: 1024px) {
   .careersGrid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 3rem;
-  }
-
-  .applicationContainer {
-    position: static;
   }
 }
 
 @media (max-width: 480px) {
   .formRow {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
     gap: 0;
   }
 }
