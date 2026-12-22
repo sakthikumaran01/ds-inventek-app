@@ -77,7 +77,7 @@
   },
   "/courses/quad-bot": {
     "title": "Robot Coding Course in C++ for School Students | DS Inventek",
-    "description": "Stage 2 Builder: {stage2Hours} of robot coding for school students. Your child writes C++ and builds a four-wheel robot that senses, decides and moves on its own.",
+    "description": "Stage 2 Builder: a {stage2Hour} robot coding course for school students. Your child writes C++ for a four-wheel robot that senses, decides and moves on its own.",
     "intro": "A robot coding class for {gradesLong}, after Stage 1.",
     "updated": "2026-12-23",
     "quote": "Anitha",
@@ -95,7 +95,7 @@
         },
         {
           "q": "Can my child join Stage 2 directly?",
-          "a": "Stage 1 and Stage 2 are both compulsory, and Stage 2 comes after Stage 1. If your child already knows some electronics or coding, tell the mentor. The mentor plans the pathway together with your family.",
+          "a": "No. Stage 1 and Stage 2 are both compulsory, and Stage 2 comes after Stage 1. If your child already knows some electronics or coding, tell the mentor, who plans the pathway together with your family.",
           "link": {
             "text": "See Stage 1 Explorer",
             "href": "/courses/basic-electronics"
@@ -185,7 +185,7 @@
     "updated": "2026-12-23",
     "related": [
       {
-        "text": "Stage 3: needed before this course",
+        "text": "Stage 3: the usual step before this course",
         "href": "/courses/advanced-robotics"
       },
       {
@@ -200,7 +200,7 @@
     "updated": "2026-12-23",
     "related": [
       {
-        "text": "Stage 3: needed before this course",
+        "text": "Stage 3: the usual step before this course",
         "href": "/courses/advanced-robotics"
       },
       {
@@ -282,7 +282,6 @@
     "title": "Robotics Curriculum for Schools, Grades 6–12 | DS Inventek",
     "description": "A Grade 6–12 robotics curriculum aligned with NEP 2020 and mapped to CBSE, ICSE and State Board, with textbooks, lab kits and teacher training.",
     "updated": "2026-12-23",
-    "quote": "Er. V. Prathib",
     "questions": {
       "title": "Questions schools ask about the curriculum",
       "items": [
@@ -319,7 +318,6 @@
     "title": "Robotics Lab Setup for Schools & Colleges | DS Inventek",
     "description": "Robotics lab setup for schools and colleges in Tamil Nadu and Pondicherry: layout, equipment, installation and teacher training, in about 30 days.",
     "updated": "2026-12-23",
-    "quote": "Ms. Santhi S, M.Sc., M.Ed.",
     "questions": {
       "title": "Questions schools ask about a robotics lab",
       "items": [
@@ -377,7 +375,7 @@
         },
         {
           "q": "Which robotics classes in Chennai give a kit to keep?",
-          "a": "DS Inventek gives each student three robotics kits, one for each stage, and your child keeps all three. Families in Chennai join the live online classes from home and the kit is delivered to them."
+          "a": "DS Inventek gives each student three robotics kits, one for each stage, and your child keeps all three. Families in Chennai join the live online classes from home and the kit is delivered to them. The programme also has in-person sessions at our premises, so ask us how these would work for your family."
         },
         {
           "q": "Are there live online robotics classes for kids in Bangalore?",

@@ -114,10 +114,14 @@ test("reloading Home further down gives a header that matches the page below", a
     const add = window.addEventListener;
     window.addEventListener = function (type, ...rest) { if (type !== "scroll") add.call(window, type, ...rest); };
   });
-  await page.route("**/_next/static/chunks/**", async (route) => { await new Promise((r) => setTimeout(r, 400)); await route.continue(); });
+  let release;
+  const scrolled = new Promise((resolve) => { release = resolve; });
+  await page.route("**/_next/static/chunks/**", async (route) => { await scrolled; await route.continue(); });
   await page.goto("/", { waitUntil: "commit" });
   await page.waitForSelector("footer", { state: "attached" });
   await page.evaluate(() => window.scrollTo({ top: 2000, behavior: "instant" }));
+  expect(await page.evaluate(() => window.scrollY)).toBeGreaterThan(1000);
+  release();
   await expect.poll(() => page.evaluate(() => Boolean(document.querySelector("nav").closest(".theme-dark")))).toBe(false);
 });
 
@@ -151,7 +155,10 @@ test("changing the theme moves nothing", async ({ page }) => {
   await page.setViewportSize({ width: 1280, height: 900 });
   for (const path of ["/", "/courses", "/contact"]) {
     await page.goto(path);
-    await page.waitForTimeout(2500); // entrance animations
+    // Wait for the entrance animations: the same positions half a second apart.
+    await page.waitForTimeout(1500);
+    const positions = () => page.evaluate(() => [...document.querySelectorAll("main *")].map((el) => el.getBoundingClientRect().y).join());
+    await expect.poll(async () => { const first = await positions(); await page.waitForTimeout(500); return first === await positions(); }).toBe(true);
     // Measured in one step, so animations cannot move anything in between.
     const moved = await page.evaluate(() => {
       const boxes = () => [...document.querySelectorAll("nav *, main *, footer *")]

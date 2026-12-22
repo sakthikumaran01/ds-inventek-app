@@ -6,7 +6,7 @@ DS Inventek is recognised by DPIIT as a startup. It teaches students, and sets u
 
 ## The Champion Pathway
 
-Personalised Robotics and Artificial Intelligence (AI) education in three progressive stages, 200 hours in total. For Grades 4–12. No prior experience is required. Hybrid: mainly live online, with in-person sessions at our premises. Three robotics kits, one for each stage, delivered to your home. Your child keeps them. Event training begins after Stage 1. The fee is shared after a mentor consultation: https://www.dsinventek.com/courses#fees
+Personalised Robotics and Artificial Intelligence (AI) education in three progressive stages, 200 hours in total. For Grades 4–12. No prior experience is required. Hybrid: mainly live online, with in-person sessions at our premises. Three robotics kits, one for each stage, delivered to your home. Your child keeps them. Event training begins after Stage 1. For the programme fee, contact DS Inventek: https://www.dsinventek.com/courses#fees
 
 - [Stage 1 Explorer: Build the Foundation](https://www.dsinventek.com/courses/basic-electronics) (40 hours, compulsory): Electronics, mechanical engineering and robotics foundation. Your child learns how electricity, machines, sensors and code come together, and finishes the stage by building and driving their own rover.
 - [Stage 2 Builder: Develop Robotics Skills](https://www.dsinventek.com/courses/quad-bot) (60 hours, compulsory): From a rover you drive to a robot that thinks. Your child learns to code in C++ and builds a four-wheel robot that senses, decides and moves on its own.

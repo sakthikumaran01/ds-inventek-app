@@ -551,7 +551,7 @@
     },
     "fees": {
       "question": "How much do robotics classes cost, and what should be included?",
-      "answer": "Fees for robotics classes in India depend on the hours, the kit and who teaches, so compare what you get and not only the price. Before you pay, ask how many hours are included, whether your child keeps the kit, who the mentor is and what costs extra. DS Inventek shares the programme fee after a mentor consultation about your child's grade and interests.",
+      "answer": "Fees for robotics classes in India depend on the hours, the kit and who teaches, so compare what you get and not only the price. Before you pay, ask how many hours are included, whether your child keeps the kit, who the mentor is and what costs extra. For the DS Inventek fee, message or call us with your child's grade. A mentor talks with you about your child, explains the fee and suggests the right pathway.",
       "includes": [
         "The complete {stagesWord}-stage programme: {totalHours}, with a dedicated mentor.",
         "Three robotics kits, one for each stage, delivered to your home. Your child keeps them.",
@@ -749,13 +749,11 @@
         },
         {
           "q": "How many hours does it take to learn robotics from beginner to advanced?",
-          "from": [
-            "stages"
-          ]
+          "a": "{programme} takes a student from beginner to advanced in {totalHours} in total: {stage1Hours} in Stage 1 Explorer, {stage2Hours} in Stage 2 Builder and {stage3Hours} in Stage 3 Advanced Robotics."
         },
         {
           "q": "What is a good robotics course for a 10th standard student?",
-          "a": "One that goes beyond kits and reaches real coding and AI. A 10th standard student can join {programme} with no experience. Older students go deeper into every topic: circuits and first programs in Stage 1, C++ in Stage 2, then computer vision and AI in Stage 3. Tell the mentor about board exams, so the pathway is planned around them."
+          "a": "One that goes beyond the basics and reaches real coding and AI. A 10th standard student can join {programme} with no experience. Older students go deeper into every topic: circuits and first programs in Stage 1, C++ in Stage 2, then computer vision and AI in Stage 3. If board exams are coming up, tell the mentor when you plan the pathway together."
         },
         {
           "q": "What does my child choose in Stage 3?",

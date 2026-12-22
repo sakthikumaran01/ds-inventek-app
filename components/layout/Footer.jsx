@@ -32,7 +32,7 @@ export default function Footer() {
   };
 
   return (
-    <footer className={styles.footer}>
+    <footer className={styles.footer} data-location="footer">
       <div className={styles.footerInner}>
         <div className={styles.footerGrid}>
           <div className={styles.footerBrand}>

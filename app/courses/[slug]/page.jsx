@@ -15,6 +15,9 @@ import { getPage, pageMetadata } from "@/lib/pages";
 import { getCourseJsonLd } from "@/lib/structuredData";
 import { whatsappHref } from "@/lib/whatsapp";
 
+// Any other address is a real 404, not a 200 page that says "not found".
+export const dynamicParams = false;
+
 export async function generateStaticParams() {
   return content.courses.list.map((course) => ({
     slug: course.id,

@@ -13,6 +13,9 @@ import RelatedLinks from "@/components/ui/RelatedLinks";
 import Questions from "@/components/sections/Questions";
 import Icon from "@/components/ui/Icon";
 
+// Any other address is a real 404, not a 200 page that says "not found".
+export const dynamicParams = false;
+
 export async function generateStaticParams() {
   return content.services.list.map((service) => ({
     slug: service.id,

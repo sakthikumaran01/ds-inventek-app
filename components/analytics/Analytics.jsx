@@ -1,5 +1,6 @@
 import Script from "next/script";
-import { GA_ID, GA_SCRIPT } from "@/lib/analytics";
+import { GA_ID } from "@/lib/analytics";
+import { GA_SCRIPT } from "@/lib/gaScript";
 import LinkEvents from "./LinkEvents";
 
 /**

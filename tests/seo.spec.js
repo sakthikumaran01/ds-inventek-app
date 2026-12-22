@@ -12,7 +12,7 @@ const QUESTIONS = [
   ["/about", "Which robotics class in South India is taught by competition winners?", "Games of the Future 2024"],
   ["/courses/basic-electronics", "What is a good robotics course for a 9-year-old beginner?", "Stage 1 Explorer"],
   ["/courses", "What is a good robotics course for a 10th standard student?", "computer vision and AI"],
-  ["/courses", "How much do robotics classes cost, and what should be included?", "after a mentor consultation"],
+  ["/courses", "How much do robotics classes cost, and what should be included?", "explains the fee"],
   ["/courses", "What does a child learn in a robotics course?", "electronics, mechanics, coding"],
   ["/courses", "How many hours does it take to learn robotics from beginner to advanced?", "200 hours in total"],
   ["/courses/quad-bot", "Is robotics or coding better for my child?", "Robotics includes coding"],
@@ -50,7 +50,9 @@ test("each of the 20 parent questions is answered on exactly one page", async ({
   expect(new Set(QUESTIONS.map(([, q]) => q)).size).toBe(20);
   for (const [home, question, fact] of QUESTIONS) {
     expect(paths.filter((p) => texts[p].includes(question)), question).toEqual([home]);
-    expect(texts[home], question).toContain(fact);
+    // Only the text of the answer: from this question up to the next one.
+    const after = texts[home].slice(texts[home].indexOf(question) + question.length, texts[home].indexOf(question) + 900);
+    expect(after.split("?")[0], question).toContain(fact);
   }
 });
 
@@ -113,7 +115,9 @@ test("old addresses go straight to a page that works", async ({ request }) => {
     expect([res.status(), res.headers().location]).toEqual([308, to]);
     expect((await request.get(to, { maxRedirects: 0 })).status()).toBe(200);
   }
-  expect((await request.get("/no-such-page")).status()).toBe(404);
+  for (const path of ["/no-such-page", "/courses/no-such-course", "/services/no-such-service"]) {
+    expect((await request.get(path)).status(), path).toBe(404);
+  }
 });
 
 test("robots.txt lets the search and AI search crawlers in", async ({ request }) => {

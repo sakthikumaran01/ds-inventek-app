@@ -37,7 +37,7 @@ ${company.name} is recognised by DPIIT as a startup. It teaches students, and se
 
 ## ${programme.name}
 
-${programme.tagline} For ${programme.grades}. ${programme.facts.experience} ${programme.facts.delivery} ${programme.facts.kits} ${programme.facts.eventsStart} The fee is shared after a mentor consultation: ${SITE_URL}/courses#fees
+${programme.tagline} For ${programme.grades}. ${programme.facts.experience} ${programme.facts.delivery} ${programme.facts.kits} ${programme.facts.eventsStart} For the programme fee, contact ${company.name}: ${SITE_URL}/courses#fees
 
 ${courseLines("core")}
 
