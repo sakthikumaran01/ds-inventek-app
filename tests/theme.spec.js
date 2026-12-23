@@ -226,7 +226,8 @@ function lowContrast() {
   const lum = (c) => { const [r, g, b] = c.map((x) => (x / 255 <= 0.04045 ? x / 255 / 12.92 : ((x / 255 + 0.055) / 1.055) ** 2.4)); return 0.2126 * r + 0.7152 * g + 0.0722 * b; };
   const found = new Set();
   for (const el of document.querySelectorAll("body *")) {
-    if (![...el.childNodes].some((n) => n.nodeType === 3 && n.textContent.trim()) || el.closest("svg, script, style, noscript")) continue;
+    // Only text with letters or digits: the faint quotation mark in the testimonials is decoration.
+    if (![...el.childNodes].some((n) => n.nodeType === 3 && /[\p{L}\p{N}]/u.test(n.textContent)) || el.closest("svg, script, style, noscript")) continue;
     const box = el.getBoundingClientRect();
     const style = getComputedStyle(el);
     if (box.width < 2 || box.height < 2 || style.visibility === "hidden" || style.color === "rgba(0, 0, 0, 0)" || /text/.test(style.webkitBackgroundClip)) continue;
