@@ -6,7 +6,7 @@ Built with Next.js (App Router), React and CSS Modules. No database: enquiries a
 
 ## Start
 
-Needs Node.js 22.13 or newer. For the browser tests also Google Chrome and, once per computer, `npx playwright install webkit firefox` (`npm run check` needs only Chrome).
+Needs Node.js 22.13 or newer in the 22 series (`engines` in `package.json` tells Vercel the same). For the browser tests also Google Chrome and, once per computer, `npx playwright install webkit firefox` (`npm run check` needs only Chrome).
 
 ```bash
 npm install
@@ -39,7 +39,7 @@ After changing a page's text, also change its `updated` date in `data/pages.json
 | `npm run lint` | Code check with ESLint |
 | `npm test` | Unit tests |
 | `npm run build`, `npm start` | Production build, and running it |
-| `npm run warm` | Converts every photo once. Only when `npm start` serves the site; Vercel does not need it (`scripts/warm-images.mjs` explains why) |
+| `npm run warm` | Converts every photo once, so that no visitor waits for it. Only when `npm start` serves the site; Vercel does not need it |
 | `npm run budget` | Page and photo size limits, after a build |
 | `BASE_URL=http://localhost:3000 npm run test:responsive` | All browser tests (layout, themes, forms, search, speed) on a running production build |
 | `npm run analyze` | Opens a map of what is inside the JavaScript |

@@ -102,7 +102,8 @@ export default async function ServiceDetailPage(props) {
                   fill
                   sizes="(max-width: 768px) 100vw, 400px"
                   className={styles.image}
-                  priority
+                  preload
+                  fetchPriority="high"
                 />
               </div>
 

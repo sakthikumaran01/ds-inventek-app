@@ -209,8 +209,10 @@ for (const width of [320, 344, 360, 375, 390, 768, 861, 960, 961, 1024, 1280, 14
     });
     expect(problems).toEqual([]);
     await expect(page.getByRole("link", { name: /DS INVENTEK/ }).first()).toBeVisible();
-    // The full menu is there from 961px, the menu button below that.
-    await expect(page.locator("nav").first().getByRole("link", { name: "Careers", exact: true })).toBeVisible({ visible: width > 960 });
+    // The full menu is there from 961px, the menu button below that. Asked from
+    // the browser: WebKit does not count its scroll bar.
+    const full = await page.evaluate(() => matchMedia("(min-width: 961px)").matches);
+    await expect(page.locator("nav").first().getByRole("link", { name: "Careers", exact: true })).toBeVisible({ visible: full });
   });
 }
 
@@ -272,3 +274,15 @@ for (const colorScheme of ["dark", "light"]) {
     expect(problems).toEqual({});
   });
 }
+
+test("the header and the cards are frosted glass", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  await page.goto("/about");
+  for (const part of ["[class*=navInner]", "main .glass-card"]) {
+    const blur = await page.locator(part).first().evaluate((el) => {
+      const style = getComputedStyle(el);
+      return style.backdropFilter || style.webkitBackdropFilter;
+    });
+    expect(blur, part).toContain("blur(");
+  }
+});

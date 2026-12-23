@@ -23,7 +23,6 @@
   border: 1px solid var(--border-hairline);
   background: rgb(var(--bar-rgb) / 0.72);
   backdrop-filter: blur(18px) saturate(1.4);
-  -webkit-backdrop-filter: blur(18px) saturate(1.4);
   box-shadow: 0 10px 40px rgb(var(--shadow-rgb) / calc(0.35 * var(--shadow)));
   transition: background 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
 }

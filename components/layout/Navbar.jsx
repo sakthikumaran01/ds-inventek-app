@@ -17,6 +17,7 @@ export default function Navbar({ navigation, chat }) {
   const isTransparent = isHome && !isScrolled;
   // The page the menu was opened on: going to another page closes it.
   const [menuOpenOn, setMenuOpenOn] = useState(null);
+  if (menuOpenOn !== null && menuOpenOn !== pathname) setMenuOpenOn(null);
   const mobileMenuOpen = menuOpenOn === pathname;
   const setMobileMenuOpen = useCallback((open) => setMenuOpenOn(open ? pathname : null), [pathname]);
 

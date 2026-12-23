@@ -139,7 +139,8 @@ export default async function CourseDetailPage(props) {
                     fill
                     sizes="(max-width: 1024px) 100vw, 480px"
                     className={styles.image}
-                    priority
+                    preload
+                    fetchPriority="high"
                   />
                 </div>
                 <span className={styles.cornerTL} aria-hidden="true" />

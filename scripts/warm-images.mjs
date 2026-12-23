@@ -1,12 +1,9 @@
 #!/usr/bin/env node
 /**
  * Converts every photo of a running site once: `npm run warm` after `npm start`.
- *
- * Needed only where Next.js itself serves the site (`next start`, for example
- * on your own computer). Next.js 14 has a fault there: when the first visitor
- * leaves while a photo is being converted, that photo never loads for anyone
- * until the server restarts. A converted photo is kept, so this avoids it.
- * Vercel converts photos with its own service and does not need this.
+ * The first visitor to a photo waits while it is converted; this does it ahead.
+ * It also fails when a page asks for a photo the site refuses, so `npm run check`
+ * uses it. Vercel converts photos with its own service and does not need this.
  */
 const base = process.env.BASE_URL || "http://localhost:3000";
 const FORMATS = ["image/avif,image/webp,*/*", "image/webp,*/*"];

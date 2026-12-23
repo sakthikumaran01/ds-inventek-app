@@ -3,11 +3,8 @@
 import { useReportWebVitals } from "next/web-vitals";
 import { speedEvent, trackEvent } from "@/lib/analytics";
 
-// Read when the scripts start, so it is the page that was loaded.
-const loadedPage = typeof window === "undefined" ? "" : window.location.pathname;
-
 const report = (metric) => {
-  const event = speedEvent(metric, loadedPage);
+  const event = speedEvent(metric);
   if (event) trackEvent(event.name, event.params);
 };
 

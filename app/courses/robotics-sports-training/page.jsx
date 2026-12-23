@@ -77,7 +77,8 @@ export default function RoboticsSportsTrainingPage() {
                   fill
                   sizes="(max-width: 1024px) 100vw, 480px"
                   className={detail.image}
-                  priority
+                  preload
+                  fetchPriority="high"
                 />
               </div>
               <span className={detail.cornerTL} aria-hidden="true" />

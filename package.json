@@ -3,6 +3,9 @@
   "version": "1.0.0",
   "description": "DS Inventek - Robotics Education for the Next Generation",
   "private": true,
+  "engines": {
+    "node": "22.x"
+  },
   "scripts": {
     "og": "node scripts/generate-og-images.mjs",
     "indexnow": "node scripts/indexnow.mjs",

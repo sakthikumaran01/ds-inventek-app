@@ -171,6 +171,22 @@ for (const [width, height] of [[390, 844], [667, 375], [320, 568]]) {
   });
 }
 
+test("the menu left open with the Back button stays closed", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  await page.goto("/");
+  await page.getByRole("contentinfo").getByRole("link", { name: "About Us" }).click();
+  await page.waitForURL("**/about");
+  await page.getByRole("button", { name: "Toggle menu" }).click();
+  const menu = page.getByRole("dialog", { name: "Menu" });
+  await expect(menu).toBeVisible();
+  await page.goBack();
+  await expect(menu).toBeHidden();
+  await page.goForward();
+  await page.waitForURL("**/about");
+  await page.waitForTimeout(500);
+  await expect(menu).toBeHidden();
+});
+
 test.describe("Courses page", () => {
   test("section links stay small, jump below the bars and mark the current section", async ({ page }) => {
     await page.emulateMedia({ reducedMotion: "reduce" });
