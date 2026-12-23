@@ -46,6 +46,10 @@ const mono = Share_Tech_Mono({
   variable: "--font-mono",
   display: "swap",
   preload: false, // only small labels: it may come after the text and the main photo
+  // It arrives late, so its stand-in must be exactly as wide, or lines break
+  // differently and the page jumps. "Label stand-in" is in globals.css.
+  adjustFontFallback: false,
+  fallback: ["Label stand-in", "monospace"],
 });
 
 export const viewport = {

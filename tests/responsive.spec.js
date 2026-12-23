@@ -287,3 +287,24 @@ test("WhatsApp button steps aside while a field is in use", async ({ page }) => 
   await page.locator("main input[name=name]").focus();
   await expect(button).toBeHidden();
 });
+
+test("the page does not jump when the label font arrives late", async ({ page, browserName }) => {
+  test.skip(browserName !== "chromium", "only Chrome reports layout shifts");
+  test.slow();
+  await page.route(/\.woff2/, async (route) => {
+    // The two main fonts are preloaded (".p." in the name); only the label font is late.
+    if (!route.request().url().includes(".p.")) await new Promise((done) => setTimeout(done, 700));
+    await route.continue().catch(() => {});
+  });
+  await page.addInitScript(() => {
+    window.jumps = 0;
+    new PerformanceObserver((list) => list.getEntries().forEach((e) => { window.jumps += e.value; })).observe({ type: "layout-shift", buffered: true });
+  });
+  await page.setViewportSize({ width: 412, height: 823 });
+  for (const path of ["/courses/advanced-robotics", "/services/experience-zone", "/services/online-courses", "/services/inperson-training"]) {
+    await page.goto(path);
+    await page.waitForTimeout(1200);
+    expect(await page.evaluate(() => document.fonts.check('13px "Share Tech Mono"')), path).toBe(true);
+    expect(await page.evaluate(() => window.jumps), path).toBeLessThan(0.02);
+  }
+});
