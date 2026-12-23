@@ -111,12 +111,15 @@ test("every link inside the site leads to a page or a section that exists", asyn
 test("old addresses go straight to a page that works", async ({ request }) => {
   for (const [from, to] of [["/courses/gyro-bot", "/courses/balance-bot"], ["/courses/competitor", "/courses/advanced-robotics"],
     ["/services/trainer-certification", "/services/edutech-curriculum"],
-    ["/courses/drone-technology", "/courses/crazyflie-drone"], ["/courses/self-balancing-robot", "/courses/balance-bot"]]) {
+    ["/courses/drone-technology", "/courses/crazyflie-drone"], ["/courses/self-balancing-robot", "/courses/balance-bot"],
+    ["/courses/ai-ml-robotics", "/courses/advanced-robotics"]]) {
     const res = await request.get(from, { maxRedirects: 0 });
     expect([res.status(), res.headers().location]).toEqual([308, to]);
     expect((await request.get(to, { maxRedirects: 0 })).status()).toBe(200);
   }
-  for (const path of ["/no-such-page", "/courses/no-such-course", "/services/no-such-service"]) {
+  // The last two were courses of the first version; no page of today is clearly the same.
+  for (const path of ["/no-such-page", "/courses/no-such-course", "/services/no-such-service",
+    "/courses/line-following-robot", "/courses/robotic-arm"]) {
     expect((await request.get(path)).status(), path).toBe(404);
   }
 });

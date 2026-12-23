@@ -9,6 +9,8 @@ import EagerPhoto from "./EagerPhoto";
  * top of a page, which loads straight away and before other files. `early` is for a
  * small picture that is on screen from the start on every page (the header logo): it
  * loads straight away too, but is not announced ahead of the main photo and the fonts.
+ * Do not combine `early` with `first`. Outside the header, the <picture> wrapper of an
+ * `early` photo needs its own `display: contents`.
  */
 export default function Photo({ first = false, early = false, ...props }) {
   const { props: img } = getImageProps({

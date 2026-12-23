@@ -69,9 +69,11 @@ const nextConfig = {
     return [
       // The old "Gyro Bot" course is now the Balance Bot specialist pathway.
       { source: "/courses/gyro-bot", destination: "/courses/balance-bot", permanent: true },
-      // Two courses of the first version of the site (mid 2026), under their names of today.
+      // Course addresses of the first version of the site (June to July 2026): each
+      // leads to today's course on the same subject.
       { source: "/courses/drone-technology", destination: "/courses/crazyflie-drone", permanent: true },
       { source: "/courses/self-balancing-robot", destination: "/courses/balance-bot", permanent: true },
+      { source: "/courses/ai-ml-robotics", destination: "/courses/advanced-robotics", permanent: true },
       // Stage 3 is now Advanced Robotics.
       { source: "/courses/competitor", destination: "/courses/advanced-robotics", permanent: true },
       // The Faculty Certification Program was discontinued (Dec 2026). Teacher

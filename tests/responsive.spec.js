@@ -326,6 +326,7 @@ test("the header logo loads at once, but is not announced ahead of the main phot
   // A picture that may wait is often still missing at this moment; this one never is.
   expect(await logo.evaluate((img) => img.complete && img.naturalWidth > 0)).toBe(true);
   // Its wrapper takes no room: the logo keeps its size and stands beside the name.
+  expect(await logo.evaluate((img) => getComputedStyle(img.parentElement).display)).toBe("contents");
   const [box, name] = await logo.evaluate((img) => [img, img.closest("a").querySelector("span")].map((el) => el.getBoundingClientRect().toJSON()));
   expect([Math.round(box.width), Math.round(box.height)]).toEqual([34, 34]);
   expect(name.x).toBeGreaterThan(box.x + box.width);
