@@ -72,8 +72,8 @@
     ]
   },
   "/courses/quad-bot": {
-    "title": "Robot Coding Course in C++ for School Students | DS Inventek",
-    "description": "Stage 2 Builder: a {stage2Hour} robot coding course for school students. Your child writes C++ for a four-wheel robot that senses, decides and moves on its own.",
+    "title": "Quad Bot: C++ Robot Coding Course for Students | DS Inventek",
+    "description": "Stage 2 Builder: a {stage2Hour} robot coding course for school students. Your child writes C++ so the four-wheel Quad Bot senses, decides and moves on its own.",
     "intro": "A robot coding class for {gradesLong}, after Stage 1.",
     "updated": "2026-12-23",
     "quote": "Anitha",
