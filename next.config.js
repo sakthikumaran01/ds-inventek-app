@@ -50,7 +50,7 @@ const nextConfig = {
     // Converted photos are kept for 30 days. A changed photo needs a new file name.
     minimumCacheTTL: 60 * 60 * 24 * 30,
     // Only this site's own pictures go through the converter.
-    localPatterns: [{ pathname: "/images/**", search: "" }, { pathname: "/logo.png", search: "" }],
+    localPatterns: [{ pathname: "/images/**", search: "" }],
   },
   async headers() {
     return [

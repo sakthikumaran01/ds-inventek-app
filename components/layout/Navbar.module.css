@@ -40,44 +40,21 @@
 }
 
 .navLogo {
-  font-family: var(--font-display), sans-serif;
-  font-size: 1.1rem;
-  font-weight: 700;
-  color: var(--ink);
-  text-decoration: none;
-  letter-spacing: 0.02em;
-  display: flex;
-  align-items: center;
-  gap: 0.55rem;
+  flex: none;
+  border-radius: 0.5rem;
 }
 
-.logoText {
-  display: flex;
-  gap: 0.55rem;
-}
-
-.logoText span {
-  color: var(--accent);
-}
-
-.logoIcon {
-  width: 2.125rem;
-  height: 2.125rem;
-  object-fit: contain;
-  border-radius: 9px;
-  background-color: var(--logo-plate);
-  padding: 2px;
-  box-shadow: 0 0 14px rgb(var(--orange-rgb) / calc(0.35 * var(--glow)));
+/* 46px high in a bar made for 44px buttons: the bar stays as high as it was. */
+.navLogo svg {
+  display: block;
+  width: auto;
+  height: 46px;
+  margin-block: -1px;
   transition: transform 0.25s ease;
 }
 
-/* The logo's <picture> wrapper (see Photo.jsx) takes no part in the layout. */
-.navLogo picture {
-  display: contents;
-}
-
-.navLogo:hover .logoIcon {
-  transform: scale(1.05);
+.navLogo:hover svg {
+  transform: scale(1.03);
 }
 
 .navLinks {
@@ -247,19 +224,6 @@
   font-size: var(--text-small);
 }
 
-/* Three 44px buttons leave no room for the name on the smallest phones. It
-   stays there for screen readers. */
-@media (max-width: 374px) {
-  .logoText {
-    position: absolute;
-    width: 1px;
-    height: 1px;
-    overflow: hidden;
-    clip-path: inset(50%);
-    white-space: nowrap;
-  }
-}
-
 /* Tablets in landscape: the full navigation still fits, with less air. */
 @media (max-width: 1024px) {
   .navInner {
@@ -283,10 +247,6 @@
 
   .navInner {
     padding: 0.3rem 0.35rem 0.3rem 0.9rem;
-  }
-
-  .navLogo {
-    font-size: var(--text-body);
   }
 
   .hamburger {

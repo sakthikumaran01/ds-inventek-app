@@ -8,6 +8,7 @@ import fs from "node:fs";
 import path from "node:path";
 import { chromium } from "@playwright/test";
 import { createFill } from "../lib/fillProgramme.mjs";
+import { LOGO } from "../lib/logo.mjs";
 
 const root = path.join(import.meta.dirname, "..");
 const read = (file) => JSON.parse(fs.readFileSync(path.join(root, file), "utf8"));
@@ -25,7 +26,7 @@ const photos = {
   ...Object.fromEntries(content.courses.list.filter((c) => c.image).map((c) => [`/courses/${c.id}`, c.image])),
   ...Object.fromEntries(content.services.list.map((s) => [`/services/${s.id}`, s.image])),
 };
-const logo = dataUrl("logo.png", "png");
+const logo = `<svg viewBox="0 0 ${LOGO.width} ${LOGO.height}" fill-rule="evenodd"><path fill="#fff" d="${LOGO.inkPath}"/><path fill="${LOGO.orange}" d="${LOGO.orangePath}"/></svg>`;
 const escape = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
 
 const out = path.join(root, "public", "og");
@@ -39,13 +40,12 @@ for (const [url, { title }] of Object.entries(pages)) {
     * { margin: 0; box-sizing: border-box; }
     body { width: 1200px; height: 630px; display: flex; background: #050A18; color: #EAF0FF; font-family: Avenir Next, Helvetica Neue, Arial, sans-serif; }
     .text { width: 660px; padding: 64px 56px; display: flex; flex-direction: column; }
-    .brand { display: flex; align-items: center; gap: 18px; font-size: 32px; font-weight: 700; letter-spacing: .04em; }
-    .brand img { width: 64px; height: 64px; border-radius: 50%; background: #fff; }
+    svg { height: 90px; align-self: flex-start; }
     h1 { margin: auto 0; font-size: 62px; line-height: 1.12; font-weight: 700; }
     p { font-size: 25px; color: #22D3EE; }
     .photo { flex: 1; background: url(${dataUrl(photo, "jpeg")}) center / cover; border-left: 6px solid #F26522; }
   </style>
-  <div class="text"><div class="brand"><img src="${logo}">DS INVENTEK</div><h1>${escape(heading)}</h1>
+  <div class="text">${logo}<h1>${escape(heading)}</h1>
   <p>From the World Champions · Games of the Future 2024</p></div><div class="photo"></div>`);
   await page.waitForTimeout(100);
   const name = url.slice(1).replaceAll("/", "-") || "home";
