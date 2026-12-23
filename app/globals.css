@@ -2,7 +2,7 @@
    these fonts and 0.54 in Share Tech Mono: 90% makes them equal, so nothing jumps. */
 @font-face {
   font-family: "Label stand-in";
-  src: local("Courier New"), local("CourierNewPSMT"), local("Droid Sans Mono"), local("DroidSansMono"), local("Menlo Regular"), local("Menlo-Regular");
+  src: local("Courier New"), local("CourierNewPSMT"), local("Droid Sans Mono"), local("DroidSansMono"), local("Menlo Regular"), local("Menlo-Regular"), local("Liberation Mono"), local("LiberationMono"), local("DejaVu Sans Mono"), local("DejaVuSansMono");
   size-adjust: 89.98%;
   ascent-override: 98.36%;
   descent-override: 26.89%;
