@@ -1,4 +1,5 @@
 // @vitest-environment node
+import { createHash } from "node:crypto";
 import { describe, it, expect, vi, beforeEach } from "vitest";
 import content from "@/data/content.json";
 import { HONEYPOT_FIELD, escapeHtml, resetRateLimits } from "@/lib/formSecurity";
@@ -354,16 +355,40 @@ describe("/api/course-access and /api/course-pdf", () => {
     expect(sendMail).not.toHaveBeenCalled();
   });
 
-  it("serves both programme PDFs and the specialist PDFs once unlocked, and only then", async () => {
+  // The approved files and the names visitors get. A changed file is a changed document:
+  // put its new checksum here only after it is approved.
+  const PDFS = {
+    "champion-pathway-curriculum": ["DS_Inventek_Champion_Pathway_Curriculum.pdf", "48e0f3d7ba2a0e4cd89f5c553c4e66d6ef96ac61066af133c4cffcc2bbf19cd5"],
+    "champion-pathway-proposal": ["DS_Inventek_Champion_Pathway_Proposal.pdf", "234633931d67f8d3c0d5572457ae9b82b3ed8cfbdc397e5ab388233261e7610d"],
+    "balance-bot": ["DS_Inventek_Balance_Bot_Curriculum_Guide.pdf", "d2fe04647a2dd54d55a35504d0fbf700bbc2e8494cea2edca46d519201f74e04"],
+    "crazyflie-drone": ["DS_Inventek_Crazyflie_Drone_Curriculum_Guide.pdf", "5b4b33fd853eee1623bd283e81d09d38d6e81345667dedcb3ee320892b523d91"],
+    "dogzilla": ["DS_Inventek_DOGZILLA_Lite_Curriculum_Guide.pdf", "cdc204c8dd8dcbc94e1383173d83850f6b9e2aea7bbdef2dfb44dd8e27d0c6e0"],
+    "mechdog": ["DS_Inventek_MechDog_Curriculum_Guide.pdf", "b7f0b63f6029376f3467dec0535a15042d0331db6d690ef3a053624ea23249a6"],
+  };
+
+  it("serves the six approved PDFs under their names once unlocked, and only then", async () => {
     const res = await post(courseAccess, lead);
     const cookie = res.headers.get("set-cookie").split(";")[0];
 
-    for (const id of ["champion-pathway-curriculum", "champion-pathway-proposal", "quad-bot", "mechdog"]) {
-      expect((await getPdf(id)).status).toBe(401);
+    for (const [id, [name, sha256]] of Object.entries(PDFS)) {
+      expect((await getPdf(id)).status, id).toBe(401);
       const pdf = await getPdf(id, cookie);
-      expect(pdf.status).toBe(200);
-      expect(Buffer.from(await pdf.arrayBuffer()).subarray(0, 5).toString()).toBe("%PDF-");
+      expect(pdf.status, id).toBe(200);
+      expect(pdf.headers.get("content-disposition")).toBe(`attachment; filename="${name}"`);
+      expect(pdf.headers.get("content-type")).toBe("application/pdf");
+      expect(pdf.headers.get("cache-control")).toBe("private, no-store");
+      const file = Buffer.from(await pdf.arrayBuffer());
+      expect(file.subarray(0, 5).toString()).toBe("%PDF-");
+      expect(createHash("sha256").update(file).digest("hex"), id).toBe(sha256);
     }
-    expect((await getPdf("competitor", cookie)).status).toBe(404);
+  });
+
+  it("gives the Curriculum for each stage, and nothing for an unknown id", async () => {
+    const cookie = (await post(courseAccess, lead)).headers.get("set-cookie").split(";")[0];
+    for (const id of ["basic-electronics", "quad-bot", "advanced-robotics"]) {
+      expect((await getPdf(id)).status, id).toBe(401);
+      expect((await getPdf(id, cookie)).headers.get("content-disposition"), id).toContain(PDFS["champion-pathway-curriculum"][0]);
+    }
+    for (const id of ["competitor", "price", "toString", "../content"]) expect((await getPdf(id, cookie)).status, id).toBe(404);
   });
 });
