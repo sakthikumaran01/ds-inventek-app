@@ -304,18 +304,18 @@
   },
   "/services/robotics-lab-setup": {
     "title": "Robotics Lab Setup for Schools & Colleges | DS Inventek",
-    "description": "Robotics lab setup for schools and colleges in Tamil Nadu and Pondicherry: layout, equipment, installation and teacher training, in about 30 days.",
+    "description": "Turnkey robotics lab setup for schools and colleges in Tamil Nadu and Pondicherry: layout, equipment, installation and teacher training, in about 30 days.",
     "updated": "2026-12-23",
     "questions": {
       "title": "Questions schools ask about a robotics lab",
       "items": [
         {
           "q": "Who can set up a robotics lab in a school in Tamil Nadu or Pondicherry?",
-          "a": "DS Inventek sets up robotics labs for schools and colleges in Tamil Nadu and Pondicherry. One team plans the layout, buys and installs the equipment, tests everything on site and trains your teachers. A typical lab is ready in about 30 days."
+          "a": "DS Inventek sets up robotics labs for schools and colleges in Tamil Nadu and Pondicherry. This is a complete (turnkey) setup: one team plans the layout, buys and installs the equipment, tests everything on site and trains your teachers. A typical lab is ready in about 30 days."
         },
         {
           "q": "What equipment does a school robotics lab need?",
-          "a": "A working lab needs robotics hardware, such as microcontrollers, sensors and motors, and tools to make parts: 3D printers, laser cutters and soldering stations. We choose the list with you, based on your students, your space and your budget."
+          "a": "A working lab needs robotics hardware, such as microcontrollers, sensors and motors, and tools to make parts: 3D printers, laser cutters and soldering stations. It also needs a room, such as an empty classroom. We choose the equipment list with you, based on your students, your space and your budget."
         },
         {
           "q": "What happens after the lab is installed?",
