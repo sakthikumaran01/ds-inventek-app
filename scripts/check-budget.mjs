@@ -33,6 +33,13 @@ for (const page of pages.sort()) {
   if (css > LIMITS.css) problems.push(`${route}: ${css} KB of CSS (limit ${LIMITS.css})`);
 }
 
+// The website's text belongs in the pages, not a second time in the scripts:
+// browser code takes its facts from lib/browserFacts.js.
+const chunks = path.join(next, "static/chunks");
+for (const file of fs.readdirSync(chunks, { recursive: true }).filter((f) => f.endsWith(".js"))) {
+  if (fs.readFileSync(path.join(chunks, file), "utf8").includes("operatingHours")) problems.push(`${file}: holds data/content.json. Which "use client" file imports it, perhaps through another file?`);
+}
+
 // Source photos: the site converts them, but very large ones are slow the first time.
 const photos = path.join(root, "public/images/real");
 for (const file of fs.readdirSync(photos)) {

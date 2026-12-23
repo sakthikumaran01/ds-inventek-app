@@ -1,6 +1,7 @@
 "use client";
 
 import { useCallback, useEffect, useState } from "react";
+import { watchSize } from "@/lib/watchSize";
 
 /**
  * Previous / next controls for a row that scrolls sideways on its own.
@@ -18,12 +19,11 @@ export function useSlider(trackRef) {
       setCanPrev(el.scrollLeft > 4);
       setCanNext(el.scrollLeft + el.clientWidth < el.scrollWidth - 4);
     };
-    update();
+    const stopWatching = watchSize(el, update);
     el.addEventListener("scroll", update, { passive: true });
-    window.addEventListener("resize", update);
     return () => {
+      stopWatching();
       el.removeEventListener("scroll", update);
-      window.removeEventListener("resize", update);
     };
   }, [trackRef]);
 

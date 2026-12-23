@@ -2,7 +2,7 @@
 
 import { useEffect } from "react";
 import { applyTheme } from "@/lib/theme";
-import { WHATSAPP_NUMBER } from "@/lib/utils";
+import { WHATSAPP_NUMBER } from "@/lib/browserFacts";
 import { chatHref } from "@/lib/whatsappChat";
 
 /**

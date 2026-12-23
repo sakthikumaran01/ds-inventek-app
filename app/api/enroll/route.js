@@ -10,7 +10,7 @@ import {
   jsonResponse,
   errorResponse,
 } from "@/lib/formSecurity";
-import { GRADE_OPTIONS } from "@/lib/grades";
+import { GRADE_OPTIONS } from "@/lib/browserFacts";
 import { missingFieldMessage } from "@/lib/requiredFields";
 
 export async function POST(request) {

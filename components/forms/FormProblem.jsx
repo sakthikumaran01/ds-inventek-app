@@ -4,7 +4,7 @@ import { CircleAlert } from "lucide-react";
 import Glyph from "@/components/ui/Glyph";
 import { trackEvent } from "@/lib/analytics";
 import { describeForm } from "@/lib/describeForm";
-import { WHATSAPP_NUMBER } from "@/lib/utils";
+import { WHATSAPP_NUMBER } from "@/lib/browserFacts";
 import { chatHref } from "@/lib/whatsappChat";
 import styles from "./FormProblem.module.css";
 

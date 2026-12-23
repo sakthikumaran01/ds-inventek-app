@@ -1,4 +1,4 @@
-import { HONEYPOT_FIELD } from "@/lib/formSecurity";
+import { HONEYPOT_FIELD } from "@/lib/browserFacts";
 
 /**
  * Spam trap: a field real visitors never see, reach by keyboard, or have

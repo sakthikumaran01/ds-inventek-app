@@ -3,6 +3,9 @@
 import { useEffect, useRef, useState } from "react";
 import styles from "./AnimatedCounter.module.css";
 
+// Not toLocaleString(): its first use costs a phone about a tenth of a second.
+const withCommas = (n) => String(n).replace(/\B(?=(\d{3})+$)/g, ",");
+
 /**
  * Stat number that counts up when it scrolls into view.
  *
@@ -41,7 +44,7 @@ export default function AnimatedCounter({ end, duration = 2, suffix = "", classN
 
   return (
     <span ref={ref} className={`${styles.counter} ${counting ? styles.pop : ""} ${className}`}>
-      {Math.floor(count).toLocaleString()}{suffix}
+      {withCommas(Math.floor(count))}{suffix}
     </span>
   );
 }

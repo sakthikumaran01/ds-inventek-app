@@ -4,6 +4,7 @@ import { useEffect, useRef, useState } from "react";
 import SliderControls from "@/components/ui/SliderControls";
 import { useMotionAllowed } from "@/hooks/useBrowser";
 import { useSlider } from "@/hooks/useSlider";
+import { watchSize } from "@/lib/watchSize";
 import styles from "./Testimonials.module.css";
 
 function TestimonialCardContent({ t }) {
@@ -17,9 +18,7 @@ function TestimonialCardContent({ t }) {
     const el = textRef.current;
     if (!el) return undefined;
     const check = () => { if (!expanded) setLong(el.scrollHeight > el.clientHeight + 2); };
-    check();
-    window.addEventListener("resize", check);
-    return () => window.removeEventListener("resize", check);
+    return watchSize(el, check);
   }, [expanded]);
 
   return (
