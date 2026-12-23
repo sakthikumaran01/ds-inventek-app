@@ -3,7 +3,7 @@ RETIRED on 23 December 2026. DO NOT RUN.
 
 The four Specialist Pathway PDFs in data/curriculum-pdfs/ are now finished, approved
 documents in the design of the Champion Pathway PDFs. This script makes the OLD
-design and would overwrite them, so main() stops with a message. It is kept only to
+design and would overwrite them, so it stops with a message before anything else. It is kept only to
 show how the old files were made from the spreadsheets.
 
 What it did: generate the four Specialist Pathway syllabus PDFs from the master Excel curricula.
@@ -29,6 +29,11 @@ Requires: openpyxl, reportlab, pillow
 """
 
 from __future__ import annotations
+
+raise SystemExit(
+    "Stopped: this script makes the OLD design and would overwrite the four approved "
+    "Specialist Pathway PDFs in data/curriculum-pdfs/. Nothing was changed."
+)
 
 import io
 import json
@@ -964,14 +969,6 @@ def table_style(nrows: int) -> TableStyle:
 
 # --------------------------------------------------------------------------- main
 def main() -> None:
-    raise SystemExit(
-        "Stopped: this script makes the OLD design and would overwrite the four approved "
-        "Specialist Pathway PDFs in data/curriculum-pdfs/. Nothing was changed."
-    )
-
-
-def generate_old_design() -> None:
-    """The old generator, no longer called."""
     content = json.loads(CONTENT_JSON.read_text(encoding="utf-8"))
     courses = {c["id"]: c for c in content["courses"]["list"]}
     logo, ratio = load_logo()
