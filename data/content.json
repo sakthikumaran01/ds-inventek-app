@@ -525,8 +525,9 @@
       "fees": "For details of the programme fee and applicable terms, please contact DS Inventek.",
       "eventsStart": "Event training begins after Stage 1.",
       "eventsExpenses": "All expenses associated with participation in robotics competitions, including competition-specific robot development, registration fees, travel, meals and accommodation, are borne by the student's family.",
-      "specialisation": "In Stage 3, your child chooses one option: Self-Balancing Robot, Drone or Own Project (Your Idea). The common seasons are taken by every child; Season 4 follows the option chosen.",
-      "ownProject": "Students who choose their own project receive advanced electronic boards from DS Inventek. Only the boards are provided; the student builds the rest, with their dedicated mentor guiding them from the initial idea to the completed project.",
+      "specialisation": "In Stage 3, your child chooses one advanced robot: a self-balancing robot or a drone. The common seasons are taken by every child; Season 4 follows the robot chosen.",
+      "community": "Every student becomes part of the DS Inventek community. Members get free, ongoing mentorship through school and college, guidance on planning and building their own projects, and a space to share knowledge with fellow students and mentors.",
+      "communityShort": "DS Community membership: free, ongoing mentorship through school and college.",
       "specialist": "Specialist Pathways are optional extra courses, separate from the {totalHours} of {programme}."
     },
     "learn": {
@@ -562,8 +563,7 @@
       ],
       "separate": [
         "All expenses of taking part in robotics competitions: competition-specific robot development, registration fees, travel, meals and accommodation.",
-        "A laptop with basic specifications and a reliable high-speed internet connection.",
-        "Parts for an own project in Stage 3. We provide the advanced electronic boards only."
+        "A laptop with basic specifications and a reliable high-speed internet connection."
       ]
     },
     "glance": [
@@ -642,12 +642,6 @@
         "title": "Drone",
         "short": "Drone",
         "text": "how drones fly, safe flying and missions"
-      },
-      {
-        "icon": "lightbulb",
-        "title": "Own Project (Your Idea)",
-        "short": "Own project",
-        "text": "only advanced boards are provided; your child builds the rest"
       }
     ],
     "events": [
@@ -686,6 +680,7 @@
       "mentor",
       "delivery",
       "certificates",
+      "communityShort",
       "safety"
     ],
     "enrolment": [
@@ -759,8 +754,7 @@
         {
           "q": "What does my child choose in Stage 3?",
           "from": [
-            "specialisation",
-            "ownProject"
+            "specialisation"
           ]
         },
         {
@@ -1010,10 +1004,10 @@
         "level": "Stage 3",
         "track": "core",
         "duration": "100 hours",
-        "rule": "Choose one option",
+        "rule": "Choose one robot",
         "kitName": "One Advanced Robotics Kit",
-        "desc": "Advanced robotics, including Artificial Intelligence (AI). Your child chooses one option: a self-balancing robot, a drone or their own project.",
-        "longDesc": "The stage has five seasons, and each one ends with a season challenge. Four seasons are common to every child. Season 4 follows the option your child chose.",
+        "desc": "Advanced robotics, including Artificial Intelligence (AI). Your child chooses one robot: a self-balancing robot or a drone.",
+        "longDesc": "The stage has five seasons, and each one ends with a season challenge. Four seasons are common to every child. Season 4 follows the robot your child chose.",
         "seasons": [
           {
             "number": 1,
@@ -1057,9 +1051,9 @@
           {
             "number": 4,
             "name": "Your robot",
-            "theme": "Self-balancing, drone or own project",
+            "theme": "Self-balancing or drone",
             "topics": "specialisations",
-            "builds": "The advanced robot or project your child chose",
+            "builds": "The advanced robot your child chose",
             "challenge": "Robot demonstration"
           },
           {

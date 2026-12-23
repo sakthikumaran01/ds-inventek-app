@@ -304,6 +304,18 @@
   padding: 1.75rem !important;
 }
 
+/* For every student: the full width below the two lists. */
+.community {
+  grid-column: 1 / -1;
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+}
+
+.community .infoIcon {
+  margin-bottom: 0;
+}
+
 .includedCard ul {
   list-style: none;
   padding: 0;

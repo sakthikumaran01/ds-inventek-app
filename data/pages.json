@@ -112,7 +112,7 @@
   },
   "/courses/advanced-robotics": {
     "title": "AI & Robotics Course for School Students | DS Inventek",
-    "description": "Stage 3 Advanced Robotics: a {stage3Hour} AI and robotics course for school students. Computer vision, robot control, and a drone, balancing robot or own project.",
+    "description": "Stage 3 Advanced Robotics: a {stage3Hour} AI and robotics course for school students. Computer vision, robot control, and a self-balancing robot or a drone.",
     "intro": "An AI and robotics course for {gradesLong}, after Stage 2.",
     "updated": "2026-12-23",
     "quote": "Arun Prakash",
@@ -125,7 +125,7 @@
         },
         {
           "q": "Which course teaches school students to build a drone or a self-balancing robot?",
-          "a": "In Stage 3 your child chooses one: a self-balancing robot, a drone or their own project. Students who want to go further can take a year-long Specialist Pathway on a drone, a self-balancing robot or a robot dog. These are optional extra courses.",
+          "a": "In Stage 3 your child chooses one: a self-balancing robot or a drone. Students who want to go further can take a year-long Specialist Pathway on a drone, a self-balancing robot or a robot dog. These are optional extra courses.",
           "link": {
             "text": "See the Specialist Pathways",
             "href": "/courses#specialist-pathways"

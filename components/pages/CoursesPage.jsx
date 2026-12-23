@@ -112,7 +112,6 @@ export default function CoursesPage({ content, breadcrumbs, feesAndFit, lastUpda
             subtitle={getFact("specialisation")}
           />
           <InfoCards items={options} />
-          <p className={styles.note}><strong>Personal project support:</strong> {getFact("ownProject")}</p>
         </div>
       </section>
 
@@ -164,6 +163,13 @@ export default function CoursesPage({ content, breadcrumbs, feesAndFit, lastUpda
               <ul>
                 <li><Icon name="wifi" tone="inherit" /> <span>{getFact("requirements")}</span></li>
               </ul>
+            </div>
+            <div className={`glass-card ${styles.includedCard} ${styles.community}`} id="ds-community">
+              <span className={styles.infoIcon} aria-hidden="true"><Icon name="users" tone="inherit" /></span>
+              <div>
+                <h3 className={styles.infoTitle}>DS Community: mentorship through school and college</h3>
+                <p className={styles.infoText}>{getFact("community")}</p>
+              </div>
             </div>
           </div>
         </div>
