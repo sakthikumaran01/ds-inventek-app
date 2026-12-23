@@ -95,6 +95,7 @@ test("text typed before the page is ready is kept", async ({ page }) => {
 test("Contact brings the visitor to the confirmation, and it stays", async ({ page }) => {
   await answer(page, "/api/contact", 200, { success: true });
   await page.setViewportSize({ width: 390, height: 844 });
+  await page.emulateMedia({ reducedMotion: "reduce" }); // on a busy computer the test clicked while the page was still gliding
   await page.goto("/contact?subject=talk");
   await page.getByLabel(/full name/i).fill("Test Parent");
   await page.getByLabel(/email address/i).fill("test@example.com");
