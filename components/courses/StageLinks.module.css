@@ -1,0 +1,55 @@
+.next {
+  margin: 2.5rem 0 1.5rem;
+}
+
+.next h2 {
+  font-size: 1.25rem;
+  color: var(--ink);
+  margin-bottom: 0.9rem;
+}
+
+.next ul {
+  list-style: none;
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: 0.9rem;
+}
+
+.next a {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  height: 100%;
+  padding: 1.1rem 1.25rem;
+  color: var(--ink);
+  text-decoration: none;
+}
+
+.next a:hover {
+  border-color: var(--accent);
+}
+
+.next a svg {
+  flex: none;
+  color: var(--accent);
+}
+
+.next strong,
+.next small {
+  display: block;
+}
+
+.next small {
+  margin-top: 0.25rem;
+  font-size: var(--text-small);
+  color: var(--ink-muted);
+}
+
+.mentor {
+  flex: 1 1 22rem;
+}
+
+.mentor a {
+  margin-top: 1rem;
+}

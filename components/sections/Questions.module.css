@@ -1,0 +1,101 @@
+.title {
+  max-width: 50rem;
+}
+
+.intro {
+  max-width: 48rem;
+  font-size: 1.08rem;
+  line-height: 1.75;
+  color: var(--ink);
+}
+
+.layout {
+  display: grid;
+  gap: 2rem;
+  margin-top: 2rem;
+}
+
+.withQuote {
+  grid-template-columns: minmax(0, 1.6fr) minmax(0, 1fr);
+  gap: 3rem;
+  align-items: start;
+}
+
+.list {
+  display: grid;
+  gap: 1.75rem;
+  max-width: 48rem;
+}
+
+.item {
+  padding-left: 1.25rem;
+  border-left: 2px solid rgb(var(--accent-rgb) / 0.5);
+}
+
+.item h3 {
+  margin-bottom: 0.5rem;
+  font-family: var(--font-display), sans-serif;
+  font-size: 1.15rem;
+  font-weight: 600;
+  line-height: 1.35;
+  color: var(--ink);
+}
+
+.item p {
+  font-size: var(--text-body);
+  line-height: 1.7;
+  color: var(--ink-muted);
+}
+
+.item p + p {
+  margin-top: 0.5rem;
+}
+
+.item a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap);
+  font-weight: 600;
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+.quote {
+  margin: 0;
+}
+
+.quote blockquote {
+  margin: 0;
+  font-size: var(--text-body);
+  line-height: 1.7;
+  color: var(--ink-muted);
+}
+
+.quote blockquote::before {
+  content: "\201C";
+}
+
+.quote blockquote::after {
+  content: "\201D";
+}
+
+.quote figcaption {
+  display: grid;
+  gap: 0.2rem;
+  margin-top: 1rem;
+  font-size: var(--text-small);
+  color: var(--ink-faint);
+}
+
+.quote strong {
+  font-size: var(--text-body);
+  color: var(--ink);
+}
+
+@media (max-width: 1024px) {
+  .withQuote {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 2rem;
+  }
+}

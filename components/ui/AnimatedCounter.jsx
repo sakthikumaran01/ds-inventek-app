@@ -1,67 +1,50 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import { motion, useInView } from "framer-motion";
 import styles from "./AnimatedCounter.module.css";
 
+// Not toLocaleString(): its first use costs a phone about a tenth of a second.
+const withCommas = (n) => String(n).replace(/\B(?=(\d{3})+$)/g, ",");
+
 /**
- * Animated counter component that counts up when in view
- * Great for stats sections
+ * Stat number that counts up when it scrolls into view.
+ *
+ * The server-rendered HTML always holds the real final value, so search
+ * engines, link previews and visitors without JavaScript see "7", not "0".
+ * Only after the page loads in a browser does it drop to 0 and count up.
+ * With "reduce motion" turned on it simply shows the final value.
  */
-export default function AnimatedCounter({
-  end,
-  duration = 2,
-  prefix = "",
-  suffix = "",
-  decimals = 0,
-  className = ""
-}) {
-  const [count, setCount] = useState(0);
+export default function AnimatedCounter({ end, duration = 2, suffix = "", className = "" }) {
+  const endValue = parseFloat(end) || 0;
+  const [count, setCount] = useState(endValue);
+  const [counting, setCounting] = useState(false);
   const ref = useRef(null);
-  const isInView = useInView(ref, { once: true, margin: "-100px" });
-  const hasAnimated = useRef(false);
 
   useEffect(() => {
-    if (isInView && !hasAnimated.current) {
-      hasAnimated.current = true;
-      
+    if (window.matchMedia("(prefers-reduced-motion: reduce)").matches) return undefined;
+    let frame = 0;
+    const observer = new IntersectionObserver((entries) => {
+      if (!entries.some((e) => e.isIntersecting)) return;
+      observer.disconnect();
+      setCounting(true);
       const startTime = performance.now();
-      const endValue = parseFloat(end) || 0;
-      
-      const animate = (currentTime) => {
-        const elapsed = currentTime - startTime;
-        const progress = Math.min(elapsed / (duration * 1000), 1);
-        
-        // Easing function (ease out cubic)
-        const easeOut = 1 - Math.pow(1 - progress, 3);
-        const currentValue = easeOut * endValue;
-        
-        setCount(currentValue);
-        
-        if (progress < 1) {
-          requestAnimationFrame(animate);
-        } else {
-          setCount(endValue);
-        }
+      const tick = (now) => {
+        const progress = Math.min((now - startTime) / (duration * 1000), 1);
+        const eased = 1 - (1 - progress) ** 3;
+        setCount(progress < 1 ? eased * endValue : endValue);
+        if (progress < 1) frame = requestAnimationFrame(tick);
       };
-      
-      requestAnimationFrame(animate);
-    }
-  }, [isInView, end, duration]);
-
-  const formattedCount = decimals > 0 
-    ? count.toFixed(decimals)
-    : Math.floor(count).toLocaleString();
+      frame = requestAnimationFrame(tick);
+    }, { rootMargin: "-10% 0px" });
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- on purpose: the server's HTML holds the real number
+    setCount(0);
+    observer.observe(ref.current);
+    return () => { observer.disconnect(); cancelAnimationFrame(frame); };
+  }, [endValue, duration]);
 
   return (
-    <motion.span
-      ref={ref}
-      className={`${styles.counter} ${className}`}
-      initial={{ opacity: 0, scale: 0.5 }}
-      animate={isInView ? { opacity: 1, scale: 1 } : { opacity: 0, scale: 0.5 }}
-      transition={{ duration: 0.5, ease: [0.34, 1.56, 0.64, 1] }}
-    >
-      {prefix}{formattedCount}{suffix}
-    </motion.span>
+    <span ref={ref} className={`${styles.counter} ${counting ? styles.pop : ""} ${className}`}>
+      {withCommas(Math.floor(count))}{suffix}
+    </span>
   );
 }

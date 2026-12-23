@@ -1,7 +1,4 @@
-"use client";
-
 import Link from "next/link";
-import { motion } from "framer-motion";
 import styles from "./CtaBanner.module.css";
 
 export default function CtaBanner({
@@ -17,33 +14,15 @@ export default function CtaBanner({
   return (
     <section className={styles.ctaBanner}>
       <div className={styles.ctaInner}>
-        <motion.h2 
-          className={styles.ctaTitle}
-          initial={{ opacity: 0, y: 30 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6 }}
-        >
+        <h2 className={styles.ctaTitle} data-reveal>
           {title}
-        </motion.h2>
+        </h2>
         {subtitle && (
-          <motion.p 
-            className={styles.ctaSub}
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6, delay: 0.1 }}
-          >
+          <p className={styles.ctaSub} data-reveal>
             {subtitle}
-          </motion.p>
+          </p>
         )}
-        <motion.div 
-          className={styles.ctaBtns}
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          transition={{ duration: 0.6, delay: 0.2 }}
-        >
+        <div className={styles.ctaBtns} data-reveal>
           <Link href={primaryHref} className={primaryBtnClass}>
             {primaryText}
           </Link>
@@ -52,7 +31,7 @@ export default function CtaBanner({
               {secondaryText}
             </Link>
           )}
-        </motion.div>
+        </div>
       </div>
     </section>
   );

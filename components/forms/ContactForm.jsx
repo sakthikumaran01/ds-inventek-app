@@ -1,125 +1,99 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState, useEffect, useRef } from "react";
 import styles from "./ContactForm.module.css";
+import HoneypotField from "./HoneypotField";
+import ConsentCheckbox from "@/components/forms/ConsentCheckbox";
+import FormProblem from "@/components/forms/FormProblem";
+import { FormNeedsScripts, WhatsAppOffer } from "@/components/forms/FormNotes";
+import { trackEvent } from "@/lib/analytics";
+import { CONTACT_SUBJECTS, DEMO_SUBJECT, TALK_SUBJECT } from "@/lib/contactSubjects";
+import { bringTo } from "@/lib/bringTo";
+import { readForm } from "@/lib/readForm";
+import { missingFieldMessage } from "@/lib/requiredFields";
+import { useSendForm } from "@/lib/useSendForm";
+
+// Links such as /contact?subject=talk arrive with the subject already chosen.
+// "demo" keeps older "Book a demo" links working.
+const SUBJECT_BY_PARAM = { talk: TALK_SUBJECT, demo: DEMO_SUBJECT };
 
 export default function ContactForm() {
-  const [formData, setFormData] = useState({
-    name: "",
-    phone: "",
-    email: "",
-    subject: "",
-    message: "",
-    source: "",
-  });
   const [submitted, setSubmitted] = useState(false);
-  const [isSubmitting, setIsSubmitting] = useState(false);
+  const { ready, sending, problem, send, reject } = useSendForm("/api/contact");
 
-  // Pre-select "Book a Demo" when arriving via the navbar CTA
-  // (/contact?subject=demo), instead of landing on a blank dropdown.
+  // The thank-you message sits above the form, off screen on a phone.
+  const successRef = useRef(null);
   useEffect(() => {
-    const params = new URLSearchParams(window.location.search);
-    if (params.get("subject") === "demo") {
-      setFormData((prev) => ({ ...prev, subject: "Book a Demo" }));
-    }
-  }, []);
+    if (submitted) bringTo(successRef.current);
+  }, [submitted]);
 
-  const handleChange = (e) => {
-    setFormData({
-      ...formData,
-      [e.target.name]: e.target.value,
-    });
-  };
+  const subjectRef = useRef(null);
+  useEffect(() => {
+    const subject = SUBJECT_BY_PARAM[new URLSearchParams(window.location.search).get("subject")];
+    if (subject && !subjectRef.current.value) subjectRef.current.value = subject;
+  }, []);
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    if (!formData.name || !formData.email || !formData.message) {
-      alert("Please fill in all required fields");
+    const form = e.currentTarget;
+    const values = readForm(form);
+    setSubmitted(false);
+    const missing = missingFieldMessage("contact", values);
+    if (missing) {
+      reject(missing);
       return;
     }
 
-    setIsSubmitting(true);
-
-    try {
-      const response = await fetch("/api/contact", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(formData),
-      });
-
-      if (response.ok) {
-        setSubmitted(true);
-        setFormData({
-          name: "",
-          phone: "",
-          email: "",
-          subject: "",
-          message: "",
-          source: "",
-        });
-        setTimeout(() => setSubmitted(false), 3000);
-      } else {
-        const errorData = await response.json();
-        const errorMessage = errorData.details || "Failed to send message. Please try again.";
-        alert(errorMessage);
-        console.error("API Error:", errorData);
-      }
-    } catch (error) {
-      console.error("Error sending message:", error);
-      alert("Error sending message. Please check console for details.");
-    } finally {
-      setIsSubmitting(false);
-    }
+    if (!(await send(values))) return;
+    setSubmitted(true);
+    trackEvent("generate_lead", { form: "contact", subject: values.subject });
+    form.reset();
   };
 
   return (
     <div id="contact-form" className={`glass-card ${styles.contactForm}`}>
       {submitted && (
-        <div className={styles.successMessage}>
-          <div className={styles.successIcon}>✓</div>
-          <p>Message sent successfully! We'll respond within 24 hours.</p>
+        <div ref={successRef} tabIndex={-1} role="status" className={styles.successMessage}>
+          <div className={styles.successIcon} aria-hidden="true">✓</div>
+          <p>Message sent successfully! We&apos;ll respond within 24 hours.</p>
+          <WhatsAppOffer about="the contact form" />
         </div>
       )}
 
-      <form onSubmit={handleSubmit}>
+      <form method="post" onSubmit={handleSubmit}>
+        <HoneypotField />
         <div className={styles.formRow}>
           <div className={styles.formGroup}>
             <label htmlFor="name">Full name *</label>
-            <input type="text" id="name" name="name" placeholder="Your full name" value={formData.name} onChange={handleChange} required />
+            <input type="text" id="name" name="name" autoComplete="name" placeholder="Your full name" required />
           </div>
           <div className={styles.formGroup}>
             <label htmlFor="phone">Phone number</label>
-            <input type="tel" id="phone" name="phone" placeholder="10-digit mobile" value={formData.phone} onChange={handleChange} />
+            <input type="tel" id="phone" name="phone" autoComplete="tel" inputMode="tel" placeholder="10-digit mobile" />
           </div>
         </div>
 
         <div className={styles.formGroup}>
           <label htmlFor="email">Email address *</label>
-          <input type="email" id="email" name="email" placeholder="your@email.com" value={formData.email} onChange={handleChange} required />
+          <input type="email" id="email" name="email" autoComplete="email" placeholder="your@email.com" required />
         </div>
 
         <div className={styles.formGroup}>
           <label htmlFor="subject">Subject *</label>
-          <select id="subject" name="subject" value={formData.subject} onChange={handleChange} required>
+          <select ref={subjectRef} id="subject" name="subject" required>
             <option value="">Select a subject</option>
-            <option>Book a Demo</option>
-            <option>Course Enquiry</option>
-            <option>Service Enquiry (Schools & Institutions)</option>
-            <option>Quotation Request</option>
-            <option>Careers</option>
-            <option>General Inquiry</option>
-            <option>Other</option>
+            {CONTACT_SUBJECTS.map((subject) => <option key={subject}>{subject}</option>)}
           </select>
         </div>
 
         <div className={styles.formGroup}>
           <label htmlFor="message">Message *</label>
-          <textarea id="message" name="message" placeholder="Tell us about your project or inquiry..." value={formData.message} onChange={handleChange} required></textarea>
+          <textarea id="message" name="message" placeholder="Tell us about your project or inquiry..." required></textarea>
         </div>
 
         <div className={styles.formGroup}>
           <label htmlFor="source">How did you hear about us?</label>
-          <select id="source" name="source" value={formData.source} onChange={handleChange}>
+          <select id="source" name="source">
             <option value="">Select an option</option>
             <option>Social Media</option>
             <option>Google</option>
@@ -130,8 +104,14 @@ export default function ContactForm() {
           </select>
         </div>
 
-        <button type="submit" disabled={isSubmitting} className={`btn-primary ${styles.formSubmit}`}>
-          {isSubmitting ? (
+        <ConsentCheckbox id="contact-consent" />
+
+        <FormNeedsScripts ready={ready} />
+
+        <FormProblem problem={problem} sending={sending} />
+
+        <button type="submit" disabled={!ready || sending} className={`btn-primary ${styles.formSubmit}`}>
+          {sending ? (
             <>
               <span className="btn-spinner" aria-hidden="true" /> Sending…
             </>

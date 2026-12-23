@@ -1,13 +1,4 @@
-.servicesGrid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 2rem;
-}
-
 .whyGrid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1.5rem;
   margin-top: 3rem;
 }
 
@@ -30,29 +21,9 @@
 }
 
 .whyDesc {
-  font-size: 0.9rem;
+  font-size: var(--text-body);
   color: var(--ink-muted);
   line-height: 1.6;
-}
-
-@media (max-width: 1024px) {
-  .servicesGrid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-
-  .whyGrid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-@media (max-width: 768px) {
-  .servicesGrid {
-    grid-template-columns: 1fr;
-  }
-
-  .whyGrid {
-    grid-template-columns: 1fr;
-  }
 }
 
 .processGrid {
@@ -60,6 +31,11 @@
   grid-template-columns: repeat(4, 1fr);
   gap: 2rem;
   margin-top: 3rem;
+}
+
+/* Large text wraps inside its column instead of widening the page. */
+.processGrid > * {
+  min-width: 0;
 }
 
 .processCard {
@@ -70,7 +46,7 @@
 
 .processStep {
   font-family: var(--font-inter), sans-serif;
-  font-size: 0.75rem;
+  font-size: var(--text-label);
   font-weight: 700;
   color: var(--ink-faint);
   margin-bottom: 0.75rem;
@@ -86,14 +62,14 @@
 }
 
 .processDesc {
-  font-size: 0.85rem;
+  font-size: var(--text-body);
   color: var(--ink-muted);
   line-height: 1.6;
 }
 
 .caseStudyCard {
   padding: 2.5rem !important;
-  max-width: 800px;
+  max-width: 50rem;
   margin: 2rem auto 0;
   border-left: 3px solid var(--accent) !important;
 }
@@ -102,7 +78,7 @@
   display: flex;
   justify-content: space-between;
   font-family: var(--font-inter), sans-serif;
-  font-size: 0.75rem;
+  font-size: var(--text-label);
   color: var(--ink-muted);
   margin-bottom: 1rem;
   border-bottom: 1px solid var(--border-hairline);
@@ -123,7 +99,7 @@
 }
 
 .caseStudyOutcome {
-  font-size: 0.85rem;
+  font-size: var(--text-small);
   color: var(--accent);
   font-weight: 600;
 }
@@ -134,7 +110,7 @@
   }
 }
 
-@media (max-width: 768px) {
+@media (max-width: 640px) {
   .processGrid {
     grid-template-columns: repeat(2, 1fr);
     gap: 1.25rem;
@@ -164,7 +140,4 @@
     padding: 1.5rem !important;
   }
 
-  .servicesGrid {
-    gap: 1rem;
-  }
 }

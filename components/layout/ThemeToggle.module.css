@@ -1,0 +1,56 @@
+.toggle {
+  flex: none;
+  width: var(--tap);
+  height: var(--tap);
+  padding: 0;
+  border: 1px solid var(--border-hairline);
+  border-radius: 50%;
+  background: rgb(var(--fill-rgb) / 0.05);
+  color: var(--ink);
+  font-size: 1.2rem;
+  cursor: pointer;
+  touch-action: manipulation;
+  -webkit-tap-highlight-color: transparent;
+  transition: border-color 0.25s ease, color 0.25s ease;
+}
+
+.toggle:hover {
+  border-color: var(--border-strong);
+  color: var(--accent);
+}
+
+/* Hidden parts are also skipped in the button's name for screen readers. */
+.whenLight,
+:global(html[data-theme="light"]) .whenDark {
+  display: none;
+}
+
+.whenDark,
+:global(html[data-theme="light"]) .whenLight {
+  display: grid;
+  place-items: center;
+}
+
+/* Without JavaScript the button cannot work: the device setting is used. */
+:global(html:not([data-theme])) .toggle {
+  display: none;
+}
+
+.device {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: var(--tap);
+  padding: 0 1rem;
+  border: 0;
+  background: none;
+  color: var(--ink-muted);
+  font: inherit;
+  font-size: var(--text-small);
+  cursor: pointer;
+}
+
+.device:hover,
+.device[aria-pressed="true"] {
+  color: var(--ink);
+}

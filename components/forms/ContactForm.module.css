@@ -1,5 +1,5 @@
 .contactForm {
-  padding: 2.5rem !important;
+  padding: clamp(1.25rem, 5vw, 2.5rem) !important;
 }
 
 .successMessage {
@@ -37,7 +37,7 @@
 
 .formRow {
   display: grid;
-  grid-template-columns: 1fr 1fr;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 9.5rem), 1fr));
   gap: 1rem;
   margin-bottom: 1.25rem;
 }
@@ -48,7 +48,7 @@
 
 .formGroup label {
   display: block;
-  font-size: 0.8rem;
+  font-size: var(--text-small);
   font-weight: 600;
   color: var(--ink-muted);
   margin-bottom: 0.5rem;
@@ -60,19 +60,26 @@
 .formGroup select,
 .formGroup textarea {
   width: 100%;
-  background: var(--bg-page);
-  border: 1px solid var(--border-hairline);
+  min-height: var(--tap);
+  background-color: var(--field);
+  border: 1px solid var(--border-input);
   border-radius: 8px;
   padding: 0.8rem 1rem;
   color: var(--ink);
   font-family: var(--font-inter), sans-serif;
-  font-size: 0.9rem;
+  font-size: var(--text-body);
   transition: border-color 0.25s ease;
+}
+
+.formGroup input:hover,
+.formGroup select:hover,
+.formGroup textarea:hover {
+  border-color: var(--ink-muted);
 }
 
 .formGroup input::placeholder,
 .formGroup textarea::placeholder {
-  color: var(--ink-faint);
+  color: var(--ink-placeholder);
 }
 
 .formGroup input:focus,
@@ -88,17 +95,11 @@
 
 .formGroup textarea {
   resize: vertical;
-  min-height: 140px;
+  min-height: 8.75rem;
 }
 
 .formSubmit {
   width: 100%;
   padding: 1rem;
-  font-size: 0.95rem;
-}
-
-@media (max-width: 768px) {
-  .formRow {
-    grid-template-columns: 1fr;
-  }
+  font-size: var(--text-body);
 }

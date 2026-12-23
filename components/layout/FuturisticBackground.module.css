@@ -1,0 +1,89 @@
+.root {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+  background:
+    radial-gradient(ellipse 120% 80% at 50% -10%, var(--page-top) 0%, transparent 60%),
+    var(--bg-page);
+}
+
+/* Fine blueprint grid that fades out toward the edges */
+.grid {
+  position: absolute;
+  inset: -2px;
+  background-image:
+    linear-gradient(rgb(var(--accent-rgb) / 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(var(--accent-rgb) / 0.06) 1px, transparent 1px),
+    linear-gradient(rgb(var(--accent-rgb) / 0.025) 1px, transparent 1px),
+    linear-gradient(90deg, rgb(var(--accent-rgb) / 0.025) 1px, transparent 1px);
+  background-size: 128px 128px, 128px 128px, 32px 32px, 32px 32px;
+  -webkit-mask-image: radial-gradient(ellipse 85% 75% at 50% 30%, #000 25%, transparent 85%);
+  mask-image: radial-gradient(ellipse 85% 75% at 50% 30%, #000 25%, transparent 85%);
+}
+
+.glow {
+  position: absolute;
+  border-radius: 50%;
+  filter: blur(90px);
+  opacity: 0.5;
+  animation: drift 26s ease-in-out infinite alternate;
+}
+
+.glowCyan {
+  width: 46vw;
+  height: 46vw;
+  top: -12vw;
+  left: -10vw;
+  background: radial-gradient(circle, rgb(var(--accent-rgb) / 0.32), transparent 70%);
+}
+
+.glowOrange {
+  width: 38vw;
+  height: 38vw;
+  bottom: -14vw;
+  right: -8vw;
+  background: radial-gradient(circle, rgb(var(--orange-rgb) / 0.24), transparent 70%);
+  animation-duration: 32s;
+  animation-delay: -8s;
+}
+
+.glowViolet {
+  width: 30vw;
+  height: 30vw;
+  top: 40%;
+  left: 55%;
+  background: radial-gradient(circle, rgb(var(--violet-rgb) / 0.18), transparent 70%);
+  animation-duration: 38s;
+  animation-delay: -14s;
+}
+
+@keyframes drift {
+  0% { transform: translate(0, 0) scale(1); }
+  50% { transform: translate(4vw, 3vh) scale(1.08); }
+  100% { transform: translate(-3vw, 6vh) scale(0.95); }
+}
+
+/* Subtle film grain so large dark areas don't band */
+.noise {
+  position: absolute;
+  inset: 0;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+/* Phones and tablets: still glows without a blur filter (the gradients are soft
+   by themselves), so the background is painted once and then left alone. */
+@media (max-width: 860px) {
+  .glow {
+    filter: none;
+    animation: none;
+  }
+
+  .noise { display: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .glow { animation: none !important; }
+}

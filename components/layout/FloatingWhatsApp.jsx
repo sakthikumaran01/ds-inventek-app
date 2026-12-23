@@ -1,24 +1,35 @@
 "use client";
 
-import content from "@/data/content.json";
-import WhatsAppIcon from "@/components/ui/WhatsAppIcon";
+import { useEffect } from "react";
+import WhatsAppLink from "./WhatsAppLink";
 import styles from "./FloatingWhatsApp.module.css";
 
-export default function FloatingWhatsApp() {
-  const whatsappNumber = content.company.whatsappNumber;
-  const message = "Hello, I'd like to get more information about DS Inventek robotics setups and courses.";
-  const url = `https://wa.me/${whatsappNumber}?text=${encodeURIComponent(message)}`;
+const FIELDS = "input, select, textarea";
+
+/**
+ * WhatsApp button in the bottom corner. It only shows on screens with an empty
+ * margin beside the page content, so it can never cover anything. On all
+ * smaller screens the same link sits in the header instead (see Navbar).
+ * Both are hidden while the visitor is filling in a form field.
+ */
+export default function FloatingWhatsApp({ chat }) {
+  useEffect(() => {
+    const root = document.documentElement;
+    const mark = (el) => root.toggleAttribute("data-field-focus", Boolean(el?.matches?.(FIELDS)));
+    const update = (e) => mark(e.type === "focusin" ? e.target : e.relatedTarget);
+    mark(document.activeElement); // a field may be in use before this script starts
+    document.addEventListener("focusin", update);
+    document.addEventListener("focusout", update);
+    return () => {
+      document.removeEventListener("focusin", update);
+      document.removeEventListener("focusout", update);
+      root.removeAttribute("data-field-focus");
+    };
+  }, []);
 
   return (
-    <a
-      href={url}
-      target="_blank"
-      rel="noopener noreferrer"
-      className={styles.floatingBtn}
-      aria-label="Chat with us on WhatsApp"
-    >
-      <WhatsAppIcon className={styles.whatsappIcon} width={26} height={26} />
+    <WhatsAppLink chat={chat} className={styles.floatingBtn} location="floating_button">
       <span className={styles.label}>Chat with Us</span>
-    </a>
+    </WhatsAppLink>
   );
 }

@@ -4,7 +4,6 @@ import ContactForm from "../ContactForm";
 
 describe("ContactForm", () => {
   beforeEach(() => {
-    vi.stubGlobal("alert", vi.fn());
     vi.stubGlobal(
       "fetch",
       vi.fn().mockResolvedValue({
@@ -19,7 +18,7 @@ describe("ContactForm", () => {
 
     fireEvent.submit(container.querySelector("form"));
 
-    expect(window.alert).toHaveBeenCalledWith("Please fill in all required fields");
+    expect(screen.getByRole("alert")).toHaveTextContent("Please enter your full name.");
     expect(window.fetch).not.toHaveBeenCalled();
   });
 
@@ -38,6 +37,7 @@ describe("ContactForm", () => {
     fireEvent.change(screen.getByLabelText(/message/i), {
       target: { value: "I'd like to know more about the courses." },
     });
+    fireEvent.click(screen.getByLabelText(/i agree/i));
 
     fireEvent.click(screen.getByRole("button", { name: /send message/i }));
 
@@ -51,6 +51,24 @@ describe("ContactForm", () => {
       email: "asha@example.com",
       subject: "General Inquiry",
       message: "I'd like to know more about the courses.",
+      consent: true,
     });
+  });
+
+  it.each([
+    ["talk", "Talk to us"],
+    ["demo", "Book a Demo (Schools & Institutions)"],
+    ["unknown", ""],
+  ])("chooses the subject for /contact?subject=%s", (param, expected) => {
+    window.history.replaceState({}, "", `/contact?subject=${param}`);
+    render(<ContactForm />);
+    expect(screen.getByLabelText(/^subject/i)).toHaveValue(expected);
+    window.history.replaceState({}, "", "/");
+  });
+
+  it("does not send until the Privacy Policy box is ticked", () => {
+    render(<ContactForm />);
+    expect(screen.getByLabelText(/i agree/i)).toBeRequired();
+    expect(screen.getByRole("link", { name: /privacy policy/i })).toHaveAttribute("href", "/privacy-policy");
   });
 });

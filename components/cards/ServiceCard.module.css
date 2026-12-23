@@ -1,6 +1,5 @@
 .cardWrapper {
   display: block;
-  will-change: transform;
   height: 100%;
 }
 
@@ -10,7 +9,7 @@
   cursor: pointer;
   padding: 2rem !important;
   height: 100%;
-  min-height: 420px;
+  min-height: 26.25rem;
   text-decoration: none;
   position: relative;
   overflow: hidden;
@@ -19,7 +18,7 @@
 .cardImageContainer {
   width: 100%;
   aspect-ratio: 16 / 9;
-  border-radius: 8px;
+  border-radius: 12px;
   overflow: hidden;
   margin-bottom: 1.25rem;
   border: 1px solid var(--border-hairline);
@@ -41,7 +40,7 @@
 .imageOverlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(to top, rgba(28, 27, 24, 0.55) 0%, transparent 50%);
+  background: linear-gradient(to top, rgb(5 10 24 / calc(0.75 * var(--shade))) 0%, transparent 50%);
   pointer-events: none;
 }
 
@@ -49,11 +48,13 @@
   position: absolute;
   bottom: 0.75rem;
   left: 0.75rem;
-  background: rgba(250, 248, 243, 0.92);
+  background: rgb(var(--bar-rgb) / 0.85);
+  backdrop-filter: blur(8px);
+  color: var(--accent);
   border: 1px solid var(--border-hairline);
   border-radius: 50%;
-  width: 48px;
-  height: 48px;
+  width: 3rem;
+  height: 3rem;
   display: flex;
   align-items: center;
   justify-content: center;
@@ -69,9 +70,9 @@
 .serviceBadge {
   display: inline-block;
   font-family: var(--font-inter), sans-serif;
-  font-size: 0.65rem;
-  color: var(--ink-faint);
-  background: var(--bg-elevated);
+  font-size: var(--text-label);
+  color: var(--ink-muted);
+  background: rgb(var(--fill-rgb) / 0.04);
   border: 1px solid var(--border-hairline);
   border-radius: 6px;
   padding: 0.3rem 0.7rem;
@@ -82,9 +83,9 @@
 }
 
 .serviceTitle {
-  font-family: var(--font-serif), serif;
+  font-family: var(--font-display), sans-serif;
   font-size: 1.25rem;
-  font-weight: 500;
+  font-weight: 700;
   margin-bottom: 0.5rem;
   color: var(--ink);
   transition: color 0.25s ease;
@@ -99,11 +100,11 @@
   align-items: center;
   gap: 0.4rem;
   font-family: var(--font-inter), sans-serif;
-  font-size: 0.7rem;
-  color: var(--accent);
-  background: var(--bg-elevated);
+  font-size: var(--text-label);
+  color: var(--brand-orange-ink);
+  background: rgb(var(--orange-rgb) / 0.1);
   border: 1px solid var(--border-hairline);
-  border-radius: 20px;
+  border-radius: 1.25rem;
   padding: 0.35rem 0.85rem;
   margin-bottom: 0.75rem;
   text-transform: uppercase;
@@ -118,7 +119,7 @@
 }
 
 .serviceDesc {
-  font-size: 0.95rem;
+  font-size: var(--text-body);
   color: var(--ink-muted);
   line-height: 1.65;
   margin-bottom: 1.5rem;
@@ -136,18 +137,18 @@
   display: flex;
   align-items: center;
   gap: 0.6rem;
-  font-size: 0.85rem;
+  font-size: var(--text-body);
   color: var(--ink-muted);
 }
 
 .featureBullet {
   color: var(--accent);
   font-weight: 700;
-  font-size: 0.9rem;
+  font-size: var(--text-small);
 }
 
 .serviceBtn {
-  font-size: 0.9rem;
+  font-size: var(--text-small);
   font-weight: 600;
   color: var(--accent);
   text-decoration: none;
@@ -169,15 +170,15 @@
 }
 
 /* Responsive */
-@media (max-width: 768px) {
+@media (max-width: 640px) {
   .serviceCard {
-    padding: 1.5rem !important;
+    padding: 1.25rem !important;
     min-height: auto;
   }
 
   .cardIconBadge {
-    width: 40px;
-    height: 40px;
+    width: 2.5rem;
+    height: 2.5rem;
     font-size: 1.2rem;
   }
 }

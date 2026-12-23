@@ -1,7 +1,7 @@
 .contactLayout {
   display: grid;
-  grid-template-columns: 1fr 1.4fr;
-  gap: 3rem;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.4fr);
+  gap: clamp(1.5rem, 4vw, 3rem);
   align-items: start;
   margin-top: 3rem;
 }
@@ -13,9 +13,18 @@
   margin-bottom: 2rem;
 }
 
+/* Large text wraps inside its column instead of widening the page. */
+.contactInfoItem > * {
+  min-width: 0;
+}
+
+.contactInfoItem a {
+  overflow-wrap: anywhere;
+}
+
 .contactIcon {
-  width: 48px;
-  height: 48px;
+  width: 3rem;
+  height: 3rem;
   background: var(--bg-elevated);
   border: 1px solid var(--border-hairline);
   border-radius: 10px;
@@ -27,7 +36,7 @@
 }
 
 .contactLabel {
-  font-size: 0.75rem;
+  font-size: var(--text-label);
   color: var(--ink-faint);
   margin-bottom: 0.3rem;
   text-transform: uppercase;
@@ -36,13 +45,13 @@
 
 .contactValue {
   font-weight: 600;
-  font-size: 0.95rem;
+  font-size: var(--text-body);
   color: var(--ink);
 }
 
 .responseTimeLabel {
   font-family: var(--font-inter), sans-serif;
-  font-size: 0.68rem;
+  font-size: var(--text-label);
   color: var(--ink-faint);
   letter-spacing: 0.1em;
   text-transform: uppercase;
@@ -51,18 +60,13 @@
 }
 
 .responseTimeText {
-  font-size: 0.875rem;
+  font-size: var(--text-small);
   color: var(--ink-muted);
   line-height: 1.6;
 }
 
-.quickGrid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 1.5rem;
-}
-
 .quickCard {
+  height: 100%;
   text-align: center;
   padding: 2rem !important;
   text-decoration: none;
@@ -75,6 +79,14 @@
 .quickCard:hover {
   transform: translateY(-4px);
   border-color: var(--border-strong);
+}
+
+.quickInner {
+  transition: box-shadow 0.3s ease;
+}
+
+.quickInner:hover {
+  box-shadow: 0 16px 32px rgb(var(--accent-rgb) / calc(0.15 * var(--glow)));
 }
 
 .quickIcon {
@@ -91,23 +103,13 @@
 }
 
 .quickDesc {
-  font-size: 0.85rem;
+  font-size: var(--text-body);
   color: var(--ink-muted);
   line-height: 1.6;
 }
 
-@media (max-width: 768px) {
+@media (max-width: 640px) {
   .contactLayout {
-    grid-template-columns: 1fr;
-  }
-
-  .quickGrid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-@media (max-width: 480px) {
-  .quickGrid {
-    grid-template-columns: 1fr;
+    grid-template-columns: minmax(0, 1fr);
   }
 }

@@ -1,30 +1,24 @@
-import CoursesPageClient from "@/components/clients/CoursesPageClient";
-import content from "@/data/content.json";
-import { SITE_URL } from "@/lib/utils";
-import { getBreadcrumbJsonLd } from "@/lib/structuredData";
+import CoursesContent from "@/components/pages/CoursesPage";
+import Breadcrumbs from "@/components/ui/Breadcrumbs";
+import JsonLd from "@/components/ui/JsonLd";
+import LastUpdated from "@/components/ui/LastUpdated";
+import FeesAndFit from "@/components/courses/FeesAndFit";
+import { pageMetadata } from "@/lib/pages";
+import { siteContent as content, STAGES, SPECIALIST_COURSES } from "@/lib/programme";
+import { getCourseListJsonLd } from "@/lib/structuredData";
 
-export const metadata = {
-  title: content.meta.courses.title,
-  description: content.meta.courses.description,
-  keywords: content.meta.courses.keywords,
-  alternates: {
-    canonical: "/courses",
-  },
-};
+export const metadata = pageMetadata("/courses");
 
 export default function CoursesPage() {
-  const breadcrumbJsonLd = getBreadcrumbJsonLd([
-    { name: "Home", url: SITE_URL },
-    { name: "Courses", url: `${SITE_URL}/courses` },
-  ]);
-
   return (
     <>
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbJsonLd) }}
+      <JsonLd data={getCourseListJsonLd([...STAGES, ...SPECIALIST_COURSES])} />
+      <CoursesContent
+        content={content}
+        breadcrumbs={<Breadcrumbs path="/courses" />}
+        feesAndFit={<FeesAndFit />}
+        lastUpdated={<LastUpdated path="/courses" />}
       />
-      <CoursesPageClient content={content} />
     </>
   );
 }

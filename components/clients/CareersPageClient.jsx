@@ -1,107 +1,73 @@
 "use client";
 
-import { useState } from "react";
-import PageHero from "@/components/ui/PageHero";
+import { useEffect, useRef, useState } from "react";
+import HoneypotField from "@/components/forms/HoneypotField";
+import ConsentCheckbox from "@/components/forms/ConsentCheckbox";
 import styles from "@/app/careers/careers.module.css";
+import FormProblem from "@/components/forms/FormProblem";
+import { FormNeedsScripts, WhatsAppOffer } from "@/components/forms/FormNotes";
+import { CircleCheck } from "lucide-react";
+import Glyph from "@/components/ui/Glyph";
+import { trackEvent } from "@/lib/analytics";
+import { bringTo } from "@/lib/bringTo";
+import { readForm } from "@/lib/readForm";
+import { missingFieldMessage } from "@/lib/requiredFields";
+import { useSendForm } from "@/lib/useSendForm";
 
-export default function CareersPageClient({ content }) {
-  const [formData, setFormData] = useState({
-    name: "",
-    email: "",
-    phone: "",
-    position: "",
-    skills: "",
-    coverLetter: "",
-    portfolioUrl: "",
-  });
-  const [status, setStatus] = useState({ type: "", message: "" });
-  const [submitting, setSubmitting] = useState(false);
+export default function CareersPageClient({ careers, header }) {
+  const [done, setDone] = useState(false);
+  const { ready, sending, problem, send, reject } = useSendForm("/api/careers");
 
-  const openPositions = content.careers.openPositions;
+  // The confirmation sits above a long form, off screen for whoever just sent it.
+  const doneRef = useRef(null);
+  useEffect(() => {
+    if (done) bringTo(doneRef.current);
+  }, [done]);
 
-  const handleChange = (e) => {
-    setFormData({
-      ...formData,
-      [e.target.name]: e.target.value,
-    });
-  };
+  const openPositions = careers.openPositions;
 
   const handleSubmit = async (e) => {
     e.preventDefault();
-    if (!formData.name || !formData.email || !formData.phone || !formData.position || !formData.skills || !formData.coverLetter) {
-      setStatus({ type: "error", message: "Please fill in all required fields." });
+    const form = e.currentTarget;
+    const values = readForm(form);
+    setDone(false);
+    const missing = missingFieldMessage("careers", values);
+    if (missing) {
+      reject(missing);
       return;
     }
 
-    setSubmitting(true);
-    setStatus({ type: "", message: "" });
-
-    try {
-      const response = await fetch("/api/careers", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(formData),
-      });
-
-      if (response.ok) {
-        setStatus({
-          type: "success",
-          message: "Application submitted successfully! Our recruitment team will email you shortly.",
-        });
-        setFormData({
-          name: "",
-          email: "",
-          phone: "",
-          position: "",
-          skills: "",
-          coverLetter: "",
-          portfolioUrl: "",
-        });
-      } else {
-        const errorData = await response.json();
-        setStatus({
-          type: "error",
-          message: errorData.error || "Failed to submit application. Please try again.",
-        });
-      }
-    } catch (error) {
-      console.error("Careers submission error:", error);
-      setStatus({
-        type: "error",
-        message: "An error occurred during submission. Please check your connection and try again.",
-      });
-    } finally {
-      setSubmitting(false);
-    }
+    if (!(await send(values))) return;
+    setDone(true);
+    // Not generate_lead: applications are not enquiries.
+    trackEvent("job_application", { position: values.position });
+    form.reset();
   };
 
   return (
     <div>
-      <PageHero
-        title={content.careers.hero.title}
-        subtitle={content.careers.hero.subtitle}
-      />
+      {header}
 
       <section className="section">
         <div className="container">
           <div className={styles.careersGrid}>
             {/* Left Column: Job Postings */}
             <div className={styles.opportunities}>
-              <h2 className={styles.sectionHeading}>{content.careers.sectionHeading}</h2>
+              <h2 className={styles.sectionHeading}>{careers.sectionHeading}</h2>
               <p className={styles.introText}>
-                {content.careers.introText}
+                {careers.introText}
               </p>
 
               <div className={styles.positionsList}>
                 {openPositions.map((pos, idx) => (
-                  <div key={idx} className={`glass-card ${styles.positionCard} reveal-item`} style={{ transitionDelay: `${idx * 0.1}s` }}>
+                  <div key={idx} className={`glass-card ${styles.positionCard}`} data-reveal>
                     <div className={styles.posMeta}>
                       <span className={styles.posType}>{pos.type}</span>
                     </div>
                     <h3 className={styles.posTitle}>{pos.title}</h3>
                     <p className={styles.posDesc}>{pos.desc}</p>
                     <div className={styles.requirements}>
-                      <h4>{content.careers.requirementsLabel}</h4>
+                      <h4>{careers.requirementsLabel}</h4>
                       <ul>
                         {pos.reqs.map((req, rIdx) => (
                           <li key={rIdx}>{req}</li>
@@ -114,18 +80,23 @@ export default function CareersPageClient({ content }) {
             </div>
 
             {/* Right Column: Application Form */}
-            <div className={`${styles.applicationContainer} reveal-item`} style={{ transitionDelay: "0.2s" }}>
+            <div data-reveal>
               <div className={`glass-card ${styles.formCard}`}>
-                <h3 className={styles.formTitle}>{content.careers.formTitle}</h3>
-                <p className={styles.formSubtitle}>{content.careers.formSubtitle}</p>
+                <h3 className={styles.formTitle}>{careers.formTitle}</h3>
+                <p className={styles.formSubtitle}>{careers.formSubtitle}</p>
 
-                {status.message && (
-                  <div className={`${styles.statusBox} ${status.type === "success" ? styles.successBox : styles.errorBox}`}>
-                    {status.type === "success" ? "✓" : "⚠"} {status.message}
+                {done && (
+                  <div ref={doneRef} tabIndex={-1} role="status" className={`${styles.statusBox} ${styles.successBox}`}>
+                    <Glyph icon={CircleCheck} tone="inherit" />
+                    <div>
+                      Application submitted successfully! Our recruitment team will read it and email you.
+                      <WhatsAppOffer about="a job application" />
+                    </div>
                   </div>
                 )}
 
-                <form onSubmit={handleSubmit}>
+                <form method="post" onSubmit={handleSubmit}>
+                  <HoneypotField />
                   <div className={styles.formRow}>
                     <div className={styles.formGroup}>
                       <label htmlFor="name">Full name *</label>
@@ -133,9 +104,8 @@ export default function CareersPageClient({ content }) {
                         type="text"
                         id="name"
                         name="name"
+                        autoComplete="name"
                         placeholder="John Doe"
-                        value={formData.name}
-                        onChange={handleChange}
                         required
                       />
                     </div>
@@ -145,9 +115,9 @@ export default function CareersPageClient({ content }) {
                         type="tel"
                         id="phone"
                         name="phone"
+                        autoComplete="tel"
+                        inputMode="tel"
                         placeholder="10-digit Indian Mobile"
-                        value={formData.phone}
-                        onChange={handleChange}
                         required
                       />
                     </div>
@@ -159,9 +129,8 @@ export default function CareersPageClient({ content }) {
                       type="email"
                       id="email"
                       name="email"
+                      autoComplete="email"
                       placeholder="yourname@domain.com"
-                      value={formData.email}
-                      onChange={handleChange}
                       required
                     />
                   </div>
@@ -171,12 +140,10 @@ export default function CareersPageClient({ content }) {
                     <select
                       id="position"
                       name="position"
-                      value={formData.position}
-                      onChange={handleChange}
                       required
                     >
                       <option value="">Select a position</option>
-                      {content.careers.positionOptions.map((opt) => (
+                      {careers.positionOptions.map((opt) => (
                         <option key={opt.value} value={opt.value}>{opt.label}</option>
                       ))}
                     </select>
@@ -188,9 +155,8 @@ export default function CareersPageClient({ content }) {
                       type="url"
                       id="portfolioUrl"
                       name="portfolioUrl"
+                      autoComplete="url"
                       placeholder="https://..."
-                      value={formData.portfolioUrl}
-                      onChange={handleChange}
                     />
                   </div>
 
@@ -200,8 +166,6 @@ export default function CareersPageClient({ content }) {
                       id="skills"
                       name="skills"
                       placeholder="List microcontrollers, programming languages, or tools you are comfortable with (e.g. Arduino, C++, Python, PCB design, Soldering, ROS, IoT, etc.)"
-                      value={formData.skills}
-                      onChange={handleChange}
                       rows={3}
                       required
                     ></textarea>
@@ -213,15 +177,19 @@ export default function CareersPageClient({ content }) {
                       id="coverLetter"
                       name="coverLetter"
                       placeholder="Briefly tell us why you are excited to join DS Inventek and how your background fits the role..."
-                      value={formData.coverLetter}
-                      onChange={handleChange}
                       rows={4}
                       required
                     ></textarea>
                   </div>
 
-                  <button type="submit" disabled={submitting} className={`btn-primary ${styles.submitBtn}`}>
-                    {submitting ? (
+                  <ConsentCheckbox id="careers-consent" />
+
+                  <FormNeedsScripts ready={ready} />
+
+                  <FormProblem problem={problem} sending={sending} about="Job application" />
+
+                  <button type="submit" disabled={!ready || sending} className={`btn-primary ${styles.submitBtn}`}>
+                    {sending ? (
                       <>
                         <span className="btn-spinner" aria-hidden="true" /> Submitting application…
                       </>

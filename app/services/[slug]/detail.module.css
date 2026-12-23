@@ -4,39 +4,17 @@
 
 .heroSection {
   position: relative;
-  padding: clamp(5rem, 11vw, 8rem) 0 clamp(2.5rem, 6vw, 4rem);
+  padding: clamp(6.5rem, 12vw, 9rem) 0 clamp(2.5rem, 6vw, 4rem);
   background: var(--bg-elevated);
   overflow: hidden;
   border-bottom: 1px solid var(--border-hairline);
-  margin-top: 60px;
-}
-
-.navBreadcrumb {
-  position: relative;
-  z-index: 1;
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  font-size: 0.8rem;
-  color: var(--ink-muted);
-  margin-bottom: 2rem;
-  font-family: var(--font-inter), sans-serif;
-}
-
-.navBreadcrumb a {
-  color: var(--ink-muted);
-  text-decoration: none;
-  transition: color 0.2s;
-}
-
-.navBreadcrumb a:hover {
-  color: var(--accent);
+  margin-top: 0;
 }
 
 .heroContent {
   position: relative;
   z-index: 1;
-  max-width: 800px;
+  max-width: 50rem;
 }
 
 .audienceBadge {
@@ -44,10 +22,10 @@
   background: var(--bg-card);
   border: 1px solid var(--border-hairline);
   color: var(--ink-faint);
-  font-size: 0.75rem;
+  font-size: var(--text-label);
   font-weight: 600;
   padding: 0.3rem 0.8rem;
-  border-radius: 20px;
+  border-radius: 1.25rem;
   margin-bottom: 1.25rem;
   font-family: var(--font-inter), sans-serif;
   letter-spacing: 0.03em;
@@ -65,14 +43,6 @@
 
 .titleIcon {
   color: var(--accent);
-}
-
-.priceTag {
-  font-family: var(--font-inter), sans-serif;
-  font-size: 1.1rem;
-  color: var(--accent);
-  font-weight: 700;
-  margin-bottom: 1.5rem;
 }
 
 .introText {
@@ -101,6 +71,11 @@
   align-items: start;
 }
 
+/* Large text wraps inside its column instead of widening the page. */
+.contentGrid > * {
+  min-width: 0;
+}
+
 @media (max-width: 1024px) {
   .contentGrid {
     grid-template-columns: 1fr;
@@ -108,7 +83,7 @@
   }
 }
 
-@media (max-width: 768px) {
+@media (max-width: 640px) {
   .heroContent {
     max-width: 100%;
   }
@@ -133,7 +108,7 @@
   }
 
   .longDesc {
-    font-size: 0.95rem;
+    font-size: var(--text-body);
   }
 
   .featuresCard,
@@ -175,7 +150,7 @@
   border-radius: 12px;
 }
 
-.trustCard h4 {
+.trustCard h3 {
   font-size: 1rem;
   color: var(--accent);
   margin-bottom: 1rem;
@@ -190,14 +165,14 @@
 }
 
 .trustCard li {
-  font-size: 0.9rem;
+  font-size: var(--text-body);
   color: var(--ink-muted);
 }
 
 /* Right Column */
 .imageContainer {
   position: relative;
-  height: clamp(170px, 22vw, 250px);
+  height: clamp(10.625rem, 22vw, 15.625rem);
   border-radius: 12px;
   overflow: hidden;
   margin-bottom: 2rem;
@@ -231,7 +206,7 @@
   display: flex;
   align-items: flex-start;
   gap: 0.75rem;
-  font-size: 0.9rem;
+  font-size: var(--text-body);
   color: var(--ink-muted);
 }
 

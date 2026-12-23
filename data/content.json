@@ -1,143 +1,91 @@
 {
   "company": {
     "name": "DS Inventek",
-    "email": "info@dsinventek.com",
+    "email": "admin@dsinventek.com",
     "phone": "+91 98946 64933",
     "phoneRaw": "+919894664933",
     "whatsappNumber": "919894664933",
     "operatingHours": "Monday – Sunday: 9:00 AM – 6:00 PM",
     "responseTimeLabel": "Response Time",
-    "responseTimeText": "We typically respond within 24 hours on business days. For urgent inquiries, email us or chat via WhatsApp.",
-    "addresses": {
-      "puducherry": {
-        "label": "Puducherry Centre",
-        "value": "No.4, 6th cross, Thillai Nagar,\nVillianur, Puducherry - 605110.",
-        "city": "Puducherry, India"
-      },
-      "chennai": {
-        "label": "Chennai Centre",
-        "value": "[Chennai Centre Address - coming soon]",
-        "city": "Chennai, Tamil Nadu, India"
-      }
-    },
+    "responseTimeText": "We usually reply within 24 hours. For anything urgent, message us on WhatsApp.",
+    "legalName": "Down South Inventek Pvt. Ltd.",
+    "identity": "DS Inventek (Down South Inventek Pvt. Ltd.) is a robotics and AI education company in Pondicherry, India, for students in {grades}. Its founders compete as Team DS Robotics, World Champions in the Battle of Robots at Games of the Future 2024, Kazan.",
+    "locations": "Pondicherry · Chennai",
     "socialLinks": {
       "linkedin": "https://www.linkedin.com/company/downsouth-inventek",
-      "instagram": "https://instagram.com/ds_inventek",
+      "instagram": "https://instagram.com/dsinventek",
+      "teamInstagram": "https://www.instagram.com/dsrobotics",
       "youtube": "https://www.youtube.com/@DownSouthInventek",
       "whatsapp": "https://wa.me/919894664933"
     }
   },
   "navigation": {
-    "ctaButton": { "text": "Book a demo", "href": "/contact?subject=demo" },
+    "ctaButton": { "text": "Talk to us", "href": "/contact?subject=talk" },
     "navLinks": [
       { "href": "/", "label": "Home" },
       { "href": "/services", "label": "Services" },
       { "href": "/courses", "label": "Courses" },
       { "href": "/about", "label": "About" },
+      { "href": "/careers", "label": "Careers" },
       { "href": "/contact", "label": "Contact" }
     ]
   },
   "footer": {
-    "desc": "DPIIT-recognized. Built by World Champions.",
-    "championBadge": "World Champions 🏆 Games of the Future 2024",
-    "copyright": "© {year} DS Inventek Pvt. Ltd. All rights reserved. · Chennai & Puducherry, India",
+    "desc": "Robotics courses and school labs from the team that won the Battle of Robots at Games of the Future 2024. DPIIT-recognised startup.",
+    "championBadge": "World Champions · Games of the Future 2024",
+    "copyright": "© {year} Down South Inventek Pvt. Ltd. All rights reserved. · Pondicherry · Chennai",
     "links": {
       "company": [
         { "label": "About Us", "href": "/about" },
         { "label": "Contact Us", "href": "/contact" },
         { "label": "Careers", "href": "/careers" }
-      ],
-      "services": [
-        { "label": "EduTech Curriculum", "href": "/services#edutech-curriculum" },
-        { "label": "Lab Setup", "href": "/services#robotics-lab-setup" },
-        { "label": "Experience Zones", "href": "/services#experience-zone" },
-        { "label": "Certification", "href": "/services#trainer-certification" }
       ]
-    }
-  },
-  "meta": {
-    "home": {
-      "title": "World Champion Robotics Education | DS Inventek Chennai & Puducherry",
-      "description": "India's only DPIIT-recognized robotics education company founded by actual World Champions. Turnkey school labs, competition-grade courses, and faculty certification — based in Chennai & Puducherry, serving students pan-India online.",
-      "keywords": "robotics training Chennai, robotics classes Puducherry, World Champion robotics India, STEM lab setup CBSE NEP 2020, combat robotics education, DPIIT robotics startup, Games of the Future champions"
-    },
-    "courses": {
-      "title": "Competition-Grade Robotics Courses | DS Inventek",
-      "description": "Learn from World Champions. Build real hardware. Electronics foundation to autonomous AI robots. Available online pan-India, and in-person at Chennai & Puducherry.",
-      "keywords": "robotics courses Chennai, online robotics courses India, STM32 training India, ESP32 robotics, PID control course, autonomous robot building, STEM courses Puducherry, Arduino to STM32"
-    },
-    "roboticsSports": {
-      "title": "Robotics Sports Training | DS Inventek",
-      "description": "Runs in parallel with the core curriculum, throughout the program. Robo Soccer, Robo Sumo, Robo War, Drone Racing, and more competitive robotics events.",
-      "keywords": "robotics sports training, robo soccer, robo sumo, robo war combat robotics, drone racing India, line follower robot, maze solver robot, rover challenge"
-    },
-    "services": {
-      "title": "Institutional Robotics Solutions & Lab Setup | DS Inventek",
-      "description": "Turnkey robotics labs, NEP 2020-aligned curriculum, and faculty certification from World Champions. For schools, colleges, and corporate venues.",
-      "keywords": "robotics lab setup NEP 2020, CBSE robotics curriculum, school STEM lab India, Atal Tinkering Lab setup, faculty robotics certification, experience zone setup"
-    },
-    "about": {
-      "title": "About DS Inventek | World Champion Robotics Team",
-      "description": "Founded by the engineers who won Games of the Future 2024 Kazan. DPIIT recognized. Six champions. One mission.",
-      "keywords": "DS Inventek founders, Games of the Future 2024 Kazan champions, combat robotics India, Bitva Robotov winners, DPIIT robotics startup"
-    },
-    "careers": {
-      "title": "Careers at DS Inventek | Join the Champions",
-      "description": "Work with World Champion engineers. Open positions for robotics instructors, embedded developers, and STEM educators. Chennai & Puducherry.",
-      "keywords": "robotics instructor jobs Chennai, embedded systems developer India, STEM educator vacancy, edtech startup careers, World Champion robotics team"
-    },
-    "contact": {
-      "title": "Contact Us — Robotics Lab Setup & Courses | Chennai & Puducherry",
-      "description": "Get in touch with our Chennai and Puducherry centres to discuss school robotics curriculums, college lab setups, student workshops, and partnership opportunities. We respond within 24 hours.",
-      "keywords": "contact robotics India, partner school STEM lab, register robotics workshop Chennai, school lab setups Puducherry, robotics course registration, Chennai and Puducherry robotics centres"
     }
   },
   "govBadges": {
     "label": "Recognised & Certified By",
     "items": [
-      { "title": "DPIIT Recognised", "subtitle": "DPIIT Recognised Startup", "icon": "🇮🇳" },
-      { "title": "AICTE Approved", "subtitle": "AICTE Approved", "icon": "🎓" },
-      { "title": "Startup India", "subtitle": "Startup India Registered", "icon": "🚀" }
+      { "title": "DPIIT Recognised", "subtitle": "DPIIT Recognised Startup", "icon": "badge-check" },
+      { "title": "Startup India", "subtitle": "Startup India Registered", "icon": "rocket" }
     ]
   },
   "testimonialSection": {
     "eyebrow": "Testimonials",
-    "title": "What Our Community Says"
+    "title": "What Parents and Schools Say"
   },
   "home": {
     "hero": {
-      "eyebrow": "🏆 Games of the Future 2024 World Champions — Kazan, Russia",
       "titleLine1": "Engineer the Future.",
-      "titleLine2": "Train With World Champions.",
-      "subtitle": "The only DPIIT-recognized robotics education company in India founded by actual combat robotics World Champions. Now training the next generation.",
+      "titleLine2": "Learn From World Champions.",
+      "subtitle": "Robotics and AI classes from the team that won the Battle of Robots at Games of the Future 2024 in Kazan, Russia. Based in Pondicherry, we teach students in {grades} to build and program robots of their own: mainly live online, with in-person sessions at our premises.",
       "championshipBadge": {
-        "trophyIcon": "🏆",
+        "trophyIcon": "trophy",
         "title": "World Champions",
         "location": "Games of the Future\nKazan, Russia",
         "year": "2024",
-        "caption": "Combat Robotics · International Champions · 10+ Year Track Record"
+        "caption": "Battle of Robots · Grand Final Winners"
       },
-      "primaryCta": { "text": "View programs", "href": "/courses" },
+      "primaryCta": { "text": "View programmes", "href": "/courses" },
       "secondaryCta": { "text": "Request a consultation", "href": "/contact" }
     },
     "stats": [
-      { "num": "5,000", "label": "Students Mentored" },
-      { "num": "300", "label": "Competition Victories" },
-      { "num": "10", "label": "Years in Combat Robotics" },
-      { "num": "7", "label": "Integrated Verticals" }
+      { "num": "2", "label": "International Titles (2023, 2024)" },
+      { "num": "{stages}", "label": "Stages · {totalHours}" },
+      { "num": "10", "label": "Robotics Event Types" },
+      { "num": "3", "label": "Services for Institutions" }
     ],
     "segmentation": [
       {
-        "icon": "⚡",
+        "icon": "bot",
         "title": "For Students & Parents",
-        "desc": "Your child learns directly from engineers who've competed at the world stage. Real hardware. Real skills. Real results. Available online across South India and pan-India, with hardware kits shipped straight to your door.",
-        "ctaText": "View programs →",
+        "desc": "Your child learns from engineers who build and fight competition robots, with a dedicated mentor throughout. Each stage has its own robotics kit, delivered to your home, so they build real circuits and robots. Classes are mainly live online, with in-person sessions at our premises.",
+        "ctaText": "View programmes →",
         "ctaHref": "/courses"
       },
       {
-        "icon": "🏛️",
+        "icon": "landmark",
         "title": "For Schools & Institutions",
-        "desc": "Give your institution a STEM edge with turnkey robotics labs, NEP 2020-aligned curriculum, and faculty certification from World Champions.",
+        "desc": "We set up robotics labs, provide a Grade 6–12 curriculum aligned with NEP 2020, and train your teachers to run the classes.",
         "ctaText": "Request a consultation →",
         "ctaHref": "/contact"
       }
@@ -145,39 +93,51 @@
     "featuredCourses": {
       "eyebrow": "Hands-On Learning",
       "title": "Build Real Robots.\nNot Simulations.",
-      "subtitle": "Every course ships real hardware to your hands. Designed by engineers who've won international championships."
+      "subtitle": "Three stages, each with its own robotics kit. Your child keeps all three."
     },
     "featuredServices": {
       "eyebrow": "Institutional Solutions",
-      "title": "Transform Your\nSTEM Infrastructure",
-      "subtitle": "Turnkey robotics labs, certified faculty training, and competition-ready curriculum — backed by World Champions."
+      "title": "Robotics for\nYour School",
+      "subtitle": "Lab setup, curriculum and teacher training, from the people who build competition robots."
     },
     "cta": {
       "title": "The Future Belongs to Builders.",
-      "subtitle": "5,000+ students have transformed from beginners to builders with DS Inventek. Your turn.",
-      "primaryText": "View programs",
+      "subtitle": "Tell us your child's grade and interests, and a mentor will plan the pathway with you. Schools and colleges can ask us for a lab or curriculum proposal.",
+      "primaryText": "View programmes",
       "primaryHref": "/courses",
       "secondaryText": "Request a consultation",
       "secondaryHref": "/contact"
     },
     "browseAllCourses": "Browse all courses",
-    "viewAllServices": "View all services"
+    "viewAllServices": "View all services",
+    "learningPath": {
+      "eyebrow": "{programme}",
+      "title": "From First Circuit to\nAdvanced Robotics",
+      "subtitle": "One clear pathway for {grades}: {stagesWord} progressive stages, {totalHours} in total. Every season ends with a practical challenge."
+    },
+    "sportsTeaser": {
+      "eyebrow": "Robotics Sports",
+      "title": "Train for the Arena",
+      "subtitle": "Event training begins after Stage 1. Students prepare for robotics competitions with the team that won in Kazan. These are examples of robotics event types.",
+      "ctaText": "Explore robotics sports",
+      "ctaHref": "/courses/robotics-sports-training"
+    }
   },
   "about": {
     "hero": {
-      "title": "Built by Champions. Driven by Purpose.",
-      "subtitle": "We're not educators who learned robotics. We're combat robotics World Champions who chose to educate. There's a difference. Competing internationally as Team DS Robotics, our Kazan 2024 world title is the foundation DS Inventek was built on."
+      "title": "From the Arena to the Classroom",
+      "subtitle": "DS Inventek started in the combat robotics arena. Competing as Team DS Robotics, we won the Battle of Robots at Games of the Future 2024 in Kazan. Now we teach students and teachers the way we learned: build it, test it, break it, fix it."
     },
     "mission": {
       "label": "Our Mission",
-      "text": "To democratize world-class robotics education across India — delivering the same training methodologies that created international champions, now accessible to every student and institution."
+      "text": "To give students across India the same hands-on robotics training we got from competing: real hardware, real deadlines, and lots of rebuilding."
     },
     "vision": {
       "label": "Our Vision",
-      "text": "To establish India as the global epicenter of youth robotics innovation by 2030 — producing more competition-winning engineers than any other nation."
+      "text": "A working robotics lab in every school we partner with, and students from those labs competing at national and international events."
     },
-    "timelineEyebrow": "Our Battleground Record",
-    "timelineTitle": "From Arena Champions\nTo Education Leaders",
+    "timelineEyebrow": "In the Arena",
+    "timelineTitle": "Our Competition\nRecord",
     "timeline": [
       {
         "year": "2023",
@@ -187,37 +147,107 @@
       },
       {
         "year": "2023",
-        "event": "🏆 Bitva Robotov Super Final",
+        "event": "Bitva Robotov Super Final",
         "result": "Champion — defeated DADDY in the final",
         "type": "champion"
       },
       {
         "year": "Feb 2024",
-        "event": "🏆 Games of the Future — Kazan, Russia",
+        "event": "Games of the Future — Battle of Robots, Kazan",
         "result": "World Champion — defeated Daddy Bots in the grand final",
         "type": "champion"
       },
       {
         "year": "2024",
         "event": "Bitva Robotov 2024",
-        "result": "Eliminated in opening rounds — returned stronger",
+        "result": "Knocked out in the opening rounds",
         "type": "milestone"
       },
       {
         "year": "2025",
-        "event": "🥉 Games of the Future 2025",
+        "event": "Games of the Future 2025",
         "result": "3rd Place — won the playoff against DADDY",
         "type": "podium"
+      },
+      {
+        "year": "2026",
+        "event": "Bitva Robotov 2026, Russia",
+        "result": "Godspeed fought in the main arena, and our junior team competed in the 1.5 kg class",
+        "type": "milestone"
       }
     ],
-    "teamEyebrow": "The Founding Team",
-    "teamTitle": "Six Champions. One Mission.",
+    "sources": {
+      "title": "Read about it elsewhere",
+      "list": [
+        { "text": "Games of the Future 2024: “Indian team won Battle of Robots”", "publisher": "SB.by, reporting TASS, in English", "href": "https://www.sb.by/en/indian-team-won-battle-of-robots-at-games-of-future.html" },
+        { "text": "Games of the Future 2024: results of the Battle of Robots", "publisher": "Kazan sports and social projects directorate, in Russian", "href": "https://dspkazan.com/en/media/ring-v-ogne-itogi-bitvy-robotov-na-igrax-budushhego" },
+        { "text": "Games of the Future 2025: Battle of Robots results", "publisher": "Official event website", "href": "https://abudhabi2025.gofuture.games/en/news/item/fierce-roc-crowned-battle-of-robots-champions-at-gotf-2025/" }
+      ]
+    },
+    "gallery": {
+      "eyebrow": "Photos",
+      "title": "From Our Competitions",
+      "photos": [
+        {
+          "src": "/images/real/kazan-2024-trophy.jpg",
+          "alt": "DS Robotics team members lifting the trophy under falling confetti at Games of the Future 2024 in Kazan",
+          "caption": "Lifting the Battle of Robots trophy, Games of the Future 2024, Kazan"
+        },
+        {
+          "src": "/images/real/kazan-2024-celebration.jpg",
+          "alt": "DS Robotics team celebrating on stage with arms raised after the grand final",
+          "caption": "On stage after the grand final, Kazan 2024"
+        },
+        {
+          "src": "/images/real/battle-of-robots-2023-prize.jpg",
+          "alt": "The battle-damaged robot Godspeed and its radio controllers in front of the second-place prize board at the International Battle of Robots Championship 2023",
+          "caption": "Godspeed after the final, International Battle of Robots Championship 2023 (runner-up)"
+        },
+        {
+          "src": "/images/real/godspeed-in-the-pits.jpg",
+          "alt": "The combat robot Godspeed, painted blue and red with a gold drum weapon, on a workbench in the pits",
+          "caption": "Godspeed being prepared in the pits, Russia 2023"
+        },
+        {
+          "src": "/images/real/russia-2023-team-flag.jpg",
+          "alt": "Five DS Robotics team members on a stage holding the Indian flag",
+          "caption": "Team DS Robotics on stage, Russia 2023"
+        },
+        {
+          "src": "/images/real/techfest-2023-team.jpg",
+          "alt": "A large group in DS Robotics shirts posing with their robots in an outdoor combat arena",
+          "caption": "The DS Robotics team at Techfest 2023"
+        },
+        {
+          "src": "/images/real/junior-smiling-while-building.jpg",
+          "alt": "A DS Robotics junior smiling while building a small robot at a pit table, with a teammate beside him",
+          "caption": "Our junior team building their own robots in the pits at Bitva Robotov, Russia"
+        },
+        {
+          "src": "/images/real/team-fixing-godspeed-in-pits.jpg",
+          "alt": "Four DS Robotics team members huddled over the open combat robot Godspeed, rewiring it",
+          "caption": "Rewiring Godspeed between fights"
+        },
+        {
+          "src": "/images/real/bitva-robotov-main-arena.jpg",
+          "alt": "The main combat-robot arena at Bitva Robotov, with robot-arm cameras and stage lights",
+          "caption": "The main arena at Bitva Robotov, Russia"
+        },
+        {
+          "src": "/images/real/with-international-teams-2023.jpg",
+          "alt": "DS Robotics team posing with an international team in front of a Battle of Robots backdrop",
+          "caption": "With fellow competitors at the International Battle of Robots Championship 2023"
+        }
+      ]
+    },
+    "teamEyebrow": "Who We Are",
+    "teamTitle": "The Founding Team",
     "team": [
       {
         "initials": "SM",
         "name": "Sanjidhan M",
         "role": "Chief Executive Officer (CEO)",
-        "bio": "Lead strategist behind DS Inventek's institutional expansion. Sanjidhan has negotiated partnerships with 50+ schools and spearheaded the company's entry into the B2B education market.",
+        "bio": "Leads DS Inventek's work with schools and institutions, from the first conversation to a signed partnership.",
         "experience": "10 Years in Robotics",
         "specialization": "Strategy & Growth",
         "gradient": "linear-gradient(135deg, #7C3AED, #4C1D95)"
@@ -226,7 +256,7 @@
         "initials": "SD",
         "name": "Sakthikumaran D",
         "role": "Chief Financial & Product Officer (CFO & CPO)",
-        "bio": "Architect of DS Inventek's curriculum products. Sakthikumaran designed the modular hardware kits used across all courses, blending cost-efficiency with competition-grade quality.",
+        "bio": "Designs the hardware kits used in our courses, keeping the cost down without giving up the build quality we expect in competition.",
         "experience": "8 Years in Product Design",
         "specialization": "Hardware Architecture",
         "gradient": "linear-gradient(135deg, #06B6D4, #0E7490)"
@@ -235,7 +265,7 @@
         "initials": "VM",
         "name": "VelMurugan",
         "role": "Chief Operating & Technology Officer (COO & CTO)",
-        "bio": "The engineering mind behind DS Inventek's championship-winning robots. VelMurugan designed the control systems for Godspeed, the bot that won Kazan 2024.",
+        "bio": "Leads engineering on our competition robots, including the control systems for Godspeed.",
         "experience": "9 Years in Engineering",
         "specialization": "Automation & Control Systems",
         "gradient": "linear-gradient(135deg, #059669, #065F46)"
@@ -244,7 +274,7 @@
         "initials": "VB",
         "name": "Vijay Baskar",
         "role": "Chief Operating Officer (COO)",
-        "bio": "Operations commander for all on-ground deployments. Vijay has overseen 100+ school workshop deliveries across Tamil Nadu and Puducherry with zero logistics failures.",
+        "bio": "Runs on-ground delivery: school workshops, lab installations and the logistics behind them across Tamil Nadu and Puducherry.",
         "experience": "7 Years in Operations",
         "specialization": "Workshop Management",
         "gradient": "linear-gradient(135deg, #D97706, #92400E)"
@@ -253,7 +283,7 @@
         "initials": "MV",
         "name": "Mukesh V",
         "role": "Chief Marketing Officer (CMO)",
-        "bio": "Brand architect who positioned DS Inventek as the 'World Champions of Robotics Education'. Mukesh built the content strategy that drove 3x organic visibility growth.",
+        "bio": "Looks after the DS Inventek brand and social channels, and how we tell the team's story.",
         "experience": "6 Years in Brand Growth",
         "specialization": "Digital Growth",
         "gradient": "linear-gradient(135deg, #DB2777, #9D174D)"
@@ -262,7 +292,7 @@
         "initials": "NK",
         "name": "Nakeeran",
         "role": "Chief Technology Officer (CTO)",
-        "bio": "Full-stack architect of DS Inventek's digital infrastructure. Nakeeran built the student learning portal and manages the technical backbone supporting all online courses.",
+        "bio": "Builds and runs DS Inventek's software, including this website and the systems behind our online classes.",
         "experience": "8 Years in Software Dev",
         "specialization": "Software Engineering",
         "gradient": "linear-gradient(135deg, #7C3AED, #06B6D4)"
@@ -271,24 +301,24 @@
     "whyUsTitle": "Why DS Inventek?",
     "whyUs": [
       {
-        "icon": "🏆",
-        "title": "Actual World Champions",
-        "desc": "We're not trainers who 'studied' robotics. We're combat robotics champions who've won on the international stage — and now we teach exactly how we did it."
+        "icon": "trophy",
+        "title": "Combat Robotics Champions",
+        "desc": "We won the Battle of Robots at Games of the Future 2024. What we teach comes from building, breaking and repairing robots for competition."
       },
       {
-        "icon": "🛠️",
+        "icon": "wrench",
         "title": "Competition-Grade Hardware",
-        "desc": "Every course uses real hardware — the same components and build quality we use in international competitions. No toy robots. No simulators."
+        "desc": "Every course uses real microcontrollers, sensors and motors. Students build working robots, not toy kits or simulations."
       },
       {
-        "icon": "🏛️",
+        "icon": "landmark",
         "title": "Government Recognized",
-        "desc": "DPIIT recognized and Startup India certified. We're the official, credible choice for institutional partnerships."
+        "desc": "DS Inventek is a DPIIT-recognised startup registered under Startup India."
       }
     ],
     "cta": {
       "title": "Partner With Champions",
-      "subtitle": "Whether you're a student seeking world-class training or an institution transforming STEM infrastructure — we're ready.",
+      "subtitle": "Students can start with a course. Schools and colleges can talk to us about a lab, a curriculum or teacher training.",
       "primaryText": "View solutions →",
       "primaryHref": "/services",
       "secondaryText": "Request a consultation",
@@ -297,64 +327,64 @@
   },
   "services": {
     "hero": {
-      "title": "Enterprise Solutions That Deliver",
-      "subtitle": "Seven integrated verticals engineered to transform how institutions, venues, and students engage with robotics education."
+      "title": "Robotics Labs and Curriculum for Schools",
+      "subtitle": "Robotics lab setup, a Grade 6–12 curriculum with teacher training, and robotics experience zones for public venues. Parents will find our online and in-person classes here too."
     },
     "processSection": {
       "eyebrow": "The Roadmap",
       "title": "How It Works",
-      "subtitle": "We guide you step-by-step from initial concept design to final hardware integration and classroom launch."
+      "subtitle": "From the first call to the first class, this is what working with us looks like."
     },
     "caseStudy": {
       "title": "What Our Partners Say",
       "eyebrow": "Partner Success",
       "school": "APPU ENGLISH HIGH SCHOOL, Puducherry",
       "meta": "Puducherry · Full Lab + Curriculum Integration",
-      "quote": "\"DS Inventek delivered a turnkey robotics laboratory with zero delays. The curriculum integration was seamless, and our faculty certification was completed within the first month. Our students are now building hardware in their first semester.\"",
-      "outcome": "🏆 Outcome: 40% increase in STEM course enrollment within Year 1"
+      "quote": "",
+      "outcome": ""
     },
     "whyChooseUs": {
       "eyebrow": "The DS Inventek Advantage",
       "title": "Why Institutions Choose Us",
       "list": [
         {
-          "icon": "🏆",
-          "title": "Combat-Proven Curriculum",
-          "desc": "Our courseware is built from actual competition experience. We teach the strategies that won at Kazan, not textbook theory."
+          "icon": "trophy",
+          "title": "Built From Competition",
+          "desc": "Our lessons come from building competition robots: choosing motors, wiring safely, testing, and fixing what breaks."
         },
         {
-          "icon": "🏛️",
+          "icon": "landmark",
           "title": "Government Recognized",
-          "desc": "DPIIT and Startup India certified. Your institution partners with an officially recognized entity."
+          "desc": "DS Inventek is DPIIT-recognised and registered under Startup India."
         },
         {
-          "icon": "📦",
+          "icon": "package",
           "title": "Turnkey Deployment",
-          "desc": "From empty room to fully operational robotics lab in 30 days. We handle everything — hardware, training, and support."
+          "desc": "We plan the room, buy and install the equipment, and train your teachers. A typical lab is ready in about 30 days."
         },
         {
-          "icon": "🛠️",
+          "icon": "wrench",
           "title": "Competition-Grade Hardware",
-          "desc": "Real microcontrollers, sensors, and fabrication tools — the same quality we use in international combat robotics."
+          "desc": "Real microcontrollers, sensors and fabrication tools, the same kind we use on our own competition robots."
         },
         {
-          "icon": "🎓",
-          "title": "Faculty Certification",
-          "desc": "Your educators get certified directly by World Champions. Ongoing support ensures long-term program success."
+          "icon": "graduation-cap",
+          "title": "Teacher Training Included",
+          "desc": "Every lab and curriculum comes with hands-on training for your teachers, and they can keep coming back to us with questions after the training ends."
         },
         {
-          "icon": "🚀",
-          "title": "Future-Ready Students",
-          "desc": "Students trained by DS Inventek are prepared for IIT robotics clubs, national competitions, and engineering careers."
+          "icon": "rocket",
+          "title": "Competition-Ready Students",
+          "desc": "Students practise what robotics competitions test: design, wiring, programming, and driving under time pressure."
         }
       ]
     },
     "cta": {
-      "title": "Ready to Transform Your STEM Program?",
-      "subtitle": "Schedule a consultation to explore which solution fits your institution's needs and budget.",
+      "title": "Planning a Robotics Lab?",
+      "subtitle": "Tell us about your institution and we'll suggest what fits your students, space and budget.",
       "primaryText": "Request a consultation →",
       "primaryHref": "/contact",
-      "secondaryText": "View programs",
+      "secondaryText": "View programmes",
       "secondaryHref": "/courses"
     },
     "process": [
@@ -366,7 +396,7 @@
       {
         "step": "Step 2",
         "title": "Discovery Call",
-        "desc": "A 30-minute call with our solutions team to understand your curriculum goals, existing infrastructure, and budget parameters."
+        "desc": "A 30-minute call with our team about your curriculum goals, the space you have, and your budget."
       },
       {
         "step": "Step 3",
@@ -376,56 +406,56 @@
       {
         "step": "Step 4",
         "title": "Deployment & Support",
-        "desc": "On agreement, we deploy your solution with complete onboarding, faculty training, and 12-month support included."
+        "desc": "On agreement, we deploy your solution with complete onboarding, teacher training, and 12-month support included."
       }
     ],
     "list": [
       {
         "id": "edutech-curriculum",
-        "icon": "📚",
-        "title": "STEM Curriculum Integration",
+        "icon": "book-open",
+        "title": "Robotics Curriculum for Schools",
         "audience": "Schools · CBSE / State Board / ICSE",
         "ctaBadge": "Get Custom Quote",
-        "desc": "NEP 2020-aligned robotics curriculum designed by World Champions. Complete with textbooks, lab kits, and faculty certification.",
-        "longDesc": "Transform your school's STEM offering with a plug-and-play robotics curriculum. Includes grade-wise textbooks, hands-on lab kits, digital resources, assessment frameworks, and comprehensive faculty training. Fully compliant with CBSE, ICSE, and State Board requirements. Designed by engineers who've competed at the world stage.",
+        "desc": "A Grade 6–12 robotics curriculum aligned with NEP 2020, with textbooks, lab kits and teacher training.",
+        "longDesc": "A ready-to-teach robotics curriculum for Grades 6 to 12. Each grade gets term-wise textbooks, hands-on lab kits, digital resources and assessments, and we train your teachers to run the classes. The syllabus is mapped to CBSE, ICSE and State Board requirements.",
         "features": [
           "Grade 6-12 modular curriculum design",
           "CBSE, ICSE & State Board alignment",
           "Term-wise textbooks + digital resources",
           "Integrated assessment & reporting system",
           "Annual STEM Olympiad preparation",
-          "Quarterly faculty upskilling workshops"
+          "Teacher training plus quarterly refresher workshops"
         ],
-        "image": "/images/service-curriculum.png",
-        "imageAlt": "Students seated at classroom desks listening to a teacher presenting at a whiteboard"
+        "image": "/images/real/mentor-teaching-at-blackboard.jpg",
+        "imageAlt": "A DS Inventek mentor explaining a lesson on the blackboard to a student, with robot parts on the floor"
       },
       {
         "id": "robotics-lab-setup",
-        "icon": "🖥️",
-        "title": "Turnkey Robotics Lab",
+        "icon": "cpu",
+        "title": "Robotics Lab Setup",
         "audience": "Schools · Colleges · Makerspaces",
         "ctaBadge": "Request Pricing",
-        "desc": "From empty classroom to fully operational robotics lab in 30 days. We handle design, procurement, installation, and training.",
-        "longDesc": "A complete end-to-end laboratory deployment service. We design the workspace, procure competition-grade hardware, install fabrication equipment (3D printers, laser cutters, soldering stations), and train your faculty. Includes 12-month maintenance and support. Ready for NEP 2020 Atal Tinkering Lab standards.",
+        "desc": "We turn an empty classroom into a working robotics lab in about 30 days: layout, equipment, installation and teacher training.",
+        "longDesc": "We plan the layout, buy and install the hardware and fabrication tools (3D printers, laser cutters, soldering stations), test everything on site, and train your teachers. Maintenance and support for the first 12 months is included. The lab can be set up to meet Atal Tinkering Lab guidelines.",
         "features": [
           "Custom workspace design & layout",
           "Competition-grade hardware procurement",
           "3D printers, laser cutters, soldering setup",
           "On-site installation & equipment testing",
-          "Faculty certification by World Champions",
+          "Teacher training by our competition team",
           "12-month hardware maintenance included"
         ],
-        "image": "/images/service-lab.png",
-        "imageAlt": "Students wearing safety glasses examining equipment together in an engineering lab"
+        "image": "/images/real/ds-lab-workbench.jpg",
+        "imageAlt": "A DS Inventek engineer working on robot parts at a workbench in the lab, with a 3D printer behind"
       },
       {
         "id": "experience-zone",
-        "icon": "✨",
-        "title": "Interactive Experience Zones",
+        "icon": "sparkles",
+        "title": "Robotics Experience Zones",
         "audience": "Malls · Museums · Corporate Venues",
         "ctaBadge": "Request Custom Quote",
-        "desc": "Transform footfall into engagement. Combat robot arenas, AI vision games, and interactive exhibits for public venues.",
-        "longDesc": "Design and deploy high-engagement robotics experiences for public venues. Includes combat robot arenas with audience controls, AI computer vision games, robotic claw machines, and educational kiosks. Perfect for malls, science museums, corporate lobbies, and event activations. Complete with operator training and maintenance contracts.",
+        "desc": "Combat robot arenas, AI vision games and hands-on exhibits for malls, museums and corporate venues.",
+        "longDesc": "We design and set up robotics attractions for public spaces: combat robot arenas visitors can drive, computer-vision games, robotic claw machines and learning kiosks. We train your operators and maintain the robots afterwards.",
         "features": [
           "Custom layout matching brand guidelines",
           "Combat robot arenas with audience interaction",
@@ -434,255 +464,878 @@
           "Weekly safety audits & inspections",
           "Ongoing robot maintenance & upgrades"
         ],
-        "image": "/images/service-experience.png",
-        "imageAlt": "A hand pinning a printed app mockup to a project-planning wall"
+        "image": "/images/real/bitva-robotov-main-arena.jpg",
+        "imageAlt": "The main combat-robot arena at Bitva Robotov, with robot-arm cameras, stage lights and audience stands"
       },
       {
         "id": "online-courses",
-        "icon": "🌐",
-        "title": "Online Learning Platform",
-        "audience": "Students · Hobbyists · Pan-India",
+        "forParents": true,
+        "icon": "globe",
+        "title": "Live Online Robotics Classes",
+        "audience": "Students · {grades}",
         "ctaBadge": "Get Course Details",
-        "desc": "Learn from World Champions from anywhere in India. Real hardware kits shipped to your door. Live mentorship included.",
-        "longDesc": "Accessible from anywhere in India, our online courses combine video lessons, live doubt-clearing sessions, and real hardware kits delivered to your doorstep. Learn circuit design, microcontroller programming, PID control, and AI integration — taught by engineers who've won international championships. Project submissions reviewed by actual competition veterans.",
+        "desc": "{programme} is taught mainly live online, with in-person sessions at our premises. Robotics kits are delivered to your home.",
+        "longDesc": "Students join live online sessions from home and build with the robotics kit for their stage. A dedicated mentor plans the pathway together with the family and monitors progress. The student needs a laptop with basic specifications and a reliable high-speed internet connection before the first class.",
         "features": [
-          "Competition-grade hardware kits shipped free",
-          "Live weekly doubt-clearing sessions",
-          "Self-paced video learning platform",
-          "Curriculum designed by World Champions",
-          "Project submission with expert feedback",
-          "Industry-recognized completion certificate"
+          "Mainly live online, with in-person sessions at our premises",
+          "Three robotics kits, one for each stage, delivered to your home",
+          "A dedicated mentor throughout",
+          "Topics adapted to each child's grade",
+          "A practical challenge at the end of every season",
+          "A certificate for each stage, plus a project portfolio"
         ],
-        "image": "/images/service-online.png",
-        "imageAlt": "Three people laughing together at a café table, two with laptops open"
+        "image": "/images/real/student-laughing-with-robot.jpg",
+        "imageAlt": "A smiling student sitting beside the robot he is building"
       },
       {
         "id": "inperson-training",
-        "icon": "👥",
-        "title": "In-Person Training Centers",
-        "audience": "Students · Professionals · Teams",
-        "ctaBadge": "Book a Session",
-        "desc": "Direct mentorship from World Champions at our Chennai and Puducherry centers. Professional fabrication tools included.",
-        "longDesc": "Get hands-on mentorship from the engineers who won at Kazan. Our training centers in Chennai and Puducherry feature professional fabrication tools, testing areas, and advanced sensor equipment. Perfect for students preparing for national competitions or professionals upskilling in embedded systems and robotics.",
+        "forParents": true,
+        "icon": "users",
+        "title": "In-Person Robotics Classes",
+        "audience": "Students · {grades}",
+        "ctaBadge": "Talk to a Mentor",
+        "desc": "In-person sessions at our premises, as part of {programme}, our hybrid programme.",
+        "longDesc": "{programme} is mainly live online, with in-person sessions at our premises. Students build and test with the robotics kit for their stage, and every new tool and battery is explained before it is used. Your mentor plans the pathway together with your family.",
         "features": [
-          "Dedicated workstations in Chennai & Puducherry",
-          "Direct coaching from World Champion engineers",
-          "Professional fabrication tools & equipment",
-          "Weekend & summer bootcamp options",
-          "Mock competitions & trial runs",
-          "Access to advanced components library"
+          "In-person sessions at our premises",
+          "Part of the same three-stage programme as the live online classes",
+          "A dedicated mentor throughout",
+          "Safety first: every new tool and battery is explained before it is used",
+          "Robotics event training begins after Stage 1"
         ],
-        "image": "/images/service-inperson.png",
-        "imageAlt": "Two people in conversation at a table with an open laptop showing a dashboard"
+        "image": "/images/real/juniors-building-small-robot.jpg",
+        "imageAlt": "Two DS Robotics juniors in red team hoodies assembling a small robot with screwdrivers"
+      }
+    ]
+  },
+  "programme": {
+    "name": "The Champion Pathway",
+    "grades": "Grades 4–12",
+    "totalHours": "200 hours",
+    "tagline": "Personalised Robotics and Artificial Intelligence (AI) education in three progressive stages, {totalHours} in total.",
+    "facts": {
+      "experience": "No prior experience is required.",
+      "delivery": "Hybrid: mainly live online, with in-person sessions at our premises.",
+      "kits": "Three robotics kits, one for each stage, delivered to your home. Your child keeps them.",
+      "mentor": "A dedicated mentor supports your child throughout. The mentor plans the pathway together with the family and monitors progress.",
+      "adapted": "Topics are adapted to each child's grade: younger children work through simpler, guided versions, and older students go deeper.",
+      "safety": "Safety first: every new tool and battery is explained before it is used.",
+      "requirements": "A laptop with basic specifications and a reliable high-speed internet connection, ready before the first class.",
+      "certificates": "A certificate for each stage, plus a project portfolio.",
+      "fees": "For details of the programme fee and applicable terms, please contact DS Inventek.",
+      "eventsStart": "Event training begins after Stage 1.",
+      "eventsExpenses": "All expenses associated with participation in robotics competitions, including competition-specific robot development, registration fees, travel, meals and accommodation, are borne by the student's family.",
+      "specialisation": "In Stage 3, your child chooses one option: Self-Balancing Robot, Drone or Own Project (Your Idea). The common seasons are taken by every child; Season 4 follows the option chosen.",
+      "ownProject": "Students who choose their own project receive advanced electronic boards from DS Inventek. Only the boards are provided; the student builds the rest, with their dedicated mentor guiding them from the initial idea to the completed project.",
+      "specialist": "Specialist Pathways are optional extra courses, separate from the {totalHours} of {programme}."
+    },
+    "learn": {
+      "question": "What does a child learn in a robotics course?",
+      "answer": "With DS Inventek, your child learns electronics, mechanics, coding and Artificial Intelligence (AI) by building working robots, and learns to explain that work to others."
+    },
+    "fit": {
+      "title": "Who this programme suits, and who it may not suit",
+      "suits": [
+        "Your child is in {gradesLong}, even with no experience.",
+        "Your child likes to build things, take them apart and find out why they stopped working.",
+        "Your family is happy with classes that are mainly live online.",
+        "You want a long, step-by-step programme: {stagesWord} stages, {totalHours} in total.",
+        "Your child would like to train for robotics competitions after Stage 1."
+      ],
+      "mayNotSuit": [
+        "Your child has not reached Grade 4 yet.",
+        "You want only offline classes. In-person sessions are one part of the programme.",
+        "You do not have a laptop and reliable high-speed internet at home.",
+        "You are looking for a short workshop. Stages 1 and 2 are compulsory and take {stage1Hours} and {stage2Hours}.",
+        "Your child only wants to make apps or games on a screen."
+      ]
+    },
+    "fees": {
+      "question": "How much do robotics classes cost, and what should be included?",
+      "answer": "Fees for robotics classes in India depend on the hours, the kit and who teaches, so compare what you get and not only the price. Before you pay, ask how many hours are included, whether your child keeps the kit, who the mentor is and what costs extra. For the DS Inventek fee, message or call us with your child's grade. A mentor talks with you about your child, explains the fee and suggests the right pathway.",
+      "includes": [
+        "The complete {stagesWord}-stage programme: {totalHours}, with a dedicated mentor.",
+        "Three robotics kits, one for each stage, delivered to your home. Your child keeps them.",
+        "Focused training for robotics competitions, after Stage 1.",
+        "Exposure to one international robotics event. The expenses of the event are separate.",
+        "A certificate for each stage and a project portfolio."
+      ],
+      "separate": [
+        "All expenses of taking part in robotics competitions: competition-specific robot development, registration fees, travel, meals and accommodation.",
+        "A laptop with basic specifications and a reliable high-speed internet connection.",
+        "Parts for an own project in Stage 3. We provide the advanced electronic boards only."
+      ]
+    },
+    "glance": [
+      {
+        "icon": "graduation-cap",
+        "label": "{grades}",
+        "from": "experience"
       },
       {
-        "id": "trainer-certification",
-        "icon": "🏅",
-        "title": "Faculty Certification Program",
-        "audience": "Educators · Trainers · Institutions",
-        "ctaBadge": "Enquire Now",
-        "desc": "Certify your educators with credentials from World Champions. Industry-recognized, NEP 2020-aligned faculty training.",
-        "longDesc": "Transform your educators into certified robotics instructors. Our intensive certification program covers electronics fundamentals, programming, mechanical design, and effective STEM pedagogy — all taught by engineers who've won international championships. Graduates receive lifetime access to curriculum updates and dedicated support.",
-        "features": [
-          "Industry-recognized certification",
-          "2-week intensive training bootcamp",
-          "Electronics, coding & mechanical design",
-          "STEM pedagogy & classroom management",
-          "Lifetime curriculum updates & support",
-          "Job placement assistance included"
-        ],
-        "image": "/images/service-certification.png",
-        "imageAlt": "A hand writing notes on paper beside a cup of coffee and a notebook"
+        "icon": "layers",
+        "label": "Three stages",
+        "from": "stages"
+      },
+      {
+        "icon": "package",
+        "label": "Three robotics kits",
+        "from": "kits"
+      },
+      {
+        "icon": "globe",
+        "label": "Hybrid delivery",
+        "from": "delivery"
+      },
+      {
+        "icon": "users",
+        "label": "Dedicated mentor",
+        "from": "mentor"
+      },
+      {
+        "icon": "sprout",
+        "label": "Personalised",
+        "from": "adapted"
+      }
+    ],
+    "outcomes": [
+      {
+        "icon": "circuit-board",
+        "title": "Electronics & Mechanics",
+        "text": "Explain circuits, sensors, motors and mechanisms, and build them safely."
+      },
+      {
+        "icon": "brain-circuit",
+        "title": "Artificial Intelligence (AI)",
+        "text": "Understand how machines see, learn and make decisions."
+      },
+      {
+        "icon": "microchip",
+        "title": "Coding",
+        "text": "Write, test and debug robot programs, from visual programming to C/C++."
+      },
+      {
+        "icon": "star",
+        "title": "Confidence & Presentation",
+        "text": "Present their work and solve problems collaboratively."
+      },
+      {
+        "icon": "bot",
+        "title": "Robotics",
+        "text": "Design, build and test robots that move and make decisions."
+      },
+      {
+        "icon": "file-text",
+        "title": "Portfolio",
+        "text": "Showcase working robots and projects at school and beyond."
+      }
+    ],
+    "specialisations": [
+      {
+        "icon": "gauge",
+        "title": "Self-Balancing Robot",
+        "short": "Self-balancing",
+        "text": "balance, speed and steering"
+      },
+      {
+        "icon": "drone",
+        "title": "Drone",
+        "short": "Drone",
+        "text": "how drones fly, safe flying and missions"
+      },
+      {
+        "icon": "lightbulb",
+        "title": "Own Project (Your Idea)",
+        "short": "Own project",
+        "text": "only advanced boards are provided; your child builds the rest"
+      }
+    ],
+    "events": [
+      {
+        "icon": "target",
+        "title": "Competition training",
+        "text": "Focused preparation in the technical and practical skills required for competitions, including formats, rules and judging; building, tuning and testing a robot; timed team runs and presenting to judges."
+      },
+      {
+        "icon": "trophy",
+        "title": "National-level competitions",
+        "text": "Opportunities to take part in suitable events, based on readiness and event requirements."
+      },
+      {
+        "icon": "globe",
+        "title": "International exposure",
+        "text": "The programme includes exposure to one international robotics event."
+      }
+    ],
+    "seasonSteps": [
+      {
+        "title": "Discover",
+        "text": "A real-world problem comes first, then the science behind it."
+      },
+      {
+        "title": "Build",
+        "text": "Your child builds, tests and explains a working project."
+      },
+      {
+        "title": "Challenge",
+        "text": "Each season ends with a practical challenge that shows what your child can do."
+      }
+    ],
+    "included": [
+      "kits",
+      "mentor",
+      "delivery",
+      "certificates",
+      "safety"
+    ],
+    "enrolment": [
+      {
+        "title": "Get in Touch",
+        "text": "Call or WhatsApp DS Inventek."
+      },
+      {
+        "title": "Mentor Consultation",
+        "text": "Discuss the student's grade and interests."
+      },
+      {
+        "title": "Pathway Planning",
+        "text": "Receive a personalised learning pathway."
+      },
+      {
+        "title": "Enrolment",
+        "text": "Review fees, complete enrolment and payment."
+      },
+      {
+        "title": "Programme Begins",
+        "text": "Receive the Stage 1 kit and start learning."
+      }
+    ],
+    "downloads": [
+      {
+        "id": "champion-pathway-curriculum",
+        "label": "Download Curriculum"
+      },
+      {
+        "id": "champion-pathway-proposal",
+        "label": "Download Proposal"
       }
     ]
   },
   "courses": {
     "hero": {
-      "title": "Build Real Robots. Not Simulations.",
-      "subtitle": "Competition-grade hardware. World Champion instructors. Projects you'll actually keep."
+      "title": "Robotics & AI Courses for Kids and Teens",
+      "subtitle": "{programme} is a robotics and AI programme for {gradesLong}: three stages, {totalHours} in total. Your child builds real robots, keeps the kits and has a dedicated mentor throughout."
     },
-    "learningPath": {
-      "eyebrow": "Structured Progression",
-      "title": "From Zero to Competition-Ready",
-      "stages": [
-        {
-          "stage": "Foundation",
-          "title": "Master the Basics",
-          "courses": ["Basic Electronics & Robotics Foundation"],
-          "desc": "Learn circuits, sensors, and mechanical fundamentals by building 20+ real hardware projects. Perfect for beginners with zero experience."
-        },
-        {
-          "stage": "Intermediate",
-          "title": "Smart Systems",
-          "courses": ["Quad Bot – ESP32 Smart Robotics"],
-          "desc": "Build walking robots with Wi-Fi control, voice commands, and gesture recognition. Master IoT and wireless integration."
-        },
-        {
-          "stage": "Advanced",
-          "title": "Autonomous Intelligence",
-          "courses": ["Gyro Bot – STM32 Autonomous Robotics"],
-          "desc": "Design self-balancing robots with AI vision, LiDAR navigation, and PID control. Competition-ready engineering."
-        }
-      ]
+    "specialist": {
+      "eyebrow": "Optional extra courses",
+      "title": "Specialist Pathways",
+      "from": "specialist",
+      "subtitle": "Each is a year-long course on one advanced robot."
     },
     "faq": {
       "title": "Common Questions",
       "list": [
         {
-          "q": "Do I need any prior experience?",
-          "a": "None at all. Our Foundation course starts from absolute zero — we've taught complete beginners who've never touched a circuit board."
+          "q": "Which grades is the programme for?",
+          "from": [
+            "forGrades",
+            "adapted"
+          ]
         },
         {
-          "q": "What hardware do I get to keep?",
-          "a": "Everything. All course kits, microcontrollers, sensors, and components are yours. You leave with working robots you built yourself."
+          "q": "Does my child need any prior experience?",
+          "from": [
+            "experience"
+          ]
         },
         {
-          "q": "Is certification industry-recognized?",
-          "a": "Yes. Completion certificates are issued by DS Inventek, a DPIIT-recognized company founded by World Champions."
+          "q": "How many hours does it take to learn robotics from beginner to advanced?",
+          "a": "{programme} takes a student from beginner to advanced in {totalHours} in total: {stage1Hours} in Stage 1 Explorer, {stage2Hours} in Stage 2 Builder and {stage3Hours} in Stage 3 Advanced Robotics."
         },
         {
-          "q": "Online or in-person?",
-          "a": "Both. Online courses ship hardware to your door with live sessions. In-person available at Chennai and Puducherry centers."
+          "q": "What is a good robotics course for a 10th standard student?",
+          "a": "One that goes beyond the basics and reaches real coding and AI. A 10th standard student can join {programme} with no experience. Older students go deeper into every topic: circuits and first programs in Stage 1, C++ in Stage 2, then computer vision and AI in Stage 3. If board exams are coming up, tell the mentor when you plan the pathway together."
+        },
+        {
+          "q": "What does my child choose in Stage 3?",
+          "from": [
+            "specialisation",
+            "ownProject"
+          ]
+        },
+        {
+          "q": "Is it online or in person?",
+          "from": [
+            "delivery"
+          ]
+        },
+        {
+          "q": "Who guides my child?",
+          "from": [
+            "mentor"
+          ]
+        },
+        {
+          "q": "Which kits are included?",
+          "from": [
+            "kits"
+          ]
+        },
+        {
+          "q": "What do we need at home?",
+          "from": [
+            "requirements"
+          ]
+        },
+        {
+          "q": "How does each season end?",
+          "from": [
+            "seasonEnd"
+          ]
+        },
+        {
+          "q": "Will my child receive a certificate?",
+          "from": [
+            "certificates"
+          ]
+        },
+        {
+          "q": "When does robotics event training begin?",
+          "from": [
+            "eventsStart",
+            "eventsExpenses"
+          ]
+        },
+        {
+          "q": "What are the fees?",
+          "from": [
+            "fees"
+          ]
+        },
+        {
+          "q": "Are the Specialist Pathways part of the programme?",
+          "from": [
+            "specialist"
+          ]
         }
       ]
     },
     "cta": {
       "title": "Ready to Build?",
-      "subtitle": "Register your interest and we'll help you choose the right course for your skill level.",
-      "primaryText": "Request a consultation →",
-      "primaryHref": "/contact",
+      "subtitle": "Talk to a mentor about your child's grade and interests, and plan the right pathway together.",
+      "primaryText": "Talk to a mentor →",
+      "primaryHref": "/contact?subject=talk",
       "secondaryText": "View solutions",
       "secondaryHref": "/services"
     },
     "list": [
       {
         "id": "basic-electronics",
-        "name": "Basic Electronics & Robotics Foundation",
-        "level": "Level 1",
-        "duration": "40 hrs",
-        "desc": "Learn electronics and robotics fundamentals with hands-on circuit building.",
-        "longDesc": "This program introduces children to the fascinating world of electronics through a fully hands-on, project-based journey. Rather than focusing on complicated theory, students learn by doing — building real circuits, wiring their own gadgets and watching their creations come to life. Over 9 progressive modules, they will construct 20 exciting projects including automatic night lamps, motion detectors, and solar-powered devices, gaining practical engineering confidence.",
-        "modules": [
-          "Module 1: Getting Started with Electronics & Safety",
-          "Module 2: Understanding Electricity & Circuits (Voltage, Current, Resistance)",
-          "Module 3: Building Circuits on Breadboards (Wiring Diagrams)",
-          "Module 4: Working with Everyday Components (LEDs, Switches, Buzzers)",
-          "Module 5: Sensors & Smart Electronics (Infrared, Temperature, Light, Moisture)",
-          "Module 6: Motors & Motion (Fan speeds, Direction, Moving vehicle base)",
-          "Module 7: Advanced Components (Capacitors, Diodes, Transistors, Relays)",
-          "Module 8: Timing & Control Systems (Integrated Circuits, 555 Timer, Traffic lights)",
-          "Module 9: Renewable Energy & Capstone Projects (Solar panels, Solar cars)"
+        "shortName": "Stage 1 Explorer",
+        "name": "Stage 1 Explorer: Build the Foundation",
+        "level": "Stage 1",
+        "track": "core",
+        "duration": "40 hours",
+        "rule": "Compulsory",
+        "kitName": "Explorer Robotics Kit",
+        "desc": "Electronics, mechanical engineering and robotics foundation. Your child learns how electricity, machines, sensors and code come together, and finishes the stage by building and driving their own rover.",
+        "longDesc": "Explorer is where every child begins the pathway. It has six seasons, and each one ends with a season challenge. The stage includes an introduction to visual programming.",
+        "seasons": [
+          {
+            "number": 1,
+            "name": "Spark",
+            "theme": "Electrical engineering",
+            "topics": [
+              "What makes a robot a robot",
+              "Electricity, voltage, current and resistance",
+              "Series and parallel circuits",
+              "Reading circuit diagrams and finding faults"
+            ],
+            "builds": "Safe circuits, measured with a multimeter",
+            "challenge": "Smart Circuit Challenge"
+          },
+          {
+            "number": 2,
+            "name": "Components",
+            "theme": "Electronic components and systems",
+            "topics": [
+              "Switches, LEDs and buzzers",
+              "DC motors and direction control",
+              "Batteries and power",
+              "Capacitors, diodes, transistors and relays"
+            ],
+            "builds": "A smart alarm and control system",
+            "challenge": "Smart Electronics Challenge"
+          },
+          {
+            "number": 3,
+            "name": "Machines",
+            "theme": "Mechanical engineering",
+            "topics": [
+              "Structures and strength",
+              "Levers and mechanical advantage",
+              "Pulleys, gears and gear ratios",
+              "Friction, traction and rover design"
+            ],
+            "builds": "A bridge, a crane and a hill-climbing chassis",
+            "challenge": "Mechanical Engineering Challenge"
+          },
+          {
+            "number": 4,
+            "name": "Sense",
+            "theme": "Sensors and smart electronics",
+            "topics": [
+              "How sensors detect the world",
+              "Light sensing",
+              "Object detection",
+              "Temperature and moisture sensing"
+            ],
+            "builds": "An automatic night lamp and a smart security system",
+            "challenge": "Smart Sensing Challenge"
+          },
+          {
+            "number": 5,
+            "name": "Brain",
+            "theme": "Programming and controllers",
+            "topics": [
+              "Computational thinking and flowcharts",
+              "Conditions, decisions and loops",
+              "The microcontroller board",
+              "First programs"
+            ],
+            "builds": "A programmable traffic light",
+            "challenge": "Programmable Gadget Challenge"
+          },
+          {
+            "number": 6,
+            "name": "Move and compete",
+            "theme": "Integrated robotics engineering",
+            "topics": [
+              "Robot design and architecture",
+              "Motors and drive",
+              "Bringing electronics and mechanics together",
+              "Testing and improving a design"
+            ],
+            "builds": "The Explorer Rover, with automatic headlights",
+            "challenge": "DS Inventek Explorer Championship"
+          }
         ],
-        "image": "/images/course-electronics.png",
-        "imageAlt": "Hands using tweezers and a screwdriver to solder components onto a circuit board with a heat sink"
+        "image": "/images/real/junior-smiling-while-building.jpg",
+        "imageAlt": "A DS Robotics junior smiling while building a small robot, with a teammate beside him"
       },
       {
         "id": "quad-bot",
-        "name": "Quad Bot – ESP32 Smart Robotics",
-        "level": "Level 2",
-        "duration": "60 hrs",
-        "desc": "Build and program a four-legged walking robot using ESP32 with wireless control.",
-        "longDesc": "This smart robotics program focuses on legged locomotion and modern wireless integrations. Taught using the ESP32 platform, students will build a four-legged walking robot. They will cover five advanced project configurations: driving the robot via Infrared remote controller signals, implementing ultrasonic obstacle avoidance, configuring Wi-Fi hosting server control from smartphones, and programming voice-command operations and wireless motion-gesture glove controls (using the MPU6050 sensor).",
-        "modules": [
-          "Module 1: Quad Bot Chassis Assembly, Mechanical Linkages & Servo Calibration",
-          "Module 2: IR Remote Control Smart Robot (ESP32 remote signal decoding)",
-          "Module 3: Obstacle Avoidance Smart Robot (Ultrasonic sound wave navigation)",
-          "Module 4: Wi-Fi Controlled Smart Robot (Smartphone web server integration)",
-          "Module 5: Voice & Speech Controlled Smart Robot (Speech command algorithms)",
-          "Module 6: Gesture & Motion Controlled Smart Robot (MPU6050 wireless glove control)"
+        "shortName": "Stage 2 Builder",
+        "name": "Stage 2 Builder: Develop Robotics Skills",
+        "level": "Stage 2",
+        "track": "core",
+        "duration": "60 hours",
+        "rule": "Compulsory",
+        "kitName": "Quad Bot Robotics Kit",
+        "desc": "From a rover you drive to a robot that thinks. Your child learns to code in C++ and builds a four-wheel robot that senses, decides and moves on its own.",
+        "longDesc": "In Builder, your child works on the Quad Bot, a four-wheel robot. The stage has five seasons, and each one ends with a season challenge.",
+        "seasons": [
+          {
+            "number": 1,
+            "name": "Code like an engineer",
+            "theme": "Programming",
+            "topics": [
+              "Coding in C++",
+              "Functions and debugging",
+              "Using sensors, servos and remotes",
+              "Organising robot behaviour"
+            ],
+            "builds": "A robot that avoids obstacles",
+            "challenge": "Coding challenge"
+          },
+          {
+            "number": 2,
+            "name": "Talk and remember",
+            "theme": "Communication",
+            "topics": [
+              "Robots that send and receive commands",
+              "Bluetooth control from a phone",
+              "Saving settings on the robot",
+              "Wi-Fi web control"
+            ],
+            "builds": "A phone-controlled robot",
+            "challenge": "Remote control challenge"
+          },
+          {
+            "number": 3,
+            "name": "Feedback and sensing",
+            "theme": "Precise movement",
+            "topics": [
+              "Measuring wheel movement",
+              "Exact distances and turns",
+              "Line following"
+            ],
+            "builds": "A line-following robot",
+            "challenge": "Line and obstacle challenge"
+          },
+          {
+            "number": 4,
+            "name": "Mechanisms and IoT",
+            "theme": "Mechanisms and data",
+            "topics": [
+              "Gears, grippers and lifts",
+              "Designing a part in CAD",
+              "Power and wiring",
+              "Live data on a phone"
+            ],
+            "builds": "A pick-and-place robot",
+            "challenge": "Mission challenge"
+          },
+          {
+            "number": 5,
+            "name": "Team and innovation",
+            "theme": "Teamwork",
+            "topics": [
+              "Robot games in teams",
+              "Strategy and team roles",
+              "An innovation project",
+              "Presenting the work"
+            ],
+            "builds": "A team robot and an innovation prototype",
+            "challenge": "Team challenge and presentation"
+          }
         ],
-        "image": "/images/course-quadbot.png",
-        "imageAlt": "A student working on a laptop connected to an electronics testing rig with wiring harnesses in a lab"
+        "image": "/images/real/juniors-building-together.jpg",
+        "imageAlt": "DS Robotics juniors in red team hoodies building and wiring a small robot together at a pit table"
       },
       {
-        "id": "gyro-bot",
-        "name": "Gyro Bot – STM32 Autonomous Robotics",
-        "level": "Level 3",
-        "duration": "100 hrs",
-        "desc": "Master autonomous self-balancing and navigation using STM32 microcontrollers and gyroscopic sensors.",
-        "longDesc": "An advanced, embedded systems and control engineering curriculum built on the STM32 microcontroller and Yahboom SBR-STM32 platform. Over 10 modules, students learn professional workflows (Keil MDK, STM32CubeIDE, and VSCode) and embedded C programming. They will implement PID control algorithms,Complementary/Kalman filtering, app controls, K210 AI computer vision (for colour, QR-code, and number tracking), Lidar spatial navigation (obstacle avoidance and wall-tracking), and trace schematics to understand PCB hardware design.",
-        "modules": [
-          "Module 1: Getting Started & Professional STM32 Toolchain (Keil MDK & CubeIDE)",
-          "Module 2: STM32 Embedded Programming Foundations (GPIO, Interrupts, Timers, PWM, I2C, SPI)",
-          "Module 3: Actuators, DC Motors, Wheel Encoders & MPU6050 Gyroscopic Readouts",
-          "Module 4: Control Theory & PID Tuning (Position vs. Incremental PID, Cascade loops)",
-          "Module 5: The Science of Dynamic Self-Balancing (MPU6050 DMP, Kalman & Complementary fusion)",
-          "Module 6: Autonomous Behaviours & Bluetooth Smartphone App Controls",
-          "Module 7: Intelligent Perception & K210 Edge AI Vision (QR-code, Colour, & Object Recognition)",
-          "Module 8: Lidar Navigation (Obstacle avoidance, Guarding, Patrolling, Wall-tracking)",
-          "Module 9: LQR Optimal Control Theory, Balance Mathematics & Hardware Circuit Analysis",
-          "Module 10: Capstone Project: Autonomous Driving Self-Balancing Smart Car"
+        "id": "advanced-robotics",
+        "shortName": "Stage 3 Advanced Robotics",
+        "name": "Stage 3 Advanced Robotics: Choose Your Specialisation",
+        "level": "Stage 3",
+        "track": "core",
+        "duration": "100 hours",
+        "rule": "Choose one option",
+        "kitName": "One Advanced Robotics Kit",
+        "desc": "Advanced robotics, including Artificial Intelligence (AI). Your child chooses one option: a self-balancing robot, a drone or their own project.",
+        "longDesc": "The stage has five seasons, and each one ends with a season challenge. Four seasons are common to every child. Season 4 follows the option your child chose.",
+        "seasons": [
+          {
+            "number": 1,
+            "name": "Seeing robots",
+            "theme": "Vision and AI",
+            "topics": [
+              "How computers see images",
+              "Colour and object tracking",
+              "Training a simple AI model",
+              "Robots that act on what they see"
+            ],
+            "builds": "A camera-guided robot",
+            "challenge": "Vision challenge"
+          },
+          {
+            "number": 2,
+            "name": "Robot brains",
+            "theme": "Robot software",
+            "topics": [
+              "How real robots are programmed",
+              "Maze solving",
+              "Path planning",
+              "Robots that find their way"
+            ],
+            "builds": "A maze-solving robot",
+            "challenge": "Navigation challenge"
+          },
+          {
+            "number": 3,
+            "name": "Control and motion",
+            "theme": "Advanced control",
+            "topics": [
+              "Knowing where the robot is",
+              "Smooth, accurate movement",
+              "Feedback control",
+              "Robot arm movement"
+            ],
+            "builds": "A robot that follows a planned path",
+            "challenge": "Precision challenge"
+          },
+          {
+            "number": 4,
+            "name": "Your robot",
+            "theme": "Self-balancing, drone or own project",
+            "topics": "specialisations",
+            "builds": "The advanced robot or project your child chose",
+            "challenge": "Robot demonstration"
+          },
+          {
+            "number": 5,
+            "name": "Capstone",
+            "theme": "Design, build and present",
+            "topics": [
+              "Planning a complete robotics project",
+              "Building, testing and improving it",
+              "Presenting it to an audience"
+            ],
+            "builds": "A capstone project and a project portfolio",
+            "challenge": "Capstone presentation"
+          }
         ],
-        "image": "/images/course-balancing.png",
-        "imageAlt": "Close-up of a green microcontroller board with colorful jumper wires on a workbench"
+        "image": "/images/real/junior-driving-in-arena.jpg",
+        "imageAlt": "A DS Robotics junior placing his robot in a competition arena before a match"
+      },
+      {
+        "id": "balance-bot",
+        "shortName": "Balance Bot",
+        "name": "Balance Bot: STM32 Self-Balancing Robot",
+        "level": "Specialist",
+        "track": "specialist",
+        "duration": "56 weeks",
+        "desc": "Program a two-wheeled self-balancing robot on the STM32: peripherals, sensor fusion, PID and cascade control, and an introduction to LQR. After Stage 2.",
+        "longDesc": "A year-long specialist pathway on the Yahboom SBR-STM32 self-balancing robot. Students move from the ESP32 to professional STM32 tools, program its peripherals directly, read the motion sensor, and build the control loops that keep a two-wheeled robot upright: an upright PD loop, a speed PI loop and steering control. They compare complementary and Kalman filters, meet LQR control, and read the robot's circuit diagrams. Tuning is done with recorded data, not guesswork. The capstone is an autonomous self-balancing car.",
+        "modules": [
+          "Embedded readiness and the STM32 toolchain (STM32CubeIDE or Keil MDK)",
+          "STM32 peripherals: GPIO, interrupts, USART, ADC, timers and PWM, I2C, SPI, watchdog and DMA",
+          "Motors, wheel encoders and the 6-axis motion sensor",
+          "PID and cascade control: upright PD, speed PI and steering PD",
+          "Angle estimation: DMP, complementary and Kalman filters",
+          "Self-balancing integration and a balanced autonomous mission",
+          "Introduction to LQR, sensor add-ons and a circuit design review",
+          "Capstone: the Balance Bot Grand Challenge"
+        ],
+        "facts": [
+          {
+            "label": "Who it's for",
+            "value": "Advanced students, after Stage 2 Builder (Stage 3 recommended)"
+          },
+          {
+            "label": "Length",
+            "value": "56 weeks, one 1-hour class a week (56 hours)"
+          },
+          {
+            "label": "Robot",
+            "value": "Yahboom SBR-STM32 self-balancing robot (STM32F103)"
+          },
+          {
+            "label": "Final project",
+            "value": "An autonomous self-balancing smart car"
+          },
+          {
+            "label": "Assessment",
+            "value": "12 challenges built into the 56 weeks."
+          }
+        ]
+      },
+      {
+        "id": "crazyflie-drone",
+        "shortName": "Crazyflie Drone",
+        "name": "Drone Engineering: Crazyflie 2.1+ Aerial Robotics",
+        "level": "Specialist",
+        "track": "specialist",
+        "duration": "56 weeks",
+        "desc": "Program a 29-gram open-source drone: firmware, telemetry, Python missions, indoor positioning and swarms, with MATLAB and Simulink modelling. After Stage 3.",
+        "longDesc": "A year-long specialist pathway on the Bitcraze Crazyflie 2.1+, a 29-gram drone built for research and teaching. Students study its firmware and radio link, log flight data, add sensor decks, tune flight control and write Python missions with the cflib library. MATLAB and Simulink are used to model and simulate the drone before anything is tested on the real one. Later phases cover indoor positioning, perception and flying several drones together. Every flight is simulator-first, and real flights happen only indoors under adult supervision.",
+        "modules": [
+          "Crazyflie system readiness, hardware and flight safety",
+          "Firmware and embedded architecture",
+          "Radio, telemetry and the Python host interface (cflib)",
+          "Sensors and expansion decks",
+          "Flight control performance, with MATLAB and Simulink modelling",
+          "Python flight programming and indoor positioning",
+          "Perception and expansion engineering",
+          "Swarm robotics and the Aerial Robotics Grand Challenge"
+        ],
+        "facts": [
+          {
+            "label": "Who it's for",
+            "value": "Advanced students, after Stage 3 Advanced Robotics (Stage 2 graduates after a skills check)"
+          },
+          {
+            "label": "Length",
+            "value": "56 weeks, one 1-hour class a week (56 hours)"
+          },
+          {
+            "label": "Drone",
+            "value": "Bitcraze Crazyflie 2.1+"
+          },
+          {
+            "label": "Final project",
+            "value": "An aerial robotics mission and swarm design, with an evidence file"
+          },
+          {
+            "label": "Safety",
+            "value": "Simulator and props-off bench tests first. Real flights only indoors, with adult supervision"
+          },
+          {
+            "label": "Assessment",
+            "value": "12 challenges built into the 56 weeks."
+          }
+        ]
+      },
+      {
+        "id": "dogzilla",
+        "shortName": "DOGZILLA-Lite",
+        "name": "DOGZILLA-Lite: AI Quadruped Robotics",
+        "level": "Specialist",
+        "track": "specialist",
+        "duration": "56 weeks",
+        "desc": "A four-legged robot with a camera and arm: gaits, OpenCV vision, object detection, voice and language-model task planning within safety limits. After Stage 3.",
+        "longDesc": "A year-long specialist pathway on the Yahboom DOGZILLA-Lite, a four-legged robot with a three-joint arm, camera, audio, display and motion sensor, running on a Raspberry Pi CM5. Students calibrate its servos, work out leg kinematics and gaits, then add perception with OpenCV, object detection and tracking. They use the arm to pick things up, add voice interaction, and finish by letting a large language model plan tasks inside fixed safety limits. A person can always stop the robot by hand.",
+        "modules": [
+          "Platform readiness and system operations",
+          "Quadruped mechanics and servo engineering",
+          "Kinematics, gait and posture",
+          "OpenCV for robot perception, visual recognition and detection",
+          "Turning what the robot sees into movement",
+          "Robotic arm and manipulation",
+          "Voice, audio and human-robot interaction",
+          "Language models and embodied intelligence, then an integrated capstone mission"
+        ],
+        "facts": [
+          {
+            "label": "Who it's for",
+            "value": "Advanced students, after Stage 3 Advanced Robotics (Stage 2 graduates after a skills check)"
+          },
+          {
+            "label": "Length",
+            "value": "56 weeks, one 1-hour class a week (56 hours)"
+          },
+          {
+            "label": "Robot",
+            "value": "Yahboom DOGZILLA-Lite (Raspberry Pi CM5): 12 leg joints and a 3-joint arm"
+          },
+          {
+            "label": "Final project",
+            "value": "A mission that combines vision, walking, the arm and voice"
+          },
+          {
+            "label": "Note",
+            "value": "Language-model features need an internet connection"
+          },
+          {
+            "label": "Assessment",
+            "value": "12 challenges built into the 56 weeks."
+          }
+        ]
+      },
+      {
+        "id": "mechdog",
+        "shortName": "MechDog",
+        "name": "MechDog: ESP32 Quadruped Robotics",
+        "level": "Specialist",
+        "track": "specialist",
+        "duration": "56 weeks",
+        "desc": "Program an ESP32 robot dog in Python and Arduino C++: servos, gaits, sensors, ESP32-S3 vision, voice and wireless telemetry. After Stage 2.",
+        "longDesc": "A year-long specialist pathway on the Hiwonder MechDog Advanced, a robot dog with eight servo joints and an ESP32 controller. Students program it two ways, in Python and in Arduino C++, and learn how each one builds and runs. They calibrate servos, study gaits and posture, read the IMU and ultrasonic sensor, then add the ESP32-S3 vision module, voice, display and touch modules. Later phases cover autonomous missions, wireless control and telemetry, and a multi-robot challenge.",
+        "modules": [
+          "Platform and hardware foundations",
+          "ESP32 programming in Python and Arduino C++",
+          "Servo engineering and mechanical calibration",
+          "Quadruped kinematics, gait and posture",
+          "Sensors, IMU and embedded input/output",
+          "Motion programming and behaviour design",
+          "ESP32-S3 vision: colours, target tracking and line following",
+          "Voice, audio, display and touch modules",
+          "Autonomous missions, wireless control and telemetry",
+          "Multi-robot challenges and a validated capstone"
+        ],
+        "facts": [
+          {
+            "label": "Who it's for",
+            "value": "Advanced students, after Stage 1 and Stage 2 (Stage 3 recommended for the capstone)"
+          },
+          {
+            "label": "Length",
+            "value": "56 weeks, one class a week"
+          },
+          {
+            "label": "Robot",
+            "value": "Hiwonder MechDog Advanced (ESP32, with an ESP32-S3 vision module)"
+          },
+          {
+            "label": "Final project",
+            "value": "A documented capstone with tested code and measured performance"
+          },
+          {
+            "label": "Assessment",
+            "value": "12 challenges built into the 56 weeks."
+          }
+        ]
       }
     ]
   },
   "roboticsSports": {
     "slug": "robotics-sports-training",
-    "eyebrow": "Team & Individual Events",
+    "eyebrow": "After Stage 1",
     "title": "Robotics Sports Training",
-    "tagline": "Runs in parallel with the core curriculum, throughout the program.",
-    "overview": "Alongside the core electronics and robotics courses, every student trains across a full lineup of competitive robotics sports. Each event builds real-world engineering skill under real-world pressure — designing, building, tuning, testing, and competing — while developing teamwork, strategic thinking, and the confidence that comes from competing on a live field. New events are added to the program over time as the curriculum grows.",
-    "moreEventsNote": "…with more competitive robotics events added to the program over time.",
-    "image": "/images/course-robotics.png",
+    "tagline": "Focused preparation for robotics competitions, beginning after Stage 1.",
+    "overview": "After Stage 1, students receive focused preparation in the technical and practical skills required for robotics competitions: understanding formats, rules and judging, building and tuning a robot, and working as a team in timed runs.",
+    "eventsIntro": "These are examples of robotics event types. Not every student trains in all ten.",
+    "moreEventsNote": "Opportunities to take part depend on the student's readiness and each event's requirements.",
+    "image": "/images/real/juniors-repairing-robot-in-pits.jpg",
+    "imageAlt": "DS Robotics juniors repairing their competition robot between fights in the pits",
     "events": [
       {
         "id": "robo-soccer",
+        "icon": "target",
         "name": "Robo Soccer",
         "description": "Team-based robots battle to control the ball and score goals, blending mechanical design with live strategy and driving skill.",
         "image": "/images/course-robotics.png"
       },
       {
         "id": "robo-race",
+        "icon": "gauge",
         "name": "Robo Race",
         "description": "Each student tunes and drives their own robot for the fastest clean lap, testing motor control and driving precision.",
         "image": "/images/course-robotics.png"
       },
       {
         "id": "robo-sumo",
+        "icon": "swords",
         "name": "Robo Sumo",
         "description": "Two robots go head-to-head in a ring, using power, traction, and smart tactics to push the opponent out.",
         "image": "/images/course-robotics.png"
       },
       {
         "id": "line-follower",
+        "icon": "route",
         "name": "Line Follower",
         "description": "Autonomous robots read and follow a marked path using sensors, competing on speed and accuracy.",
         "image": "/images/course-robotics.png"
       },
       {
         "id": "maze-solver",
+        "icon": "puzzle",
         "name": "Maze Solver",
         "description": "Robots autonomously map an unknown maze and find the shortest path to the goal, building on sensing and algorithmic logic.",
         "image": "/images/course-robotics.png"
       },
       {
         "id": "rover-challenge",
+        "icon": "car",
         "name": "Rover Challenge",
         "description": "All-terrain rovers navigate rough, unpredictable ground to complete objective-based tasks, testing mechanical toughness and driving skill.",
         "image": "/images/course-robotics.png"
       },
       {
         "id": "robo-war",
+        "icon": "zap",
         "name": "Robo War (Combat Robotics)",
         "description": "Armored robots battle head-to-head with weapons like spinners and flippers until one is disabled — the flagship event, and the exact discipline DS Inventek's founders won their World Championship in.",
-        "image": "/images/course-robotics.png"
+        "image": "/images/real/godspeed-in-the-pits.jpg",
+        "imageAlt": "The DS Robotics combat robot Godspeed, painted blue and red with a gold drum weapon, on a workbench in the pits"
       },
       {
         "id": "drone-racing",
+        "icon": "drone",
         "name": "Drone Racing",
         "description": "Students pilot small racing drones through timed obstacle courses, mastering flight control and precision piloting.",
         "image": "/images/course-robotics.png"
       },
       {
         "id": "submarine-rov",
+        "icon": "radar",
         "name": "Submarine (Underwater ROV)",
         "description": "Students build and pilot a tethered underwater robot through underwater tasks, learning buoyancy control and remote operation.",
         "image": "/images/course-robotics.png"
       },
       {
         "id": "pick-and-place",
+        "icon": "hand",
         "name": "Pick and Place",
         "description": "Students build and program a robotic arm to accurately pick up and place objects at target locations — a core skill in industrial automation.",
         "image": "/images/course-robotics.png"
@@ -692,10 +1345,10 @@
   "careers": {
     "hero": {
       "title": "Careers",
-      "subtitle": "Shape the Future of Robotics & AI Education. Join the World Champion Team."
+      "subtitle": "Teach robotics, build hardware, and work with the team that won the Battle of Robots at Games of the Future 2024."
     },
     "sectionHeading": "Current Openings",
-    "introText": "We are looking for passionate individuals who love hardware, microcontrollers, and teaching. If you want to build India's next generation of engineers, we want to hear from you.",
+    "introText": "We're looking for people who enjoy hardware, microcontrollers and teaching. If that sounds like you, we'd like to hear from you.",
     "requirementsLabel": "What we look for:",
     "formTitle": "Submit Application",
     "formSubtitle": "Apply directly using the form below.",
@@ -706,14 +1359,14 @@
     ],
     "openPositions": [
       {
-        "title": "Robotics Instructor (Chennai & Puducherry)",
+        "title": "Robotics Instructor (Chennai & Pondicherry)",
         "type": "Full-Time / Part-Time",
         "desc": "Educate and inspire students by delivering CBSE-aligned and advanced robotics curriculums.",
         "reqs": [
           "Strong fundamentals in basic electronics, Arduino, and sensors",
           "Excellent communication skills and passion for teaching children & young adults",
           "Prior experience teaching STEM / Robotics is a plus",
-          "Willingness to travel to partner schools in Chennai/Puducherry"
+          "Willingness to travel to partner schools in Chennai/Pondicherry"
         ]
       },
       {
@@ -731,33 +1384,54 @@
   },
   "contact": {
     "hero": {
-      "title": "Let's Build Together",
-      "subtitle": "Whether you're a student, parent, or institution — we're here to help you start your robotics journey."
+      "title": "Talk to DS Inventek",
+      "subtitle": "Students, parents, schools and colleges: tell us what you need and we'll get back to you within 24 hours."
     },
     "quickLinks": [
-      { "icon": "📚", "title": "Browse Courses", "desc": "Explore our full range of robotics courses.", "href": "/courses" },
-      { "icon": "🛠️", "title": "Our Services", "desc": "Learn about our seven service verticals.", "href": "/services" },
-      { "icon": "🏆", "title": "About Us", "desc": "Meet the team behind DS Inventek.", "href": "/about" }
+      { "icon": "book-open", "title": "Browse Courses", "desc": "Explore our full range of robotics courses.", "href": "/courses" },
+      { "icon": "wrench", "title": "Our Services", "desc": "Robotics labs, curriculum and teacher training.", "href": "/services" },
+      { "icon": "trophy", "title": "About Us", "desc": "Who we are and our competition record.", "href": "/about" }
     ]
   },
   "testimonials": [
     {
-      "quote": "My son went from playing video games to building actual robots. The instructors are World Champions — their passion is contagious. He's now preparing for national competitions.",
-      "name": "Rajesh Kumar",
-      "city": "Chennai",
-      "program": "Basic Electronics Course"
+      "approved": true,
+      "quote": "I’ve spent years building ways for people to learn tech in their own language. At DS Inventek, my child doesn’t just watch or memorise. He builds, breaks, fixes and builds again. That hands-on, problem-solving mindset is what the future needs, and he’s learning it from people who have competed at the world level.",
+      "name": "Arun Prakash",
+      "meta": "Parent · Founder, HCL GUVI"
     },
     {
-      "quote": "The turnkey lab setup transformed our school's STEM department. Our physics and computer labs now have real fabrication equipment. Student enrollment in science streams increased 40% this year.",
-      "name": "Sister Mary D'Souza",
-      "city": "Puducherry",
-      "program": "Institutional Lab Partner"
+      "approved": true,
+      "quote": "What I love most is how my child’s curiosity has grown. She doesn’t stop at ‘how does this work?’ anymore. She takes it apart, builds it herself and finds her own way to solve it. At DS Inventek, learning is hands-on, and it’s real engineering, not theory. As a woman in tech, I’d tell every parent, especially parents of girls: robotics isn’t just for boys. Start early.",
+      "name": "Anitha",
+      "meta": "Parent · Chief Growth Officer, Aha Guru Technology"
     },
     {
-      "quote": "Training from actual World Champions changed our team's approach completely. The insights on motor selection and structural reinforcement helped us secure podium finishes in two national events.",
-      "name": "Sanjay Sen",
-      "city": "Chennai",
-      "program": "Competition Training"
+      "approved": true,
+      "quote": "In surgery, precision and discipline matter. Robotics teaches the same thing: test, fail, find the mistake and fix it. Our son has learnt to think step by step. Robotics isn’t an expense. It’s an investment in how he thinks.",
+      "name": "Dr. Rudhran & Rachel Poorna",
+      "meta": "Parents · Orthopaedic Surgeon & Nurse"
+    },
+    {
+      "approved": true,
+      "quote": "We wanted our students to build things, not just read about technology. DS Inventek runs regular robotics classes for our students, and the children look forward to them every week. For the school, it has given us something real to show parents. They see their children building working robots, and robotics has become one of the things families ask about when they visit us. We didn't have to hire a specialist or source equipment ourselves. DS Inventek brings the trainers, the kits and the lesson plan, and the team is punctual and easy to work with.",
+      "name": "Er. V. Prathib",
+      "role": "Secretary",
+      "school": "Senthil Matriculation School"
+    },
+    {
+      "approved": true,
+      "quote": "As a principal I want to know whether students really understand what they learn. In DS Inventek's robotics classes, our students build and program the robots themselves, and they can explain how each part works. For the school, the classes fit well alongside our science and maths teaching. Students now apply ideas like circuits, motion and logic that they first met in a textbook, and they have real projects to present at school events. The instructors are patient with every child, and the sessions are well planned.",
+      "name": "Ms. Santhi S, M.Sc., M.Ed.",
+      "role": "Principal",
+      "school": "Shree Bharath Vidyaashram"
+    },
+    {
+      "approved": true,
+      "quote": "I work with the students every day, so I see what sticks. In the DS Inventek robotics classes, students don't just follow steps. When a robot doesn't work, they learn to find the fault and fix it themselves, which is the real skill. For our school, robotics is now a structured, regular subject with a clear plan from one class to the next, instead of a one-off activity. Our students are now ready to build projects on their own.",
+      "name": "Agilan",
+      "role": "Robotics Mentor",
+      "school": "Achariya Siksha Mandir"
     }
   ]
 }

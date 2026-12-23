@@ -1,30 +1,24 @@
 .floatingBtn {
   position: fixed;
-  /* height is a fixed 56px icon-button diameter, not a layout width — it
-     never needs to shrink for smaller viewports. */
   bottom: calc(2rem + env(safe-area-inset-bottom));
   right: calc(2rem + env(safe-area-inset-right));
   z-index: 999;
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  height: 56px;
-  background: #25d366;
-  border-radius: 100px;
+  height: 3.5rem;
+  background: var(--whatsapp);
+  border-radius: 6.25rem;
   padding: 0 1.25rem;
-  box-shadow: 0 4px 14px rgba(28, 27, 24, 0.18);
-  color: #ffffff;
+  box-shadow: 0 4px 14px rgb(var(--shadow-rgb) / calc(0.18 * var(--shadow)));
+  color: var(--on-whatsapp);
   text-decoration: none;
   font-family: var(--font-inter), sans-serif;
   font-weight: 600;
-  font-size: 0.9rem;
+  font-size: var(--text-small);
   transition: all 0.3s cubic-bezier(0.25, 1, 0.22, 1);
   overflow: hidden;
-  max-width: 56px;
-}
-
-.whatsappIcon {
-  flex-shrink: 0;
+  max-width: 3.5rem;
 }
 
 .label {
@@ -35,8 +29,8 @@
 }
 
 .floatingBtn:hover {
-  max-width: 200px;
-  box-shadow: 0 6px 18px rgba(28, 27, 24, 0.24);
+  max-width: 12.5rem;
+  box-shadow: 0 6px 18px rgb(var(--shadow-rgb) / calc(0.24 * var(--shadow)));
 }
 
 .floatingBtn:hover .label {
@@ -44,9 +38,27 @@
   transform: translateX(0);
 }
 
-@media (max-width: 768px) {
+.floatingBtn:focus-visible {
+  max-width: 12.5rem;
+}
+
+.floatingBtn:focus-visible .label {
+  opacity: 1;
+  transform: none;
+}
+
+.floatingBtn > svg {
+  flex-shrink: 0;
+}
+
+/* Below this width there is no empty margin beside the content: the header
+   holds the link instead. */
+@media (max-width: 1499px) {
   .floatingBtn {
-    bottom: calc(1.5rem + env(safe-area-inset-bottom));
-    right: calc(1.5rem + env(safe-area-inset-right));
+    display: none;
   }
+}
+
+:global(html[data-field-focus]) .floatingBtn {
+  visibility: hidden;
 }

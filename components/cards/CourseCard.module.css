@@ -1,285 +1,221 @@
 .courseCard {
-  border-radius: 12px;
-  overflow: hidden;
-  cursor: pointer;
-  will-change: transform;
+  container-type: inline-size;
+  height: 100%;
+  transition: transform 0.25s ease-out;
+}
+
+@media (hover: hover) and (pointer: fine) {
+  .courseCard:hover {
+    transform: translateY(-6px);
+  }
 }
 
 .courseCardBg {
-  min-height: 250px;
   position: relative;
-  overflow: hidden;
-  border-radius: 10px;
-  border: 1px solid var(--border-hairline);
+  height: 100%;
   display: flex;
   flex-direction: column;
-  transition: border-color 0.25s ease, transform 0.25s ease;
+  overflow: hidden;
+  border-radius: 1.125rem;
+  border: 1px solid var(--border-hairline);
+  background: linear-gradient(165deg, rgb(var(--panel-rgb) / 0.7), rgb(var(--panel-end-rgb) / 0.85));
+  backdrop-filter: blur(12px);
   text-decoration: none;
+  color: inherit;
+  transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+/* Animated neon edge on hover */
+.courseCardBg::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  padding: 1px;
+  background: linear-gradient(120deg, var(--accent), transparent 40%, transparent 60%, var(--brand-orange));
+  -webkit-mask: linear-gradient(#000 0 0) content-box, linear-gradient(#000 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+  pointer-events: none;
+  z-index: 3;
 }
 
 .courseCard:hover .courseCardBg {
-  border-color: var(--border-strong);
-  transform: translateY(-3px);
+  border-color: transparent;
+  box-shadow: 0 20px 50px rgb(var(--shadow-rgb) / calc(0.45 * var(--shadow))), 0 0 34px rgb(var(--accent-rgb) / calc(0.14 * var(--glow)));
+}
+
+.courseCard:hover .courseCardBg::before {
+  opacity: 1;
+}
+
+.media {
+  position: relative;
+  height: 11.875rem;
+  overflow: hidden;
+  /* --media-grow: 1 gives spare height to the photo instead of the text. */
+  flex: var(--media-grow, 0) 0 auto;
 }
 
 .courseCardImage {
-  position: absolute;
-  inset: 0;
-  width: 100%;
-  height: 100%;
   object-fit: cover;
-  z-index: 0;
-  transition: transform 0.6s cubic-bezier(0.25, 1, 0.5, 1);
+  transition: transform 0.7s cubic-bezier(0.25, 1, 0.5, 1);
 }
 
 .courseCardBg:hover .courseCardImage {
-  transform: scale(1.04);
+  transform: scale(1.06);
 }
 
 .courseCardOverlay {
   position: absolute;
   inset: 0;
-  background: linear-gradient(
-    to bottom,
-    rgba(28, 27, 24, 0.4) 0%,
-    rgba(28, 27, 24, 0.15) 45%,
-    rgba(28, 27, 24, 0.85) 100%
-  );
-  z-index: 1;
+  background: linear-gradient(180deg, rgb(5 10 24 / calc(0.1 * var(--shade))) 0%, rgb(5 10 24 / calc(0.85 * var(--shade))) 100%);
+}
+
+.holo {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 4.5rem;
+  color: var(--accent);
+  background:
+    radial-gradient(circle, rgb(var(--accent-rgb) / 0.22), transparent 60%),
+    repeating-linear-gradient(0deg, rgb(var(--accent-rgb) / 0.06) 0 1px, transparent 1px 22px),
+    repeating-linear-gradient(90deg, rgb(var(--accent-rgb) / 0.06) 0 1px, transparent 1px 22px),
+    var(--holo);
+}
+
+.holo :global(.ds-icon) {
+  filter: drop-shadow(0 0 18px rgb(var(--accent-rgb) / calc(0.6 * var(--glow))));
+  transition: transform 0.6s ease;
+}
+
+.courseCardBg:hover .holo :global(.ds-icon) {
+  transform: scale(1.08) rotate(-4deg);
+}
+
+.courseLevel {
+  position: absolute;
+  top: 1rem;
+  left: 1rem;
+  z-index: 2;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  font-size: var(--text-label);
+  font-weight: 600;
+  padding: 0.3rem 0.75rem;
+  border-radius: 999px;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  border: 1px solid transparent;
+}
+
+/* Solid, so the label reads the same on any photo. Its colour is the level's. */
+.media .courseLevel {
+  background: var(--label-solid);
+  border-color: currentColor !important;
 }
 
 .courseCardContent {
   position: relative;
   z-index: 2;
-  height: 100%;
-  flex: 1;
+  flex: calc(1 - var(--media-grow, 0)) 1 auto;
   display: flex;
   flex-direction: column;
-  justify-content: space-between;
-  padding: 1.75rem;
-}
-
-.courseLevel {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-  font-family: var(--font-inter), sans-serif;
-  font-size: 0.68rem;
-  font-weight: 600;
-  padding: 0.25rem 0.7rem;
-  border-radius: 6px;
-  width: fit-content;
-  margin-bottom: auto;
-  letter-spacing: 0.04em;
-  text-transform: uppercase;
-  background: rgba(250, 248, 243, 0.92);
-  color: var(--ink);
-  border: 1px solid var(--border-hairline);
-}
-
-.levelBeginner,
-.levelIntermediate,
-.levelAdvanced {
-  background: rgba(250, 248, 243, 0.92);
-  color: var(--ink);
-  border: 1px solid var(--border-hairline);
+  padding: 1.35rem 1.4rem 1.4rem;
 }
 
 .courseName {
-  font-family: var(--font-serif), serif;
-  font-size: 1.15rem;
+  font-family: var(--font-display), sans-serif;
+  font-size: 1.2rem;
+  font-weight: 700;
+  color: var(--ink);
+  margin-bottom: 0.25rem;
+}
+
+.courseSubtitle {
+  font-size: var(--text-small);
+  color: var(--accent);
+  margin-bottom: 0.75rem;
   font-weight: 500;
-  color: var(--bg-page);
-  margin-bottom: 0.6rem;
-  position: relative;
-  z-index: 1;
-  transition: color 0.3s ease;
-}
-
-.courseInfo {
-  margin-top: auto;
-}
-
-.courseMeta {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  position: relative;
-  z-index: 1;
-  gap: 1rem;
-}
-
-.courseDuration {
-  font-family: var(--font-inter), sans-serif;
-  font-size: 0.75rem;
-  letter-spacing: 0.02em;
-  color: rgba(250, 248, 243, 0.75);
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-}
-
-.courseDuration svg {
-  opacity: 0.7;
-}
-
-.courseCta {
-  font-family: var(--font-inter), sans-serif;
-  font-size: 0.7rem;
-  font-weight: 600;
-  color: var(--bg-page);
-  display: inline-flex;
-  align-items: center;
-  gap: 0.35rem;
-  text-transform: uppercase;
-  letter-spacing: 0.05em;
-  transition: transform 0.3s ease;
-}
-
-.courseCta svg {
-  transition: transform 0.3s ease;
-}
-
-.courseCard:hover .courseCta svg {
-  transform: translateX(3px);
-}
-
-.courseView {
-  font-size: 0.8rem;
-  font-weight: 600;
-  color: rgba(250, 248, 243, 0.9);
-  text-decoration: none;
-  transition: color 0.25s ease;
-}
-
-.courseView:hover {
-  color: var(--bg-page);
-}
-
-.courseDetails {
-  padding: 2rem !important;
-  border-radius: 0 0 12px 12px;
-  border-top: none;
-  animation: slideDown 0.3s ease;
-}
-
-@keyframes slideDown {
-  from {
-    opacity: 0;
-    max-height: 0;
-  }
-  to {
-    opacity: 1;
-    max-height: 500px;
-  }
 }
 
 .courseDesc {
   color: var(--ink-muted);
+  font-size: var(--text-body);
   line-height: 1.6;
-  margin-bottom: 1.5rem;
-  font-size: 0.95rem;
+  margin-bottom: 1.2rem;
 }
 
-.modules h4 {
-  font-size: 0.9rem;
-  margin-bottom: 0.75rem;
-  color: var(--accent);
-}
-
-.modules ul {
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 0.5rem;
-  margin-bottom: 1.5rem;
-}
-
-.modules li {
-  font-size: 0.85rem;
-  color: var(--ink-muted);
-  padding-left: 1.5rem;
-  position: relative;
-}
-
-.modules li::before {
-  content: "✓";
-  position: absolute;
-  left: 0;
-  color: var(--accent);
-  font-weight: 700;
-}
-
-.enrollBtn {
-  display: inline-block;
-  padding: 0.75rem 1.5rem;
-  background: var(--accent);
-  color: var(--on-accent);
-  border-radius: 6px;
-  font-weight: 500;
-  text-decoration: none;
-  transition: background-color 0.2s ease, transform 0.2s ease;
-}
-
-.enrollBtn:hover {
-  transform: translateY(-2px);
-  background: var(--accent-hover);
-}
-
-@media (max-width: 768px) {
-  .courseCardBg {
-    min-height: 200px;
-  }
-
-  .courseCardContent {
-    padding: 1.25rem;
-  }
-
-  .courseName {
-    font-size: 1rem;
-  }
-
-  .courseDetails {
-    padding: 1.25rem !important;
-  }
-
-  .courseDesc {
-    font-size: 0.9rem;
-  }
-}
-
-@media (max-width: 480px) {
-  .courseCardContent {
-    padding: 1rem;
-  }
-
-  .courseName {
-    font-size: 0.95rem;
-  }
-
-  .courseDetails {
-    padding: 1rem !important;
-  }
-}
-
-.trustSignals {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.6rem 0.8rem;
-  font-size: 0.75rem;
-  color: var(--ink-muted);
-  margin-bottom: 1.25rem;
-  font-weight: 500;
-  line-height: 1.4;
-}
-
-.securePrompt {
+.courseMeta {
+  margin-top: auto;
   display: flex;
   align-items: center;
-  justify-content: center;
-  gap: 0.4rem;
-  font-size: 0.75rem;
+  justify-content: space-between;
+  gap: 1rem;
+  padding-top: 1rem;
+  border-top: 1px solid var(--border-hairline);
+}
+
+.courseDuration {
+  font-family: var(--font-mono), monospace;
+  font-size: var(--text-label);
+  letter-spacing: 0.04em;
   color: var(--ink-muted);
-  margin-top: 0.85rem;
-  text-align: center;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.courseCta {
+  font-size: var(--text-small);
+  font-weight: 600;
+  color: var(--accent);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+}
+
+.courseCta :global(.ds-icon) {
+  transition: transform 0.3s ease;
+}
+
+.courseCard:hover .courseCta :global(.ds-icon) {
+  transform: translateX(4px);
+}
+
+@media (max-width: 860px) {
+  .courseCardBg { backdrop-filter: none; }
+}
+
+@media (max-width: 640px) {
+  .media {
+    height: 10.625rem;
+  }
+
+  .courseCardContent {
+    padding: 1.15rem;
+  }
+}
+
+/* Card with room to spare: photo on the left, text on the right. Browsers
+   without container queries keep the photo on top. */
+@container (min-width: 40rem) {
+  .courseCardBg {
+    flex-direction: row;
+  }
+
+  .media {
+    flex: 0 0 38%;
+    height: auto;
+    min-height: 13rem;
+  }
+
+  .courseCardContent {
+    flex: 1;
+  }
 }

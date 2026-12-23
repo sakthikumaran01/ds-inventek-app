@@ -1,15 +1,17 @@
-import AboutPageClient from "@/components/clients/AboutPageClient";
-import content from "@/data/content.json";
+import AboutContent from "@/components/pages/AboutPage";
+import Questions from "@/components/sections/Questions";
+import Breadcrumbs from "@/components/ui/Breadcrumbs";
+import { pageMetadata } from "@/lib/pages";
+import { siteContent as content } from "@/lib/programme";
 
-export const metadata = {
-  title: content.meta.about.title,
-  description: content.meta.about.description,
-  keywords: content.meta.about.keywords,
-  alternates: {
-    canonical: "/about",
-  },
-};
+export const metadata = pageMetadata("/about");
 
 export default function AboutPage() {
-  return <AboutPageClient content={content} />;
+  return (
+    <AboutContent
+      content={content}
+      breadcrumbs={<Breadcrumbs path="/about" />}
+      questions={<Questions path="/about" />}
+    />
+  );
 }

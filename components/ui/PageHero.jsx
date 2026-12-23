@@ -1,30 +1,26 @@
-"use client";
-
-import { motion } from "framer-motion";
 import styles from "./PageHero.module.css";
+import { siteContent } from "@/lib/programme";
 
-export default function PageHero({ title, subtitle }) {
+// Eyebrow label per section, so every inner page gets one without writing it.
+const EYEBROWS = {
+  about: "About DS Inventek",
+  services: "For Schools & Institutions",
+  courses: `Courses · ${siteContent.programme.grades}`,
+  careers: "Join the Team",
+  contact: "Get in Touch",
+};
+
+/** Page header. `section` picks the label above the title (see EYEBROWS). */
+export default function PageHero({ title, subtitle, section, breadcrumbs }) {
   return (
     <section className={styles.hero}>
-      <div className="container">
-        <motion.h1 
-          id="hero-title" 
-          className={styles.heroTitle}
-          initial={{ opacity: 0, y: 30, filter: "blur(10px)" }}
-          animate={{ opacity: 1, y: 0, filter: "blur(0px)" }}
-          transition={{ duration: 0.7, ease: [0.25, 0.46, 0.45, 0.94] }}
-        >
-          {title}
-        </motion.h1>
-        <motion.p 
-          id="hero-sub" 
-          className={styles.heroSub}
-          initial={{ opacity: 0, y: 20 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.2, ease: [0.25, 0.46, 0.45, 0.94] }}
-        >
-          {subtitle}
-        </motion.p>
+      <div className={`container ${styles.inner}`}>
+        <div className={styles.text}>
+          {breadcrumbs}
+          {EYEBROWS[section] && <p className="section-eyebrow">{EYEBROWS[section]}</p>}
+          <h1 id="hero-title" className={styles.heroTitle}>{title}</h1>
+          <p id="hero-sub" className={styles.heroSub}>{subtitle}</p>
+        </div>
       </div>
     </section>
   );

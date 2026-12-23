@@ -1,15 +1,10 @@
-import ContactPageClient from "@/components/clients/ContactPageClient";
-import content from "@/data/content.json";
+import ContactContent from "@/components/pages/ContactPage";
+import Breadcrumbs from "@/components/ui/Breadcrumbs";
+import { pageMetadata } from "@/lib/pages";
+import { siteContent as content } from "@/lib/programme";
 
-export const metadata = {
-  title: content.meta.contact.title,
-  description: content.meta.contact.description,
-  keywords: content.meta.contact.keywords,
-  alternates: {
-    canonical: "/contact",
-  },
-};
+export const metadata = pageMetadata("/contact");
 
 export default function ContactPage() {
-  return <ContactPageClient content={content} />;
+  return <ContactContent content={content} breadcrumbs={<Breadcrumbs path="/contact" />} />;
 }

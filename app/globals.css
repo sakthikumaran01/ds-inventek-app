@@ -1,3 +1,14 @@
+/* Shown until Share Tech Mono arrives (see layout.jsx). Every letter is 0.6 wide in
+   these fonts and 0.54 in Share Tech Mono: 90% makes them equal, so nothing jumps. */
+@font-face {
+  font-family: "Label stand-in";
+  src: local("Courier New"), local("CourierNewPSMT"), local("Droid Sans Mono"), local("DroidSansMono"), local("Menlo Regular"), local("Menlo-Regular");
+  size-adjust: 89.98%;
+  ascent-override: 98.36%;
+  descent-override: 26.89%;
+  line-gap-override: 0%;
+}
+
 * {
   margin: 0;
   padding: 0;
@@ -5,220 +16,325 @@
 }
 
 :root {
-  /* ── BACKGROUNDS: Ivory */
-  --bg-page: #FAF8F3;
-  --bg-card: #FFFFFF;
-  --bg-elevated: #F1EDE1;
+  /* Colours are in theme.css. */
 
-  /* ── TEXT */
-  --ink: #1C1B18;
-  --ink-muted: #6B675C;
-  --ink-faint: #6E6959;
+  /* Fonts: --font-display (Oxanium) for headings, --font-inter (Exo 2) for
+     body text, --font-mono (Share Tech Mono) for
+     labels. Older modules use --font-serif, which points at the display face. */
+  --font-serif: var(--font-display);
 
-  /* ── BORDERS */
-  --border-hairline: #E7E2D6;
-  --border-strong: #C9C3B2;
+  /* ── TYPE SCALE (rem, so browser text zoom works). Paragraphs never go below
+     --text-body; --text-label is the smallest size used anywhere. */
+  --text-label: 0.8125rem;
+  --text-small: 0.875rem;
+  --text-body: 1rem;
 
-  /* ── ACCENT: Deep Navy */
-  --accent: #1B2A4A;
-  --accent-hover: #142038;
-  --accent-active: #0F1830;
-  --on-accent: #FAF8F3;
+  /* ── TOUCH: smallest height of main controls (44px). */
+  --tap: 2.75rem;
 
-  /* ── BREAKPOINT SCALE (reference only — custom properties can't be
-     read inside @media conditions, so every @media query in the codebase
-     uses these literal px values directly instead of var()). */
-  --bp-sm: 480px;   /* small phones */
-  --bp-md: 768px;   /* tablets / large phones */
-  --bp-lg: 1024px;  /* small laptops */
-  --bp-xl: 1440px;  /* large desktop monitors */
+  /* ── LAYOUT */
+  --container: 80rem;
+  --gutter: clamp(1rem, 4vw, 2rem);
+  /* Space taken by the fixed header, for sticky bars and jump links. */
+  --header-h: 5rem;
+
+  /* ── BREAKPOINTS (reference only: @media needs literal px). Four steps:
+     480 small phones · 640 phones · 860 stacked columns · 1024 tablets.
+     The menu button has its own: 960, where the full menu no longer fits.
+     Large screens need no step: see `html` below. */
 }
 
-/* ── FOCUS STATES ──
-   Keyboard-only ring (mouse clicks never trigger :focus-visible). Two
-   layers so it reads clearly on both the light ivory background and the
-   hero's dark photo overlay: the --accent outline does the work on light
-   backgrounds, the opaque --bg-page box-shadow ring does the work on dark
-   ones (it's invisible on plain ivory backgrounds, since it matches). */
+/* The lower header with the menu button (Navbar.module.css). */
+@media (max-width: 960px) {
+  :root {
+    --header-h: 4rem;
+  }
+}
+
+::selection {
+  background: rgb(var(--accent-rgb) / 0.35);
+  color: var(--selection-ink);
+}
+
+::placeholder {
+  color: var(--ink-placeholder);
+  opacity: 1;
+}
+
+/* ── ICONS (components/ui/Icon.jsx): sized by the surrounding font-size. */
+.ds-icon {
+  flex-shrink: 0;
+  vertical-align: -0.125em;
+}
+
+.ds-icon--accent {
+  color: var(--brand-orange-ink);
+}
+
+.ds-icon--bright {
+  color: var(--brand-orange);
+}
+
+/* Read by screen readers, not shown. */
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* ── LEVEL BADGES: shared by course cards and course detail pages. */
+.level-1 {
+  background: rgb(var(--level-1-rgb) / 0.12);
+  color: var(--level-1-ink);
+  border-color: rgb(var(--level-1-rgb) / 0.3) !important;
+}
+
+.level-2 {
+  background: rgb(var(--level-2-rgb) / 0.13);
+  color: var(--level-2-ink);
+  border-color: rgb(var(--level-2-rgb) / 0.3) !important;
+}
+
+.level-3 {
+  background: rgb(var(--level-3-rgb) / 0.13);
+  color: var(--level-3-ink);
+  border-color: rgb(var(--level-3-rgb) / 0.3) !important;
+}
+
+.level-sports {
+  background: rgb(var(--level-sports-rgb) / 0.13);
+  color: var(--level-sports-ink);
+  border-color: rgb(var(--level-sports-rgb) / 0.3) !important;
+}
+
 a:focus-visible,
 button:focus-visible,
+summary:focus-visible,
 input:focus-visible,
 select:focus-visible,
 textarea:focus-visible,
 [tabindex]:focus-visible {
-  outline: 2px solid var(--accent);
-  outline-offset: 2px;
-  box-shadow: 0 0 0 4px var(--bg-page);
+  outline: max(3px, 0.1875rem) solid var(--accent);
+  outline-offset: max(3px, 0.1875rem);
+  box-shadow: 0 0 0 0.5rem rgb(var(--accent-rgb) / calc(0.25 * var(--glow)));
 }
 
-/* Documented exception: CourseSlider.module.css uses a 1200px min-width
-   query to center the slider once there's enough room for all cards plus
-   breathing space. That's a content-fit threshold, not a device-class
-   breakpoint, so it deliberately sits outside the scale above. */
+/* Focus goes here from the skip link and "Back to top"; it is not a control. */
+main[tabindex]:focus-visible {
+  outline: none;
+  box-shadow: none;
+}
+
+/* A word longer than its line breaks (large text settings on small phones). */
+main,
+dialog {
+  overflow-wrap: break-word;
+}
+
+/* First stop for the Tab key: jumps over the menu. */
+.skip-link {
+  position: fixed;
+  top: 0.5rem;
+  left: 0.5rem;
+  z-index: 1100;
+  padding: 0.75rem 1.25rem;
+  border-radius: 8px;
+  background: var(--bg-card);
+  color: var(--ink);
+  border: 1px solid var(--border-strong);
+}
+
+.skip-link:not(:focus) {
+  clip-path: inset(50%);
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  overflow: hidden;
+}
 
 html {
+  /* Every size on the site is in rem, so growing the root size makes text,
+     spacing and container width grow together. 100% (the visitor's own
+     setting) up to about 1650px wide, then 18px at 1920, 22.7px at 2560 and
+     32px at 3840. The vh part stops short, very wide screens from overgrowing. */
+  font-size: max(100%, calc(4px + 0.729 * min(1vw, 2vh)));
+  scroll-padding-top: var(--header-h);
   scroll-behavior: smooth;
-  overflow-x: hidden;
+  background: var(--bg-page);
 }
 
 body {
   font-family: var(--font-inter), sans-serif;
   background: var(--bg-page);
   color: var(--ink);
-  overflow-x: hidden;
   min-height: 100vh;
+  -webkit-font-smoothing: antialiased;
 }
 
-/* ── CARD ── */
+main {
+  position: relative;
+  z-index: 1;
+}
+
+h1, h2, h3, h4 {
+  font-family: var(--font-display), sans-serif;
+  letter-spacing: -0.015em;
+  text-wrap: balance; /* no single words left on the last line, where supported */
+}
+
+/* Drawn arrow instead of the browser's own control: Safari ignores height and
+   padding on the latter. */
+select {
+  -webkit-appearance: none;
+  appearance: none;
+  padding-inline-end: 2.5rem !important;
+  background-image: var(--select-arrow);
+  background-repeat: no-repeat;
+  background-position: right 0.85rem center;
+  background-size: 1.1rem;
+}
+
+/* Native <select> popups */
+select option {
+  background: var(--bg-elevated);
+  color: var(--ink);
+}
+
+/* ── GLASS CARD ── */
 .glass-card {
-  background: var(--bg-card);
+  position: relative;
+  background: linear-gradient(160deg, rgb(var(--panel-rgb) / 0.62), rgb(var(--panel-end-rgb) / 0.7));
   border: 1px solid var(--border-hairline);
-  border-radius: 12px;
+  border-radius: 1rem;
   padding: 1.75rem;
-  transition: border-color 0.25s ease, transform 0.25s ease;
+  backdrop-filter: blur(14px);
+  transition: border-color 0.3s ease, transform 0.3s ease, box-shadow 0.3s ease;
 }
 
+/* Static cards only get a quiet border change on hover; lifting and glowing
+   are kept for things you can actually click (course and service cards). */
 .glass-card:hover {
-  transform: translateY(-3px);
   border-color: var(--border-strong);
 }
 
+a.glass-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 18px 50px rgb(var(--shadow-rgb) / calc(0.45 * var(--shadow)));
+}
+
 /* ── BUTTONS ── */
-.btn-primary {
+.btn-primary,
+.btn-ghost,
+.btn-white {
+  position: relative;
   display: inline-flex;
   align-items: center;
   justify-content: center;
   gap: 0.5rem;
-  min-height: 44px;
-  padding: 0.875rem 2rem;
-  background: var(--accent);
-  color: var(--on-accent);
-  border-radius: 6px;
-  font-size: 0.9rem;
-  font-weight: 500;
+  min-height: 2.875rem;
+  padding: 0.85rem 1.9rem;
+  border-radius: 999px;
+  font-family: inherit; /* <button> does not take the page's font by itself */
+  font-size: var(--text-small);
+  font-weight: 600;
   text-decoration: none;
-  border: none;
   cursor: pointer;
-  transition: background-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
   letter-spacing: 0.01em;
+  transition: background 0.25s ease, color 0.25s ease, border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.btn-primary {
+  background: var(--action);
+  color: var(--on-action);
+  border: none;
+  box-shadow: 0 0 0 1px rgb(var(--action-rgb) / calc(0.4 * var(--glow))), 0 8px 26px rgb(var(--action-rgb) / calc(0.28 * var(--glow)));
+}
+
+/* Light sweep across primary buttons on hover */
+.btn-primary::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  background: linear-gradient(110deg, transparent 30%, rgb(255 255 255 / 0.55) 50%, transparent 70%);
+  transform: translateX(-120%);
+  transition: transform 0.6s ease;
 }
 
 .btn-primary:hover {
   transform: translateY(-2px);
-  background: var(--accent-hover);
-  box-shadow: 0 6px 16px rgba(27, 42, 74, 0.28);
+  box-shadow: 0 0 0 1px rgb(var(--action-rgb) / calc(0.6 * var(--glow))), 0 12px 34px rgb(var(--action-rgb) / calc(0.45 * var(--glow)));
+}
+
+.btn-primary:hover::after {
+  transform: translateX(120%);
 }
 
 .btn-primary:active {
   transform: translateY(0) scale(0.97);
-  background: var(--accent-active);
-  box-shadow: 0 2px 6px rgba(27, 42, 74, 0.22);
 }
 
-.btn-secondary {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  min-height: 44px;
-  padding: 0.875rem 2rem;
-  background: var(--bg-elevated);
-  color: var(--ink);
-  border-radius: 6px;
-  font-size: 0.9rem;
-  font-weight: 500;
-  text-decoration: none;
-  border: 1px solid var(--border-hairline);
-  cursor: pointer;
-  transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+.btn-accent {
+  background: var(--cta) !important;
+  color: var(--on-cta) !important;
+  box-shadow: 0 0 0 1px rgb(var(--orange-rgb) / calc(0.5 * var(--glow))), 0 8px 26px rgb(var(--orange-rgb) / calc(0.3 * var(--glow))) !important;
 }
 
-.btn-secondary:hover {
-  transform: translateY(-2px);
-  border-color: var(--border-strong);
-}
-
-.btn-secondary:active {
-  transform: translateY(0) scale(0.97);
-  background: var(--border-hairline);
+.btn-accent:hover {
+  box-shadow: 0 0 0 1px rgb(var(--orange-rgb) / calc(0.7 * var(--glow))), 0 12px 34px rgb(var(--orange-rgb) / calc(0.45 * var(--glow))) !important;
 }
 
 .btn-ghost {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  min-height: 44px;
-  padding: 0.875rem 2rem;
   background: transparent;
-  color: var(--accent);
-  border-radius: 6px;
-  font-size: 0.9rem;
-  font-weight: 500;
-  text-decoration: none;
-  border: 1px solid var(--border-hairline);
-  cursor: pointer;
-  transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.25s ease;
+  color: var(--ink);
+  border: 1px solid rgb(var(--accent-rgb) / 0.4);
 }
 
 .btn-ghost:hover {
   border-color: var(--accent);
+  color: var(--accent);
   transform: translateY(-2px);
+  box-shadow: 0 0 24px rgb(var(--accent-rgb) / calc(0.35 * var(--glow)));
 }
 
 .btn-ghost:active {
   transform: translateY(0) scale(0.97);
-  background: rgba(27, 42, 74, 0.08);
-  border-color: var(--accent);
+  background: rgb(var(--accent-rgb) / 0.08);
 }
 
 .btn-white {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.5rem;
-  min-height: 44px;
-  padding: 0.875rem 2rem;
-  background: var(--bg-card);
-  color: var(--accent);
-  border-radius: 6px;
-  font-size: 0.9rem;
-  font-weight: 500;
-  text-decoration: none;
-  border: 1px solid var(--border-hairline);
-  cursor: pointer;
-  transition: background-color 0.25s ease, border-color 0.25s ease, transform 0.25s ease, box-shadow 0.25s ease;
+  background: var(--action-invert);
+  color: var(--on-action-invert);
+  border: 1px solid transparent;
 }
 
 .btn-white:hover {
   transform: translateY(-2px);
-  background: var(--border-strong);
-  border-color: var(--border-strong);
-  box-shadow: 0 6px 16px rgba(28, 27, 24, 0.18);
+  background: var(--action-invert-hover);
+  box-shadow:  0 10px 30px rgb(255 255 255 / 0.2);
 }
 
 .btn-white:active {
   transform: translateY(0) scale(0.97);
-  background: var(--ink-faint);
-  border-color: var(--ink-faint);
-  box-shadow: 0 2px 6px rgba(28, 27, 24, 0.14);
 }
 
 .btn-primary:disabled,
-.btn-secondary:disabled,
 .btn-ghost:disabled,
 .btn-white:disabled {
-  opacity: 0.7;
+  opacity: 0.6;
   cursor: not-allowed;
   transform: none;
 }
 
-/* ── FORM SUBMIT SPINNER ──
-   Uses currentColor so it reads correctly on any button variant
-   (on-accent text on btn-primary, ink on btn-ghost/btn-white, etc). */
+/* ── FORM SUBMIT SPINNER ── */
 .btn-spinner {
-  width: 14px;
-  height: 14px;
+  width: 0.875rem;
+  height: 0.875rem;
   border: 2px solid currentColor;
   border-top-color: transparent;
   border-radius: 50%;
@@ -233,81 +349,48 @@ body {
   }
 }
 
-/* ── ANIMATIONS ── */
-@keyframes fadeUp {
-  from {
-    opacity: 0;
-    transform: translateY(30px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+/* ── TEXT EFFECTS ── */
+.text-gradient {
+  background: var(--headline-gradient);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
 }
 
-@keyframes fadeIn {
-  from {
-    opacity: 0;
-  }
-  to {
-    opacity: 1;
-  }
+.mono-label {
+  font-family: var(--font-mono), monospace;
+  font-size: var(--text-label);
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--accent);
 }
 
-@keyframes slideInLeft {
-  from {
-    opacity: 0;
-    transform: translateX(-40px);
-  }
-  to {
-    opacity: 1;
-    transform: translateX(0);
-  }
-}
-
-@keyframes slideInRight {
-  from {
-    opacity: 0;
-    transform: translateX(40px);
-  }
-  to {
-    opacity: 1;
-    transform: translateX(0);
-  }
-}
-
-.reveal-item {
+/* ── SCROLL REVEAL ── (data-reveal, driven by components/layout/ScrollReveal.jsx) */
+[data-reveal-state="wait"] {
   opacity: 0;
-  transform: translateY(30px);
-  transition: opacity 0.7s ease, transform 0.7s ease;
 }
 
-.reveal-item.visible {
-  opacity: 1;
-  transform: translateY(0);
+[data-reveal-state="in"] {
+  animation: reveal-up 0.6s cubic-bezier(0.25, 0.46, 0.45, 0.94) var(--reveal-delay, 0ms) backwards;
 }
 
-.reveal-delay-1 {
-  transition-delay: 0.1s;
+[data-reveal="left"][data-reveal-state="in"] {
+  animation-name: reveal-left;
 }
 
-.reveal-delay-2 {
-  transition-delay: 0.2s;
+@keyframes reveal-up {
+  from { opacity: 0; transform: translateY(28px); }
 }
 
-.reveal-delay-3 {
-  transition-delay: 0.3s;
+@keyframes reveal-left {
+  from { opacity: 0; transform: translateX(-28px); }
 }
 
-.reveal-delay-4 {
-  transition-delay: 0.4s;
+@media print {
+  [data-reveal-state="wait"] { opacity: 1; }
 }
 
-/* ── OFFSCREEN RENDER DEFERRAL ──
-   Lets the browser skip layout/paint for below-the-fold sections until
-   they're about to scroll into view. contain-intrinsic-size is a rough
-   average section height so the scrollbar/layout doesn't jump once the
-   real size is measured. */
+/* ── OFFSCREEN RENDER DEFERRAL ── */
 .cv-auto {
   content-visibility: auto;
   contain-intrinsic-size: 0 800px;
@@ -315,23 +398,75 @@ body {
 
 /* ── CONTAINER ── */
 .container {
-  max-width: 1280px;
+  max-width: var(--container);
   margin: 0 auto;
-  padding: 0 2rem;
+  padding: 0 var(--gutter);
+}
+
+/* The section already has the side gutter: don't add it twice. */
+.section > .container {
+  max-width: calc(var(--container) - 2 * var(--gutter));
+  padding-inline: 0;
 }
 
 .section {
   position: relative;
   z-index: 1;
-  padding: 5rem 2rem;
+  padding: clamp(2.75rem, 7vw, 5.5rem) var(--gutter);
+}
+
+.card-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: 1.5rem;
+}
+
+/* Three cards in a row (two on tablets, one on phones), and never one card
+   left alone on the last row: the last four become 2 + 2, the last two share
+   the row. Counted from the end, so it works for any number of cards. */
+.card-grid > * {
+  grid-column: span 2;
+}
+
+.card-grid > :nth-last-child(4):nth-child(3n + 1),
+.card-grid > :nth-last-child(4):nth-child(3n + 1) ~ *,
+.card-grid > :nth-last-child(2):nth-child(3n + 1),
+.card-grid > :nth-last-child(2):nth-child(3n + 1) ~ * {
+  grid-column: span 3;
+}
+
+@media (max-width: 1024px) {
+  .card-grid > * {
+    grid-column: span 3;
+  }
+
+  .card-grid > :last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
+
+  /* Exactly three cards stay side by side. */
+  .card-grid > :first-child:nth-last-child(3),
+  .card-grid > :first-child:nth-last-child(3) ~ * {
+    grid-column: span 2;
+  }
+}
+
+@media (max-width: 640px) {
+  .card-grid {
+    gap: 1rem;
+  }
+
+  .card-grid > :nth-child(n):nth-last-child(n) {
+    grid-column: 1 / -1;
+  }
 }
 
 .section-eyebrow {
-  font-family: var(--font-inter), sans-serif;
-  font-size: 0.6875rem;
-  font-weight: 600;
-  color: var(--ink-faint);
-  letter-spacing: 0.1em;
+  font-family: var(--font-mono), monospace;
+  font-size: var(--text-label);
+  font-weight: 500;
+  color: var(--accent);
+  letter-spacing: 0.16em;
   text-transform: uppercase;
   display: flex;
   align-items: center;
@@ -339,90 +474,63 @@ body {
   margin-bottom: 1rem;
 }
 
-.section-eyebrow::after {
-  content: "";
-  flex: 0 0 40px;
-  height: 1px;
-  background: var(--border-strong);
+.section-eyebrow::before {
+  content: "//";
+  font-weight: 700;
+  color: var(--brand-orange);
+  letter-spacing: 0;
 }
 
 .section-title {
-  font-family: var(--font-serif), serif;
-  font-size: clamp(1.8rem, 3.5vw, 2.8rem);
-  font-weight: 500;
-  line-height: 1.15;
-  margin-bottom: 1.5rem;
+  font-family: var(--font-display), sans-serif;
+  font-size: clamp(1.9rem, 3.8vw, 3rem);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.025em;
+  margin-bottom: 1.25rem;
+  color: var(--ink);
 }
 
 .section-subtitle {
-  font-size: 1rem;
+  font-size: 1.02rem;
   color: var(--ink-muted);
-  max-width: 520px;
+  max-width: 35rem;
   line-height: 1.7;
   margin-bottom: 3rem;
 }
 
-/* ── DIVIDER ── */
+/* ── DIVIDER: a thin glowing circuit line ── */
 .divider {
   width: 100%;
   height: 1px;
-  background: var(--border-hairline);
+  background: linear-gradient(90deg, transparent, rgb(var(--accent-rgb) / 0.45), rgb(var(--orange-rgb) / 0.35), transparent);
 }
 
-/* ── TOAST ── */
-.toast {
-  position: fixed;
-  bottom: 2rem;
-  right: 2rem;
-  background: var(--bg-card);
-  border: 1px solid var(--border-hairline);
-  border-radius: 8px;
-  padding: 1rem 1.5rem;
-  color: var(--ink);
-  font-weight: 500;
-  font-size: 0.875rem;
-  z-index: 1000;
-  transform: translateX(200%);
-  transition: transform 0.4s ease;
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-}
-
-.toast.show {
-  transform: translateX(0);
-}
 
 /* ── RESPONSIVE ── */
-@media (max-width: 768px) {
-  .section {
-    padding: 3rem 1.5rem;
-  }
-
+@media (max-width: 640px) {
   .section-title {
-    font-size: clamp(1.5rem, 5vw, 2rem);
+    font-size: clamp(1.6rem, 6vw, 2.1rem);
   }
 }
 
 @media (max-width: 480px) {
-  .section {
-    padding: 2.5rem 1rem;
-  }
-
-  .container {
-    padding: 0 1rem;
-  }
-
   .btn-primary,
-  .btn-secondary,
   .btn-ghost,
   .btn-white {
-    padding: 0.75rem 1.5rem;
-    font-size: 0.875rem;
+    padding: 0.75rem 1.4rem;
+    font-size: var(--text-small);
   }
 
   .glass-card {
     padding: 1.25rem;
+  }
+}
+
+/* Blurring what is behind every card is costly on phones and hardly visible there. */
+@media (max-width: 860px) {
+  .glass-card {
+    backdrop-filter: none;
   }
 }
 
@@ -435,7 +543,6 @@ body {
   }
 }
 
-
 /* ── CUSTOM SCROLLBAR ── */
 ::-webkit-scrollbar {
   width: 10px;
@@ -443,25 +550,29 @@ body {
 }
 
 ::-webkit-scrollbar-track {
-  background: var(--bg-page);
-  border-left: 1px solid var(--border-hairline);
+  background: var(--bg-deep);
 }
 
 ::-webkit-scrollbar-thumb {
-  background: var(--border-strong);
-  border-radius: 100px;
-  border: 2px solid var(--bg-page);
+  background: var(--scroll-thumb);
+  border-radius: 6.25rem;
+  border: 2px solid var(--bg-deep);
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: var(--ink-faint);
+  background: var(--accent);
 }
 
-/* Firefox scrollbar compatibility */
 @supports (scrollbar-color: auto) {
   * {
     scrollbar-width: thin;
-    scrollbar-color: var(--border-strong) var(--bg-page);
+    scrollbar-color: var(--scroll-thumb) var(--bg-deep);
   }
 }
 
+/* Techy type (2026-12-16): Oxanium headings read best with neutral spacing,
+   not the tight negative tracking used for the old font. */
+h1, h2, h3, h4 {
+  letter-spacing: 0 !important;
+  line-height: 1.15;
+}

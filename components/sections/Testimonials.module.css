@@ -1,53 +1,113 @@
 .testimonialsSection {
-  padding: 5rem 2rem;
+  padding: 5rem 0;
   position: relative;
   z-index: 1;
 }
 
-.testimonialsGrid {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 2rem;
-  max-width: 1280px;
+.carousel {
+  max-width: 80rem;
   margin: 0 auto;
 }
 
+/* Horizontal carousel: native scrolling, snaps card by card */
+.track {
+  list-style: none;
+  display: flex;
+  gap: 1rem;
+  overflow-x: auto;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scroll-padding-inline: 0.25rem;
+  padding: 0.5rem 0.25rem 1rem;
+  margin: 0;
+  scrollbar-width: none;
+}
+
+.track::-webkit-scrollbar {
+  display: none;
+}
+
+.track:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 4px;
+  border-radius: 12px;
+}
+
 .testimonialCard {
-  padding: 2.5rem !important;
+  flex: 0 0 18.75rem;
+  align-self: flex-start;
+  min-height: 15rem;
+  scroll-snap-align: start;
+  padding: 1.4rem !important;
   display: flex;
   flex-direction: column;
-  min-height: 250px;
   background: var(--bg-card);
   border: 1px solid var(--border-hairline);
 }
 
 .quoteIcon {
-  font-size: 3rem;
+  font-size: 2.2rem;
   line-height: 1;
   color: var(--accent);
-  opacity: 0.3;
-  margin-bottom: -1rem;
+  opacity: 0.35;
+  margin-bottom: -0.6rem;
   font-family: var(--font-serif), serif;
 }
 
 .quoteText {
-  font-size: 0.95rem;
+  font-size: var(--text-body);
   color: var(--ink-muted);
-  line-height: 1.7;
-  margin-bottom: 2rem;
-  flex-grow: 1;
+  line-height: 1.6;
+  margin-bottom: 0.5rem;
   font-style: italic;
+  display: -webkit-box;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 4;
+  line-clamp: 4;
+  overflow: hidden;
+}
+
+.quoteText.expanded {
+  -webkit-line-clamp: unset;
+  line-clamp: none;
+  overflow: visible;
+}
+
+.readMore {
+  align-self: flex-start;
+  background: none;
+  border: 0;
+  min-height: var(--tap);
+  padding: 0;
+  margin-bottom: 0.25rem;
+  font: inherit;
+  font-size: var(--text-small);
+  font-weight: 600;
+  color: var(--accent);
+  cursor: pointer;
+}
+
+.readMore:hover {
+  text-decoration: underline;
+}
+
+.readMore:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  border-radius: 4px;
 }
 
 .footerRow {
+  margin-top: auto;
   display: flex;
   align-items: center;
-  gap: 1rem;
+  gap: 0.75rem;
 }
 
 .avatar {
-  width: 40px;
-  height: 40px;
+  flex: 0 0 auto;
+  width: 2.125rem;
+  height: 2.125rem;
   border-radius: 50%;
   background: var(--bg-elevated);
   border: 1px solid var(--border-hairline);
@@ -55,81 +115,38 @@
   align-items: center;
   justify-content: center;
   font-weight: 500;
+  font-size: var(--text-small);
   color: var(--accent);
   font-family: var(--font-serif), serif;
 }
 
 .name {
-  font-size: 0.95rem;
+  font-size: var(--text-small);
   font-weight: 700;
   color: var(--ink);
-  margin-bottom: 0.15rem;
+  margin-bottom: 0.1rem;
 }
 
 .meta {
-  font-size: 0.75rem;
+  font-size: var(--text-label);
   color: var(--ink-muted);
   font-family: var(--font-inter), sans-serif;
 }
 
-.mobileMarquee {
-  display: none; /* hidden on desktop */
-}
-
-@media (max-width: 1024px) {
-  .testimonialsGrid {
-    grid-template-columns: repeat(2, 1fr);
-  }
-}
-
-@media (max-width: 768px) {
-  .desktopGrid {
-    display: none !important; /* replaced by marquee on mobile */
-  }
-
+@media (max-width: 640px) {
   .testimonialsSection {
-    padding: 3.5rem 1.5rem;
+    padding: 3rem 0;
   }
 
-  .mobileMarquee {
-    display: block;
-    overflow: hidden;
-    margin: 0 -1.5rem;
+  /* Run edge to edge on phones so the next card peeks in */
+  .track {
+    margin-inline: calc(-1 * var(--gutter));
+    padding-inline: var(--gutter);
+    scroll-padding-inline: var(--gutter);
   }
 
-  .marqueeTrack {
-    display: flex;
-    gap: 1rem;
-    animation: testimonialsScroll 30s linear infinite;
-    width: max-content;
-    padding: 0.5rem 1.5rem 1rem;
-  }
-
-  @keyframes testimonialsScroll {
-    0% { transform: translateX(0); }
-    100% { transform: translateX(-50%); }
-  }
-
-  .marqueeCard {
-    width: 280px;
-    flex-shrink: 0;
-    min-height: 200px;
-    padding: 1.5rem !important;
-  }
-}
-
-@media (max-width: 480px) {
-  .testimonialsSection {
-    padding: 2.5rem 1rem;
-  }
-  .marqueeCard {
-    width: 260px;
-    padding: 1.25rem !important;
-  }
-  .quoteIcon {
-    font-size: 2rem;
-  }
-  .quoteText {
-    font-size: 0.9rem;
+  .testimonialCard {
+    flex-basis: 78%;
+    max-width: 18.125rem;
   }
 }

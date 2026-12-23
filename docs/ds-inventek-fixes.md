@@ -32,7 +32,7 @@
 **File:** `app/layout.tsx` (root metadata)
 **Problem:** `og:url` is hardcoded to `http://localhost:3002`. This is a deployment artifact. Every link preview on LinkedIn, WhatsApp, and Twitter will show broken or missing metadata, and Google may index `localhost:3002` as the canonical URL.
 **Required action:**
-- Set `og:url` to the production domain: `https://dsinventek.com` (or the Vercel URL until custom domain is live)
+- Set `og:url` to the production domain: `https://www.dsinventek.com` (or the Vercel URL until custom domain is live)
 - Use an environment variable:
   ```ts
   const siteUrl = process.env.NEXT_PUBLIC_SITE_URL || 'https://ds-inventek-i5u5etfv0-sakthisk.vercel.app'

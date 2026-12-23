@@ -9,39 +9,76 @@ const path = require("path");
 
 const SITE_URL = process.env.NEXT_PUBLIC_SITE_URL || "https://www.dsinventek.com";
 
-const content = JSON.parse(
-  fs.readFileSync(path.join(__dirname, "..", "data", "content.json"), "utf8")
-);
+async function main() {
+  const { fillProgramme } = await import("../lib/fillProgramme.mjs");
+  const content = fillProgramme(
+    JSON.parse(fs.readFileSync(path.join(__dirname, "..", "data", "content.json"), "utf8"))
+  );
+  const { programme, company } = content;
 
-const courseLines = content.courses.list
-  .map((c) => `- [${c.name}](${SITE_URL}/courses/${c.id}): ${c.desc}`)
-  .join("\n");
+  // The browser's own copy of these facts must be the same.
+  const typed = await import("../lib/browserFacts.mjs");
+  const [from, to] = programme.grades.match(/\d+/g);
+  const same = typed.PHONE === company.phone && typed.WHATSAPP_NUMBER === company.whatsappNumber
+    && typed.GRADE_OPTIONS[0] === `Grade ${from}` && typed.GRADE_OPTIONS.at(-1) === `Grade ${to}`;
+  if (!same) throw new Error("The phone number, WhatsApp number or grades in lib/browserFacts.mjs differ from data/content.json. Change both.");
 
-const serviceLines = content.services.list
-  .map((s) => `- [${s.title}](${SITE_URL}/services/${s.id}): ${s.desc}`)
-  .join("\n");
+  const courseLines = (track) =>
+    content.courses.list
+      .filter((c) => c.track === track)
+      .map((c) => {
+        const length = c.rule ? `${c.duration}, ${c.rule.toLowerCase()}` : c.duration;
+        return `- [${c.name}](${SITE_URL}/courses/${c.id}) (${length}): ${c.desc}`;
+      })
+      .join("\n");
 
-const output = `# ${content.company.name}
+  const serviceLines = content.services.list
+    .map((s) => `- [${s.title}](${SITE_URL}/services/${s.id}): ${s.desc}`)
+    .join("\n");
 
-> ${content.meta.home.description}
+  const output = `# ${company.name}
 
-${content.company.name} is a DPIIT-recognized robotics and AI education company based in Chennai and Puducherry, India, founded by combat-robotics World Champions (Games of the Future 2024, Kazan). It offers hands-on robotics courses for students, and turnkey robotics lab setup, curriculum, and faculty certification services for schools and colleges.
+> ${company.identity}
 
-## Courses
+${company.name} is recognised by DPIIT as a startup. It teaches students, and sets up robotics labs and curriculum with teacher training for schools and colleges. Public locations: ${company.locations}. DS Robotics is the competition team of its founders, not another name for the company.
 
-${courseLines}
+## ${programme.name}
+
+${programme.tagline} For ${programme.grades}. ${programme.facts.experience} ${programme.facts.delivery} ${programme.facts.kits} ${programme.facts.eventsStart} For the programme fee, contact ${company.name}: ${SITE_URL}/courses#fees
+
+All courses: ${SITE_URL}/courses
+
+${courseLines("core")}
+
+## ${content.courses.specialist.title}
+
+${programme.facts.specialist}
+
+${courseLines("specialist")}
+
+## Competition training
+
+- [${content.roboticsSports.title}](${SITE_URL}/courses/${content.roboticsSports.slug}): ${content.roboticsSports.tagline}
 
 ## Services
+
+All services: ${SITE_URL}/services
 
 ${serviceLines}
 
 ## Company
 
-- [About](${SITE_URL}/about): Founders, mission, and track record.
-- [Contact](${SITE_URL}/contact): ${content.company.email} · ${content.company.phone}
+- [About](${SITE_URL}/about): Company, competition team and competition record.
+- [Contact](${SITE_URL}/contact): ${company.email} · ${company.phone}
 - [Careers](${SITE_URL}/careers): Open positions.
 `;
 
-const outPath = path.join(__dirname, "..", "public", "llms.txt");
-fs.writeFileSync(outPath, output);
-console.log(`Wrote ${outPath}`);
+  const outPath = path.join(__dirname, "..", "public", "llms.txt");
+  fs.writeFileSync(outPath, output);
+  console.log(`Wrote ${outPath}`);
+}
+
+main().catch((error) => {
+  console.error(error);
+  process.exit(1);
+});

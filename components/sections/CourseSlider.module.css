@@ -1,66 +1,33 @@
 .sliderContainer {
-  position: relative;
   width: 100%;
   margin-top: 1rem;
-}
-
-.controls {
-  display: flex;
-  justify-content: flex-end;
-  gap: 0.75rem;
-  margin-bottom: 1.5rem;
-}
-
-.controlBtn {
-  width: 40px;
-  height: 40px;
-  border-radius: 50%;
-  background: var(--bg-card);
-  border: 1px solid var(--border-hairline);
-  color: var(--ink-muted);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  cursor: pointer;
-  transition: border-color 0.25s ease, color 0.25s ease;
-  font-size: 1rem;
-  font-weight: 700;
-}
-
-.controlBtn:hover {
-  border-color: var(--border-strong);
-  color: var(--accent);
 }
 
 .sliderViewport {
   display: flex;
   overflow-x: auto;
-  scroll-behavior: smooth;
+  overscroll-behavior-x: contain;
   scrollbar-width: none;
-  -ms-overflow-style: none;
   gap: 1.5rem;
-  padding: 0.5rem 0.25rem 2rem;
-  scroll-snap-type: x mandatory;
+  padding: 0.5rem 0.25rem 1rem;
+  scroll-snap-type: x proximity;
 }
 
 .sliderViewport::-webkit-scrollbar {
   display: none;
 }
 
+/* Narrower than the row on phones, so the next card shows at the edge. */
 .slide {
-  flex: 0 0 320px;
+  flex: 0 0 min(20rem, 84%);
   scroll-snap-align: start;
 }
 
-/* Center courses on larger screens when fewer than 4 */
-@media (min-width: 1200px) {
-  .sliderViewport {
-    justify-content: center;
-  }
+/* Centre the row when every card fits, without cutting it off when they don't. */
+.slide:first-child {
+  margin-inline-start: auto;
 }
 
-@media (max-width: 768px) {
-  .slide {
-    flex: 0 0 280px;
-  }
+.slide:last-child {
+  margin-inline-end: auto;
 }
