@@ -1,6 +1,7 @@
 import "./theme.css";
 import "./globals.css";
-import { Exo_2, Oxanium, Share_Tech_Mono } from "next/font/google";
+import { Oxanium, Share_Tech_Mono } from "next/font/google";
+import localFont from "next/font/local";
 import FuturisticBackground from "@/components/layout/FuturisticBackground";
 import Navbar from "@/components/layout/Navbar";
 import navbar from "@/components/layout/Navbar.module.css";
@@ -20,10 +21,12 @@ import Photo from "@/components/ui/Photo";
 
 // Exo 2 and Oxanium are variable fonts: one small file holds every weight.
 
-// Body text: Exo 2, a techy face that still reads well in paragraphs.
+// Body text: Exo 2, a techy face that still reads well in paragraphs. Google's own
+// file with only the weights this site uses (400 to 700): 28 KB instead of 41.
 // The CSS variable keeps its old name (--font-inter) because ~40 modules use it.
-const body = Exo_2({
-  subsets: ["latin"],
+const body = localFont({
+  src: "./fonts/exo-2-400-700.woff2",
+  weight: "400 700",
   variable: "--font-inter",
   display: "swap",
 });

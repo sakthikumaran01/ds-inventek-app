@@ -9,11 +9,11 @@ test.skip(!process.env.GA_TEST, "needs a build with an Analytics ID");
 
 const PERSON = { name: "Secret Person", phone: "9876543210", email: "secret@example.com", text: "Secret message for the test, long enough" };
 
-async function open(page, path) {
+async function open(page, path, { googleLoads = true } = {}) {
   const tags = [];
   await page.route(/google|doubleclick/, (route) => {
     tags.push(route.request().url());
-    return route.fulfill({ status: 200, contentType: "text/javascript", body: "" });
+    return route.fulfill({ status: 200, contentType: "text/javascript", body: googleLoads ? "window.google_tag_manager={}" : "" });
   });
   await page.route(/wa\.me/, (route) => route.fulfill({ status: 200, body: "" }));
   await page.route("**/api/**", (route) =>
@@ -24,7 +24,7 @@ async function open(page, path) {
   await page.waitForFunction(() => window.dataLayer?.length >= 2);
   return tags;
 }
-const events = (page) => page.evaluate(() => [...window.dataLayer].map((a) => [...a]).filter((a) => a[0] === "event" && !["LCP", "INP", "CLS"].includes(a[1])).map((a) => [a[1], a[2]]));
+const events = (page) => page.evaluate(() => [...window.dataLayer].map((a) => [...a]).filter((a) => a[0] === "event" && !["LCP", "INP", "CLS", "page_view"].includes(a[1])).map((a) => [a[1], a[2]]));
 const everything = (page) => page.evaluate(() => JSON.stringify([...window.dataLayer].map((a) => [...a])));
 const noPerson = async (page) => {
   const sent = await everything(page);
@@ -32,26 +32,54 @@ const noPerson = async (page) => {
 };
 const fill = async (scope, values) => { for (const [name, value] of Object.entries(values)) await scope.locator(`[name=${name}]`).fill(value); };
 
-test("one tag, set up once, also after menu clicks", async ({ page }) => {
-  const tags = await open(page, "/");
-  // Google adds the page view for a menu click itself when the address changes
-  // ("Enhanced measurement"), so the site must change it once and send none.
-  await page.evaluate(() => { window.changes = []; const push = history.pushState; history.pushState = function (...a) { window.changes.push(a[2]); return push.apply(this, a); }; });
-  for (const name of ["Courses", "Careers", "Contact"]) {
+const menu = async (page, names) => {
+  for (const name of names) {
     await page.locator("nav").first().getByRole("link", { name, exact: true }).click();
     await page.waitForURL(`**/${name.toLowerCase()}`);
   }
+};
+const pageViews = async (page) => JSON.parse(await everything(page)).filter((a) => a[1] === "page_view").map((a) => new URL(a[2].page_location).pathname);
+
+test("one tag, set up once, also after menu clicks", async ({ page }) => {
+  const tags = await open(page, "/");
+  await page.mouse.wheel(0, 200);
+  await page.waitForFunction(() => window.google_tag_manager);
+  // Google adds the page view for a menu click itself when the address changes
+  // ("Enhanced measurement"), so the site must change it once and send none.
+  await page.evaluate(() => { window.changes = []; const push = history.pushState; history.pushState = function (...a) { window.changes.push(a[2]); return push.apply(this, a); }; });
+  await menu(page, ["Courses", "Careers", "Contact"]);
   await page.waitForTimeout(1000);
   expect(await page.evaluate(() => window.changes)).toHaveLength(3);
   expect(tags.filter((url) => url.includes("gtag/js"))).toHaveLength(1);
-  const calls = JSON.parse(await everything(page));
-  const configs = calls.filter((a) => a[0] === "config");
+  const configs = JSON.parse(await everything(page)).filter((a) => a[0] === "config");
   expect(configs).toEqual([["config", expect.stringMatching(/^G-/), { allow_google_signals: false, allow_ad_personalization_signals: false }]]);
-  expect(calls.filter((a) => a[1] === "page_view")).toEqual([]);
+  expect(await pageViews(page)).toEqual([]);
+});
+
+// Google counts the page its script starts on by itself: here that is Contact.
+test("pages left before Google's script arrives are counted too", async ({ page }) => {
+  await open(page, "/", { googleLoads: false });
+  await menu(page, ["Courses", "Contact"]);
+  await expect.poll(() => pageViews(page)).toEqual(["/", "/courses"]);
+  await page.waitForTimeout(500);
+  expect(await pageViews(page)).toEqual(["/", "/courses"]);
+});
+
+test("Google's script waits until the page is used, or six seconds", async ({ page }) => {
+  const tags = await open(page, "/contact");
+  await page.waitForTimeout(2500);
+  expect(tags).toEqual([]);
+  await page.mouse.wheel(0, 300);
+  await expect.poll(() => tags.length).toBe(1);
+
+  const quiet = await page.context().newPage();
+  const later = await open(quiet, "/contact");
+  await expect.poll(() => later.length, { timeout: 15_000 }).toBe(1);
 });
 
 test("each form is counted once, without personal details", async ({ page }) => {
   const { name, phone, email, text } = PERSON;
+  await page.emulateMedia({ reducedMotion: "reduce" }); // no gliding to the next step while the test clicks
   await open(page, "/contact");
   await fill(page.locator("main form"), { name, phone, email, message: text });
   await page.locator("[name=subject]").selectOption({ index: 1 });
@@ -132,7 +160,10 @@ test("real speed is sent once, for the page that was loaded", async ({ page }) =
   });
   await page.waitForTimeout(300);
   const speed = JSON.parse(await everything(page)).filter((a) => ["LCP", "INP", "CLS"].includes(a[1]));
-  expect(speed.map((a) => a[1])).toEqual(expect.arrayContaining(["LCP", "CLS"]));
-  expect(new Set(speed.map((a) => a[1])).size).toBe(speed.length);
-  for (const [, , params] of speed) expect(params).toMatchObject({ page: "/courses", value: expect.any(Number) });
+  for (const [, , params] of speed) expect(params.value).toEqual(expect.any(Number));
+  // Newer Chrome versions measure a page opened from the menu too, under its own address.
+  const sent = speed.map(([, name, { page: path }]) => `${name} ${path}`);
+  expect(sent).toEqual(expect.arrayContaining(["LCP /courses", "CLS /courses"]));
+  expect(new Set(sent).size).toBe(sent.length);
+  expect(sent.filter((x) => !/ \/(courses|contact)$/.test(x))).toEqual([]);
 });
