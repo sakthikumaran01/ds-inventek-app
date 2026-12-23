@@ -55,7 +55,7 @@ export default function ContactForm() {
       {submitted && (
         <div ref={successRef} tabIndex={-1} role="status" className={styles.successMessage}>
           <div className={styles.successIcon} aria-hidden="true">✓</div>
-          <p>Message sent successfully! We'll respond within 24 hours.</p>
+          <p>Message sent successfully! We&apos;ll respond within 24 hours.</p>
           <WhatsAppOffer about="the contact form" />
         </div>
       )}

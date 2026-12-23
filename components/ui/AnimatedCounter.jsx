@@ -33,6 +33,7 @@ export default function AnimatedCounter({ end, duration = 2, suffix = "", classN
       };
       frame = requestAnimationFrame(tick);
     }, { rootMargin: "-10% 0px" });
+    // eslint-disable-next-line react-hooks/set-state-in-effect -- on purpose: the server's HTML holds the real number
     setCount(0);
     observer.observe(ref.current);
     return () => { observer.disconnect(); cancelAnimationFrame(frame); };

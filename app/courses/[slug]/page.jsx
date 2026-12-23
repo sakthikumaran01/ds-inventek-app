@@ -26,7 +26,8 @@ export async function generateStaticParams() {
   }));
 }
 
-export async function generateMetadata({ params }) {
+export async function generateMetadata(props) {
+  const params = await props.params;
   const course = content.courses.list.find(c => c.id === params.slug);
   return course ? pageMetadata(`/courses/${course.id}`) : {};
 }
@@ -55,7 +56,8 @@ function splitModule(text) {
     : { title: text, detail: "" };
 }
 
-export default function CourseDetailPage({ params }) {
+export default async function CourseDetailPage(props) {
+  const params = await props.params;
   const course = content.courses.list.find(c => c.id === params.slug);
 
   if (!course) {

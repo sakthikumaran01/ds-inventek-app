@@ -27,6 +27,7 @@ export default function PageProblem({ error }) {
         <div style={{ display: "flex", gap: "1rem", flexWrap: "wrap" }}>
           <button type="button" className="btn-primary" onClick={() => window.location.reload()}>Try again</button>
           {/* A full page load, not <Link>: it also clears whatever went wrong. */}
+          {/* eslint-disable-next-line @next/next/no-html-link-for-pages */}
           <a href="/" className="btn-ghost">Home</a>
           <a
             href={chatHref({ number: WHATSAPP_NUMBER }, "Hi DS Inventek, a page on your website did not load. I would like to ask about")}

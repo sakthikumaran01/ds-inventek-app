@@ -16,7 +16,7 @@ export default function ThemeToggle() {
   const toggle = () => chooseTheme(document.documentElement.dataset.theme === "light" ? "dark" : "light");
 
   return (
-    <button type="button" className={styles.toggle} onClick={toggle}>
+    <button type="button" className={styles.toggle} onClick={toggle} data-theme-toggle>
       <span className={styles.whenDark}>
         <Glyph icon={Sun} tone="inherit" />
         <span className="sr-only">Switch to light mode</span>

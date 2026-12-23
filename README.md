@@ -35,13 +35,14 @@ After changing a page's text, also change its `updated` date in `data/pages.json
 
 | Command | What it does |
 |---|---|
-| `npm run check` | Everything below that a change must pass: unit tests, build, page sizes, main browser tests. Stop `npm run dev` first |
+| `npm run check` | Everything below that a change must pass: code check, unit tests, build, page sizes, main browser tests. Stop `npm run dev` first |
+| `npm run lint` | Code check with ESLint |
 | `npm test` | Unit tests |
 | `npm run build`, `npm start` | Production build, and running it |
 | `npm run warm` | Converts every photo once. Only when `npm start` serves the site; Vercel does not need it (`scripts/warm-images.mjs` explains why) |
 | `npm run budget` | Page and photo size limits, after a build |
 | `BASE_URL=http://localhost:3000 npm run test:responsive` | All browser tests (layout, themes, forms, search, speed) on a running production build |
-| `npm run analyze` | What is inside each JavaScript file |
+| `npm run analyze` | Opens a map of what is inside the JavaScript |
 | `npm run og` | Draws the link preview pictures again after a title change |
 | `npm run indexnow` | Tells Bing about changed pages (needs `INDEXNOW_KEY`) |
 | `npm audit --omit=dev` | Known problems in packages |

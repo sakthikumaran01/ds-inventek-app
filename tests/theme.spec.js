@@ -116,7 +116,7 @@ test("reloading Home further down gives a header that matches the page below", a
   });
   let release;
   const scrolled = new Promise((resolve) => { release = resolve; });
-  await page.route("**/_next/static/chunks/**", async (route) => { await scrolled; await route.continue(); });
+  await page.route("**/_next/static/**/*.js*", async (route) => { await scrolled; await route.continue(); });
   await page.goto("/", { waitUntil: "commit" });
   await page.waitForSelector("footer", { state: "attached" });
   await page.evaluate(() => window.scrollTo({ top: 2000, behavior: "instant" }));
@@ -163,10 +163,10 @@ test("changing the theme moves nothing", async ({ page }) => {
     // Measured in one step, so animations cannot move anything in between.
     const moved = await page.evaluate(() => {
       const boxes = () => [...document.querySelectorAll("nav *, main *, footer *")]
-        .filter((el) => !el.closest("svg, [class*=ThemeToggle]"))
+        .filter((el) => !el.closest("svg, [data-theme-toggle]"))
         .map((el) => { const b = el.getBoundingClientRect(); return [b.x, b.y, b.width, b.height].map(Math.round).join(); });
       const before = boxes();
-      document.querySelector("[class*=ThemeToggle_toggle]").click();
+      document.querySelector("[data-theme-toggle]").click();
       const after = boxes();
       return after.filter((b, i) => b !== before[i]).concat(after.length === before.length ? [] : "count changed");
     });
@@ -180,7 +180,7 @@ test("the Home hero stays dark, the rest of the page follows the theme", async (
   await page.emulateMedia({ colorScheme: "light" });
   await page.goto("/");
   const colour = (selector) => page.locator(selector).first().evaluate((el) => getComputedStyle(el).backgroundColor);
-  expect(await colour("[class*=page_hero__]")).toBe(DARK);
+  expect(await colour("main .theme-dark")).toBe(DARK);
   expect(await background(page)).toBe(LIGHT);
 });
 

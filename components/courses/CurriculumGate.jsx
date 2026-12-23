@@ -98,7 +98,7 @@ export default function CurriculumGate({ courseId, courseName, isStage, download
 
   return (
     <div className={styles.gate} id="curriculum">
-      <div className={styles.preview} aria-hidden="true" inert="">
+      <div className={styles.preview} aria-hidden="true" inert>
         {children}
       </div>
       <div className={styles.overlay}>

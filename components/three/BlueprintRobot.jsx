@@ -105,7 +105,7 @@ export default function BlueprintRobot() {
 
   if (!model) return null;
   return (
-    <div key={model} ref={wrapRef} className={`${styles.wrap} ${fade ? styles.besideHeader : ""}`} aria-hidden="true">
+    <div key={model} ref={wrapRef} data-robot className={`${styles.wrap} ${fade ? styles.besideHeader : ""}`} aria-hidden="true">
       <canvas ref={canvasRef} className={styles.canvas} />
       <div className={styles.still} />
     </div>

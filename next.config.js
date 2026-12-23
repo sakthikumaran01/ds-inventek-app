@@ -40,9 +40,11 @@ const asHeaders = (list) => Object.entries(list).map(([key, value]) => ({ key, v
 const nextConfig = {
   poweredByHeader: false,
   reactStrictMode: true,
-  swcMinify: true,
   images: {
     formats: ["image/avif", "image/webp"],
+    // Next.js refuses any other quality. The two low ones are for photos on Home
+    // that lie behind text or in a small circle.
+    qualities: [50, 65, 75],
     // The usual small widths, plus 480 for the round Home photo on phones.
     imageSizes: [16, 32, 48, 64, 96, 128, 256, 384, 480],
     // Converted photos are kept for 30 days. A changed photo needs a new file name.
@@ -76,7 +78,4 @@ const nextConfig = {
   },
 };
 
-// `npm run analyze` writes a size report of every bundle to .next/analyze.
-module.exports = process.env.ANALYZE
-  ? require("@next/bundle-analyzer")({ enabled: true, openAnalyzer: false, analyzerMode: "json" })(nextConfig)
-  : nextConfig;
+module.exports = nextConfig;

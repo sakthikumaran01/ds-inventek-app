@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import Modal, { MODAL_TITLE_ID } from "./Modal";
 import styles from "./EnrollmentModal.module.css";
 import HoneypotField, { readHoneypot } from "@/components/forms/HoneypotField";
@@ -33,11 +33,12 @@ export default function EnrollmentModal({ isOpen, onClose, course }) {
   const { sending, problem, send, reject, clear } = useSendForm("/api/enroll");
 
   // Each opening starts on the form, not on the last thank-you screen.
-  useEffect(() => {
-    if (!isOpen) return;
+  const [wasOpen, setWasOpen] = useState(isOpen);
+  if (isOpen !== wasOpen) {
+    setWasOpen(isOpen);
     setSubmitted(false);
     clear();
-  }, [isOpen, clear]);
+  }
 
   if (!isOpen || !course) return null;
 

@@ -1,6 +1,6 @@
 "use client";
 
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import Modal, { MODAL_TITLE_ID } from "./Modal";
 import styles from "./QuotationModal.module.css";
 import HoneypotField, { readHoneypot } from "@/components/forms/HoneypotField";
@@ -38,14 +38,15 @@ export default function QuotationModal({ isOpen, onClose, selectedService, servi
   // What was sent, for the thank-you screen: the form itself is cleared.
   const [submitted, setSubmitted] = useState(null); // { name, service }
 
-  useEffect(() => {
-    if (isOpen) {
-      // Each opening starts on the form, not on the last thank-you screen.
-      setSubmitted(null);
-      clear();
-      setFormData((prev) => ({ ...prev, serviceInterest: defaultService }));
-    }
-  }, [isOpen, defaultService, clear]);
+  // Each opening starts on the form, not on the last thank-you screen, with the
+  // service the visitor came from.
+  const [wasOpen, setWasOpen] = useState(isOpen);
+  if (isOpen !== wasOpen) {
+    setWasOpen(isOpen);
+    setSubmitted(null);
+    clear();
+    setFormData((prev) => ({ ...prev, serviceInterest: defaultService }));
+  }
 
   if (!isOpen) return null;
 

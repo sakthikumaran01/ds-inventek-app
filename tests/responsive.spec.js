@@ -217,8 +217,10 @@ test.describe("Courses page", () => {
     await page.route("**/_next/image**", (route) => route.abort()); // photos that never arrive
     await page.setViewportSize({ width: 375, height: 812 });
     await page.goto("/courses");
-    await expect(page.locator("[class*=BlueprintRobot_wrap]")).toBeHidden();
+    await expect(page.locator("[data-robot]")).toHaveCount(1);
+    await expect(page.locator("[data-robot]")).toBeHidden();
     const cards = page.locator("a[class*=courseCardBg]");
+    expect(await cards.count()).toBeGreaterThan(2);
     for (const card of await cards.all()) await expect(card.locator("[class*=holo] svg")).toBeVisible();
   });
 
@@ -264,7 +266,7 @@ test("WhatsApp button steps aside while a field is in use", async ({ page }) => 
   await page.setViewportSize({ width: 1600, height: 900 });
   await page.goto("/contact");
   await page.waitForTimeout(800);
-  const button = page.locator("[class*=FloatingWhatsApp]").first();
+  const button = page.locator("[data-location=floating_button]").first();
   await expect(button).toBeVisible();
   await page.locator("main input[name=name]").focus();
   await expect(button).toBeHidden();

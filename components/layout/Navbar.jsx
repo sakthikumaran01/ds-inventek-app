@@ -15,12 +15,10 @@ export default function Navbar({ navigation, chat }) {
   const isScrolled = useScrollPosition(80);
   const isHome = pathname === "/";
   const isTransparent = isHome && !isScrolled;
-  const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
-
-  // Close mobile menu on route change
-  useEffect(() => {
-    setMobileMenuOpen(false);
-  }, [pathname]);
+  // The page the menu was opened on: going to another page closes it.
+  const [menuOpenOn, setMenuOpenOn] = useState(null);
+  const mobileMenuOpen = menuOpenOn === pathname;
+  const setMobileMenuOpen = useCallback((open) => setMenuOpenOn(open ? pathname : null), [pathname]);
 
   const burgerRef = useRef(null);
   const menuRef = useRef(null);
@@ -28,7 +26,7 @@ export default function Navbar({ navigation, chat }) {
   const closeMenu = useCallback(() => {
     setMobileMenuOpen(false);
     burgerRef.current?.focus();
-  }, []);
+  }, [setMobileMenuOpen]);
 
   // While the menu is open: keep the page behind still, keep keyboard focus
   // inside, close on Escape, and close if the full navigation reappears.
@@ -64,7 +62,7 @@ export default function Navbar({ navigation, chat }) {
       document.removeEventListener("keydown", onKey);
       wide?.removeEventListener?.("change", onWide);
     };
-  }, [mobileMenuOpen, closeMenu]);
+  }, [mobileMenuOpen, closeMenu, setMobileMenuOpen]);
 
   const { navLinks, ctaButton: cta } = navigation;
   // Section pages (e.g. /courses/quad-bot) keep their parent link highlighted.

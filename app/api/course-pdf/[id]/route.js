@@ -19,7 +19,8 @@ function findPdfId(id) {
 }
 
 /** Serves the curriculum PDFs only to visitors who filled the lead form. */
-export async function GET(request, { params }) {
+export async function GET(request, props) {
+  const params = await props.params;
   const pdfId = findPdfId(params.id);
   if (!pdfId) return new Response("Not found", { status: 404 });
 

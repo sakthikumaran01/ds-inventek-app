@@ -13,11 +13,11 @@ async function robotOn(page, path) {
   await page.goto(path, { waitUntil: "load" });
   await page.evaluate(() => window.scrollTo({ top: 300, behavior: "instant" }));
   await page.waitForFunction(() => {
-    const robot = document.querySelector("[class*=BlueprintRobot_wrap]");
+    const robot = document.querySelector("[data-robot]");
     return !robot || robot.dataset.still || robot.dataset.ready || getComputedStyle(robot).display === "none";
   }, null, { timeout: 20_000 });
   await page.waitForTimeout(500);
-  const wrap = page.locator("[class*=BlueprintRobot_wrap]");
+  const wrap = page.locator("[data-robot]");
   return { loaded3d: (await Promise.all(scripts)).some(Boolean), still: await wrap.getAttribute("data-still") };
 }
 

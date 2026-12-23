@@ -1,4 +1,4 @@
-// `npm run check`: unit tests, build, size limits, then the main layout and
+// `npm run check`: code check, unit tests, build, size limits, then the main layout and
 // form tests in Chrome against that build. Stops at the first failure.
 // It rebuilds .next, so stop a running `npm run dev` or `npm start` first.
 import { spawn, spawnSync } from "node:child_process";
@@ -22,6 +22,7 @@ async function waitForSite() {
 
 let site;
 try {
+  run("Code check", "npm run lint");
   run("Unit tests", "npm test");
   run("Build", "npm run build");
   run("Page sizes", "npm run budget");

@@ -2,6 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import SliderControls from "@/components/ui/SliderControls";
+import { useMotionAllowed } from "@/hooks/useBrowser";
 import { useSlider } from "@/hooks/useSlider";
 import styles from "./Testimonials.module.css";
 
@@ -54,11 +55,10 @@ export default function TestimonialCarousel({ testimonials, title }) {
   // Auto-scroll: one card every 4 s, back to the start after the last one.
   // Pauses while the reader hovers, focuses or touches the cards and while they
   // are off screen; stops for good with the pause button or the arrows. Never
-  // runs for people who prefer reduced motion (`auto` stays null: no button).
-  const [auto, setAuto] = useState(null);
-  useEffect(() => {
-    if (!window.matchMedia?.("(prefers-reduced-motion: reduce)").matches) setAuto(true);
-  }, []);
+  // runs, and has no button, for people who prefer reduced motion.
+  const motionAllowed = useMotionAllowed();
+  const [stopped, setStopped] = useState(false);
+  const auto = motionAllowed && !stopped;
   const pausedRef = useRef(false);
   useEffect(() => {
     const el = trackRef.current;
@@ -75,7 +75,7 @@ export default function TestimonialCarousel({ testimonials, title }) {
   }, [auto, scrollByCard]);
 
   const byHand = (dir) => {
-    setAuto((on) => on && false);
+    setStopped(true);
     scrollByCard(dir);
   };
   const pause = () => { pausedRef.current = true; };
@@ -107,7 +107,7 @@ export default function TestimonialCarousel({ testimonials, title }) {
         slider={{ ...slider, scrollByCard: byHand }}
         prevLabel="Previous testimonials"
         nextLabel="Next testimonials"
-        autoplay={auto === null ? undefined : { on: auto, toggle: () => setAuto((on) => !on) }}
+        autoplay={motionAllowed ? { on: auto, toggle: () => setStopped(auto) } : undefined}
       />
     </div>
   );

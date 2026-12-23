@@ -22,12 +22,14 @@ export async function generateStaticParams() {
   }));
 }
 
-export async function generateMetadata({ params }) {
+export async function generateMetadata(props) {
+  const params = await props.params;
   const service = content.services.list.find(s => s.id === params.slug);
   return service ? pageMetadata(`/services/${service.id}`) : {};
 }
 
-export default function ServiceDetailPage({ params }) {
+export default async function ServiceDetailPage(props) {
+  const params = await props.params;
   const service = content.services.list.find(s => s.id === params.slug);
 
   if (!service) {

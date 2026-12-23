@@ -88,7 +88,8 @@ export const metadata = {
 export default function RootLayout({ children }) {
   return (
     // The script below adds data-theme before React starts: hence suppressHydrationWarning.
-    <html lang="en-IN" className={`${body.variable} ${display.variable} ${mono.variable}`} suppressHydrationWarning>
+    // data-scroll-behavior: jump links scroll smoothly, but a new page starts at its top at once.
+    <html lang="en-IN" className={`${body.variable} ${display.variable} ${mono.variable}`} data-scroll-behavior="smooth" suppressHydrationWarning>
       <head>
         <script dangerouslySetInnerHTML={{ __html: THEME_SCRIPT }} />
       </head>

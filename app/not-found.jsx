@@ -10,9 +10,9 @@ export default function NotFound() {
     <section className="section" style={{ marginTop: "60px", minHeight: "60vh", display: "flex", alignItems: "center" }}>
       <div className="container">
         <p className="section-eyebrow">Error 404</p>
-        <h1 className="section-title">We couldn't find that page.</h1>
+        <h1 className="section-title">We couldn&apos;t find that page.</h1>
         <p className="section-subtitle">
-          The page you're looking for may have moved or no longer exists.
+          The page you&apos;re looking for may have moved or no longer exists.
           Here are some places to pick back up.
         </p>
         <div style={{ display: "flex", gap: "1rem", flexWrap: "wrap" }}>
