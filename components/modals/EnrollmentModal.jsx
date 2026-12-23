@@ -13,7 +13,7 @@ import Glyph from "@/components/ui/Glyph";
 import { indianMobile, MOBILE_HINT, MOBILE_PATTERN } from "@/lib/phone";
 import { missingFieldMessage } from "@/lib/requiredFields";
 import { useSendForm } from "@/lib/useSendForm";
-import { GRADE_OPTIONS } from "@/lib/browserFacts";
+import { GRADE_OPTIONS } from "@/lib/browserFacts.mjs";
 
 const EMPTY_FORM = {
   parentName: "",

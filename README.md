@@ -18,7 +18,7 @@ npm run dev                  # http://localhost:3000
 
 | To change | Look in |
 |---|---|
-| Texts, courses, services, menu, phone number | `data/content.json` (facts used more than once are typed once, under `programme`) |
+| Texts, courses, services, menu, phone number | `data/content.json` (facts used more than once are typed once, under `programme`). The phone number, WhatsApp number and grades are also in `lib/browserFacts.mjs`; the build stops if they differ |
 | Search titles, descriptions, parent questions, "last updated" dates | `data/pages.json` |
 | Privacy Policy, Terms, Refund Policy | `data/legal.js` |
 | Colours for dark and light mode | `app/theme.css` |

@@ -8,8 +8,8 @@ import fs from "node:fs";
 import path from "node:path";
 import zlib from "node:zlib";
 
-// About 155 KB of the JavaScript is Next.js 16 and React 19 themselves (Next.js 14: 105).
-const LIMITS = { js: 185, css: 25, photo: 500 }; // KB
+// About 135 KB of the JavaScript is Next.js 16 and React 19 themselves.
+const LIMITS = { js: 160, css: 25, photo: 500 }; // KB
 const root = path.join(import.meta.dirname, "..");
 const next = path.join(root, ".next");
 const kb = (bytes) => Math.round(bytes / 1024);
@@ -34,7 +34,7 @@ for (const page of pages.sort()) {
 }
 
 // The website's text belongs in the pages, not a second time in the scripts:
-// browser code takes its facts from lib/browserFacts.js.
+// browser code takes its facts from lib/browserFacts.mjs.
 const chunks = path.join(next, "static/chunks");
 for (const file of fs.readdirSync(chunks, { recursive: true }).filter((f) => f.endsWith(".js"))) {
   if (fs.readFileSync(path.join(chunks, file), "utf8").includes("operatingHours")) problems.push(`${file}: holds data/content.json. Which "use client" file imports it, perhaps through another file?`);

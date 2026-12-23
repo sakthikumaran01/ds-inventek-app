@@ -50,7 +50,8 @@ test("one tag, set up once, also after menu clicks", async ({ page }) => {
   await menu(page, ["Courses", "Careers", "Contact"]);
   await page.waitForTimeout(1000);
   expect(await page.evaluate(() => window.changes)).toHaveLength(3);
-  expect(tags.filter((url) => url.includes("gtag/js"))).toHaveLength(1);
+  expect(new Set(tags.filter((url) => url.includes("gtag/js"))).size).toBe(1);
+  expect(await page.evaluate(() => [...document.scripts].filter((s) => s.src.includes("gtag/js")).length)).toBe(1);
   const configs = JSON.parse(await everything(page)).filter((a) => a[0] === "config");
   expect(configs).toEqual([["config", expect.stringMatching(/^G-/), { allow_google_signals: false, allow_ad_personalization_signals: false }]]);
   expect(await pageViews(page)).toEqual([]);
@@ -65,16 +66,26 @@ test("pages left before Google's script arrives are counted too", async ({ page 
   expect(await pageViews(page)).toEqual(["/", "/courses"]);
 });
 
-test("Google's script waits until the page is used, or six seconds", async ({ page }) => {
-  const tags = await open(page, "/contact");
+test("Google's script runs at first use, at once for a link, or after six seconds", async ({ page }) => {
+  const running = (p) => p.evaluate(() => Boolean(window.google_tag_manager));
+  await open(page, "/contact");
   await page.waitForTimeout(2500);
-  expect(tags).toEqual([]);
+  expect(await running(page)).toBe(false);
   await page.mouse.wheel(0, 300);
-  await expect.poll(() => tags.length).toBe(1);
+  await expect.poll(() => running(page)).toBe(true);
+
+  // A tap on WhatsApp takes the visitor to another app: no waiting then.
+  const quick = await page.context().newPage();
+  await open(quick, "/contact");
+  await quick.waitForTimeout(500);
+  expect(await quick.evaluate(() => {
+    document.querySelector("nav a[href*='wa.me']").dispatchEvent(new PointerEvent("pointerdown", { bubbles: true }));
+    return [...document.scripts].some((s) => s.src.includes("gtag/js"));
+  })).toBe(true);
 
   const quiet = await page.context().newPage();
-  const later = await open(quiet, "/contact");
-  await expect.poll(() => later.length, { timeout: 15_000 }).toBe(1);
+  await open(quiet, "/contact");
+  await expect.poll(() => running(quiet), { timeout: 15_000 }).toBe(true);
 });
 
 test("each form is counted once, without personal details", async ({ page }) => {

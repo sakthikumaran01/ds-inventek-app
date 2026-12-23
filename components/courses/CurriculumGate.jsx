@@ -8,7 +8,7 @@ import { FormNeedsScripts, WhatsAppOffer } from "@/components/forms/FormNotes";
 import { ArrowRight, CircleAlert, Download, Lock, LockOpen, ShieldCheck } from "lucide-react";
 import Glyph from "@/components/ui/Glyph";
 import { trackEvent } from "@/lib/analytics";
-import { GRADE_OPTIONS } from "@/lib/browserFacts";
+import { GRADE_OPTIONS } from "@/lib/browserFacts.mjs";
 import { bringTo } from "@/lib/bringTo";
 import { readForm } from "@/lib/readForm";
 import { MOBILE_HINT, MOBILE_PATTERN } from "@/lib/phone";

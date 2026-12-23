@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef } from "react";
 import dynamic from "next/dynamic";
 import { usePathname } from "next/navigation";
 import { trackEvent } from "@/lib/analytics";
@@ -13,23 +13,35 @@ const WebVitals = dynamic(() => import("./WebVitals"), { ssr: false });
 const SIGNS_OF_USE = ["scroll", "pointerdown", "pointermove", "keydown"];
 const AT_THE_LATEST = 6000; // ms
 
+const addTo = (tag, values) => document.head.appendChild(Object.assign(document.createElement(tag), values));
+
 /**
- * Google's script (about 185 KB) keeps a phone busy for a moment. It is fetched
- * when the visitor starts to use the page, or after six seconds, so it never holds
- * up what they came for. Page views, clicks and forms before that are not lost: the
- * small script in Analytics.jsx keeps them until Google's arrives. Only someone who
- * leaves within six seconds without touching the page is not counted.
+ * Google's script (about 185 KB) keeps a phone busy for a moment when it runs. The
+ * file is fetched quietly once the page is finished, and runs when the visitor starts
+ * to use the page or after six seconds, so it never holds up what they came for. Page
+ * views, clicks and forms before that wait in the small script of Analytics.jsx.
+ * Not counted: someone who leaves within six seconds without touching the page.
  */
 export default function LateAnalytics({ src }) {
-  const [start, setStart] = useState(false);
   const pathname = usePathname();
   const shown = useRef(null);
 
   useEffect(() => {
-    let cancelIdle = () => {};
-    const go = () => {
+    const run = () => {
+      if (![...document.scripts].some((s) => s.src === src)) addTo("script", { src, async: true });
+    };
+    let cancelIdle = whenIdle(() => {
+      const rel = document.createElement("link").relList?.supports?.("prefetch") ? "prefetch" : "preload";
+      addTo("link", { rel, as: "script", href: src });
+    });
+    const go = (event) => {
       stopWaiting();
-      cancelIdle = whenIdle(() => setStart(true));
+      // A tap on a link may open another page, WhatsApp or the phone: run it at once.
+      if (event?.type === "pointerdown" && event.target.closest?.("a[href]")) run();
+      else {
+        cancelIdle();
+        cancelIdle = whenIdle(run);
+      }
     };
     const timer = setTimeout(go, AT_THE_LATEST);
     const stopWaiting = () => {
@@ -38,15 +50,7 @@ export default function LateAnalytics({ src }) {
     };
     SIGNS_OF_USE.forEach((name) => window.addEventListener(name, go, { passive: true }));
     return () => { stopWaiting(); cancelIdle(); };
-  }, []);
-
-  useEffect(() => {
-    if (!start || [...document.scripts].some((s) => s.src === src)) return;
-    const script = document.createElement("script");
-    script.src = src;
-    script.async = true;
-    document.head.appendChild(script);
-  }, [start, src]);
+  }, [src]);
 
   // Google's script counts the page it starts on and every page after that, so only
   // the pages someone has left before it arrived are counted here.

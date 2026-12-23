@@ -16,6 +16,13 @@ async function main() {
   );
   const { programme, company } = content;
 
+  // The browser's own copy of these facts must be the same.
+  const typed = await import("../lib/browserFacts.mjs");
+  const [from, to] = programme.grades.match(/\d+/g);
+  const same = typed.PHONE === company.phone && typed.WHATSAPP_NUMBER === company.whatsappNumber
+    && typed.GRADE_OPTIONS[0] === `Grade ${from}` && typed.GRADE_OPTIONS.at(-1) === `Grade ${to}`;
+  if (!same) throw new Error("The phone number, WhatsApp number or grades in lib/browserFacts.mjs differ from data/content.json. Change both.");
+
   const courseLines = (track) =>
     content.courses.list
       .filter((c) => c.track === track)

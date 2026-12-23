@@ -1,4 +1,4 @@
-import { WHATSAPP_NUMBER } from "@/lib/browserFacts";
+import { WHATSAPP_NUMBER } from "@/lib/browserFacts.mjs";
 import { chatHref } from "@/lib/whatsappChat";
 import styles from "./FormNotes.module.css";
 
