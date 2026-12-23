@@ -71,6 +71,11 @@
   transition: transform 0.25s ease;
 }
 
+/* The logo's <picture> wrapper (see Photo.jsx) takes no part in the layout. */
+.navLogo picture {
+  display: contents;
+}
+
 .navLogo:hover .logoIcon {
   transform: scale(1.05);
 }

@@ -111,7 +111,7 @@ export default function RootLayout({ children }) {
         <Navbar
           navigation={siteContent.navigation}
           chat={WHATSAPP_CHAT}
-          logo={<Photo src="/logo.png" alt="" width={36} height={36} className={navbar.logoIcon} />}
+          logo={<Photo early src="/logo.png" alt="" width={36} height={36} className={navbar.logoIcon} />}
         />
         <main id="main" tabIndex={-1}>{children}</main>
         <Footer />

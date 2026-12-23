@@ -308,3 +308,26 @@ test("the page does not jump when the label font arrives late", async ({ page, b
     expect(await page.evaluate(() => window.jumps), path).toBeLessThan(0.02);
   }
 });
+
+test("the header logo loads at once, but is not announced ahead of the main photo", async ({ page, request }) => {
+  for (const path of ["/", "/about"]) {
+    const html = await (await request.get(path)).text();
+    // The first logo in the page is the header's; the footer's comes later and may wait.
+    const logo = html.match(/<img[^>]*logo\.png[^>]*>/)[0];
+    expect(logo, path).toContain('loading="eager"');
+    expect(logo, path).not.toMatch(/fetchpriority="high"/i);
+    // No preload for it in the head: it would stand before the main photo's.
+    expect(html.split("</head>")[0], path).not.toContain("logo.png");
+    expect((html.match(/<link rel="preload" as="image"/g) || []).length, path).toBeLessThanOrEqual(1);
+  }
+  await page.setViewportSize({ width: 412, height: 823 });
+  await page.goto("/about", { waitUntil: "load" });
+  const logo = page.locator("nav img").first();
+  // A picture that may wait is often still missing at this moment; this one never is.
+  expect(await logo.evaluate((img) => img.complete && img.naturalWidth > 0)).toBe(true);
+  // Its wrapper takes no room: the logo keeps its size and stands beside the name.
+  const [box, name] = await logo.evaluate((img) => [img, img.closest("a").querySelector("span")].map((el) => el.getBoundingClientRect().toJSON()));
+  expect([Math.round(box.width), Math.round(box.height)]).toEqual([34, 34]);
+  expect(name.x).toBeGreaterThan(box.x + box.width);
+  expect(Math.abs(name.y + name.height / 2 - (box.y + box.height / 2))).toBeLessThan(2);
+});
