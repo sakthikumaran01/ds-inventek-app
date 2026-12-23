@@ -43,7 +43,7 @@ export default function HomePage({ content, questions }) {
         <div className={`container ${styles.heroGrid}`}>
           <div className={styles.heroContent}>
             <h1 className={styles.heroTitle}>
-              <span className={styles.line1}>{hero.titleLine1}</span>
+              <span className={styles.line1}>{hero.titleLine1}</span>{" "}
               <span className={`${styles.line2} text-gradient`}>{hero.titleLine2.replace("World Champions", "World\u00a0Champions")}</span>
             </h1>
 

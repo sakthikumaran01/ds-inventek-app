@@ -1,22 +1,9 @@
 import { readFile } from "node:fs/promises";
 import path from "node:path";
-import content from "@/data/content.json";
 import { isValidAccessToken, readAccessCookie } from "@/lib/courseAccess";
+import { PDF_NAMES, findPdfId } from "@/lib/coursePdfs";
 
 export const dynamic = "force-dynamic";
-
-/**
- * PDF served for an id: one of the programme PDFs, or a specialist course's
- * syllabus. A stage id gives the main programme PDF, as stages have no
- * separate syllabus.
- */
-function findPdfId(id) {
-  const { downloads } = content.programme;
-  if (downloads.some((d) => d.id === id)) return id;
-  const course = content.courses.list.find((c) => c.id === id);
-  if (!course) return null;
-  return course.track === "core" ? downloads[0].id : course.id;
-}
 
 /** Serves the curriculum PDFs only to visitors who filled the lead form. */
 export async function GET(request, props) {
@@ -36,7 +23,7 @@ export async function GET(request, props) {
     return new Response(file, {
       headers: {
         "Content-Type": "application/pdf",
-        "Content-Disposition": `attachment; filename="DS-Inventek-${pdfId}.pdf"`,
+        "Content-Disposition": `attachment; filename="${PDF_NAMES[pdfId]}"`,
         "Cache-Control": "private, no-store",
       },
     });

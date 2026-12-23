@@ -4,7 +4,6 @@ import { Oxanium, Share_Tech_Mono } from "next/font/google";
 import localFont from "next/font/local";
 import FuturisticBackground from "@/components/layout/FuturisticBackground";
 import Navbar from "@/components/layout/Navbar";
-import navbar from "@/components/layout/Navbar.module.css";
 import Footer from "@/components/layout/Footer";
 import ScrollReveal from "@/components/layout/ScrollReveal";
 import FloatingWhatsApp from "@/components/layout/FloatingWhatsApp";
@@ -17,7 +16,7 @@ import { siteContent } from "@/lib/programme";
 import { WHATSAPP_CHAT } from "@/lib/whatsapp";
 import { pageMetadata } from "@/lib/pages";
 import JsonLd from "@/components/ui/JsonLd";
-import Photo from "@/components/ui/Photo";
+import Logo from "@/components/ui/Logo";
 
 // Exo 2 and Oxanium are variable fonts: one small file holds every weight.
 
@@ -111,7 +110,7 @@ export default function RootLayout({ children }) {
         <Navbar
           navigation={siteContent.navigation}
           chat={WHATSAPP_CHAT}
-          logo={<Photo src="/logo.png" alt="" width={36} height={36} className={navbar.logoIcon} />}
+          logo={<Logo />}
         />
         <main id="main" tabIndex={-1}>{children}</main>
         <Footer />

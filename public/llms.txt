@@ -12,7 +12,7 @@ All courses: https://www.dsinventek.com/courses
 
 - [Stage 1 Explorer: Build the Foundation](https://www.dsinventek.com/courses/basic-electronics) (40 hours, compulsory): Electronics, mechanical engineering and robotics foundation. Your child learns how electricity, machines, sensors and code come together, and finishes the stage by building and driving their own rover.
 - [Stage 2 Builder: Develop Robotics Skills](https://www.dsinventek.com/courses/quad-bot) (60 hours, compulsory): From a rover you drive to a robot that thinks. Your child learns to code in C++ and builds a four-wheel robot that senses, decides and moves on its own.
-- [Stage 3 Advanced Robotics: Choose Your Specialisation](https://www.dsinventek.com/courses/advanced-robotics) (100 hours, choose one option): Advanced robotics, including Artificial Intelligence (AI). Your child chooses one option: a self-balancing robot, a drone or their own project.
+- [Stage 3 Advanced Robotics: Choose Your Specialisation](https://www.dsinventek.com/courses/advanced-robotics) (100 hours, choose one robot): Advanced robotics, including Artificial Intelligence (AI). Your child chooses one robot: a self-balancing robot or a drone.
 
 ## Specialist Pathways
 

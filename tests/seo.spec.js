@@ -72,6 +72,9 @@ test("every page in the sitemap can be indexed and is complete without JavaScrip
     const headings = [...main.matchAll(/<h([1-6])[^>]*>([\s\S]*?)<\/h\1>/g)].map((m) => [Number(m[1]), textOf(m[2])]);
     expect(headings.filter(([level]) => level === 1), path).toHaveLength(1);
     headings.forEach(([level, name], i) => expect(level - (headings[i - 1]?.[0] ?? 0), `${path}: "${name}" skips a level`).toBeLessThanOrEqual(1));
+    // Two lines of a heading are still two sentences for a reader without the styles.
+    const h1 = main.match(/<h1[^>]*>([\s\S]*?)<\/h1>/)[1].replace(/<[^>]+>/g, "");
+    expect(h1, path).not.toMatch(/[a-z][.!?:][A-Z]/);
     seen.h1.add(headings[0][1]);
     seen.titles.add(html.match(/<title>(.*?)<\/title>/)[1]);
 
@@ -110,12 +113,16 @@ test("every link inside the site leads to a page or a section that exists", asyn
 
 test("old addresses go straight to a page that works", async ({ request }) => {
   for (const [from, to] of [["/courses/gyro-bot", "/courses/balance-bot"], ["/courses/competitor", "/courses/advanced-robotics"],
-    ["/services/trainer-certification", "/services/edutech-curriculum"]]) {
+    ["/services/trainer-certification", "/services/edutech-curriculum"],
+    ["/courses/drone-technology", "/courses/crazyflie-drone"], ["/courses/self-balancing-robot", "/courses/balance-bot"],
+    ["/courses/ai-ml-robotics", "/courses/advanced-robotics"]]) {
     const res = await request.get(from, { maxRedirects: 0 });
     expect([res.status(), res.headers().location]).toEqual([308, to]);
     expect((await request.get(to, { maxRedirects: 0 })).status()).toBe(200);
   }
-  for (const path of ["/no-such-page", "/courses/no-such-course", "/services/no-such-service"]) {
+  // The last two were courses of the first version; no page of today is clearly the same.
+  for (const path of ["/no-such-page", "/courses/no-such-course", "/services/no-such-service",
+    "/courses/line-following-robot", "/courses/robotic-arm"]) {
     expect((await request.get(path)).status(), path).toBe(404);
   }
 });

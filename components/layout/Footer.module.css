@@ -24,42 +24,20 @@
 }
 
 .footerLogo {
-  font-family: var(--font-display), sans-serif;
-  font-size: 1.15rem;
-  font-weight: 700;
-  color: var(--ink);
-  text-decoration: none;
-  letter-spacing: 0.01em;
   align-self: flex-start;
-  min-height: var(--tap);
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
-  margin-bottom: 0.75rem;
+  margin-bottom: 1rem;
+  border-radius: 0.5rem;
   transition: opacity 0.25s ease;
+}
+
+.footerLogo svg {
+  display: block;
+  width: auto;
+  height: 64px;
 }
 
 .footerLogo:hover {
   opacity: 0.8;
-}
-
-.logoIcon {
-  width: 1.875rem;
-  height: 1.875rem;
-  object-fit: contain;
-  border-radius: 5px;
-  background-color: var(--logo-plate);
-  padding: 2.5px;
-  border: 1px solid rgb(var(--line-rgb) / 0.15);
-  transition: opacity 0.25s ease;
-}
-
-.footerLogo:hover .logoIcon {
-  opacity: 0.85;
-}
-
-.footerLogo span {
-  color: var(--ink);
 }
 
 .footerBrand p {
@@ -235,10 +213,6 @@
   height: 1px;
   background: linear-gradient(90deg, transparent, var(--accent), var(--brand-orange), transparent);
   opacity: 0.6;
-}
-
-.footerLogo span {
-  color: var(--accent) !important;
 }
 
 .footerColTitle {

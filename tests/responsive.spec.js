@@ -308,3 +308,24 @@ test("the page does not jump when the label font arrives late", async ({ page, b
     expect(await page.evaluate(() => window.jumps), path).toBeLessThan(0.02);
   }
 });
+
+test("the logo is part of the page: no file to wait for, right size, right name", async ({ page, request }) => {
+  const html = await (await request.get("/about")).text();
+  expect(html.match(/<nav[\s\S]*?<\/nav>/)[0]).toContain('id="ds-logo"');
+  const logoFiles = [];
+  page.on("request", (r) => /logo/i.test(r.url()) && logoFiles.push(r.url()));
+  for (const width of [320, 390, 960, 1440]) {
+    await page.setViewportSize({ width, height: 800 });
+    await page.goto("/about");
+    for (const [area, height] of [["nav", 46], ["footer", 64]]) {
+      const link = page.locator(area).first().getByRole("link", { name: "DS Inventek", exact: true });
+      const box = await link.locator("svg").boundingBox();
+      expect(Math.round(box.height), `${area} at ${width}px`).toBe(height);
+      expect(box.width / box.height, `${area} at ${width}px: not stretched`).toBeCloseTo(1058 / 482, 1);
+    }
+    // The bar is as high as it was with the old, smaller logo.
+    const bar = await page.locator("[class*=navInner]").first().boundingBox();
+    expect(bar.height, `bar at ${width}px`).toBeLessThanOrEqual(width > 960 ? 64 : 56);
+  }
+  expect(logoFiles).toEqual([]);
+});

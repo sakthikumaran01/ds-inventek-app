@@ -126,6 +126,45 @@ test("reloading Home further down gives a header that matches the page below", a
   await expect.poll(() => page.evaluate(() => Boolean(document.querySelector("nav").closest(".theme-dark"))), { timeout: 20000 }).toBe(false);
 });
 
+test("the logo is white on dark and navy on light, also on Home's dark top", async ({ page }) => {
+  const WHITE = "rgb(255, 255, 255)";
+  const NAVY = "rgb(6, 24, 70)";
+  // The footer repeats the header's drawing: read the colour each one stands on.
+  const ink = (area) => page.locator(`${area} svg`).first().evaluate((svg) => {
+    const probe = svg.parentElement.appendChild(document.createElement("i"));
+    probe.style.color = "var(--logo-ink)";
+    const { color } = getComputedStyle(probe);
+    probe.remove();
+    return color;
+  });
+  const drawn = () => page.locator("#ds-logo path").first().evaluate((path) => getComputedStyle(path).fill);
+
+  await page.emulateMedia({ colorScheme: "light" });
+  await page.goto("/");
+  expect([await drawn(), await ink("footer")]).toEqual([WHITE, NAVY]);
+  await page.evaluate(() => window.scrollTo({ top: 1500, behavior: "instant" }));
+  await expect.poll(drawn).toBe(NAVY);
+  await page.evaluate(() => window.scrollTo({ top: 0, behavior: "instant" }));
+  await expect.poll(drawn).toBe(WHITE);
+
+  await toggle(page).click();
+  await expect.poll(() => ink("footer")).toBe(WHITE);
+  await page.evaluate(() => window.scrollTo({ top: 1500, behavior: "instant" }));
+  await expect(page.locator("nav").first()).not.toHaveClass(/theme-dark/);
+  expect(await drawn()).toBe(WHITE);
+  await toggle(page).click();
+  await expect.poll(drawn).toBe(NAVY);
+});
+
+test("the logo has the right colour without JavaScript", async ({ browser }) => {
+  for (const [colorScheme, fill] of [["light", "rgb(6, 24, 70)"], ["dark", "rgb(255, 255, 255)"]]) {
+    const page = await browser.newPage({ javaScriptEnabled: false, colorScheme });
+    await page.goto("/about");
+    await expect(page.locator("#ds-logo path").first()).toHaveCSS("fill", fill);
+    await page.close();
+  }
+});
+
 test("works when the browser blocks storage", async ({ page }) => {
   await page.addInitScript(() => {
     Object.defineProperty(window, "localStorage", { get() { throw new Error("blocked"); } });
@@ -208,7 +247,7 @@ for (const width of [320, 344, 360, 375, 390, 768, 861, 960, 961, 1024, 1280, 14
       return found;
     });
     expect(problems).toEqual([]);
-    await expect(page.getByRole("link", { name: /DS INVENTEK/ }).first()).toBeVisible();
+    await expect(page.getByRole("link", { name: "DS Inventek", exact: true }).first()).toBeVisible();
     // The full menu is there from 961px, the menu button below that. Asked from
     // the browser: WebKit does not count its scroll bar.
     const full = await page.evaluate(() => matchMedia("(min-width: 961px)").matches);

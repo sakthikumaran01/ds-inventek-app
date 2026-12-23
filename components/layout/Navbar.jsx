@@ -9,7 +9,7 @@ import styles from "./Navbar.module.css";
 import WhatsAppLink from "./WhatsAppLink";
 import ThemeToggle, { UseDeviceTheme } from "./ThemeToggle";
 
-/** `logo` is the picture for the top left corner (made on the server, app/layout.jsx). */
+/** `logo` is the drawing for the top left corner (made on the server, app/layout.jsx). */
 export default function Navbar({ navigation, chat, logo }) {
   const pathname = usePathname();
   const isScrolled = useScrollPosition(80);
@@ -75,10 +75,7 @@ export default function Navbar({ navigation, chat, logo }) {
       className={`${styles.navbar} ${isScrolled ? styles.scrolled : ""} ${isTransparent ? `${styles.transparent} theme-dark` : ""}`}
     >
       <div className={styles.navInner}>
-        <Link href="/" className={styles.navLogo}>
-          {logo}
-          <span className={styles.logoText}>DS <span>INVENTEK</span></span>
-        </Link>
+        <Link href="/" className={styles.navLogo} aria-label="DS Inventek">{logo}</Link>
 
         <ul className={styles.navLinks}>
           {navLinks.map((link) => (

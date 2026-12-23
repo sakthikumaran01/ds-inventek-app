@@ -1,5 +1,5 @@
 import Link from "next/link";
-import Photo from "@/components/ui/Photo";
+import Logo from "@/components/ui/Logo";
 import styles from "./Footer.module.css";
 import GovBadges from "@/components/sections/GovBadges";
 import SocialIcons from "@/components/ui/SocialIcons";
@@ -38,10 +38,7 @@ export default function Footer() {
       <div className={styles.footerInner}>
         <div className={styles.footerGrid}>
           <div className={styles.footerBrand}>
-            <Link prefetch={false} href="/" className={styles.footerLogo}>
-              <Photo src="/logo.png" alt="" width={30} height={30} className={styles.logoIcon} />
-              DS <span>INVENTEK</span>
-            </Link>
+            <Link prefetch={false} href="/" className={styles.footerLogo} aria-label="DS Inventek"><Logo copy /></Link>
             <p>{content.footer.desc}</p>
             <p style={{ fontSize: "var(--text-small)", marginTop: "0.5rem", color: "var(--footer-ink)" }}>
               <Icon name="mail" tone="bright" /> <a href={`mailto:${content.company.email}`} style={{ color: "var(--ink)", textDecoration: "none" }}>{content.company.email}</a>
