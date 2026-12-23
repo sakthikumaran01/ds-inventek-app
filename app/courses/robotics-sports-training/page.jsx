@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Photo from "@/components/ui/Photo";
 import CourseDetailClient from "@/components/clients/CourseDetailClient";
 // Same layout as the course pages, plus a few styles of its own for the events grid.
 import detail from "../[slug]/detail.module.css";
@@ -71,14 +71,13 @@ export default function RoboticsSportsTrainingPage() {
 
             <div className={detail.heroMedia}>
               <div className={detail.imageFrame}>
-                <Image
+                <Photo
                   src={program.image}
                   alt={program.imageAlt || "DS Inventek robotics sports training"}
                   fill
                   sizes="(max-width: 1024px) 100vw, 480px"
                   className={detail.image}
-                  preload
-                  fetchPriority="high"
+                  first
                 />
               </div>
               <span className={detail.cornerTL} aria-hidden="true" />
@@ -122,7 +121,7 @@ export default function RoboticsSportsTrainingPage() {
             <article className={`glass-card ${styles.flagship}`}>
               {flagship.image && (
                 <div className={styles.flagshipMedia}>
-                  <Image
+                  <Photo
                     src={flagship.image}
                     alt={flagship.imageAlt || flagship.name}
                     fill

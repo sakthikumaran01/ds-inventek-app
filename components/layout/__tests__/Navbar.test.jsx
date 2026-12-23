@@ -8,10 +8,6 @@ vi.mock("next/navigation", () => ({
   usePathname: () => "/",
 }));
 
-vi.mock("next/image", () => ({
-  default: (props) => <img {...props} alt={props.alt} />,
-}));
-
 describe("Navbar", () => {
   it("renders every nav link from data/content.json without crashing", () => {
     render(<Navbar navigation={content.navigation} chat={WHATSAPP_CHAT} />);

@@ -1,5 +1,5 @@
 import Link from "next/link";
-import Image from "next/image";
+import Photo from "@/components/ui/Photo";
 import styles from "./CourseCard.module.css";
 import Icon from "@/components/ui/Icon";
 import { getLevelBadgeClass, getLevelIconName } from "@/lib/utils";
@@ -38,7 +38,7 @@ export default function CourseCard({
             <Icon name={FALLBACK_ICONS[targetSlug] || "bot"} tone="inherit" strokeWidth={1.25} />
           </div>
           {image && (
-            <Image
+            <Photo
               src={image}
               alt={imageAlt || name}
               fill

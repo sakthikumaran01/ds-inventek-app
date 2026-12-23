@@ -3,6 +3,7 @@ import "./globals.css";
 import { Exo_2, Oxanium, Share_Tech_Mono } from "next/font/google";
 import FuturisticBackground from "@/components/layout/FuturisticBackground";
 import Navbar from "@/components/layout/Navbar";
+import navbar from "@/components/layout/Navbar.module.css";
 import Footer from "@/components/layout/Footer";
 import ScrollReveal from "@/components/layout/ScrollReveal";
 import FloatingWhatsApp from "@/components/layout/FloatingWhatsApp";
@@ -15,6 +16,7 @@ import { siteContent } from "@/lib/programme";
 import { WHATSAPP_CHAT } from "@/lib/whatsapp";
 import { pageMetadata } from "@/lib/pages";
 import JsonLd from "@/components/ui/JsonLd";
+import Photo from "@/components/ui/Photo";
 
 // Exo 2 and Oxanium are variable fonts: one small file holds every weight.
 
@@ -40,6 +42,7 @@ const mono = Share_Tech_Mono({
   weight: ["400"],
   variable: "--font-mono",
   display: "swap",
+  preload: false, // only small labels: it may come after the text and the main photo
 });
 
 export const viewport = {
@@ -98,7 +101,11 @@ export default function RootLayout({ children }) {
         <a className="skip-link" href="#main">Skip to main content</a>
         <FuturisticBackground />
         <ScrollReveal />
-        <Navbar navigation={siteContent.navigation} chat={WHATSAPP_CHAT} />
+        <Navbar
+          navigation={siteContent.navigation}
+          chat={WHATSAPP_CHAT}
+          logo={<Photo src="/logo.png" alt="" width={36} height={36} className={navbar.logoIcon} />}
+        />
         <main id="main" tabIndex={-1}>{children}</main>
         <Footer />
         <FloatingWhatsApp chat={WHATSAPP_CHAT} />

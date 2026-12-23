@@ -1,5 +1,5 @@
 import { notFound } from "next/navigation";
-import Image from "next/image";
+import Photo from "@/components/ui/Photo";
 import Link from "next/link";
 import ServiceDetailClient from "@/components/clients/ServiceDetailClient";
 import styles from "./detail.module.css";
@@ -96,14 +96,13 @@ export default async function ServiceDetailPage(props) {
 
             <div className={styles.rightCol}>
               <div className={`glass-card ${styles.imageContainer}`}>
-                <Image
+                <Photo
                   src={service.image}
                   alt={service.imageAlt || service.title}
                   fill
                   sizes="(max-width: 768px) 100vw, 400px"
                   className={styles.image}
-                  preload
-                  fetchPriority="high"
+                  first
                 />
               </div>
 

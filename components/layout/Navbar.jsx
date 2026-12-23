@@ -1,7 +1,6 @@
 "use client";
 
 import Link from "next/link";
-import Image from "next/image";
 import { usePathname } from "next/navigation";
 import { useCallback, useState, useEffect, useRef } from "react";
 import { createPortal } from "react-dom";
@@ -10,7 +9,8 @@ import styles from "./Navbar.module.css";
 import WhatsAppLink from "./WhatsAppLink";
 import ThemeToggle, { UseDeviceTheme } from "./ThemeToggle";
 
-export default function Navbar({ navigation, chat }) {
+/** `logo` is the picture for the top left corner (made on the server, app/layout.jsx). */
+export default function Navbar({ navigation, chat, logo }) {
   const pathname = usePathname();
   const isScrolled = useScrollPosition(80);
   const isHome = pathname === "/";
@@ -76,7 +76,7 @@ export default function Navbar({ navigation, chat }) {
     >
       <div className={styles.navInner}>
         <Link href="/" className={styles.navLogo}>
-          <Image src="/logo.png" alt="" width={36} height={36} className={styles.logoIcon} />
+          {logo}
           <span className={styles.logoText}>DS <span>INVENTEK</span></span>
         </Link>
 

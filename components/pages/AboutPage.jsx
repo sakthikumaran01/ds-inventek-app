@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Photo from "@/components/ui/Photo";
 import PageHero from "@/components/ui/PageHero";
 import CtaBanner from "@/components/sections/CtaBanner";
 import styles from "@/app/about/about.module.css";
@@ -126,7 +126,7 @@ export default function AboutPage({ content, breadcrumbs, questions }) {
                 {content.about.gallery.photos.map((photo) => (
                   <figure key={photo.src} className={styles.galleryItem} data-reveal>
                     <div className={styles.galleryImage}>
-                      <Image
+                      <Photo
                         src={photo.src}
                         alt={photo.alt}
                         fill

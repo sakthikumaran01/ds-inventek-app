@@ -3,10 +3,6 @@ import { render, screen } from "@testing-library/react";
 import Footer from "../Footer";
 import content from "@/data/content.json";
 
-vi.mock("next/image", () => ({
-  default: (props) => <img {...props} alt={props.alt} />,
-}));
-
 describe("Footer", () => {
   it("renders without crashing", () => {
     render(<Footer />);

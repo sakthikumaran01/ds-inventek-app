@@ -13,7 +13,7 @@ const paths = [...(await text("/sitemap.xml")).matchAll(/<loc>([^<]+)<\/loc>/g)]
 
 const photos = new Set();
 for (const path of paths) {
-  for (const [url] of (await text(path)).matchAll(/\/_next\/image\?[^"\s\\]+/g)) photos.add(url.replaceAll("&amp;", "&"));
+  for (const [url] of (await text(path)).matchAll(/\/_next\/image\?[^"\s\\]+/g)) if (url.includes("w=")) photos.add(url.replaceAll("&amp;", "&"));
 }
 
 const jobs = [...photos].flatMap((url) => FORMATS.map((accept) => ({ url, accept })));

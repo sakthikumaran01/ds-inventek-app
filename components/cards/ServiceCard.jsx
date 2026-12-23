@@ -1,5 +1,5 @@
 import Link from "next/link";
-import Image from "next/image";
+import Photo from "@/components/ui/Photo";
 import styles from "./ServiceCard.module.css";
 import Icon from "@/components/ui/Icon";
 
@@ -12,7 +12,7 @@ export default function ServiceCard({ icon, title, badge, desc, image, imageAlt,
         className={`glass-card ${styles.serviceCard}`}
       >
         <div className={styles.cardImageContainer}>
-          <Image
+          <Photo
             src={image}
             alt={imageAlt || title}
             fill

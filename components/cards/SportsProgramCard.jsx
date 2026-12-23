@@ -1,5 +1,5 @@
 import Link from "next/link";
-import Image from "next/image";
+import Photo from "@/components/ui/Photo";
 import styles from "./CourseCard.module.css";
 import Icon from "@/components/ui/Icon";
 
@@ -19,7 +19,7 @@ export default function SportsProgramCard({ program }) {
           <div className={styles.holo} aria-hidden="true">
             <Icon name="trophy" tone="inherit" strokeWidth={1.25} />
           </div>
-          <Image
+          <Photo
             src={program.image}
             alt={program.imageAlt || "DS Inventek robotics sports training"}
             fill

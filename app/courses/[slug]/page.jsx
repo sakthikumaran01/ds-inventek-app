@@ -1,5 +1,5 @@
 import { notFound } from "next/navigation";
-import Image from "next/image";
+import Photo from "@/components/ui/Photo";
 import CourseDetailClient from "@/components/clients/CourseDetailClient";
 import CurriculumGate from "@/components/courses/CurriculumGate";
 import styles from "./detail.module.css";
@@ -133,14 +133,13 @@ export default async function CourseDetailPage(props) {
             {course.image && (
               <div className={styles.heroMedia}>
                 <div className={styles.imageFrame}>
-                  <Image
+                  <Photo
                     src={course.image}
                     alt={course.imageAlt || course.name}
                     fill
                     sizes="(max-width: 1024px) 100vw, 480px"
                     className={styles.image}
-                    preload
-                    fetchPriority="high"
+                    first
                   />
                 </div>
                 <span className={styles.cornerTL} aria-hidden="true" />

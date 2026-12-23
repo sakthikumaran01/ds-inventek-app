@@ -1,5 +1,5 @@
 import Link from "next/link";
-import Image from "next/image";
+import Photo from "@/components/ui/Photo";
 import styles from "./Footer.module.css";
 import GovBadges from "@/components/sections/GovBadges";
 import SocialIcons from "@/components/ui/SocialIcons";
@@ -39,7 +39,7 @@ export default function Footer() {
         <div className={styles.footerGrid}>
           <div className={styles.footerBrand}>
             <Link prefetch={false} href="/" className={styles.footerLogo}>
-              <Image src="/logo.png" alt="" width={30} height={30} className={styles.logoIcon} />
+              <Photo src="/logo.png" alt="" width={30} height={30} className={styles.logoIcon} />
               DS <span>INVENTEK</span>
             </Link>
             <p>{content.footer.desc}</p>

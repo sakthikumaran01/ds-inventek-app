@@ -1,5 +1,5 @@
 import Link from "next/link";
-import Image from "next/image";
+import Photo from "@/components/ui/Photo";
 import ServicesSlider from "@/components/sections/ServicesSlider";
 import CourseSlider from "@/components/sections/CourseSlider";
 import Testimonials from "@/components/sections/Testimonials";
@@ -38,7 +38,7 @@ export default function HomePage({ content, questions }) {
       <section className={`${styles.hero} theme-dark`}>
         <div className={styles.heroBgPhoto} aria-hidden="true">
             {/* Shown very faintly, so a small, strongly compressed copy is enough */}
-            <Image src="/images/homescreen.jpeg" alt="" fill quality={50} sizes="(max-width: 860px) 50vw, 75vw" />
+            <Photo src="/images/homescreen.jpeg" alt="" fill quality={50} sizes="(max-width: 860px) 50vw, 75vw" />
           </div>
         <div className={`container ${styles.heroGrid}`}>
           <div className={styles.heroContent}>
@@ -67,12 +67,11 @@ export default function HomePage({ content, questions }) {
             <div className={styles.ringOuter} aria-hidden="true" />
             <div className={styles.ringInner} aria-hidden="true" />
             <div className={styles.photoFrame}>
-              <Image
+              <Photo
                 src="/images/real/kazan-2024-trophy.jpg"
                 alt="DS Robotics team lifting the Battle of Robots trophy at Games of the Future 2024 in Kazan"
                 fill
-                preload
-                fetchPriority="high"
+                first
                 quality={65}
                 sizes="(max-width: 640px) 234px, (max-width: 1919px) 390px, 22vw"
                 className={styles.photo}
