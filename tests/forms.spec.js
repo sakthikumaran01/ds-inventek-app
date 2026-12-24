@@ -189,6 +189,7 @@ test("the content security policy blocks nothing the site needs", async ({ page 
 });
 
 test("when the internet drops, nothing typed is lost and there are two ways on", async ({ page, context }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" }); // no gliding to the next field while the test clicks
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/careers");
   await page.getByLabel(/full name/i).fill("Test Person");
