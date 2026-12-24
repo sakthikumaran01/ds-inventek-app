@@ -1,0 +1,500 @@
+/* The arena, its score board and the drawn controller. It loads together with the game. */
+.modes {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.25rem;
+  max-width: 34rem;
+  margin-bottom: 1rem;
+  padding: 0.25rem;
+  border: 1px solid var(--border-hairline);
+  border-radius: 999px;
+  background: rgb(var(--fill-rgb) / 0.05);
+}
+
+.modes button {
+  min-height: var(--tap);
+  border: 0;
+  border-radius: 999px;
+  font: inherit;
+  font-weight: 600;
+  color: var(--ink-muted);
+  background: transparent;
+  cursor: pointer;
+  transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+.modes button:hover {
+  color: var(--ink-strong);
+}
+
+.modes [aria-pressed="true"],
+.modes [aria-pressed="true"]:hover {
+  color: var(--on-cta);
+  background: var(--cta);
+}
+
+/* ── THE ARENA ── */
+.field {
+  position: relative;
+  scroll-margin-top: 5.25rem;
+}
+
+.arena {
+  position: relative;
+  aspect-ratio: 16 / 9;
+  max-height: clamp(24rem, 100svh - 21rem, 46rem);
+  width: 100%;
+  overflow: hidden;
+  border: 1px solid var(--border-hairline);
+  border-radius: 1.5rem;
+  background: radial-gradient(80% 60% at 50% 20%, rgb(var(--panel-rgb) / 0.9), transparent), var(--bg-deep);
+  box-shadow: 0 30px 90px rgb(var(--shadow-rgb) / 0.5);
+}
+
+.arena:focus {
+  outline: none;
+}
+
+.arena:focus-visible {
+  outline: 2px solid rgb(var(--orange-rgb));
+  outline-offset: 3px;
+}
+
+.canvas,
+.still {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.canvas {
+  opacity: 0;
+  transition: opacity 0.9s ease;
+}
+
+.arena[data-scene="on"] .canvas {
+  opacity: 1;
+}
+
+.board {
+  position: absolute;
+  inset: 0 0 auto;
+  display: grid;
+  grid-template-columns: 1fr auto auto 1fr;
+  gap: 0.5rem;
+  align-items: start;
+  padding: clamp(0.6rem, 1.6vw, 1.25rem);
+  pointer-events: none;
+}
+
+.board p {
+  display: flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: 2.25rem;
+  padding: 0.25rem 0.9rem;
+  border-radius: 999px;
+  font-size: 0.9375rem;
+  color: var(--ink);
+  background: rgb(var(--deep-rgb) / 0.72);
+}
+
+.board strong {
+  font-size: 1.25rem;
+  font-variant-numeric: tabular-nums;
+  color: var(--ink-strong);
+}
+
+.board .side {
+  justify-self: start;
+  font-weight: 600;
+}
+
+.side::before {
+  content: "";
+  width: 0.7rem;
+  height: 0.7rem;
+  border-radius: 50%;
+  background: rgb(var(--level-2-rgb));
+}
+
+.board .side[data-side="rival"] {
+  justify-self: end;
+}
+
+.side[data-side="rival"]::before {
+  background: rgb(var(--orange-rgb));
+}
+
+.power {
+  overflow: hidden;
+  width: clamp(3rem, 9vw, 8rem);
+  height: 0.5rem;
+  border-radius: 999px;
+  background: rgb(var(--fill-rgb) / 0.2);
+}
+
+.power span {
+  display: block;
+  height: 100%;
+  border-radius: inherit;
+  background: rgb(var(--level-2-rgb));
+  transform: scaleX(var(--k));
+  transform-origin: left;
+  transition: transform 0.25s ease-out;
+}
+
+.side[data-side="rival"] .power span {
+  background: rgb(var(--orange-rgb));
+}
+
+.score strong {
+  animation: pop 0.45s ease-out;
+}
+
+.time[data-late] strong {
+  color: var(--brand-orange-ink);
+}
+
+.count {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-family: var(--font-display), sans-serif;
+  font-size: clamp(5rem, 16vw, 12rem);
+  font-weight: 700;
+  line-height: 1;
+  color: var(--ink-strong);
+  text-shadow: 0 0.1em 0.4em rgb(var(--shadow-rgb) / 0.8);
+  pointer-events: none;
+  animation: count 0.55s ease-out both;
+}
+
+.count[data-go] {
+  font-size: clamp(3.5rem, 10vw, 7.5rem);
+  animation: go 0.75s ease-out both;
+}
+
+/* What to do, or how it went, and the button */
+.middle {
+  position: absolute;
+  inset: auto 0 0;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.9rem;
+  padding: 3.5rem 1rem clamp(1rem, 3vw, 2rem);
+  text-align: center;
+  background: linear-gradient(transparent, rgb(var(--deep-rgb) / 0.82) 45%);
+}
+
+.middle[data-busy] {
+  visibility: hidden;
+}
+
+.say {
+  max-width: 34rem;
+  font-size: clamp(1rem, 1.7vw, 1.3rem);
+  font-weight: 600;
+  line-height: 1.45;
+  text-wrap: balance;
+  color: var(--ink-strong);
+}
+
+.start {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 3.25rem;
+  padding: 0.5rem 2rem;
+  border: 0;
+  border-radius: 999px;
+  font: inherit;
+  font-size: 1.125rem;
+  font-weight: 700;
+  color: var(--on-cta);
+  background: var(--cta);
+  box-shadow: 0 0.5rem 2rem rgb(var(--orange-rgb) / 0.45);
+  cursor: pointer;
+  transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.start:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 0.8rem 2.4rem rgb(var(--orange-rgb) / 0.6);
+}
+
+.start:disabled {
+  cursor: progress;
+  color: var(--ink);
+  background: rgb(var(--panel-rgb));
+  box-shadow: none;
+  transform: none;
+}
+
+.stop {
+  position: absolute;
+  right: clamp(0.6rem, 1.6vw, 1.25rem);
+  bottom: clamp(0.6rem, 1.6vw, 1.25rem);
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  min-height: var(--tap);
+  padding: 0.25rem 1.1rem;
+  border: 1px solid var(--border-input);
+  border-radius: 999px;
+  font: inherit;
+  font-weight: 600;
+  color: var(--ink);
+  background: rgb(var(--deep-rgb) / 0.72);
+  cursor: pointer;
+}
+
+/* ── THE CONTROLLER ── --x, --y: the direction of the stick, from -1 to 1 */
+.pad {
+  --x: 0;
+  --y: 0;
+  position: relative;
+  width: min(100%, 25rem);
+  aspect-ratio: 480 / 230;
+  margin: -1.25rem auto 0;
+  z-index: 2;
+  user-select: none;
+  -webkit-user-select: none;
+}
+
+.shell {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  filter: drop-shadow(0 1.1rem 1.4rem rgb(var(--shadow-rgb) / 0.6));
+}
+
+.back { fill: color-mix(in srgb, var(--ink) 55%, rgb(var(--panel-rgb))); }
+.front { fill: var(--ink); }
+.face { fill: rgb(var(--deep-rgb)); }
+
+.eyes {
+  fill: var(--accent);
+  transform: translate(calc(var(--x) * 9px), calc(var(--y) * 6px));
+}
+
+.lines {
+  fill: none;
+  stroke: rgb(var(--panel-rgb) / 0.3);
+  stroke-width: 4;
+  stroke-linecap: round;
+}
+
+.zone {
+  position: absolute;
+  inset: 0 50% 0 0;
+  touch-action: none;
+  cursor: grab;
+}
+
+.zone:active {
+  cursor: grabbing;
+}
+
+.base {
+  position: absolute;
+  left: 57%;
+  top: 40%;
+  width: 46%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 40%, rgb(var(--deep-rgb)), rgb(var(--panel-rgb)));
+  box-shadow: inset 0 0 0 0.25rem rgb(var(--panel-rgb));
+  transform: translate(-50%, -50%);
+}
+
+.stick {
+  position: absolute;
+  inset: 17%;
+  display: grid;
+  place-items: center;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: var(--on-cta);
+  border-radius: 50%;
+  background: radial-gradient(circle at 50% 28%, rgb(var(--level-2-rgb)), color-mix(in srgb, rgb(var(--level-2-rgb)) 82%, rgb(var(--deep-rgb))));
+  box-shadow: 0 0.4rem 0.7rem rgb(var(--shadow-rgb) / 0.6), inset 0 0 0 0.3rem rgb(var(--fill-rgb) / 0.12);
+  transform: translate(calc(var(--x) * 32%), calc(var(--y) * 32%));
+}
+
+.boost {
+  position: absolute;
+  left: 71.5%;
+  top: 40%;
+  width: 21%;
+  aspect-ratio: 1;
+  padding: 0;
+  border: 0;
+  border-radius: 50%;
+  font: inherit;
+  font-size: 0.9375rem;
+  font-weight: 700;
+  color: var(--on-cta);
+  background: var(--cta);
+  box-shadow: 0 0.4rem 0 color-mix(in srgb, rgb(var(--orange-rgb)) 55%, rgb(var(--deep-rgb))), 0 0.7rem 1rem rgb(var(--shadow-rgb) / 0.45);
+  transform: translate(-50%, -50%);
+  touch-action: none;
+  cursor: pointer;
+}
+
+.boost:active,
+.pad[data-boost] .boost {
+  box-shadow: 0 0.1rem 0 color-mix(in srgb, rgb(var(--orange-rgb)) 55%, rgb(var(--deep-rgb))), 0 0 1.8rem rgb(var(--orange-rgb) / 0.8);
+  transform: translate(-50%, calc(-50% + 0.3rem));
+}
+
+.help {
+  max-width: 44rem;
+  margin: 0.75rem auto 0;
+  text-align: center;
+  line-height: 1.6;
+  color: var(--ink-muted);
+}
+
+.touch {
+  display: none;
+}
+
+@media (pointer: coarse) {
+  .keys { display: none; }
+  .touch { display: inline; }
+}
+
+@media (max-width: 640px) {
+  .arena {
+    aspect-ratio: 1;
+    border-radius: 1.25rem;
+  }
+
+  .modes button {
+    font-size: 0.9375rem;
+  }
+
+  .board {
+    grid-template-columns: auto auto;
+    justify-content: space-between;
+    gap: 0.35rem;
+  }
+
+  .board p {
+    min-height: 2rem;
+    padding: 0.15rem 0.7rem;
+  }
+
+  .board strong {
+    font-size: 1.0625rem;
+  }
+
+  .score { order: 1; }
+  .board .time { order: 2; }
+
+  .middle {
+    gap: 0.7rem;
+    padding-bottom: 1.6rem;
+  }
+
+  .stop {
+    bottom: 1.4rem;
+  }
+
+  .pad {
+    width: min(100%, 22rem);
+  }
+}
+
+/* A phone held sideways: the arena fills the screen, the thumbs lie on its corners. */
+@media (max-height: 500px) and (orientation: landscape) {
+  .arena {
+    aspect-ratio: auto;
+    height: calc(100svh - 5.75rem);
+  }
+
+  .pad {
+    position: absolute;
+    inset: auto 0 0;
+    width: 100%;
+    height: 9.5rem;
+    aspect-ratio: auto;
+    margin: 0;
+    pointer-events: none;
+    visibility: hidden;
+  }
+
+  .pad[data-playing] {
+    visibility: visible;
+  }
+
+  .shell {
+    display: none;
+  }
+
+  .zone {
+    inset: 0 auto 0 0;
+    width: 11rem;
+    pointer-events: auto;
+  }
+
+  .base {
+    left: 5rem;
+    top: 4.5rem;
+    width: 7rem;
+    opacity: 0.85;
+  }
+
+  .boost {
+    left: auto;
+    right: 1.5rem;
+    top: 5rem;
+    width: 5rem;
+    transform: translateY(-50%);
+    pointer-events: auto;
+  }
+
+  .boost:active,
+  .pad[data-boost] .boost {
+    transform: translateY(calc(-50% + 0.3rem));
+  }
+
+  .stop {
+    right: 50%;
+    transform: translateX(50%);
+  }
+}
+
+@keyframes pop {
+  40% { transform: scale(1.45); }
+}
+
+@keyframes count {
+  from { opacity: 0; transform: scale(1.5); }
+  35% { opacity: 1; transform: none; }
+  to { opacity: 0.85; }
+}
+
+@keyframes go {
+  from { opacity: 0.95; transform: scale(0.8); }
+  45% { opacity: 0.95; transform: none; }
+  to { opacity: 0; transform: scale(1.25); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .count,
+  .score strong {
+    animation: none;
+  }
+
+  .canvas,
+  .power span {
+    transition: none;
+  }
+}
