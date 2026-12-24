@@ -174,7 +174,9 @@ test("real speed is sent once, for the page that was loaded", async ({ page }) =
   for (const [, , params] of speed) expect(params.value).toEqual(expect.any(Number));
   // Newer Chrome versions measure a page opened from the menu too, under its own address.
   const sent = speed.map(([, name, { page: path }]) => `${name} ${path}`);
-  expect(sent).toEqual(expect.arrayContaining(["LCP /courses", "CLS /courses"]));
+  // Firefox and Safari cannot measure how much a page jumps.
+  const jumps = await page.evaluate(() => PerformanceObserver.supportedEntryTypes.includes("layout-shift"));
+  expect(sent).toEqual(expect.arrayContaining(["LCP /courses", ...(jumps ? ["CLS /courses"] : [])]));
   expect(new Set(sent).size).toBe(sent.length);
   expect(sent.filter((x) => !/ \/(courses|contact)$/.test(x))).toEqual([]);
 });
