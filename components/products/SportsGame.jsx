@@ -64,7 +64,7 @@ export default function SportsGame({ text, still }) {
   const [board, setBoard] = useState(() => before(text.modes[0].id));
   const [pad, setPad] = useState(false);
   const [controls] = useState(createControls);
-  const field = useRef(null), arena = useRef(null), view = useRef(null), button = useRef(null), shown = useRef("");
+  const field = useRef(null), arena = useRef(null), view = useRef(null), button = useRef(null), shown = useRef(""), held = useRef(true);
 
   const { canvasRef, scene, state } = useScene(load, {
     options: {
@@ -137,21 +137,22 @@ export default function SportsGame({ text, still }) {
   // When the game is over or stopped, the focus goes from the arena to its button.
   useEffect(() => { if (!busy && document.activeElement === arena.current) button.current?.focus({ preventScroll: true }); }, [busy]);
 
-  // A real game controller: say that it is there. Its lower button also starts.
+  // A real game controller: say that it is there. Its lower button also starts, but only
+  // when it is pressed anew: not while it is still held from the game before.
   useEffect(() => {
-    const look = () => setPad(Boolean(findPad()));
+    const look = () => { const found = findPad(); held.current = Boolean(found && padBoost(found)); setPad(Boolean(found)); };
     look();
     window.addEventListener("gamepadconnected", look);
     window.addEventListener("gamepaddisconnected", look);
     return () => { window.removeEventListener("gamepadconnected", look); window.removeEventListener("gamepaddisconnected", look); };
   }, []);
+  useEffect(() => { if (busy) held.current = true; }, [busy]);
   useEffect(() => {
     if (!pad || busy || !scene) return undefined;
-    let held = true;
     const watch = setInterval(() => {
       const found = findPad(), isDown = Boolean(found && padBoost(found)), box = arena.current.getBoundingClientRect();
-      if (isDown && !held && box.top < window.innerHeight * 0.7 && box.bottom > window.innerHeight * 0.3) start();
-      held = isDown;
+      if (isDown && !held.current && box.top < window.innerHeight * 0.7 && box.bottom > window.innerHeight * 0.3) start();
+      held.current = isDown;
     }, 60);
     return () => clearInterval(watch);
   });
