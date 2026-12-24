@@ -40,12 +40,13 @@
 
   /* ── BREAKPOINTS (reference only: @media needs literal px). Four steps:
      480 small phones · 640 phones · 860 stacked columns · 1024 tablets.
-     The menu button has its own: 960, where the full menu no longer fits.
+     The menu button has its own: below 1100 the full menu no longer fits. It is
+     written in em (1100 / 16), so that it also comes earlier for larger text.
      Large screens need no step: see `html` below. */
 }
 
 /* The lower header with the menu button (Navbar.module.css). */
-@media (max-width: 960px) {
+@media (max-width: 68.6875em) {
   :root {
     --header-h: 4rem;
   }
