@@ -11,6 +11,7 @@ import MentorCall from "@/components/courses/MentorCall";
 import StageLinks from "@/components/courses/StageLinks";
 import RelatedLinks from "@/components/ui/RelatedLinks";
 import Questions from "@/components/sections/Questions";
+import WhatsAppIcon from "@/components/ui/WhatsAppIcon";
 import { pageMetadata } from "@/lib/pages";
 import { whatsappHref, whatsappMessage } from "@/lib/whatsapp";
 
@@ -64,7 +65,7 @@ export default function RoboticsSportsTrainingPage() {
                   rel="noopener noreferrer"
                   data-location="course_page"
                 >
-                  <Icon name="message-circle" tone="inherit" /> Ask on WhatsApp
+                  <WhatsAppIcon sign /> Ask on WhatsApp
                 </a>
               </div>
             </div>

@@ -5,6 +5,7 @@ import CtaBanner from "@/components/sections/CtaBanner";
 import Icon from "@/components/ui/Icon";
 import PageHero from "@/components/ui/PageHero";
 import Photo from "@/components/ui/Photo";
+import WhatsAppIcon from "@/components/ui/WhatsAppIcon";
 import { ledCurrent, ledState } from "@/lib/ledDemo";
 import { whatsappHref } from "@/lib/whatsapp";
 import styles from "./ProductsPage.module.css";
@@ -169,7 +170,7 @@ export default function ProductsPage({ content, breadcrumbs, questions }) {
             ) : (
               <>
                 <OutLink href={whatsappHref(blockState.message)} className="btn-primary" data-location="block_code">
-                  <Icon name="message-circle" tone="inherit" /> {blockState.button}
+                  <WhatsAppIcon sign /> {blockState.button}
                 </OutLink>
                 <p className={styles.note}>{blockState.note} <strong>{address(blockCode.url)}</strong></p>
               </>

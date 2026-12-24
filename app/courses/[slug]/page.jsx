@@ -13,6 +13,7 @@ import MentorCall from "@/components/courses/MentorCall";
 import StageLinks from "@/components/courses/StageLinks";
 import RelatedLinks from "@/components/ui/RelatedLinks";
 import Questions from "@/components/sections/Questions";
+import WhatsAppIcon from "@/components/ui/WhatsAppIcon";
 import { getPage, pageMetadata } from "@/lib/pages";
 import { getCourseJsonLd } from "@/lib/structuredData";
 import { whatsappHref } from "@/lib/whatsapp";
@@ -118,7 +119,7 @@ export default async function CourseDetailPage(props) {
                   rel="noopener noreferrer"
                   data-location="course_page"
                 >
-                  <Icon name="message-circle" tone="inherit" /> Ask fee on WhatsApp
+                  <WhatsAppIcon sign /> Ask fee on WhatsApp
                 </a>
               </div>
             </div>

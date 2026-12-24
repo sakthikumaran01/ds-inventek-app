@@ -50,11 +50,11 @@ export default function SocialIcons({ variant = "light" }) {
         href={whatsapp}
         target="_blank"
         rel="noopener noreferrer"
-        className={`${styles.iconLink} ${variantClass}`}
+        className={`${styles.iconLink} ${styles.whatsapp}`}
         title="WhatsApp"
         aria-label="WhatsApp"
       >
-        <WhatsAppIcon width={18} height={18} />
+        <WhatsAppIcon />
       </a>
     </div>
   );

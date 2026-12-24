@@ -291,6 +291,46 @@ test("WhatsApp button steps aside while a field is in use", async ({ page }) => 
   await expect(button).toBeHidden();
 });
 
+test("the WhatsApp speech bubble is the button itself, and every one opens our chat", async ({ page, context }) => {
+  await context.route("https://wa.me/**", (route) => route.fulfill({ contentType: "text/html", body: "chat" }));
+  const plain = (link) => link.evaluate((el) => {
+    const s = getComputedStyle(el);
+    return [s.backgroundColor, s.backgroundImage, s.borderTopWidth, s.boxShadow].join(" ");
+  });
+  for (const [width, location, min, max] of [[360, "header", 38, 40], [1100, "header", 38, 40], [1920, "floating_button", 56, 64]]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto("/contact");
+    const link = page.locator(`[data-location=${location}]:visible`);
+    await expect(link).toHaveCount(1);
+    await expect(link).toHaveAccessibleName("Chat with us on WhatsApp");
+    expect(await plain(link), `nothing behind it at ${width}px`).toBe("rgba(0, 0, 0, 0) none 0px none");
+    const [area, bubble] = [await link.boundingBox(), await link.locator("[data-whatsapp=bubble]").boundingBox()];
+    expect(Math.min(area.width, area.height), `area to tap at ${width}px`).toBeGreaterThanOrEqual(43.5);
+    expect(bubble.width).toBeGreaterThanOrEqual(min);
+    expect(bubble.width).toBeLessThanOrEqual(max);
+    for (const [side, size] of [["x", "width"], ["y", "height"]]) {
+      expect(bubble[side] + bubble[size] / 2, `in the middle at ${width}px`).toBeCloseTo(area[side] + area[size] / 2, 0);
+    }
+    // In the footer and on the page: as large as the circles beside it.
+    for (const row of await page.locator("[class*=socialIcons]").all()) {
+      const sizes = await row.locator("a").evaluateAll((all) => all.map((el) => Math.round(el.getBoundingClientRect().width)));
+      expect(new Set(sizes).size, `social icons at ${width}px`).toBe(1);
+      expect(Math.round((await row.locator("[data-whatsapp=bubble]").boundingBox()).width)).toBe(sizes[0]);
+    }
+    const chat = context.waitForEvent("page");
+    await link.click();
+    const opened = await chat;
+    await opened.waitForURL(/^https:\/\/wa\.me\/919894664933\?text=/);
+    await opened.close();
+  }
+  for (const path of ["/courses", "/courses/basic-electronics", "/courses/robotics-sports-training", "/products", "/contact"]) {
+    await page.goto(path);
+    const links = await page.locator("a").evaluateAll((all) => all.filter((el) => el.querySelector("[data-whatsapp]") || /whatsapp/i.test(el.textContent + (el.ariaLabel || ""))).map((el) => el.href));
+    expect(links.length, path).toBeGreaterThan(1);
+    for (const href of links) expect(href, path).toMatch(/^https:\/\/wa\.me\/919894664933(\?|$)/);
+  }
+});
+
 test("the page does not jump when the label font arrives late", async ({ page, browserName }) => {
   test.skip(browserName !== "chromium", "only Chrome reports layout shifts");
   test.slow();

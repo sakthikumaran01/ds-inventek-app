@@ -116,9 +116,18 @@
   width: var(--tap);
   height: var(--tap);
   border-radius: 50%;
-  font-size: 0.95rem;
-  color: var(--on-whatsapp);
-  background: var(--whatsapp);
+}
+
+/* The speech bubble is the button itself: nothing behind it. */
+.whatsapp svg {
+  width: 2.45rem;
+  height: 2.45rem;
+  filter: var(--whatsapp-shadow);
+  transition: transform 0.25s ease;
+}
+
+.whatsapp:hover svg {
+  transform: scale(1.05);
 }
 
 :global(html[data-field-focus]) .whatsapp {
