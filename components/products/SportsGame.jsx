@@ -116,7 +116,7 @@ export default function SportsGame({ text, still }) {
   useEffect(() => {
     if (!busy) return undefined;
     const drive = (isDown) => (e) => {
-      if (isDown && e.key === "Escape") { e.preventDefault(); leave(); button.current?.focus(); return; }
+      if (isDown && e.key === "Escape") { e.preventDefault(); leave(); return; }
       if (e.ctrlKey || e.metaKey || e.altKey) return;
       if (controls.key(e.code, isDown)) e.preventDefault();
     };
@@ -134,8 +134,8 @@ export default function SportsGame({ text, still }) {
     };
   });
 
-  // After the end the focus goes to "Play again", if it is still here.
-  useEffect(() => { if (phase === "done" && document.activeElement === arena.current) button.current?.focus({ preventScroll: true }); }, [phase]);
+  // When the game is over or stopped, the focus goes from the arena to its button.
+  useEffect(() => { if (!busy && document.activeElement === arena.current) button.current?.focus({ preventScroll: true }); }, [busy]);
 
   // A real game controller: say that it is there. Its lower button also starts.
   useEffect(() => {
@@ -185,7 +185,7 @@ export default function SportsGame({ text, still }) {
                   </button>
                 )}
               </div>
-              {busy && <button type="button" className={styles.stop} onClick={leave}><Glyph icon={Square} tone="inherit" fill="currentColor" /> {text.stop}</button>}
+              {busy && <button type="button" className={styles.stop} onClick={() => { arena.current.focus({ preventScroll: true }); leave(); }}><Glyph icon={Square} tone="inherit" fill="currentColor" /> {text.stop}</button>}
             </>
           )}
         </div>
