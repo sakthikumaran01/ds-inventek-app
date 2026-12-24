@@ -1,0 +1,575 @@
+/* The inside of the DS Block Code demo. It loads together with the demo, not with the page. */
+.studio {
+  display: grid;
+  grid-template-columns: minmax(23rem, 0.8fr) minmax(0, 1fr);
+  gap: clamp(1rem, 2vw, 2rem);
+  align-items: stretch;
+}
+
+.side,
+.stage {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+}
+
+/* ── BLOCKS / PYTHON / ARDUINO ── */
+.tabs {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.25rem;
+  padding: 0.25rem;
+  border-radius: 999px;
+  background: rgb(var(--fill-rgb) / 0.08);
+}
+
+.tabs button {
+  min-height: var(--tap);
+  border: 0;
+  border-radius: 999px;
+  font: inherit;
+  font-weight: 600;
+  color: var(--ink-muted);
+  background: transparent;
+  cursor: pointer;
+  transition: color 0.2s ease, background-color 0.2s ease;
+}
+
+.tabs button:hover {
+  color: var(--ink);
+}
+
+.tabs [aria-selected="true"] {
+  color: var(--on-block);
+  background: var(--block-start);
+  box-shadow: 0 0.25rem 0.9rem rgb(var(--violet-rgb) / 0.4);
+}
+
+.tabs [aria-selected="true"]:hover {
+  color: var(--on-block);
+}
+
+/* The dotted paper of the app */
+.panel {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+  margin-top: 0.75rem;
+  border: 1px solid rgb(var(--violet-rgb) / 0.22);
+  border-radius: 1.25rem;
+  background: radial-gradient(circle, rgb(var(--violet-rgb) / 0.3) 1px, transparent 1.4px) 0 0 / 1.25rem 1.25rem, color-mix(in srgb, var(--field) 88%, rgb(var(--violet-rgb)));
+}
+
+.program {
+  flex: 1;
+  padding: 1.1rem 1rem 0.5rem;
+}
+
+/* ── THE BLOCKS ── every one is a soft plate; `--c` is the colour of its group */
+.wrap,
+.block,
+.add button {
+  --c: var(--block-move);
+  --edge: color-mix(in srgb, var(--c) 72%, rgb(var(--deep-rgb)));
+  --lip: inset 0 2px 0 color-mix(in srgb, var(--on-block) 34%, transparent), inset 0 -3px 0 color-mix(in srgb, var(--c) 70%, rgb(var(--shadow-rgb)));
+}
+
+.studio [data-group="start"] { --c: var(--block-start); }
+.studio [data-group="control"] { --c: var(--block-control); }
+.studio [data-group="light"] { --c: var(--block-light); }
+
+.wrap {
+  position: relative;
+  width: fit-content;
+  max-width: 100%;
+  border-radius: 0.65rem;
+  color: var(--on-block);
+  /* The open side of a "C": a bar on the left, a head and a foot */
+  background: linear-gradient(90deg, var(--c) 0.9rem, transparent 0.9rem);
+}
+
+.program > .wrap {
+  filter: drop-shadow(0 0.6rem 0.8rem rgb(var(--shadow-rgb) / calc(0.12 + 0.3 * var(--shadow))));
+}
+
+.wrap .wrap {
+  margin-left: 0.9rem;
+  z-index: 1;
+}
+
+.cap {
+  position: relative;
+  z-index: 12;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.25rem 0.6rem;
+  width: fit-content;
+  min-width: 11rem;
+  min-height: 3rem;
+  padding: 0.2rem 1rem;
+  border-radius: 0.65rem 0.65rem 0.65rem 0;
+  font-weight: 600;
+  background: var(--c);
+  box-shadow: var(--lip);
+}
+
+.foot {
+  position: relative;
+  width: 11rem;
+  height: 1.5rem;
+  border-radius: 0 0.65rem 0.65rem 0.65rem;
+  background: var(--c);
+  box-shadow: var(--lip);
+}
+
+.wrap .wrap .cap,
+.wrap .wrap .foot {
+  min-width: 14rem;
+}
+
+/* The tongue of a block, over the one below it */
+.cap::after,
+.block::after,
+.wrap .wrap .foot::after {
+  content: "";
+  position: absolute;
+  z-index: 1;
+  top: calc(100% - 1px);
+  left: 1.1rem;
+  width: 1.9rem;
+  height: 0.42rem;
+  background: var(--c);
+  clip-path: polygon(0 0, 100% 0, 78% 100%, 22% 100%);
+}
+
+.cap::after { left: 2rem; }
+.wrap .wrap .cap::after { left: 4.1rem; }
+
+.loop {
+  display: flex;
+}
+
+.do {
+  display: grid;
+  place-items: start center;
+  width: 3rem;
+  padding-top: 0.8rem;
+  font-weight: 600;
+  background: var(--c);
+}
+
+.list {
+  flex: 1;
+  min-width: 0;
+  min-height: 3rem;
+  padding: 0;
+  list-style: none;
+}
+
+.block {
+  position: relative;
+  z-index: calc(10 - var(--i, 0));
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0 0.55rem;
+  width: fit-content;
+  min-height: 3.3rem;
+  padding: 0.2rem 0.2rem 0.3rem 0.85rem;
+  border-radius: 0.65rem;
+  font-weight: 600;
+  background: var(--c);
+  box-shadow: var(--lip);
+  transition: box-shadow 0.15s ease;
+}
+
+/* The running block, with the orange line of the app */
+.block[data-running] {
+  z-index: 20;
+  box-shadow: var(--lip), 0 0 0 3px var(--on-block), 0 0 0 7px rgb(var(--block-run-rgb)), 0 0 1.6rem 0.4rem rgb(var(--block-run-rgb) / 0.6);
+}
+
+.block[data-running]::after {
+  opacity: 0;
+}
+
+.empty {
+  padding: 0.85rem 1rem;
+  color: var(--ink);
+}
+
+.number {
+  display: inline-flex;
+  align-items: center;
+  border-radius: 999px;
+  color: var(--on-block-field);
+  background: var(--block-field);
+  box-shadow: inset 0 2px 3px color-mix(in srgb, var(--on-block-field) 28%, transparent);
+}
+
+.number output {
+  min-width: 1.9rem;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+
+.number button,
+.remove {
+  display: grid;
+  place-items: center;
+  width: var(--tap);
+  height: var(--tap);
+  border: 0;
+  border-radius: 50%;
+  font-size: 0.95rem;
+  color: inherit;
+  background: transparent;
+  cursor: pointer;
+}
+
+.number button:hover {
+  background: color-mix(in srgb, var(--on-block-field) 10%, transparent);
+}
+
+.number button:active {
+  scale: 0.88;
+}
+
+.number [aria-disabled="true"] {
+  opacity: 0.3;
+  cursor: default;
+}
+
+.remove {
+  margin-left: auto;
+  opacity: 0.85;
+}
+
+.remove:hover {
+  opacity: 1;
+  background: color-mix(in srgb, var(--on-block) 18%, transparent);
+}
+
+/* ── ADD A BLOCK ── like the drawer of the app */
+.add {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  padding: 0.9rem 1rem 1rem;
+  border-top: 1px solid rgb(var(--violet-rgb) / 0.2);
+  border-radius: 0 0 1.2rem 1.2rem;
+  background: rgb(var(--violet-rgb) / 0.08);
+}
+
+.add p {
+  width: 100%;
+  font-size: var(--text-small);
+  color: var(--ink-muted);
+}
+
+.add button {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.35rem;
+  min-height: var(--tap);
+  padding: 0 0.95rem 0 0.7rem;
+  border: 0;
+  border-radius: 0.65rem;
+  font: inherit;
+  font-size: var(--text-small);
+  font-weight: 600;
+  color: var(--on-block);
+  background: var(--c);
+  box-shadow: var(--lip), 0 0.2rem 0.5rem rgb(var(--shadow-rgb) / calc(0.15 + 0.2 * var(--shadow)));
+  cursor: pointer;
+  transition: translate 0.15s ease;
+}
+
+.add button:hover:not(:disabled) {
+  translate: 0 -2px;
+}
+
+.add button:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+}
+
+/* ── CODE ── */
+.code {
+  flex: 1;
+  margin: 0;
+  padding: 1.1rem 0;
+  overflow-x: auto;
+  border-radius: 1.25rem;
+  font-family: var(--font-mono), monospace;
+  font-size: 1.05rem;
+  line-height: 1.9;
+  counter-reset: line;
+  color: var(--ink);
+}
+
+.code code {
+  display: block;
+  width: max-content;
+  min-width: 100%;
+  font: inherit;
+}
+
+.line {
+  display: block;
+  padding-right: 1.25rem;
+  border-left: 0.3rem solid transparent;
+}
+
+.line::before {
+  counter-increment: line;
+  content: counter(line);
+  display: inline-block;
+  width: 2.4rem;
+  margin-right: 1rem;
+  text-align: right;
+  color: var(--ink-faint);
+}
+
+.line[data-running] {
+  border-color: rgb(var(--block-run-rgb));
+  background: rgb(var(--block-run-rgb) / 0.2);
+}
+
+.word { color: var(--level-sports-ink); }
+.digit { color: var(--level-1-ink); }
+
+.note {
+  padding: 0.9rem 1.2rem 1.1rem;
+  border-top: 1px solid var(--border-hairline);
+  font-size: var(--text-small);
+  line-height: 1.6;
+  color: var(--ink-muted);
+}
+
+/* ── THE MAT ── */
+.bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem 0.9rem;
+}
+
+.run,
+.reset {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.6rem;
+  min-height: 3.25rem;
+  border-radius: 999px;
+  font: inherit;
+  font-weight: 700;
+  cursor: pointer;
+  transition: translate 0.15s ease, scale 0.15s ease, box-shadow 0.2s ease;
+}
+
+.run {
+  min-width: 9.5rem;
+  padding: 0 1.75rem;
+  border: 1px solid transparent;
+  font-size: 1.15rem;
+  color: var(--on-cta);
+  background: var(--cta);
+  box-shadow: 0 0.5rem 1.4rem rgb(var(--orange-rgb) / 0.4);
+}
+
+.run:hover { translate: 0 -2px; }
+.run:active { scale: 0.96; }
+
+.run[data-on] {
+  border-color: rgb(var(--block-run-rgb) / 0.7);
+  color: var(--on-block);
+  background: var(--on-block-field);
+  box-shadow: none;
+}
+
+.run[data-on] svg {
+  color: rgb(var(--block-run-rgb));
+}
+
+.reset {
+  padding: 0 1.2rem;
+  border: 1px solid var(--border-input);
+  font-weight: 600;
+  color: var(--ink);
+  background: transparent;
+}
+
+.reset:hover {
+  border-color: var(--accent);
+}
+
+.status {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  min-height: 1.6em;
+  line-height: 1.4;
+  color: var(--ink);
+}
+
+.status::before {
+  content: "";
+  flex: none;
+  width: 0.7rem;
+  height: 0.7rem;
+  border-radius: 50%;
+  background: var(--ink-faint);
+}
+
+.status[data-status="moving"]::before,
+.status[data-status="edge"]::before { background: rgb(var(--block-run-rgb)); }
+
+.status[data-status="target"],
+.status[data-status="finished"] { color: var(--level-1-ink); }
+
+.status[data-status="target"] { font-weight: 700; }
+
+.status[data-status="target"]::before,
+.status[data-status="finished"]::before { background: var(--level-1-ink); }
+
+.mat {
+  position: relative;
+  flex: 1;
+  min-height: 24rem;
+  margin-top: 0.75rem;
+}
+
+/* The shadow of the mat on the panel */
+.mat::before {
+  content: "";
+  position: absolute;
+  inset: 24% 4% 2%;
+  border-radius: 50%;
+  background: radial-gradient(closest-side, rgb(var(--shadow-rgb) / calc(0.12 + 0.35 * var(--shadow))), transparent);
+}
+
+.canvas,
+.flat {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.canvas {
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+
+.mat[data-scene="on"] .canvas {
+  opacity: 1;
+}
+
+.flat {
+  border-radius: 1.25rem;
+  background: var(--block-field);
+}
+
+.grid { fill: none; stroke: color-mix(in srgb, var(--block-move) 18%, transparent); stroke-width: 0.25; }
+.ring { fill: var(--block-field); stroke: rgb(var(--block-run-rgb)); stroke-width: 1.2; }
+.dot { fill: rgb(var(--block-run-rgb)); }
+.trail { fill: none; stroke: var(--block-move); stroke-width: 0.8; stroke-dasharray: 0.1 1.9; stroke-linecap: round; }
+.wheel { fill: var(--on-block-field); }
+.body { fill: var(--block-field); stroke: var(--on-block-field); stroke-width: 0.9; }
+.body[data-light] { fill: rgb(var(--gold-rgb)); }
+
+/* ── SMALLER SCREENS ── the robot first, its button, then the blocks */
+@media (max-width: 1023px) {
+  .studio {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .stage {
+    order: -1;
+    flex-direction: column-reverse;
+  }
+
+  .mat {
+    flex: none;
+    min-height: 0;
+    margin: 0 0 0.5rem;
+    aspect-ratio: 1.45;
+  }
+}
+
+@media (max-width: 640px) {
+  .program {
+    padding: 0.9rem 0.6rem 0.4rem;
+  }
+
+  .mat {
+    margin-inline: -0.75rem;
+    aspect-ratio: 1.42;
+  }
+
+  .run {
+    flex: 1;
+    min-width: 7rem;
+    padding: 0 1rem;
+  }
+
+  .reset {
+    padding: 0 0.9rem;
+  }
+
+  .status {
+    width: 100%;
+  }
+
+  /* "do" goes from beside the blocks to above them */
+  .loop {
+    flex-direction: column;
+    background: linear-gradient(90deg, var(--c) 0.9rem, transparent 0.9rem);
+  }
+
+  .do {
+    display: none;
+  }
+
+  .list {
+    margin-left: 0.9rem;
+  }
+
+  .wrap .wrap .cap::after {
+    left: 2rem;
+  }
+
+  .code {
+    font-size: 1rem;
+  }
+}
+
+/* Two lines in a block: its name and the cross, then its number */
+@media (max-width: 480px) {
+  .block {
+    min-width: 13.5rem;
+    padding-bottom: 0.35rem;
+  }
+
+  .block > :first-child {
+    flex: 1;
+    order: -2;
+  }
+
+  .remove {
+    order: -1;
+  }
+
+  .block > .number {
+    order: 0;
+  }
+
+  .block:has(.number)::before {
+    content: "";
+    order: -1;
+    width: 100%;
+  }
+}

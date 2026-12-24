@@ -66,6 +66,15 @@
   --gold-rgb: 255 215 0;
   --led-rgb: 255 64 48;     /* the red LED of the demo on /products, dark in both themes */
   --resistor: #E3C59A;
+  /* The blocks of DS Block Code, as in the app: white text on them in both themes */
+  --block-start: #7A44DF;
+  --block-move: #1062BB;
+  --block-light: #9E1895;
+  --block-control: #228519;
+  --block-run-rgb: 255 122 51;
+  --on-block: #FFFFFF;
+  --block-field: #FFFFFF;
+  --on-block-field: #061846;
 
   /* Buttons: main action, the orange call to action, and the button on panels */
   --action: linear-gradient(135deg, #22D3EE, #38BDF8);

@@ -1,0 +1,66 @@
+/* The outside of the demo. Everything inside loads later: BlockStudio.module.css. */
+.demo {
+  padding: clamp(1rem, 3.4vw, 2.75rem);
+  border: 1px solid rgb(var(--violet-rgb) / 0.3);
+  border-radius: 1.75rem;
+  background: linear-gradient(150deg, rgb(var(--violet-rgb) / 0.2), rgb(var(--accent-rgb) / 0.1) 60%), var(--bg-elevated);
+  box-shadow: 0 30px 80px rgb(var(--shadow-rgb) / calc(0.3 * var(--shadow)));
+}
+
+.head {
+  max-width: 40rem;
+}
+
+.tag {
+  display: inline-block;
+  margin-bottom: 1rem;
+  padding: 0.3rem 0.8rem;
+  border: 1px solid rgb(var(--level-sports-rgb) / 0.5);
+  border-radius: 999px;
+  font-family: var(--font-mono), monospace;
+  font-size: var(--text-label);
+  letter-spacing: 0.08em;
+  color: var(--level-sports-ink);
+}
+
+.title {
+  font-size: clamp(1.4rem, 3vw, 2.1rem);
+  font-weight: 700;
+  color: var(--ink-strong);
+}
+
+.text {
+  margin-top: 0.6rem;
+  line-height: 1.7;
+  color: var(--ink-muted);
+}
+
+/* The space of the demo is kept, so that nothing below it moves when it arrives. */
+.place {
+  display: grid;
+  align-items: stretch;
+  min-height: 36rem;
+  margin-top: clamp(1rem, 2.4vw, 2rem);
+}
+
+.words p {
+  width: fit-content;
+  padding: 0.75rem 1rem;
+  border-radius: 0.5rem;
+  color: var(--on-block);
+  background: var(--block-move);
+}
+
+.words p:nth-child(1) { background: var(--block-start); }
+.words p:nth-child(2) { margin-left: 1rem; background: var(--block-control); }
+.words p:nth-child(n + 3) { margin-left: 2rem; }
+
+@media (max-width: 1023px) {
+  .demo {
+    border-radius: 1.25rem;
+  }
+
+  .place {
+    min-height: 60rem;
+  }
+}
