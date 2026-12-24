@@ -39,7 +39,7 @@ All services: https://www.dsinventek.com/services
 
 ## Learning tools and student stories
 
-- [Products](https://www.dsinventek.com/products): Robotics learning software for students. DS SimBoard is a circuit and Arduino simulator for students that runs in the browser. You place parts on a real breadboard layout, and it calculates the voltage and the current in your circuit. Live: https://simulator.dsinventek.com. DS Block Code is a block coding tool for students who are starting to program robots. You snap blocks together, press Run and watch the robot follow your program on the screen. Live: https://blockcode.dsinventek.com.
+- [Products](https://www.dsinventek.com/products): Robotics learning software for students. DS SimBoard is a circuit and Arduino simulator for students that runs in the browser. You place parts on a real breadboard layout, and it calculates the voltage and the current in your circuit. Live: https://simulator.dsinventek.com. DS Block Code is a block coding tool for students who are starting to program robots. You snap blocks together, press Run and watch the robot follow your program on the screen. Live: https://blockcode.dsinventek.com. The Robotic Sports Simulator will be a game-like simulator for students. You will drive a robot yourself, with a real game controller, and learn to drive and to think ahead before you enter a real arena. Coming soon.
 - [Success Stories](https://www.dsinventek.com/success-stories): Students of DS Inventek built their own 1.5 kg robot and took it to Bitva Robotov, the International Robot Battle Championship, in Russia. Photos, the 2025 award and what parents say.
 
 ## Company

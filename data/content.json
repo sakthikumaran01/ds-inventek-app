@@ -1770,7 +1770,7 @@
       "reset": "Put in a new LED",
       "alt": "A workbench: a power supply with a knob, two cables, a resistor and a red LED.",
       "states": {
-        "off": "No light yet. This LED needs more than 2 V.",
+        "off": "No light yet. This LED needs more than 2 V.",
         "on": "The LED glows. This current is safe.",
         "limit": "Very bright, and close to its limit. 20 mA is the most it can take.",
         "saved": [

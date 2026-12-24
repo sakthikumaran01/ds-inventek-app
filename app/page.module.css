@@ -304,8 +304,8 @@
 
 .storyPhotos {
   display: grid;
-  /* The shapes of the photos: 1600 × 705, then twice 4 : 3. */
-  grid-template-columns: minmax(0, 2.27fr) minmax(0, 1.333fr) minmax(0, 1.333fr);
+  /* The shapes of the photos, so that all three end at the same height: 1600 × 705, a square, 4 : 3. */
+  grid-template-columns: minmax(0, 2.27fr) minmax(0, 1fr) minmax(0, 1.333fr);
   gap: 1rem;
 }
 
@@ -324,7 +324,7 @@
   }
 
   .storyPhotos {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.333fr);
     gap: 0.75rem;
   }
 
