@@ -126,6 +126,29 @@ export default function HomePage({ content, questions }) {
         </div>
       </section>
 
+      {/* ── SUCCESS STORIES ── */}
+      <section className={`${styles.stories} cv-auto`} id="success-stories">
+        <div className="container">
+          <SectionHeading {...content.home.successStories} />
+          <div className={styles.storyPhotos}>
+            {content.home.successStories.photos.map((photo, i) => (
+              <Photo
+                key={photo.src}
+                {...photo}
+                sizes={i === 0
+                  ? "(max-width: 640px) 95vw, (max-width: 1279px) 44vw, (max-width: 1650px) 560px, 33vw"
+                  : "(max-width: 640px) 47vw, (max-width: 1279px) 26vw, (max-width: 1650px) 330px, 20vw"}
+              />
+            ))}
+          </div>
+          <div className={styles.centerCta}>
+            <Link href={content.home.successStories.ctaHref} className="btn-ghost">
+              {content.home.successStories.ctaText} <Icon name="arrow-right" tone="inherit" />
+            </Link>
+          </div>
+        </div>
+      </section>
+
       {/* ── LEARNING PATH ── */}
       <section className={`${styles.pathSection} cv-auto`}>
         <div className="container">
