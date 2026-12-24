@@ -304,11 +304,15 @@
 
 /* ── THE AWARD ── */
 .award {
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr);
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
 }
 
+/* Square, like the photo: all seven students and the whole board stay in it. */
 .awardPhoto {
-  aspect-ratio: 4 / 3;
+  width: 100%;
+  max-width: 44rem;
+  justify-self: center;
+  aspect-ratio: 1;
 }
 
 .awardName {

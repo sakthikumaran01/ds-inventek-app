@@ -2,13 +2,17 @@
 .demo {
   position: relative;
   overflow: hidden;
-  padding: clamp(1.25rem, 4vw, 3rem);
+  padding: clamp(1.25rem, 3.4vw, 2.75rem);
   border-radius: 1.75rem;
-  border: 1px solid rgb(var(--accent-rgb) / 0.35);
-  background:
-    radial-gradient(ellipse at 75% 20%, rgb(var(--led-rgb) / 0.1), transparent 55%),
-    var(--console);
+  border: 1px solid rgb(var(--accent-rgb) / 0.3);
+  background: radial-gradient(ellipse at 30% 0%, rgb(var(--accent-rgb) / 0.07), transparent 60%), var(--console);
   box-shadow: 0 30px 80px rgb(var(--shadow-rgb) / calc(0.35 * var(--shadow)));
+}
+
+.head {
+  position: relative;
+  z-index: 1;
+  max-width: 40rem;
 }
 
 .tag {
@@ -37,150 +41,170 @@
 
 .stage {
   display: grid;
-  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
-  gap: clamp(1.5rem, 4vw, 3.5rem);
-  align-items: center;
-  margin-top: 1rem;
+  grid-template-columns: minmax(0, 1.62fr) minmax(19rem, 1fr);
+  grid-template-rows: auto 1fr;
+  gap: 0 clamp(1.25rem, 2.4vw, 2.5rem);
 }
 
-/* ── THE CIRCUIT ── */
-.circuit {
-  display: block;
+/* ── THE BENCH ── it reaches into the margin of the panel, without a frame */
+.scene {
+  position: relative;
+  aspect-ratio: 1.42;
+  margin: -2.5rem -1.5rem -1.25rem calc(clamp(1.25rem, 3.4vw, 2.75rem) * -1);
+}
+
+/* The table melts into the panel at its open sides. */
+.view {
+  -webkit-mask: linear-gradient(90deg, #000 84%, transparent) intersect, linear-gradient(0deg, transparent, #000 16%);
+  mask: linear-gradient(90deg, #000 84%, transparent) intersect, linear-gradient(0deg, transparent, #000 16%);
+}
+
+.view,
+.canvas {
+  position: absolute;
+  inset: 0;
   width: 100%;
-  height: auto;
-  overflow: visible;
+  height: 100%;
 }
 
-.glowIn { stop-color: rgb(var(--led-rgb)); stop-opacity: 0.75; }
-.glowOut { stop-color: rgb(var(--led-rgb)); stop-opacity: 0; }
-
-.glow {
-  opacity: calc(var(--light) * 0.95);
-  transition: opacity 0.2s ease;
+.canvas {
+  opacity: 0;
+  transition: opacity 0.6s ease;
 }
 
-.wirePlus,
-.wireMinus,
-.legs {
-  fill: none;
-  stroke-width: 6;
-  stroke-linecap: round;
-  stroke-linejoin: round;
+.scene[data-scene="on"] .canvas {
+  opacity: 1;
 }
 
-.wirePlus { stroke: rgb(var(--led-rgb) / 0.75); }
-.wireMinus { stroke: var(--border-input); }
-.legs { stroke: var(--ink-faint); }
-
-.flow {
-  fill: none;
-  stroke: var(--ink-strong);
-  stroke-width: 4;
-  stroke-linecap: round;
-  stroke-dasharray: 0 26;
+.scene[data-scene="still"] .view {
+  background: url("/images/products/scene-led-on.webp") center / contain no-repeat;
 }
 
-/* About four seconds after each change, then still. */
-.moving .flow {
-  animation: flow var(--speed) linear calc(4s / var(--speed));
+.scene[data-scene="still"][data-led="off"] .view {
+  background-image: url("/images/products/scene-led-off.webp");
 }
 
-@supports not (width: calc(1px * (4s / 2s))) {
-  .moving .flow {
-    animation-iteration-count: 6;
-  }
+.scene[data-scene="still"][data-led="burnt"] .view {
+  background-image: url("/images/products/scene-led-burnt.webp");
 }
 
-@keyframes flow {
-  to { stroke-dashoffset: -26; }
+/* Lies over the drawn knob. The scene moves it to the exact place. */
+.knob {
+  position: absolute;
+  left: 11.5%;
+  top: 55%;
+  width: 11%;
+  min-width: var(--tap);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  cursor: grab;
+  touch-action: none;
 }
 
-.box { fill: var(--bg-elevated); stroke: var(--border-input); stroke-width: 2; }
-.display { fill: var(--bg-deep); stroke: var(--border-hairline); }
-
-.displayText {
-  font-family: var(--font-mono), monospace;
-  font-size: 26px;
-  text-anchor: middle;
-  fill: var(--accent);
+.knob:active {
+  cursor: grabbing;
 }
 
-.knob { fill: var(--bg-deep); stroke: var(--border-input); stroke-width: 2; }
-
-.knobMark {
-  stroke: var(--accent);
-  stroke-width: 4;
-  stroke-linecap: round;
-  transform-origin: 87px 194px;
-}
-
-.sign,
-.partLabel {
-  font-family: var(--font-inter), sans-serif;
-  font-size: 22px;
-  text-anchor: middle;
-  fill: var(--ink-muted);
-}
-
-.resistor { fill: var(--ink-muted); }
-
-.dome { fill: rgb(var(--led-rgb) / 0.28); stroke: rgb(var(--led-rgb) / 0.7); stroke-width: 2; }
-.domeLit { fill: rgb(var(--led-rgb)); opacity: var(--light); }
-.coreIn { stop-color: var(--ink-strong); }
-.coreOut { stop-color: var(--ink-strong); stop-opacity: 0; }
-.core { opacity: calc(var(--light) * 0.95); }
-.shine { fill: none; stroke: var(--ink-strong); stroke-width: 4; stroke-linecap: round; opacity: 0.45; }
-.flange { fill: rgb(var(--led-rgb) / 0.55); stroke: rgb(var(--led-rgb) / 0.8); stroke-width: 2; }
-
-.circuit[data-led="burnt"] .dome { fill: var(--bg-deep); stroke: var(--ink-faint); }
-.circuit[data-led="burnt"] .flange { fill: var(--bg-deep); stroke: var(--ink-faint); }
-
-.crack { fill: none; stroke: var(--ink-faint); stroke-width: 4; stroke-linejoin: round; }
-
-.smoke {
-  fill: var(--ink-faint);
-  opacity: 0.35;
-  animation: smoke 1.6s ease-out backwards;
-}
-
-.smoke:nth-of-type(2) { animation-delay: 0.15s; opacity: 0.25; }
-.smoke:nth-of-type(3) { animation-delay: 0.3s; opacity: 0.16; }
-
-@keyframes smoke {
-  from { opacity: 0; transform: translateY(40px); }
-}
-
-/* ── CONTROLS ── */
+/* ── THE INSTRUMENT ── */
 .controls {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  gap: 1.25rem;
-}
-
-.readings {
+  position: relative;
   display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 1rem;
-  width: 100%;
+  grid-area: 1 / 2 / span 2 / auto;
+  align-content: center;
+  gap: 1.1rem;
 }
 
-.reading {
-  display: block;
+.controls > button {
+  justify-self: start;
 }
 
-.reading span {
+.top {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: 0.75rem;
+  align-items: end;
+}
+
+.current span {
   display: block;
   font-size: var(--text-small);
   color: var(--ink-muted);
 }
 
-.reading strong {
+.current strong {
+  display: block;
   font-family: var(--font-mono), monospace;
-  font-size: clamp(1.7rem, 3.4vw, 2.5rem);
+  font-size: clamp(2.2rem, 3.4vw, 3.1rem);
   font-weight: 400;
-  line-height: 1.2;
+  line-height: 1.15;
   white-space: nowrap;
+  color: var(--ink-strong);
+}
+
+.current[data-led="limit"] strong { color: rgb(var(--gold-rgb)); }
+.current[data-led="burnt"] strong { color: var(--error); }
+
+.meter {
+  display: block;
+  width: 100%;
+  overflow: visible;
+}
+
+.zoneSafe,
+.zoneDanger {
+  fill: none;
+  stroke-width: 13;
+}
+
+.zoneSafe { stroke: rgb(var(--level-1-rgb) / 0.75); }
+.zoneDanger { stroke: rgb(var(--led-rgb) / 0.8); }
+.tick { stroke: var(--ink-faint); stroke-width: 1.5; }
+.limit { stroke: var(--ink-strong); stroke-width: 2.5; }
+
+.zoneText {
+  font-family: var(--font-inter), sans-serif;
+  font-size: 14px;
+  text-anchor: middle;
+  fill: var(--ink-muted);
+}
+
+.needle {
+  transform-origin: 100px 100px;
+  transition: transform 0.18s ease-out;
+}
+
+.needle path { fill: none; stroke: var(--ink-strong); stroke-width: 3.5; stroke-linecap: round; }
+.hub { fill: var(--ink-strong); }
+.peak { stroke: rgb(var(--led-rgb)); stroke-width: 5; stroke-linecap: round; }
+
+/* Room for the longest message, so that nothing below it jumps. */
+.message {
+  min-height: 3.6rem;
+  padding-left: 0.9rem;
+  border-left: 3px solid rgb(var(--level-1-rgb) / 0.8);
+  font-size: var(--text-body);
+  line-height: 1.6;
+  color: var(--ink);
+}
+
+.message[data-led="off"] { border-color: var(--border-input); }
+.message[data-led="limit"] { border-color: rgb(var(--gold-rgb)); }
+.message[data-led="burnt"] { border-color: rgb(var(--led-rgb)); color: var(--error); }
+
+.label {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  width: 100%;
+  font-size: var(--text-small);
+  color: var(--ink-muted);
+}
+
+.label strong {
+  font-family: var(--font-mono), monospace;
+  font-size: 1.35rem;
+  font-weight: 400;
   color: var(--ink-strong);
 }
 
@@ -231,69 +255,98 @@
   box-shadow: 0 0 0 2px var(--accent);
 }
 
-/* 0 to 40 mA; the line in the middle is the limit of 20 mA. */
-.meter {
-  position: relative;
-  width: 100%;
-  height: 0.75rem;
-  margin-bottom: 1.5rem;
-  border-radius: 999px;
-  background: rgb(var(--fill-rgb) / 0.12);
+/* The lesson of the demo: three resistors, one tap each */
+.resistors {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.6rem;
+  min-width: 0;
+  padding: 0;
+  border: 0;
 }
 
-.meter span {
+.resistors legend {
+  margin-bottom: 0.5rem;
+}
+
+.resistors > label {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 0.35rem;
+  padding: 0.7rem 0.3rem 0.55rem;
+  border: 1px solid var(--border-input);
+  border-radius: 0.875rem;
+  font-family: var(--font-mono), monospace;
+  font-size: 1.1rem;
+  color: var(--ink);
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.resistors > label:hover {
+  background: rgb(var(--fill-rgb) / 0.06);
+}
+
+.resistors > label:has(:checked) {
+  border-color: var(--accent);
+  background: rgb(var(--accent-rgb) / 0.14);
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+
+.resistors > label:has(:focus-visible) {
+  outline: max(3px, 0.1875rem) solid var(--accent);
+  outline-offset: 3px;
+}
+
+.resistors input {
   position: absolute;
   inset: 0;
-  border-radius: inherit;
-  clip-path: inset(0 calc(100% - var(--part) * 100%) 0 0 round 999px);
-  background: var(--level-1-ink);
-  transition: clip-path 0.2s ease;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  font-size: 1rem;
+  opacity: 0;
+  cursor: pointer;
 }
 
-.meter[data-led="limit"] span { background: rgb(var(--gold-rgb)); }
-.meter[data-led="burnt"] span { background: rgb(var(--led-rgb)); }
-
-.meter::after {
-  content: "";
-  position: absolute;
-  left: 50%;
-  top: -0.35rem;
-  bottom: -0.35rem;
-  width: 2px;
-  margin-left: -1px;
-  background: var(--ink);
+.resistors svg {
+  width: 3.4rem;
 }
 
-.meter em {
-  position: absolute;
-  top: 1.2rem;
-  left: 50%;
-  transform: translateX(-50%);
-  font-style: normal;
+.resistors svg path { fill: none; stroke: var(--ink-faint); stroke-width: 2.5; }
+.resistors svg rect { fill: var(--resistor); }
+.resistors svg path:not(:first-child) { stroke-width: 4; }
+
+.resistors p {
+  grid-column: 1 / -1;
   font-size: var(--text-small);
-  white-space: nowrap;
+  line-height: 1.5;
   color: var(--ink-muted);
 }
 
-/* Room for the longest message, so that nothing below it jumps. */
-.message {
-  min-height: 5.1rem;
-  font-size: var(--text-body);
-  line-height: 1.7;
-  color: var(--ink);
-}
-
-.message[data-led="burnt"] {
-  color: var(--error);
-}
-
-@media (max-width: 860px) {
+@media (max-width: 1023px) {
   .demo {
     border-radius: 1.25rem;
   }
 
   .stage {
     grid-template-columns: minmax(0, 1fr);
+  }
+
+  .controls {
+    grid-area: auto;
+  }
+
+  .view {
+    -webkit-mask: linear-gradient(0deg, transparent, #000 16%);
+    mask: linear-gradient(0deg, transparent, #000 16%);
+  }
+
+  .scene {
+    margin-right: calc(clamp(1.25rem, 3.4vw, 2.75rem) * -1);
+    margin-top: -0.5rem;
+    margin-bottom: 0;
   }
 }
 

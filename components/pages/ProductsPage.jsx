@@ -1,12 +1,15 @@
 import Link from "next/link";
-import BlocksIllustration from "@/components/products/BlocksIllustration";
+import BlockDemo from "@/components/products/BlockDemo";
+import Clip from "@/components/products/Clip";
+import HeroScene from "@/components/products/HeroScene";
 import LedDemo from "@/components/products/LedDemo";
+import SportsPreview from "@/components/products/SportsPreview";
 import CtaBanner from "@/components/sections/CtaBanner";
 import Icon from "@/components/ui/Icon";
 import PageHero from "@/components/ui/PageHero";
 import Photo from "@/components/ui/Photo";
 import WhatsAppIcon from "@/components/ui/WhatsAppIcon";
-import { ledCurrent, ledState } from "@/lib/ledDemo";
+import { LED, ledCurrent, ledState } from "@/lib/ledDemo";
 import { whatsappHref } from "@/lib/whatsapp";
 import styles from "./ProductsPage.module.css";
 
@@ -32,7 +35,10 @@ function Points({ list }) {
 function Picture({ picture, className = "", sizes, children }) {
   return (
     <figure className={`${styles.picture} ${className}`} data-reveal>
-      <Photo src={picture.src} alt={picture.alt} width={picture.width} height={picture.height} sizes={sizes} />
+      <div className={styles.shot}>
+        <Photo src={picture.src} alt={picture.alt} width={picture.width} height={picture.height} sizes={sizes} />
+        {picture.clip && <Clip {...picture.clip} />}
+      </div>
       <figcaption>
         <h3>{picture.title}</h3>
         <p>{picture.text}</p>
@@ -42,16 +48,37 @@ function Picture({ picture, className = "", sizes, children }) {
   );
 }
 
+/** What comes next, said openly, and where to go from here. */
+function Honest({ title, text, children }) {
+  return (
+    <div className={styles.honest}>
+      <div>
+        <h3>{title}</h3>
+        <p>{text}</p>
+      </div>
+      <ul>{children}</ul>
+    </div>
+  );
+}
+
 /** `questions`: the page's questions from data/pages.json (components/sections/Questions.jsx). */
 export default function ProductsPage({ content, breadcrumbs, questions }) {
-  const { hero, bridge, simboard, ledDemo, blockCode, compare, schools, cta } = content;
+  const { hero, bridge, simboard, ledDemo, blockCode, sports, compare, schools, cta } = content;
   // One switch, `blockCode.live` in data/content.json: label, button and address follow it.
   const blockState = blockCode.live ? blockCode.whenLive : blockCode.whenNotLive;
   const [firstLight, ...morePictures] = simboard.pictures;
+  const [running, ...blockPictures] = blockCode.pictures;
   const steps = [
     { icon: "circuit-board", step: simboard.step, name: simboard.name, status: simboard.status, live: true, href: "#simboard" },
     { icon: "puzzle", step: blockCode.step, name: blockCode.name, status: blockState.status, live: blockCode.live, href: "#block-code" },
+    { icon: "gamepad", step: sports.step, name: sports.name, status: sports.status, live: false, href: "#robotic-sports" },
     { icon: "bot", ...bridge.course },
+  ];
+
+  const tools = [
+    { key: "simboard", name: simboard.name, status: simboard.status, live: true },
+    { key: "blockCode", name: blockCode.name, status: blockState.status, live: blockCode.live },
+    { key: "sports", name: sports.name, status: sports.status, live: false },
   ];
 
   return (
@@ -61,9 +88,10 @@ export default function ProductsPage({ content, breadcrumbs, questions }) {
         title={hero.title}
         subtitle={blockCode.live ? hero.subtitle : `${hero.subtitle} ${blockState.heroNote}`}
         breadcrumbs={breadcrumbs}
+        art={<HeroScene text={hero.scene} />}
       />
 
-      {/* The bridge: circuits, code, real robots */}
+      {/* The bridge: circuits, code, robotic sports, real robots */}
       <section className={styles.bridge} aria-label={bridge.label}>
         <ol className="container">
           {steps.map(({ icon, step, name, status, live, href }) => (
@@ -112,14 +140,19 @@ export default function ProductsPage({ content, breadcrumbs, questions }) {
               <table>
                 <caption className="sr-only">{ledDemo.table.caption}</caption>
                 <thead>
-                  <tr>{ledDemo.table.head.map((h) => <th key={h} scope="col">{h}</th>)}</tr>
+                  <tr>
+                    <th scope="col">{ledDemo.table.head}</th>
+                    {LED.resistors.map((ohms) => <th key={ohms} scope="col">{ohms} Ω</th>)}
+                  </tr>
                 </thead>
                 <tbody>
                   {ledDemo.table.volts.map((volts) => (
                     <tr key={volts}>
                       <th scope="row">{volts} V</th>
-                      <td>{ledCurrent(volts)} mA</td>
-                      <td>{ledDemo.table.results[ledState(ledCurrent(volts))]}</td>
+                      {LED.resistors.map((ohms) => {
+                        const current = ledCurrent(volts, ohms), state = ledState(current);
+                        return <td key={ohms} data-led={state}><strong>{current} mA</strong> {ledDemo.table.results[state]}</td>;
+                      })}
                     </tr>
                   ))}
                 </tbody>
@@ -137,50 +170,78 @@ export default function ProductsPage({ content, breadcrumbs, questions }) {
             ))}
           </div>
 
-          <div className={styles.honest}>
-            <div>
-              <h3>{simboard.honestTitle}</h3>
-              <p>{simboard.honest}</p>
-            </div>
-            <ul>
-              <li><OutLink href={simboard.url}>{simboard.link}</OutLink></li>
-              <li><Link href={simboard.course.href}>{simboard.course.text}</Link></li>
-            </ul>
-          </div>
+          <Honest title={simboard.honestTitle} text={simboard.honest}>
+            <li><OutLink href={simboard.url}>{simboard.link}</OutLink></li>
+            <li><Link href={simboard.course.href}>{simboard.course.text}</Link></li>
+          </Honest>
         </div>
       </section>
 
-      {/* DS Block Code: playful, round */}
+      {/* DS Block Code: playful, bright, made to touch */}
       <section className={`section ${styles.blockCode}`} id="block-code">
-        <div className={`container ${styles.blockGrid}`}>
-          <BlocksIllustration {...blockCode.illustration} />
-          <div>
-            <p className="section-eyebrow">{blockCode.name}</p>
-            <h2 className="section-title">{blockCode.title}</h2>
-            <Status live={blockCode.live}>{blockState.status}</Status>
-            <p className={styles.definition}>{blockCode.definition}</p>
-            <Points list={blockCode.points} />
-            {blockCode.live ? (
-              <>
+        <div className="container">
+          <div className={styles.intro}>
+            <div>
+              <p className="section-eyebrow">{blockCode.name}</p>
+              <h2 className={`section-title ${styles.title}`}>{blockCode.title}</h2>
+            </div>
+            <div>
+              <Status live={blockCode.live}>{blockState.status}</Status>
+              <p className={styles.definition}>{blockCode.definition}</p>
+              {blockCode.live ? (
                 <OutLink href={blockCode.url} className="btn-primary">
                   {blockState.button} <Icon name="arrow-right" tone="inherit" />
                 </OutLink>
-                <p className={styles.note}>{blockState.note}</p>
-              </>
-            ) : (
-              <>
+              ) : (
                 <OutLink href={whatsappHref(blockState.message)} className="btn-primary" data-location="block_code">
                   <WhatsAppIcon sign /> {blockState.button}
                 </OutLink>
-                <p className={styles.note}>{blockState.note} <strong>{address(blockCode.url)}</strong></p>
-              </>
-            )}
-            <p className={styles.courseLink}><Link href={blockCode.course.href}>{blockCode.course.text}</Link></p>
+              )}
+              <p className={styles.note}>{blockState.note} {!blockCode.live && <strong>{address(blockCode.url)}</strong>}</p>
+            </div>
           </div>
+
+          <BlockDemo text={blockCode.demo} />
+
+          <Picture picture={running} className={styles.pictureWide} sizes="(max-width: 1023px) 95vw, (max-width: 1650px) 860px, 52vw">
+            <Points list={blockCode.points} />
+          </Picture>
+          <div className={styles.pair}>
+            {blockPictures.map((picture) => (
+              <Picture key={picture.src} picture={picture} sizes="(max-width: 859px) 95vw, (max-width: 1650px) 590px, 36vw" />
+            ))}
+          </div>
+
+          <Honest title={blockCode.honestTitle} text={blockCode.honest}>
+            <li><Link href={blockCode.course.href}>{blockCode.course.text}</Link></li>
+          </Honest>
         </div>
       </section>
 
-      {/* Which one first? On phones the two answers stand side by side under each question. */}
+      {/* Robotic Sports Simulator: a show at night, dark in both themes. Not open yet. */}
+      <section className={`section theme-dark ${styles.sports}`} id="robotic-sports">
+        <div className="container">
+          <div className={styles.intro}>
+            <div>
+              <p className="section-eyebrow">{sports.name}</p>
+              <h2 className={`section-title ${styles.title}`}>{sports.title}</h2>
+              <Points list={sports.points} />
+            </div>
+            <div>
+              <Status>{sports.status}</Status>
+              <p className={styles.definition}>{sports.definition}</p>
+              <OutLink href={whatsappHref(sports.message)} className="btn-primary" data-location="robotic_sports">
+                <WhatsAppIcon sign /> {sports.button}
+              </OutLink>
+              <p className={styles.note}>{sports.note}</p>
+            </div>
+          </div>
+          <SportsPreview text={sports.preview} />
+          <p className={styles.courseLink}><Link href={sports.course.href}>{sports.course.text}</Link></p>
+        </div>
+      </section>
+
+      {/* Which one first? On phones each answer has the name of its product before it. */}
       <section className="section" id="which-first">
         <div className="container">
           <h2 className="section-title">{compare.title}</h2>
@@ -189,20 +250,16 @@ export default function ProductsPage({ content, breadcrumbs, questions }) {
             <thead role="rowgroup">
               <tr role="row">
                 <td role="cell" />
-                <th role="columnheader" scope="col">{simboard.name}</th>
-                <th role="columnheader" scope="col">{blockCode.name}</th>
+                {tools.map(({ name }) => <th key={name} role="columnheader" scope="col">{name}</th>)}
               </tr>
             </thead>
             <tbody role="rowgroup">
-              {[...compare.rows, {
-                label: compare.statusLabel,
-                simboard: <Status live>{simboard.status}</Status>,
-                blockCode: <Status live={blockCode.live}>{blockState.status}</Status>,
-              }].map((row) => (
+              {[...compare.rows, { label: compare.statusLabel }].map((row) => (
                 <tr key={row.label} role="row">
                   <th role="rowheader" scope="row">{row.label}</th>
-                  <td role="cell">{row.simboard}</td>
-                  <td role="cell">{row.blockCode}</td>
+                  {tools.map(({ key, name, status, live }) => (
+                    <td key={key} role="cell" data-name={name}>{row[key] || <Status live={live}>{status}</Status>}</td>
+                  ))}
                 </tr>
               ))}
             </tbody>

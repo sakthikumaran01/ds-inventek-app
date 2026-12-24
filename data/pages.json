@@ -455,14 +455,14 @@
   "/products": {
     "name": "Products",
     "title": "Robotics Learning Software for Students | DS Inventek",
-    "description": "Build circuits in DS SimBoard, an online circuit and Arduino simulator for students. And see DS Block Code, our own block coding tool for robots.",
+    "description": "Robotics learning software for students: a circuit simulator, block coding for robots, and a robotic sports simulator that is on its way. Made in India.",
     "updated": "2026-12-25",
     "questions": {
       "title": "Questions about our learning software",
       "items": [
         {
           "q": "Can I run my own Arduino code in DS SimBoard?",
-          "a": "Not yet. Today, ready Arduino programs run on a simulated board. Running your own code online is still to come."
+          "a": "Not yet. Today, ready Arduino programs run on a simulated board. Running your own code online is coming."
         },
         {
           "q": "Do I need an account, and where is my work saved?",
@@ -471,6 +471,10 @@
         {
           "q": "How does block coding lead to Python and Arduino?",
           "a": "DS Block Code shows the real Python and Arduino code of the same blocks. Students first see what a program does, and then how it is written."
+        },
+        {
+          "q": "When will the Robotic Sports Simulator open?",
+          "a": "We are building it now, and there is no date yet. Ask us on WhatsApp, and we will tell you when it opens."
         },
         {
           "q": "Can a simulator replace real parts?",

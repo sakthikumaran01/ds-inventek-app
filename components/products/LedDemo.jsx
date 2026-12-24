@@ -1,147 +1,214 @@
 "use client";
 
-import { useState } from "react";
-import { useScriptsReady } from "@/hooks/useBrowser";
-import { LED, ledCurrent, ledState } from "@/lib/ledDemo";
+import { useEffect, useRef, useState } from "react";
+import { useMotionAllowed, useScriptsReady } from "@/hooks/useBrowser";
+import { useScene } from "@/hooks/useScene";
+import { LED, ledCurrent, ledState, toVolts } from "@/lib/ledDemo";
 import styles from "./LedDemo.module.css";
 
-// The colour code printed on a real 100 Ω resistor: brown, black, brown, gold.
-const BANDS = ["#8A5A2B", "#14110F", "#8A5A2B", "#D4AF37"];
-const WIRE_PLUS = "M168 124 H206 V62 H250 M350 62 H414 V266 H466";
-const WIRE_MINUS = "M502 266 V296 H206 V196 H168";
-const milliamps = (n) => `${n} mA`;
+const load = () => import("@/lib/scene3d/bench").then((m) => m.mountBench);
+// The knob turns 270°, the meter's needle 180°.
+const TURN = 270 / LED.maxVolts;
+const RINGS = { 100: ["#7a4a21", "#15120f", "#7a4a21"], 220: ["#c8281e", "#c8281e", "#7a4a21"], 470: ["#e9c51d", "#6d3fb0", "#7a4a21"] };
 
-function Circuit({ volts, current, state, change }) {
-  const burnt = state === "burnt";
+/** A point on the round meter; `k` from 0 (left) to 1 (right). */
+const onArc = (k, r) => { const a = Math.PI * (1 - k); return `${(100 + Math.cos(a) * r).toFixed(1)} ${(100 - Math.sin(a) * r).toFixed(1)}`; };
+const arc = (from, to, r) => `M${onArc(from, r)} A${r} ${r} 0 0 1 ${onArc(to, r)}`;
+
+function Meter({ current, peak, text }) {
+  const part = (n) => Math.min(1, n / LED.gauge), limit = part(LED.safeMilliamps);
   return (
-    <svg viewBox="0 0 640 330" className={styles.circuit} style={{ "--light": Math.min(1, current / LED.safeMilliamps) }} data-led={state} aria-hidden="true" focusable="false">
-      <defs>
-        <radialGradient id="led-glow">
-          <stop offset="0" className={styles.glowIn} />
-          <stop offset="1" className={styles.glowOut} />
-        </radialGradient>
-        <radialGradient id="led-core">
-          <stop offset="0" className={styles.coreIn} />
-          <stop offset="1" className={styles.coreOut} />
-        </radialGradient>
-      </defs>
-
-      <circle cx="484" cy="128" r="150" fill="url(#led-glow)" className={styles.glow} />
-
-      {/* Wires, and the current moving through them for a few seconds after each change */}
-      <path d={WIRE_PLUS} className={styles.wirePlus} />
-      <path d={WIRE_MINUS} className={styles.wireMinus} />
-      {current > 0 && (
-        <g key={change} className={change ? styles.moving : undefined} style={{ "--speed": `${Math.max(0.35, 6 / current)}s` }}>
-          <path d={WIRE_PLUS} className={styles.flow} />
-          <path d={WIRE_MINUS} className={styles.flow} />
-        </g>
-      )}
-
-      {/* Power supply */}
-      <rect x="22" y="84" width="146" height="152" rx="16" className={styles.box} />
-      <rect x="38" y="102" width="98" height="46" rx="8" className={styles.display} />
-      <text x="87" y="134" className={styles.displayText}>{volts.toFixed(1)} V</text>
-      <circle cx="87" cy="194" r="24" className={styles.knob} />
-      <path d="M87 194 V176" className={styles.knobMark} style={{ transform: `rotate(${(volts / LED.maxVolts) * 270 - 135}deg)` }} />
-      <text x="152" y="130" className={styles.sign}>+</text>
-      <text x="152" y="202" className={styles.sign}>−</text>
-
-      {/* Resistor */}
-      <rect x="250" y="44" width="100" height="36" rx="13" className={styles.resistor} />
-      {BANDS.map((color, i) => <rect key={i} x={[270, 288, 306, 330][i]} y="44" width="8" height="36" fill={color} />)}
-      <text x="300" y="112" className={styles.partLabel}>100 Ω</text>
-
-      {/* LED */}
-      <path d="M466 206 V266 M502 206 V266" className={styles.legs} />
-      <path d="M438 190 V122 a46 46 0 0 1 92 0 V190 Z" className={styles.dome} />
-      <path d="M438 190 V122 a46 46 0 0 1 92 0 V190 Z" className={styles.domeLit} />
-      <ellipse cx="484" cy="136" rx="42" ry="50" fill="url(#led-core)" className={styles.core} />
-      <path d="M452 126 a34 34 0 0 1 20 -30" className={styles.shine} />
-      <rect x="430" y="188" width="108" height="18" rx="6" className={styles.flange} />
-      {burnt && (
-        <g>
-          <path d="M490 84 l-14 28 18 14 -16 34" className={styles.crack} />
-          <circle cx="478" cy="66" r="9" className={styles.smoke} />
-          <circle cx="494" cy="52" r="13" className={styles.smoke} />
-          <circle cx="480" cy="32" r="17" className={styles.smoke} />
-        </g>
-      )}
+    <svg viewBox="0 0 200 124" className={styles.meter} aria-hidden="true" focusable="false">
+      <path d={arc(0, limit, 82)} className={styles.zoneSafe} />
+      <path d={arc(limit, 1, 82)} className={styles.zoneDanger} />
+      {Array.from({ length: 9 }, (_, i) => <path key={i} d={`M${onArc(i / 8, 70)} L${onArc(i / 8, i % 4 ? 66 : 60)}`} className={styles.tick} />)}
+      <path d={`M${onArc(limit, 94)} L${onArc(limit, 58)}`} className={styles.limit} />
+      <text x="22" y="119" className={styles.zoneText}>{text.safe}</text>
+      <text x="178" y="119" className={styles.zoneText}>{text.danger}</text>
+      {peak && <path d={`M${onArc(part(peak), 92)} L${onArc(part(peak), 72)}`} className={styles.peak} />}
+      <g className={styles.needle} style={{ transform: `rotate(${part(current) * 180 - 90}deg)` }}><path d="M100 100 V32" /></g>
+      <circle cx="100" cy="100" r="8" className={styles.hub} />
     </svg>
   );
 }
 
+/** The round knob on the power supply. The 3D scene draws it; this is the part one can touch and focus. */
+function Knob({ volts, onTurn, place, label, disabled, valueText }) {
+  const ref = useRef(null);
+  const grip = useRef(null);
+  const latest = useRef({ volts, onTurn });
+  useEffect(() => { latest.current = { volts, onTurn }; });
+
+  // The wheel turns the knob only when the visitor has moved the mouse onto it:
+  // a knob that passes under the pointer while the page scrolls must not catch it.
+  useEffect(() => {
+    const el = ref.current;
+    if (disabled || !el) return undefined;
+    let armed = false;
+    const arm = (e) => { if (e.movementX || e.movementY) armed = true; };
+    const leave = () => { armed = false; };
+    const wheel = (e) => {
+      if (!armed || e.ctrlKey) return;
+      e.preventDefault();
+      const { volts: now, onTurn: turn } = latest.current;
+      turn(now - Math.sign(e.deltaY) * (Math.abs(e.deltaY) > 40 ? 0.2 : 0.1));
+    };
+    el.addEventListener("pointermove", arm);
+    el.addEventListener("pointerleave", leave);
+    el.addEventListener("wheel", wheel, { passive: false });
+    return () => { el.removeEventListener("pointermove", arm); el.removeEventListener("pointerleave", leave); el.removeEventListener("wheel", wheel); };
+  }, [disabled]);
+
+  const angle = (e) => {
+    const box = ref.current.getBoundingClientRect();
+    return (Math.atan2(e.clientX - box.x - box.width / 2, box.y + box.height / 2 - e.clientY) * 180) / Math.PI;
+  };
+  const down = (e) => {
+    ref.current.setPointerCapture?.(e.pointerId);
+    grip.current = { last: angle(e), volts };
+  };
+  const move = (e) => {
+    if (!grip.current) return;
+    const now = angle(e);
+    // The shorter way round, so that crossing the bottom does not jump.
+    const by = ((now - grip.current.last + 540) % 360) - 180;
+    grip.current = { last: now, volts: Math.min(LED.maxVolts, Math.max(0, grip.current.volts + by / TURN)) };
+    onTurn(grip.current.volts);
+  };
+  const keys = (e) => {
+    const by = { ArrowUp: 0.1, ArrowRight: 0.1, ArrowDown: -0.1, ArrowLeft: -0.1, PageUp: 1, PageDown: -1, Home: -LED.maxVolts, End: LED.maxVolts }[e.key];
+    if (!by) return;
+    e.preventDefault();
+    onTurn(volts + by);
+  };
+
+  return (
+    <div
+      ref={ref}
+      role="slider"
+      tabIndex={disabled ? -1 : 0}
+      aria-label={label}
+      aria-valuemin={0}
+      aria-valuemax={LED.maxVolts}
+      aria-valuenow={volts}
+      aria-valuetext={valueText}
+      aria-disabled={disabled}
+      className={styles.knob}
+      style={place && { left: `${place.x * 100}%`, top: `${place.y * 100}%`, width: `${place.r * 200}%` }}
+      onPointerDown={down}
+      onPointerMove={move}
+      onPointerUp={() => { grip.current = null; }}
+      onPointerCancel={() => { grip.current = null; }}
+      onKeyDown={keys}
+    />
+  );
+}
+
 /**
- * One slider, one resistor, one LED. `text` holds the words (products.ledDemo in
+ * One knob, three resistors, one LED. `text` holds the words (products.ledDemo in
  * content.json); `children` is the explanation and the table, plain HTML.
  */
 export default function LedDemo({ text, children }) {
   const ready = useScriptsReady();
+  const moves = useMotionAllowed();
   const [volts, setVolts] = useState(LED.startVolts);
+  const [ohms, setOhms] = useState(LED.resistors[0]);
   // The current that burned the LED. A burnt LED stays dark until it is replaced.
   const [burntAt, setBurntAt] = useState(null);
-  const [change, setChange] = useState(0);
 
   const burnt = burntAt !== null;
-  const current = burnt ? 0 : ledCurrent(volts);
+  const current = burnt ? 0 : ledCurrent(volts, ohms);
   const state = burnt ? "burnt" : ledState(current);
+  const saved = state === "on" && volts === LED.maxVolts;
   // "The LED burned out: 21 mA is too much." The number goes between two texts.
-  const message = burnt ? text.states.burnt.join(` ${burntAt} `) : text.states[state];
+  const message = burnt ? text.states.burnt.join(` ${burntAt} `) : saved ? text.states.saved.join(` ${current} `) : text.states[state];
+  const valueText = `${volts.toFixed(1)} volts. ${burnt ? "The LED is burnt out." : `Current ${current} milliamps.`}`;
 
-  const onVoltage = (e) => {
-    const next = Number(e.target.value);
-    setVolts(next);
-    setChange((n) => n + 1);
-    if (!burnt && ledState(ledCurrent(next)) === "burnt") setBurntAt(ledCurrent(next));
+  const { canvasRef, scene, state: view } = useScene(load, { options: {
+    get mono() { return getComputedStyle(document.documentElement).getPropertyValue("--font-mono") || "monospace"; },
+    get calm() { return window.matchMedia("(prefers-reduced-motion: reduce)").matches; },
+  } });
+  const [knobAt, setKnobAt] = useState(null);
+  useEffect(() => { scene?.set({ volts, ohms, milliamps: current, burnt, burntAt }); }, [scene, volts, ohms, current, burnt, burntAt]);
+  useEffect(() => {
+    if (!scene) return undefined;
+    const size = new ResizeObserver(() => requestAnimationFrame(() => setKnobAt(scene.knob())));
+    size.observe(canvasRef.current);
+    return () => size.disconnect();
+  }, [scene, canvasRef]);
+
+  const show = (nextVolts, nextOhms, isBurnt) => {
+    setVolts(nextVolts);
+    setOhms(nextOhms);
+    const milliamps = ledCurrent(nextVolts, nextOhms);
+    setBurntAt(isBurnt ? burntAt : ledState(milliamps) === "burnt" ? milliamps : null);
   };
-  const reset = () => {
-    setVolts(LED.startVolts);
-    setBurntAt(null);
-    setChange((n) => n + 1);
-  };
+  const turn = (value) => { if (ready) show(toVolts(value), ohms, burnt); };
 
   return (
     <div className={`theme-dark ${styles.demo}`} role="group" aria-labelledby="led-demo-title">
-      <p className={styles.tag}>{text.label}</p>
-      <h3 id="led-demo-title" className={styles.title}>{text.title}</h3>
-      <p className={styles.text}>{text.text}</p>
-
       <div className={styles.stage}>
-        <Circuit volts={volts} current={current} state={state} change={change} />
+        <div className={styles.head}>
+          <p className={styles.tag}>{text.label}</p>
+          <h3 id="led-demo-title" className={styles.title}>{text.title}</h3>
+          <p className={styles.text}>{text.text}</p>
+        </div>
+
+        <div className={styles.scene} data-scene={view} data-led={state} data-calm={!moves || undefined}>
+          <div role="img" aria-label={text.alt} className={styles.view}>
+            <canvas ref={canvasRef} className={styles.canvas} aria-hidden="true" />
+          </div>
+          <Knob volts={volts} onTurn={turn} place={knobAt} label={text.knob} disabled={!ready} valueText={valueText} />
+        </div>
 
         <div className={styles.controls}>
-          <div className={styles.readings}>
-            <label htmlFor="led-voltage" className={styles.reading}>
+          <div className={styles.top}>
+            <p className={styles.current} data-led={state}>
+              <span>{text.current}</span>
+              <strong data-testid="led-current">{`${current} mA`}</strong>
+            </p>
+            <Meter current={current} peak={burntAt} text={text} />
+          </div>
+
+          <p className={styles.message} data-led={saved ? "saved" : state} role="status">{message}</p>
+
+          <div>
+            <label htmlFor="led-voltage" className={styles.label}>
               <span>{text.slider}</span>
               <strong>{volts.toFixed(1)} V</strong>
             </label>
-            <div className={styles.reading}>
-              <span>{text.current}</span>
-              <strong data-testid="led-current">{milliamps(current)}</strong>
-            </div>
+            <input
+              id="led-voltage"
+              type="range"
+              className={styles.slider}
+              style={{ "--at": volts / LED.maxVolts }}
+              min="0"
+              max={LED.maxVolts}
+              step={LED.step}
+              value={volts}
+              onChange={(e) => turn(Number(e.target.value))}
+              disabled={!ready}
+              aria-valuetext={valueText}
+            />
           </div>
 
-          <input
-            id="led-voltage"
-            type="range"
-            className={styles.slider}
-            style={{ "--at": volts / LED.maxVolts }}
-            min="0"
-            max={LED.maxVolts}
-            step={LED.step}
-            value={volts}
-            onChange={onVoltage}
-            disabled={!ready}
-            aria-valuetext={`${volts.toFixed(1)} volts. ${burnt ? "The LED is burnt out." : `Current ${current} milliamps.`}`}
-          />
+          <fieldset className={styles.resistors} disabled={!ready}>
+            <legend className={styles.label}>{text.resistorTitle}</legend>
+            {LED.resistors.map((value) => (
+              <label key={value}>
+                {/* A new resistor on a burnt LED brings a new LED too. */}
+                <input type="radio" name="led-resistor" value={value} checked={ohms === value} onChange={() => show(volts, value, false)} />
+                <svg viewBox="0 0 60 20" aria-hidden="true" focusable="false">
+                  <path d="M0 10H60" /><rect x="10" y="2" width="40" height="16" rx="7" />
+                  {RINGS[value].map((color, i) => <path key={i} d={`M${20 + i * 7} 2V18`} style={{ stroke: color }} />)}
+                </svg>
+                <span>{value} Ω</span>
+              </label>
+            ))}
+            <p>{text.resistorHint}</p>
+          </fieldset>
 
-          <div className={styles.meter} data-led={state} aria-hidden="true">
-            <span style={{ "--part": Math.min(1, (burntAt ?? current) / 40) }} />
-            <em>{text.limit}</em>
-          </div>
-
-          <p className={styles.message} data-led={state} role="status">{message}</p>
-          <button type="button" className="btn-ghost" onClick={reset} disabled={!ready}>{text.reset}</button>
+          <button type="button" className={burnt ? "btn-primary" : "btn-ghost"} onClick={() => show(LED.startVolts, ohms, false)} disabled={!ready}>{text.reset}</button>
           <noscript><p className={styles.text}>{text.noScript}</p></noscript>
         </div>
       </div>

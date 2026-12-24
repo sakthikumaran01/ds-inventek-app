@@ -15,7 +15,7 @@
       "linkedin": "https://www.linkedin.com/company/downsouth-inventek",
       "instagram": "https://instagram.com/dsinventek",
       "teamInstagram": "https://www.instagram.com/dsrobotics",
-      "youtube": "https://www.youtube.com/@DownSouthInventek",
+      "youtube": "https://www.youtube.com/@DSRoboticsOfficial",
       "whatsapp": "https://wa.me/919894664933"
     }
   },
@@ -106,10 +106,10 @@
           "height": 705
         },
         {
-          "src": "/images/real/students-award-bitva-robotov-2025.jpg",
-          "alt": "Our students in red team hoodies hold the large award board of Bitva Robotov 2025.",
-          "width": 1552,
-          "height": 1164
+          "src": "/images/real/students-award-stage-bitva-robotov-2025.jpg",
+          "alt": "Seven of our students in red team hoodies stand in front of the arena and hold the award board of Bitva Robotov 2025.",
+          "width": 1600,
+          "height": 1600
         },
         {
           "src": "/images/real/students-team-in-the-pits.jpg",
@@ -1568,8 +1568,8 @@
       "name": "“Risen from the Ashes”",
       "text": "In 2025 our students' team received the “Risen from the Ashes” award in the mini-robot battle of Bitva Robotov. The students are mentored by the engineers of Team DS Robotics, World Champions at Games of the Future 2024.",
       "photo": {
-        "src": "/images/real/students-award-bitva-robotov-2025.jpg",
-        "alt": "Our students in red team hoodies hold the large award board of Bitva Robotov 2025."
+        "src": "/images/real/students-award-stage-bitva-robotov-2025.jpg",
+        "alt": "Seven of our students in red team hoodies stand in front of the arena and hold the award board of Bitva Robotov 2025."
       }
     },
     "wall": {
@@ -1689,7 +1689,12 @@
   "products": {
     "hero": {
       "title": "Learning tools we build ourselves",
-      "subtitle": "DS Inventek builds its own robotics learning software for students. With DS SimBoard you build and test circuits in the browser. With DS Block Code you program a robot with blocks. Both help students in India to practise, at home or at school, before they work with real robots in our courses."
+      "subtitle": "DS Inventek builds its own robotics learning software for students. With DS SimBoard you build and test circuits in the browser. With DS Block Code you program a robot with blocks. Both help students in India to practise, at home or at school, before they work with real robots in our courses.",
+      "scene": {
+        "alt": "Animation: a battery lights an LED, the light runs on to four code blocks and wakes a small white robot, and the robot drives into an arena.",
+        "pause": "Pause the animation",
+        "play": "Play the animation"
+      }
     },
     "bridge": {
       "label": "From the first circuit to a real robot",
@@ -1703,7 +1708,7 @@
     "simboard": {
       "name": "DS SimBoard",
       "step": "Circuits",
-      "status": "Live, pilot version",
+      "status": "Live",
       "url": "https://simulator.dsinventek.com",
       "title": "DS SimBoard: a circuit simulator for students",
       "definition": "DS SimBoard is a circuit and Arduino simulator for students that runs in the browser. You place parts on a real breadboard layout, and it calculates the voltage and the current in your circuit.",
@@ -1743,8 +1748,8 @@
         "No account, and nothing to install.",
         "Your work is saved on your own device."
       ],
-      "honestTitle": "What is still to come",
-      "honest": "This is a pilot version. Running your own Arduino code online is still to come. A simulator is a good place to try ideas, but it is not exactly the same as real parts.",
+      "honestTitle": "What comes next",
+      "honest": "Running your own Arduino code online is coming. A simulator is a good place to try ideas, but it is not exactly the same as real parts.",
       "link": "Open the DS SimBoard circuit simulator",
       "course": {
         "text": "Learn it with a real kit: Stage 1 Explorer",
@@ -1754,61 +1759,68 @@
     "ledDemo": {
       "label": "Simplified demo",
       "title": "How much current can an LED take?",
-      "text": "Turn up the voltage slowly and watch the red LED.",
+      "text": "Turn the knob slowly and watch the red LED. When it burns out, put in a new one, choose a bigger resistor and try again.",
       "slider": "Voltage",
+      "knob": "Voltage knob",
       "current": "Current",
-      "limit": "20 mA limit",
-      "reset": "Reset: put in a new LED",
+      "safe": "safe",
+      "danger": "too much",
+      "resistorTitle": "Choose the resistor",
+      "resistorHint": "A bigger resistor lets less current through.",
+      "reset": "Put in a new LED",
+      "alt": "A workbench: a power supply with a knob, two cables, a resistor and a red LED.",
       "states": {
         "off": "No light yet. This LED needs more than 2 V.",
         "on": "The LED glows. This current is safe.",
         "limit": "Very bright, and close to its limit. 20 mA is the most it can take.",
+        "saved": [
+          "Full voltage, and the LED survives. This resistor lets only",
+          "mA through."
+        ],
         "burnt": [
           "The LED burned out:",
-          "mA is too much. No current flows now. Press Reset to put in a new one."
+          "mA is too much. Put in a new LED, and try a bigger resistor."
         ]
       },
       "howTitle": "How the demo calculates",
-      "how": "The red LED uses 2 V. The rest of the voltage pushes the current through a 100 Ω resistor. So the current is (voltage − 2 V) ÷ 100 Ω. Below 2 V no current flows. Up to 20 mA is safe for this LED.",
+      "how": "The red LED uses 2 V. The rest of the voltage pushes the current through the resistor. So the current is (voltage − 2 V) ÷ resistor. Below 2 V no current flows. Up to 20 mA is safe for this LED.",
       "table": {
-        "caption": "Voltage, current and what the LED does",
-        "head": [
-          "Voltage",
-          "Current",
-          "The LED"
-        ],
+        "caption": "The current with each resistor, and what the LED does",
+        "head": "Voltage",
         "volts": [
           2,
           3,
-          4,
-          5
+          5,
+          7,
+          9
         ],
         "results": {
-          "off": "stays dark",
+          "off": "dark",
           "on": "glows",
-          "limit": "glows at its limit",
+          "limit": "at its limit",
           "burnt": "burns out"
         }
       },
-      "noScript": "The slider needs JavaScript. The numbers beside it show the same result."
+      "noScript": "The controls need JavaScript. The table shows the same results."
     },
     "blockCode": {
-      "live": false,
+      "live": true,
       "name": "DS Block Code",
       "step": "Code",
       "url": "https://blockcode.dsinventek.com",
       "title": "DS Block Code: block coding for robots",
-      "definition": "DS Block Code is a block coding tool for students who are starting to program robots. You drag blocks to make a program, press Run and watch the robot follow it on the screen.",
+      "definition": "DS Block Code is a block coding tool for students who are starting to program robots. You snap blocks together, press Run and watch the robot follow your program on the screen.",
       "points": [
+        "No account, and nothing to install.",
+        "19 examples, and 4 challenges that the app checks.",
         "See the real Python and Arduino code of the same blocks.",
-        "Three levels: Starter, Builder and Pro.",
-        "Made for laptops and tablets.",
-        "Your work is saved on your own device."
+        "Download the Arduino file for Uno, Nano, Mega 2560 and ESP32.",
+        "Three levels, for Grades 4 to 12."
       ],
       "whenLive": {
         "status": "Live",
         "button": "Open DS Block Code",
-        "note": "Opens in a new tab. Use a laptop or a tablet."
+        "note": "Opens in a new tab. Use a laptop, a computer or a tablet."
       },
       "whenNotLive": {
         "status": "Coming soon",
@@ -1817,16 +1829,99 @@
         "message": "Hi DS Inventek, please tell me when DS Block Code opens.",
         "heroNote": "DS Block Code is coming soon."
       },
-      "illustration": {
-        "label": "Illustration",
-        "alt": "Illustration: four coloured blocks say Start, Repeat 4 times, Go forward and Turn right. Beside them a small robot with four wheels follows a square path.",
-        "blocks": [
-          "Start",
-          "Repeat 4 times",
-          "Go forward",
-          "Turn right"
-        ]
+      "demo": {
+        "label": "Simplified demo",
+        "title": "Your blocks, your robot",
+        "text": "Change a number, add a block and press Run. The robot does exactly what the blocks say. Can it reach the orange target?",
+        "tabs": {
+          "blocks": "Blocks",
+          "python": "Python",
+          "arduino": "Arduino"
+        },
+        "tabsLabel": "Show the program as",
+        "run": "Run",
+        "stop": "Stop",
+        "reset": "First program",
+        "add": "Add a block",
+        "remove": "Remove",
+        "less": "Less",
+        "more": "More",
+        "alt": "A white robot on a mat with a grid, a dotted path and an orange target.",
+        "words": {
+          "start": [
+            "when start"
+          ],
+          "repeat": [
+            "repeat",
+            "times"
+          ],
+          "do": [
+            "do"
+          ],
+          "forward": [
+            "move forward",
+            "cm"
+          ],
+          "back": [
+            "move backward",
+            "cm"
+          ],
+          "right": [
+            "turn right",
+            "°"
+          ],
+          "left": [
+            "turn left",
+            "°"
+          ],
+          "light": [
+            "light on"
+          ]
+        },
+        "status": {
+          "ready": "Ready",
+          "moving": "Moving",
+          "finished": "Finished",
+          "stopped": "Stopped",
+          "edge": "Stopped at the edge of the mat",
+          "target": "Target reached. Well done!"
+        },
+        "arduinoNote": "This is the part for these blocks. The app makes the complete Arduino file.",
+        "empty": "Add a block to begin."
       },
+      "pictures": [
+        {
+          "src": "/images/products/ds-block-code-main.webp",
+          "width": 2160,
+          "height": 1350,
+          "title": "See which block is running",
+          "text": "The robot drives your program, step by step. The block that is running gets an orange line.",
+          "alt": "DS Block Code in the browser: a program of coloured blocks, one with an orange line around it. On the right the white robot drives along a dotted path to a box.",
+          "clip": {
+            "src": "/images/products/ds-block-code-run.mp4",
+            "play": "Play the clip",
+            "pause": "Pause the clip"
+          }
+        },
+        {
+          "src": "/images/products/ds-block-code-challenge.webp",
+          "width": 2160,
+          "height": 1350,
+          "title": "Solve a challenge",
+          "text": "The app looks at what the robot does and tells you when you have solved it.",
+          "alt": "The challenge “Drive in a square” in DS Block Code. The robot has driven a square, and a green message says: Well done! You solved it."
+        },
+        {
+          "src": "/images/products/ds-block-code-code.webp",
+          "width": 2160,
+          "height": 1350,
+          "title": "From blocks to real code",
+          "text": "Open the code beside your blocks. The line that is running is marked.",
+          "alt": "DS Block Code shows the Python code of the blocks. The line robot.forward(40) is marked while the robot drives."
+        }
+      ],
+      "honestTitle": "What comes next",
+      "honest": "Next: tests with real robots.",
       "course": {
         "text": "Program a real robot: Stage 2 Builder",
         "href": "/courses/quad-bot"
@@ -1839,17 +1934,20 @@
         {
           "label": "Start here if your child asks",
           "simboard": "“How does it work inside?”",
-          "blockCode": "“How do I make it move?”"
+          "blockCode": "“How do I make it move?”",
+          "sports": "“Can I drive it myself?”"
         },
         {
           "label": "What you learn",
           "simboard": "How circuits work, and how an Arduino board controls lights and other parts",
-          "blockCode": "How a program works, step by step, and how blocks become Python and Arduino code"
+          "blockCode": "How a program works, step by step, and how blocks become Python and Arduino code",
+          "sports": "You will learn to steer, to time a move and to use tactics in a robot match"
         },
         {
           "label": "What you need",
           "simboard": "A computer or a tablet",
-          "blockCode": "A laptop or a tablet"
+          "blockCode": "A laptop, a computer or a tablet",
+          "sports": "We will tell you when it opens"
         }
       ],
       "statusLabel": "Status"
@@ -1869,6 +1967,93 @@
       "primaryHref": "/courses",
       "secondaryText": "Talk to us",
       "secondaryHref": "/contact?subject=talk"
+    },
+    "sports": {
+      "name": "Robotic Sports Simulator",
+      "step": "Robotic sports",
+      "status": "Coming soon",
+      "title": "Robotic Sports Simulator: you will drive",
+      "definition": "The Robotic Sports Simulator will be a game-like simulator for students. You will drive a robot yourself, with a real game controller, and learn to drive and to think ahead before you enter a real arena.",
+      "points": [
+        "It will have four events: robot soccer, robot race, robot sumo and robot war.",
+        "You will drive with a game controller, the keyboard or your thumb.",
+        "You will practise steering, timing and tactics."
+      ],
+      "button": "Tell me when it opens",
+      "message": "Hi DS Inventek, please tell me when the Robotic Sports Simulator opens.",
+      "note": "We are building it now. The preview below is a small first taste.",
+      "course": {
+        "text": "Train with a real robot: Robotics Sports Training",
+        "href": "/courses/robotics-sports-training"
+      },
+      "preview": {
+        "label": "Preview",
+        "title": "Take the controls",
+        "choose": "Choose an event",
+        "alt": "A robot arena at night: a blue and an orange robot face each other under floodlights.",
+        "modes": [
+          {
+            "id": "soccer",
+            "name": "Soccer",
+            "goal": "Push the ball into the orange goal."
+          },
+          {
+            "id": "race",
+            "name": "Race",
+            "goal": "Drive through all the gates before the time is up."
+          },
+          {
+            "id": "sumo",
+            "name": "Sumo",
+            "goal": "Push the orange robot out of the ring."
+          },
+          {
+            "id": "war",
+            "name": "War",
+            "goal": "Hit the orange robot with your spinner until it stops."
+          }
+        ],
+        "start": "Start",
+        "again": "Play again",
+        "stop": "Stop",
+        "loading": "Getting the arena ready",
+        "you": "You",
+        "rival": "Rival",
+        "seconds": "seconds left",
+        "go": "Go!",
+        "keys": "Drive with the arrow keys or W A S D. Space gives a short boost. Escape gives the keys back to the page.",
+        "touch": "Drive with the stick on the screen.",
+        "pad": "Game controller connected. Drive with the left stick, boost with the lower button.",
+        "stick": "Drive",
+        "boost": "Boost",
+        "score": {
+          "soccer": "Goals",
+          "race": "Gates",
+          "sumo": "Pushed out",
+          "war": "Damage"
+        },
+        "end": {
+          "soccer": [
+            "No goal this time. Get behind the ball and push it.",
+            "One goal!",
+            "{n} goals. Great driving!"
+          ],
+          "race": [
+            "{n} of {all} gates. Turn early, before the gate.",
+            "All gates in {time} seconds!"
+          ],
+          "sumo": [
+            "Out of the ring! Stay near the middle and push from the side.",
+            "You pushed your rival out of the ring!",
+            "Time is up, and both robots are still in the ring."
+          ],
+          "war": [
+            "Your robot has stopped. Hit from the side, and drive away.",
+            "Knock-out! Your rival has stopped.",
+            "Time is up. Damage to your rival: {n} %."
+          ]
+        }
+      }
     }
   }
 }

@@ -65,6 +65,7 @@
   --violet-rgb: 139 92 246;
   --gold-rgb: 255 215 0;
   --led-rgb: 255 64 48;     /* the red LED of the demo on /products, dark in both themes */
+  --resistor: #E3C59A;
 
   /* Buttons: main action, the orange call to action, and the button on panels */
   --action: linear-gradient(135deg, #22D3EE, #38BDF8);
