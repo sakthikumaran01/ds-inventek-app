@@ -148,6 +148,7 @@
 .meter {
   display: block;
   width: 100%;
+  max-width: 16rem;
   overflow: visible;
 }
 

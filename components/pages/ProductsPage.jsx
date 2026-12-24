@@ -221,11 +221,10 @@ export default function ProductsPage({ content, breadcrumbs, questions }) {
       {/* Robotic Sports Simulator: a show at night, dark in both themes. Not open yet. */}
       <section className={`section theme-dark ${styles.sports}`} id="robotic-sports">
         <div className="container">
-          <div className={styles.intro}>
+          <div className={`${styles.intro} ${styles.sportsIntro}`}>
             <div>
               <p className="section-eyebrow">{sports.name}</p>
               <h2 className={`section-title ${styles.title}`}>{sports.title}</h2>
-              <Points list={sports.points} />
             </div>
             <div>
               <Status>{sports.status}</Status>
@@ -235,6 +234,7 @@ export default function ProductsPage({ content, breadcrumbs, questions }) {
               </OutLink>
               <p className={styles.note}>{sports.note}</p>
             </div>
+            <Points list={sports.points} />
           </div>
           <SportsPreview text={sports.preview} />
           <p className={styles.courseLink}><Link href={sports.course.href}>{sports.course.text}</Link></p>
