@@ -43,15 +43,17 @@ test("the words are in the HTML without JavaScript, also the numbers of the LED 
   const types = (html) => [...html.matchAll(/<script type="application\/ld\+json">([\s\S]*?)<\/script>/g)].map((m) => JSON.parse(m[1]));
 
   const products = await read("/products");
-  for (const words of ["(voltage − 2 V) ÷ 100 Ω", "3 V 10 mA glows", "4 V 20 mA glows at its limit", "5 V 30 mA burns out",
-    "DS SimBoard is a circuit and Arduino simulator for students", "DS Block Code is a block coding tool for students"]) {
+  for (const words of ["(voltage − 2 V) ÷ resistor", "3 V 10 mA glows 4.5 mA glows 2.1 mA glows", "9 V 70 mA burns out 31.8 mA burns out 14.9 mA glows",
+    "DS SimBoard is a circuit and Arduino simulator for students", "DS Block Code is a block coding tool for students", "The Robotic Sports Simulator will be a game-like simulator for students",
+    "when start repeat 4 times move forward 40 cm turn right 90 °", "Soccer Push the ball into the orange goal.", "War Hit the orange robot with your spinner until it stops."]) {
     expect(text(products), words).toContain(words);
   }
-  for (const id of ["simboard", "block-code"]) expect(products).toContain(`id="${id}"`);
-  // Not live yet: the address may be read, but nothing leads to it.
-  expect(products).not.toMatch(/href="[^"]*blockcode/);
+  for (const id of ["simboard", "block-code", "robotic-sports"]) expect(products).toContain(`id="${id}"`);
+  expect(text(products)).not.toMatch(/pilot|AICTE/i);
+  // Two tools are open. The third is not, so search engines do not hear of it as a finished one.
+  for (const url of ["https://simulator.dsinventek.com", "https://blockcode.dsinventek.com"]) expect(products).toContain(`href="${url}"`);
   const apps = types(products).filter((d) => d["@type"] === "WebApplication");
-  expect(apps.map((d) => [d.name, d.url])).toEqual([["DS SimBoard", "https://simulator.dsinventek.com"]]);
+  expect(apps.map((d) => [d.name, d.url])).toEqual([["DS SimBoard", "https://simulator.dsinventek.com"], ["DS Block Code", "https://blockcode.dsinventek.com"]]);
 
   const stories = await read("/success-stories");
   for (const words of ["Learn", "Build", "Compete", "Represent India", "“Risen from the Ashes”", "I would vouch for it.", "one of the defining moments in his life."]) {
@@ -67,9 +69,9 @@ test("the words are in the HTML without JavaScript, also the numbers of the LED 
 test("the LED demo works with the keyboard alone", async ({ page }) => {
   const errors = collectErrors(page);
   await page.goto("/products");
-  const slider = page.getByRole("slider", { name: /Voltage/ });
+  const slider = page.getByRole("slider", { name: "Voltage", exact: true });
   const current = page.getByTestId("led-current");
-  const status = page.getByRole("status").filter({ hasText: /LED|limit/ });
+  const status = page.locator("#simboard").getByRole("status");
   await expect(slider).toBeEnabled();
   await slider.focus();
   await page.keyboard.press("Home");
@@ -84,10 +86,15 @@ test("the LED demo works with the keyboard alone", async ({ page }) => {
   await expect(current).toHaveText("0 mA");
   await slider.fill("3");
   await expect(current).toHaveText("0 mA"); // a burnt LED stays burnt
-  await page.getByRole("button", { name: /Reset/ }).focus();
+  await page.getByRole("button", { name: "Put in a new LED" }).focus();
   await page.keyboard.press("Enter");
   await expect(current).toHaveText("10 mA");
-  await expect(page.getByRole("button", { name: /Reset/ })).toBeFocused();
+  await expect(page.getByRole("button", { name: "Put in a new LED" })).toBeFocused();
+  // The lesson: with the biggest resistor the LED survives the full voltage.
+  await page.getByRole("radio", { name: /470/ }).check({ force: true });
+  await slider.fill("9");
+  await expect(current).toHaveText("14.9 mA");
+  await expect(status).toContainText("the LED survives");
   expect(errors).toEqual([]);
 });
 
