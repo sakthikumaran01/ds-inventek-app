@@ -37,6 +37,11 @@ All services: https://www.dsinventek.com/services
 - [Live Online Robotics Classes](https://www.dsinventek.com/services/online-courses): The Champion Pathway is taught mainly live online, with in-person sessions at our premises. Robotics kits are delivered to your home.
 - [In-Person Robotics Classes](https://www.dsinventek.com/services/inperson-training): In-person sessions at our premises, as part of The Champion Pathway, our hybrid programme.
 
+## Learning tools and student stories
+
+- [Products](https://www.dsinventek.com/products): Robotics learning software for students. DS SimBoard is a circuit and Arduino simulator for students that runs in the browser. You place parts on a real breadboard layout, and it calculates the voltage and the current in your circuit. Live, pilot version: https://simulator.dsinventek.com. DS Block Code is a block coding tool for students who are starting to program robots. You drag blocks to make a program, press Run and watch the robot follow it on the screen. Coming soon.
+- [Success Stories](https://www.dsinventek.com/success-stories): Students of DS Inventek built their own 1.5 kg robot and took it to Bitva Robotov, the International Robot Battle Championship, in Russia. Photos, the 2025 award and what parents say.
+
 ## Company
 
 - [About](https://www.dsinventek.com/about): Company, competition team and competition record.

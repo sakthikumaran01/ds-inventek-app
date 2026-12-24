@@ -3,6 +3,7 @@ import SectionLinks from "@/components/courses/SectionLinks";
 import CoursesGrid from "@/components/sections/CoursesGrid";
 import SportsProgramCard from "@/components/cards/SportsProgramCard";
 import Icon from "@/components/ui/Icon";
+import RelatedLinks from "@/components/ui/RelatedLinks";
 import Testimonials from "@/components/sections/Testimonials";
 import CtaBanner from "@/components/sections/CtaBanner";
 import styles from "@/app/courses/courses.module.css";
@@ -130,6 +131,7 @@ export default function CoursesPage({ content, breadcrumbs, feesAndFit, lastUpda
             <InfoCards items={programme.events} className={`card-grid ${styles.infoStack}`} />
           </div>
           <p className={styles.note}>{getFact("eventsExpenses")}</p>
+          <RelatedLinks path="/courses" />
         </div>
       </section>
 

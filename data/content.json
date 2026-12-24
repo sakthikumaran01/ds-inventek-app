@@ -25,6 +25,8 @@
       { "href": "/", "label": "Home" },
       { "href": "/services", "label": "Services" },
       { "href": "/courses", "label": "Courses" },
+      { "href": "/products", "label": "Products" },
+      { "href": "/success-stories", "label": "Success Stories" },
       { "href": "/about", "label": "About" },
       { "href": "/careers", "label": "Careers" },
       { "href": "/contact", "label": "Contact" }
@@ -37,6 +39,8 @@
     "links": {
       "company": [
         { "label": "About Us", "href": "/about" },
+        { "label": "Success Stories", "href": "/success-stories" },
+        { "label": "Products", "href": "/products" },
         { "label": "Contact Us", "href": "/contact" },
         { "label": "Careers", "href": "/careers" }
       ]
@@ -90,6 +94,33 @@
         "ctaHref": "/contact"
       }
     ],
+    "successStories": {
+      "eyebrow": "Our students",
+      "title": "Success stories",
+      "subtitle": "Our students built their own robot and took it to the International Robot Battle Championship in Russia.",
+      "photos": [
+        {
+          "src": "/images/real/students-with-tricolour-russia.jpg",
+          "alt": "Five of our students in red team hoodies smile with two flags of India in Russia. One holds their small robot, another holds its controller.",
+          "width": 1600,
+          "height": 705
+        },
+        {
+          "src": "/images/real/students-award-bitva-robotov-2025.jpg",
+          "alt": "Our students in red team hoodies hold the large award board of Bitva Robotov 2025.",
+          "width": 1552,
+          "height": 1164
+        },
+        {
+          "src": "/images/real/students-team-in-the-pits.jpg",
+          "alt": "Our students sit around a table in the pits and work on their robots, with tools, parts and controllers in front of them.",
+          "width": 1600,
+          "height": 1200
+        }
+      ],
+      "ctaText": "See all success stories",
+      "ctaHref": "/success-stories"
+    },
     "featuredCourses": {
       "eyebrow": "Hands-On Learning",
       "title": "Build Real Robots.\nNot Simulations.",
@@ -1427,5 +1458,417 @@
       "role": "Robotics Mentor",
       "school": "Achariya Siksha Mandir"
     }
-  ]
+  ],
+  "successStories": {
+    "hero": {
+      "eyebrow": "Our students",
+      "title": "From our classroom to the world arena",
+      "intro": "School students at DS Inventek, a robotics education company in Pondicherry, India, learn electronics, build their own robots and take them to competitions. Our students have competed at Bitva Robotov, the International Robot Battle Championship, in Russia. Children in Pondicherry, Chennai and Bangalore can join our live online classes.",
+      "primaryText": "See how they started",
+      "primaryHref": "#journey",
+      "secondaryText": "Talk to a mentor",
+      "secondaryHref": "/contact?subject=talk",
+      "photo": {
+        "src": "/images/real/students-with-tricolour-russia.jpg",
+        "alt": "Five of our students in red team hoodies smile with two flags of India in Russia. One holds their small robot, another holds its controller."
+      }
+    },
+    "journey": {
+      "eyebrow": "The journey",
+      "title": "How a student gets from the first circuit to the world arena",
+      "steps": [
+        {
+          "title": "Learn",
+          "text": "Students start with the basics: how electricity flows, what each part does and how to connect them. They learn by making things work with their own hands.",
+          "link": {
+            "text": "Where it starts: Stage 1 Explorer",
+            "href": "/courses/basic-electronics"
+          },
+          "photo": {
+            "src": "/images/real/juniors-building-small-robot.jpg",
+            "alt": "Two students in red team hoodies work on a small white robot with a screwdriver.",
+            "position": "38% 50%"
+          }
+        },
+        {
+          "title": "Build",
+          "text": "Then they design a robot, put it together and test it. When something breaks, they look for the fault and repair it.",
+          "link": {
+            "text": "Build a robot that senses and moves: Stage 2 Builder",
+            "href": "/courses/quad-bot"
+          },
+          "photo": {
+            "src": "/images/real/students-team-in-the-pits.jpg",
+            "alt": "Our students sit around a table in the pits and work on their robots, with tools, parts and controllers in front of them.",
+            "position": "50% 30%"
+          }
+        },
+        {
+          "title": "Compete",
+          "text": "They learn the rules, get the robot ready and drive it in the arena. Between two fights they repair it and check it again.",
+          "link": {
+            "text": "How competition training works",
+            "href": "/courses/robotics-sports-training"
+          },
+          "photo": {
+            "src": "/images/real/junior-driving-in-arena.jpg",
+            "alt": "A student reaches into the arena and sets the small robot in place on the floor.",
+            "position": "85% 50%"
+          }
+        },
+        {
+          "title": "Represent India",
+          "text": "Our students competed at Bitva Robotov in Russia in 2025, and in Kazan in October 2026. They took the flag of India with them and met robot builders from other countries.",
+          "photo": {
+            "src": "/images/real/team-india-with-students-kazan-2026.jpg",
+            "alt": "Our students together with Team India in Kazan in 2026, with the flag of India and a large blue robot.",
+            "position": "12% 50%"
+          }
+        }
+      ]
+    },
+    "robot": {
+      "eyebrow": "Their robot",
+      "title": "Jager, the 1.5 kg robot our students built",
+      "text": "Our students designed Jager themselves, built it and took it to Bitva Robotov in Russia.",
+      "photo": {
+        "src": "/images/real/jager-students-robot.jpg",
+        "alt": "Jager, a small white combat robot with black wheels and a heavy spinning bar at the front."
+      },
+      "caption": "Jager, 1.5 kg, designed and built by students",
+      "facts": [
+        {
+          "label": "Weight",
+          "value": "1.5 kg"
+        },
+        {
+          "label": "Designed and built by",
+          "value": "Our students"
+        },
+        {
+          "label": "Competed at",
+          "value": "Bitva Robotov, Russia"
+        }
+      ],
+      "videosTitle": "Watch two of its fights from 2025",
+      "videos": [
+        {
+          "text": "Jager vs Hornet",
+          "href": "https://www.youtube.com/watch?v=BLN0w6vNsEg"
+        },
+        {
+          "text": "Jager vs Night Fury",
+          "href": "https://www.youtube.com/watch?v=Yy3u_Rymb_o"
+        }
+      ]
+    },
+    "award": {
+      "eyebrow": "Bitva Robotov 2025",
+      "title": "The award our students received in Russia",
+      "name": "“Risen from the Ashes”",
+      "text": "In 2025 our students' team received the “Risen from the Ashes” award in the mini-robot battle of Bitva Robotov. The students are mentored by the engineers of Team DS Robotics, World Champions at Games of the Future 2024.",
+      "photo": {
+        "src": "/images/real/students-award-bitva-robotov-2025.jpg",
+        "alt": "Our students in red team hoodies hold the large award board of Bitva Robotov 2025."
+      }
+    },
+    "wall": {
+      "eyebrow": "Photos",
+      "title": "What a robotics competition for school students looks like",
+      "text": "Choose a photo to see it larger.",
+      "rows": [
+        [
+          {
+            "src": "/images/real/students-with-international-team-1-kazan-2026.jpg",
+            "width": 1920,
+            "height": 1081,
+            "caption": "With a team from another country, Kazan 2026",
+            "alt": "Our students, their mentor and a team from another country stand together in the pits in Kazan."
+          },
+          {
+            "src": "/images/real/students-felicitated.jpg",
+            "width": 1920,
+            "height": 1652,
+            "caption": "Our students being felicitated",
+            "alt": "Our students and their mentors stand in a row in a hall. Some students hold a certificate."
+          },
+          {
+            "src": "/images/real/juniors-repairing-robot-in-pits.jpg",
+            "width": 1600,
+            "height": 900,
+            "caption": "Repairing between fights",
+            "alt": "Two students repair a small robot at a table. One of them lights it with a torch."
+          }
+        ],
+        [
+          {
+            "src": "/images/real/mentor-and-student-kazan-2026.jpg",
+            "width": 1920,
+            "height": 1278,
+            "caption": "With a mentor, Kazan 2026",
+            "alt": "A mentor and a student work on the electronics of a large blue robot in Kazan."
+          },
+          {
+            "src": "/images/real/juniors-building-together.jpg",
+            "width": 1600,
+            "height": 900,
+            "caption": "Working on the robot together",
+            "alt": "Students in red team hoodies work on a small white robot at a table. A yellow controller lies beside it."
+          }
+        ],
+        [
+          {
+            "src": "/images/real/students-with-international-team-2-kazan-2026.jpg",
+            "width": 1920,
+            "height": 1081,
+            "caption": "With another international team, Kazan 2026",
+            "alt": "Our students and their mentor stand between the members of another international team in Kazan."
+          },
+          {
+            "src": "/images/real/junior-smiling-while-building.jpg",
+            "width": 1600,
+            "height": 900,
+            "caption": "Busy at the work table",
+            "alt": "Two students at a table full of tools and parts. One works on the robot, the other looks up."
+          },
+          {
+            "src": "/images/real/students-with-fellow-builders-kazan-2026.jpg",
+            "width": 1920,
+            "height": 1081,
+            "caption": "With fellow robot builders, Kazan 2026",
+            "alt": "Two of our students and their mentor with two other robot builders in Kazan."
+          }
+        ]
+      ]
+    },
+    "parents": {
+      "eyebrow": "Parents",
+      "title": "What parents say about our robotics classes",
+      "list": [
+        {
+          "name": "Arun Prakash",
+          "role": "Founder & CEO, HCL GUVI",
+          "relation": "Parent",
+          "photo": {
+            "src": "/images/real/arun-prakash-portrait.jpg",
+            "alt": "Portrait of Arun Prakash"
+          },
+          "paragraphs": [
+            "When you always play with your seniors, your exposure gets multiplied. If you want to master something, go and play with the masters. … They will not spoon-feed you. They push you, and push you.",
+            "Exposure is much more valuable than anything else. And the technical confidence he gets is 100 times better. … In my opinion, Russia is one of the defining moments in his life."
+          ],
+          "link": {
+            "text": "Watch the full interview",
+            "href": "https://www.youtube.com/watch?v=65cRto9k4oI"
+          }
+        },
+        {
+          "name": "Anitha",
+          "role": "Chief Growth Officer, AhaGuru Technologies",
+          "relation": "Parent",
+          "photo": {
+            "src": "/images/real/anitha-portrait.jpg",
+            "alt": "Portrait of Anitha"
+          },
+          "paragraphs": [
+            "Win or lose, it doesn't matter. Exposure is what counts. Exposure at an early age makes them confident later in life. … They saw the potential, and trained the kids in a very systematic way.",
+            "I like the team's passion towards excellence. … And DS is very good at their job. I would vouch for it."
+          ]
+        }
+      ]
+    },
+    "cta": {
+      "title": "Your child's story can start here",
+      "subtitle": "Stage 1 begins with the basics. No prior experience is required.",
+      "primaryText": "See the courses",
+      "primaryHref": "/courses",
+      "secondaryText": "Talk to a mentor",
+      "secondaryHref": "/contact?subject=talk"
+    }
+  },
+  "products": {
+    "hero": {
+      "title": "Learning tools we build ourselves",
+      "subtitle": "DS Inventek builds its own robotics learning software for students. With DS SimBoard you build and test circuits in the browser. With DS Block Code you program a robot with blocks. Both help students in India to practise, at home or at school, before they work with real robots in our courses."
+    },
+    "bridge": {
+      "label": "From the first circuit to a real robot",
+      "course": {
+        "step": "Real robots",
+        "name": "Our courses",
+        "status": "{grades}",
+        "href": "/courses"
+      }
+    },
+    "simboard": {
+      "name": "DS SimBoard",
+      "step": "Circuits",
+      "status": "Live, pilot version",
+      "url": "https://simulator.dsinventek.com",
+      "title": "DS SimBoard: a circuit simulator for students",
+      "definition": "DS SimBoard is a circuit and Arduino simulator for students that runs in the browser. You place parts on a real breadboard layout, and it calculates the voltage and the current in your circuit.",
+      "button": "Open DS SimBoard",
+      "note": "Opens in a new tab. The editor needs a computer or a tablet.",
+      "phoneNote": "On a phone? The editor needs a computer or a tablet. Open this address there:",
+      "pictures": [
+        {
+          "src": "/images/products/ds-simboard-first-light-circuit.webp",
+          "width": 2160,
+          "height": 1350,
+          "title": "Start with a first light",
+          "text": "Guided projects show you which part goes where. Press Start and see the current move through the wires.",
+          "alt": "DS SimBoard in the browser: two batteries, a resistor and a red LED on a breadboard. The LED glows and a green message says that the circuit works, with 5 mA from the battery."
+        },
+        {
+          "src": "/images/products/ds-simboard-burnt-led-card.webp",
+          "width": 1440,
+          "height": 1080,
+          "title": "Make a mistake, and learn from it",
+          "text": "Too much current burns the LED. A card explains why it happened and how to fix it.",
+          "alt": "A dark, burnt LED on the breadboard in DS SimBoard. The card beside it says: the LED burned out, 207 mA flowed, this LED is safe up to 20 mA, and lists three steps to fix it."
+        },
+        {
+          "src": "/images/products/ds-simboard-arduino-traffic-light.webp",
+          "width": 1440,
+          "height": 1080,
+          "title": "Run a ready Arduino program",
+          "text": "A simulated board runs the program. Here it controls a small traffic light.",
+          "alt": "An Arduino Nano in DS SimBoard controls a red, a yellow and a green LED. The green one is on."
+        }
+      ],
+      "pointsTitle": "What helps you learn",
+      "points": [
+        "“Why is it not working?” helps you to find the fault.",
+        "Three levels: Starter, Builder and Pro.",
+        "No account, and nothing to install.",
+        "Your work is saved on your own device."
+      ],
+      "honestTitle": "What is still to come",
+      "honest": "This is a pilot version. Running your own Arduino code online is still to come. A simulator is a good place to try ideas, but it is not exactly the same as real parts.",
+      "link": "Open the DS SimBoard circuit simulator",
+      "course": {
+        "text": "Learn it with a real kit: Stage 1 Explorer",
+        "href": "/courses/basic-electronics"
+      }
+    },
+    "ledDemo": {
+      "label": "Simplified demo",
+      "title": "How much current can an LED take?",
+      "text": "Turn up the voltage slowly and watch the red LED.",
+      "slider": "Voltage",
+      "current": "Current",
+      "limit": "20 mA limit",
+      "reset": "Reset: put in a new LED",
+      "states": {
+        "off": "No light yet. This LED needs more than 2 V.",
+        "on": "The LED glows. This current is safe.",
+        "limit": "Very bright, and close to its limit. 20 mA is the most it can take.",
+        "burnt": [
+          "The LED burned out:",
+          "mA is too much. No current flows now. Press Reset to put in a new one."
+        ]
+      },
+      "howTitle": "How the demo calculates",
+      "how": "The red LED uses 2 V. The rest of the voltage pushes the current through a 100 Ω resistor. So the current is (voltage − 2 V) ÷ 100 Ω. Below 2 V no current flows. Up to 20 mA is safe for this LED.",
+      "table": {
+        "caption": "Voltage, current and what the LED does",
+        "head": [
+          "Voltage",
+          "Current",
+          "The LED"
+        ],
+        "volts": [
+          2,
+          3,
+          4,
+          5
+        ],
+        "results": {
+          "off": "stays dark",
+          "on": "glows",
+          "limit": "glows at its limit",
+          "burnt": "burns out"
+        }
+      },
+      "noScript": "The slider needs JavaScript. The numbers beside it show the same result."
+    },
+    "blockCode": {
+      "live": false,
+      "name": "DS Block Code",
+      "step": "Code",
+      "url": "https://blockcode.dsinventek.com",
+      "title": "DS Block Code: block coding for robots",
+      "definition": "DS Block Code is a block coding tool for students who are starting to program robots. You drag blocks to make a program, press Run and watch the robot follow it on the screen.",
+      "points": [
+        "See the real Python and Arduino code of the same blocks.",
+        "Three levels: Starter, Builder and Pro.",
+        "Made for laptops and tablets.",
+        "Your work is saved on your own device."
+      ],
+      "whenLive": {
+        "status": "Live",
+        "button": "Open DS Block Code",
+        "note": "Opens in a new tab. Use a laptop or a tablet."
+      },
+      "whenNotLive": {
+        "status": "Coming soon",
+        "button": "Tell me when it opens",
+        "note": "We are making it now. Its address will be",
+        "message": "Hi DS Inventek, please tell me when DS Block Code opens.",
+        "heroNote": "DS Block Code is coming soon."
+      },
+      "illustration": {
+        "label": "Illustration",
+        "alt": "Illustration: four coloured blocks say Start, Repeat 4 times, Go forward and Turn right. Beside them a small robot with four wheels follows a square path.",
+        "blocks": [
+          "Start",
+          "Repeat 4 times",
+          "Go forward",
+          "Turn right"
+        ]
+      },
+      "course": {
+        "text": "Program a real robot: Stage 2 Builder",
+        "href": "/courses/quad-bot"
+      }
+    },
+    "compare": {
+      "title": "Which one first?",
+      "text": "There is no fixed order. Start with the question your child asks most.",
+      "rows": [
+        {
+          "label": "Start here if your child asks",
+          "simboard": "“How does it work inside?”",
+          "blockCode": "“How do I make it move?”"
+        },
+        {
+          "label": "What you learn",
+          "simboard": "How circuits work, and how an Arduino board controls lights and other parts",
+          "blockCode": "How a program works, step by step, and how blocks become Python and Arduino code"
+        },
+        {
+          "label": "What you need",
+          "simboard": "A computer or a tablet",
+          "blockCode": "A laptop or a tablet"
+        }
+      ],
+      "statusLabel": "Status"
+    },
+    "schools": {
+      "title": "For schools in India",
+      "text": "Ask us how these tools can work together with a robotics lab, a curriculum and teacher training.",
+      "link": {
+        "text": "See our services for schools",
+        "href": "/services"
+      }
+    },
+    "cta": {
+      "title": "Ready to build a real robot?",
+      "subtitle": "In our courses, students build real circuits and robots with a mentor.",
+      "primaryText": "See the courses",
+      "primaryHref": "/courses",
+      "secondaryText": "Talk to us",
+      "secondaryHref": "/contact?subject=talk"
+    }
+  }
 }

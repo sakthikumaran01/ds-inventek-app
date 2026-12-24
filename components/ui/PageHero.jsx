@@ -6,6 +6,7 @@ const EYEBROWS = {
   about: "About DS Inventek",
   services: "For Schools & Institutions",
   courses: `Courses · ${siteContent.programme.grades}`,
+  products: "Our products",
   careers: "Join the Team",
   contact: "Get in Touch",
 };

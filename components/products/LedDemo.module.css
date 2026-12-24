@@ -1,0 +1,303 @@
+/* An instrument panel, dark in both themes: only then does the LED seem to glow. */
+.demo {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(1.25rem, 4vw, 3rem);
+  border-radius: 1.75rem;
+  border: 1px solid rgb(var(--accent-rgb) / 0.35);
+  background:
+    radial-gradient(ellipse at 75% 20%, rgb(var(--led-rgb) / 0.1), transparent 55%),
+    var(--console);
+  box-shadow: 0 30px 80px rgb(var(--shadow-rgb) / calc(0.35 * var(--shadow)));
+}
+
+.tag {
+  display: inline-block;
+  margin-bottom: 1rem;
+  padding: 0.3rem 0.8rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  font-family: var(--font-mono), monospace;
+  font-size: var(--text-label);
+  letter-spacing: 0.08em;
+  color: var(--accent);
+}
+
+.title {
+  font-size: clamp(1.4rem, 3vw, 2.1rem);
+  font-weight: 700;
+  color: var(--ink-strong);
+}
+
+.text {
+  margin-top: 0.6rem;
+  line-height: 1.7;
+  color: var(--ink-muted);
+}
+
+.stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: clamp(1.5rem, 4vw, 3.5rem);
+  align-items: center;
+  margin-top: 1rem;
+}
+
+/* ── THE CIRCUIT ── */
+.circuit {
+  display: block;
+  width: 100%;
+  height: auto;
+  overflow: visible;
+}
+
+.glowIn { stop-color: rgb(var(--led-rgb)); stop-opacity: 0.75; }
+.glowOut { stop-color: rgb(var(--led-rgb)); stop-opacity: 0; }
+
+.glow {
+  opacity: calc(var(--light) * 0.95);
+  transition: opacity 0.2s ease;
+}
+
+.wirePlus,
+.wireMinus,
+.legs {
+  fill: none;
+  stroke-width: 6;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.wirePlus { stroke: rgb(var(--led-rgb) / 0.75); }
+.wireMinus { stroke: var(--border-input); }
+.legs { stroke: var(--ink-faint); }
+
+.flow {
+  fill: none;
+  stroke: var(--ink-strong);
+  stroke-width: 4;
+  stroke-linecap: round;
+  stroke-dasharray: 0 26;
+}
+
+/* About four seconds after each change, then still. */
+.moving .flow {
+  animation: flow var(--speed) linear calc(4s / var(--speed));
+}
+
+@supports not (width: calc(1px * (4s / 2s))) {
+  .moving .flow {
+    animation-iteration-count: 6;
+  }
+}
+
+@keyframes flow {
+  to { stroke-dashoffset: -26; }
+}
+
+.box { fill: var(--bg-elevated); stroke: var(--border-input); stroke-width: 2; }
+.display { fill: var(--bg-deep); stroke: var(--border-hairline); }
+
+.displayText {
+  font-family: var(--font-mono), monospace;
+  font-size: 26px;
+  text-anchor: middle;
+  fill: var(--accent);
+}
+
+.knob { fill: var(--bg-deep); stroke: var(--border-input); stroke-width: 2; }
+
+.knobMark {
+  stroke: var(--accent);
+  stroke-width: 4;
+  stroke-linecap: round;
+  transform-origin: 87px 194px;
+}
+
+.sign,
+.partLabel {
+  font-family: var(--font-inter), sans-serif;
+  font-size: 22px;
+  text-anchor: middle;
+  fill: var(--ink-muted);
+}
+
+.resistor { fill: var(--ink-muted); }
+
+.dome { fill: rgb(var(--led-rgb) / 0.28); stroke: rgb(var(--led-rgb) / 0.7); stroke-width: 2; }
+.domeLit { fill: rgb(var(--led-rgb)); opacity: var(--light); }
+.coreIn { stop-color: var(--ink-strong); }
+.coreOut { stop-color: var(--ink-strong); stop-opacity: 0; }
+.core { opacity: calc(var(--light) * 0.95); }
+.shine { fill: none; stroke: var(--ink-strong); stroke-width: 4; stroke-linecap: round; opacity: 0.45; }
+.flange { fill: rgb(var(--led-rgb) / 0.55); stroke: rgb(var(--led-rgb) / 0.8); stroke-width: 2; }
+
+.circuit[data-led="burnt"] .dome { fill: var(--bg-deep); stroke: var(--ink-faint); }
+.circuit[data-led="burnt"] .flange { fill: var(--bg-deep); stroke: var(--ink-faint); }
+
+.crack { fill: none; stroke: var(--ink-faint); stroke-width: 4; stroke-linejoin: round; }
+
+.smoke {
+  fill: var(--ink-faint);
+  opacity: 0.35;
+  animation: smoke 1.6s ease-out backwards;
+}
+
+.smoke:nth-of-type(2) { animation-delay: 0.15s; opacity: 0.25; }
+.smoke:nth-of-type(3) { animation-delay: 0.3s; opacity: 0.16; }
+
+@keyframes smoke {
+  from { opacity: 0; transform: translateY(40px); }
+}
+
+/* ── CONTROLS ── */
+.controls {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  gap: 1.25rem;
+}
+
+.readings {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1rem;
+  width: 100%;
+}
+
+.reading {
+  display: block;
+}
+
+.reading span {
+  display: block;
+  font-size: var(--text-small);
+  color: var(--ink-muted);
+}
+
+.reading strong {
+  font-family: var(--font-mono), monospace;
+  font-size: clamp(1.7rem, 3.4vw, 2.5rem);
+  font-weight: 400;
+  line-height: 1.2;
+  white-space: nowrap;
+  color: var(--ink-strong);
+}
+
+.slider {
+  --track: linear-gradient(90deg, var(--accent) calc(var(--at) * 100%), rgb(var(--fill-rgb) / 0.18) 0);
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: var(--tap);
+  margin: 0;
+  border-radius: 999px;
+  background: transparent;
+  cursor: pointer;
+  touch-action: pan-y;
+}
+
+.slider::-webkit-slider-runnable-track {
+  height: 0.6rem;
+  border-radius: 999px;
+  background: var(--track);
+}
+
+.slider::-moz-range-track {
+  height: 0.6rem;
+  border-radius: 999px;
+  background: var(--track);
+}
+
+.slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 1.9rem;
+  height: 1.9rem;
+  margin-top: -0.65rem;
+  border: 0.25rem solid var(--bg-deep);
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent);
+}
+
+.slider::-moz-range-thumb {
+  box-sizing: border-box;
+  width: 1.9rem;
+  height: 1.9rem;
+  border: 0.25rem solid var(--bg-deep);
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent);
+}
+
+/* 0 to 40 mA; the line in the middle is the limit of 20 mA. */
+.meter {
+  position: relative;
+  width: 100%;
+  height: 0.75rem;
+  margin-bottom: 1.5rem;
+  border-radius: 999px;
+  background: rgb(var(--fill-rgb) / 0.12);
+}
+
+.meter span {
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  clip-path: inset(0 calc(100% - var(--part) * 100%) 0 0 round 999px);
+  background: var(--level-1-ink);
+  transition: clip-path 0.2s ease;
+}
+
+.meter[data-led="limit"] span { background: rgb(var(--gold-rgb)); }
+.meter[data-led="burnt"] span { background: rgb(var(--led-rgb)); }
+
+.meter::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  top: -0.35rem;
+  bottom: -0.35rem;
+  width: 2px;
+  margin-left: -1px;
+  background: var(--ink);
+}
+
+.meter em {
+  position: absolute;
+  top: 1.2rem;
+  left: 50%;
+  transform: translateX(-50%);
+  font-style: normal;
+  font-size: var(--text-small);
+  white-space: nowrap;
+  color: var(--ink-muted);
+}
+
+/* Room for the longest message, so that nothing below it jumps. */
+.message {
+  min-height: 5.1rem;
+  font-size: var(--text-body);
+  line-height: 1.7;
+  color: var(--ink);
+}
+
+.message[data-led="burnt"] {
+  color: var(--error);
+}
+
+@media (max-width: 860px) {
+  .demo {
+    border-radius: 1.25rem;
+  }
+
+  .stage {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+@media (max-width: 480px) {
+  .controls > button {
+    width: 100%;
+  }
+}

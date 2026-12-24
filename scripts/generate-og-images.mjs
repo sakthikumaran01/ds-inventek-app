@@ -22,11 +22,15 @@ const photos = {
   "/services": "/images/real/mentor-teaching-at-blackboard.jpg",
   "/careers": "/images/real/ds-lab-workbench.jpg",
   "/courses/balance-bot": "/images/real/juniors-building-together.jpg",
+  "/products": "/images/products/ds-simboard-first-light-circuit.webp",
+  "/success-stories": "/images/real/students-with-tricolour-russia.jpg",
   "/courses/robotics-sports-training": content.roboticsSports.image,
   ...Object.fromEntries(content.courses.list.filter((c) => c.image).map((c) => [`/courses/${c.id}`, c.image])),
   ...Object.fromEntries(content.services.list.map((s) => [`/services/${s.id}`, s.image])),
 };
 const logo = `<svg viewBox="0 0 ${LOGO.width} ${LOGO.height}" fill-rule="evenodd"><path fill="#fff" d="${LOGO.inkPath}"/><path fill="${LOGO.orange}" d="${LOGO.orangePath}"/></svg>`;
+// The part of a wide photo that stays, where the middle is not the best one.
+const positions = { "/products": "36% 60%", "/success-stories": "38% 50%" };
 const escape = (s) => s.replace(/&/g, "&amp;").replace(/</g, "&lt;");
 
 const out = path.join(root, "public", "og");
@@ -43,7 +47,7 @@ for (const [url, { title }] of Object.entries(pages)) {
     svg { height: 90px; align-self: flex-start; }
     h1 { margin: auto 0; font-size: 62px; line-height: 1.12; font-weight: 700; }
     p { font-size: 25px; color: #22D3EE; }
-    .photo { flex: 1; background: url(${dataUrl(photo, "jpeg")}) center / cover; border-left: 6px solid #F26522; }
+    .photo { flex: 1; background: url(${dataUrl(photo, photo.endsWith(".webp") ? "webp" : "jpeg")}) ${positions[url] || "center"} / cover; border-left: 6px solid #F26522; }
   </style>
   <div class="text">${logo}<h1>${escape(heading)}</h1>
   <p>From the World Champions · Games of the Future 2024</p></div><div class="photo"></div>`);

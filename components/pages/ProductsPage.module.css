@@ -1,0 +1,499 @@
+/* ── THE BRIDGE ── three stops on one line, right under the opening */
+.bridge {
+  position: relative;
+  z-index: 1;
+  padding: 2.25rem 0 0;
+}
+
+.bridge ol {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 1.5rem;
+  list-style: none;
+}
+
+.bridge li {
+  position: relative;
+  display: flex;
+  gap: 1.1rem;
+  align-items: flex-start;
+}
+
+/* The line from one stop to the next runs behind the icons. */
+.bridge li:not(:last-child)::before {
+  content: "";
+  position: absolute;
+  top: 1.625rem;
+  left: 3.25rem;
+  width: calc(100% - 1.75rem);
+  height: 2px;
+  background: linear-gradient(90deg, rgb(var(--accent-rgb) / 0.6), rgb(var(--accent-rgb) / 0.15));
+}
+
+.bridgeIcon {
+  position: absolute;
+  z-index: 1;
+  display: grid;
+  place-items: center;
+  width: 3.25rem;
+  height: 3.25rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 0.9rem;
+  font-size: 1.5rem;
+  color: var(--accent);
+  background: var(--bg-page);
+}
+
+.bridge li:nth-child(2) .bridgeIcon {
+  color: var(--level-sports-ink);
+  border-color: rgb(var(--level-sports-rgb) / 0.45);
+}
+
+.bridge li:nth-child(3) .bridgeIcon {
+  color: var(--brand-orange-ink);
+  border-color: rgb(var(--orange-rgb) / 0.45);
+}
+
+.bridge li > div {
+  position: relative;
+  padding-top: 4rem;
+}
+
+.bridge a {
+  display: inline-flex;
+  align-items: center;
+  min-height: var(--tap);
+  font-family: var(--font-display), sans-serif;
+  font-size: 1.3rem;
+  font-weight: 600;
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: rgb(var(--accent-rgb) / 0.5);
+  text-underline-offset: 0.25em;
+}
+
+.bridge a:hover {
+  color: var(--accent);
+}
+
+.bridgeNote {
+  color: var(--ink-muted);
+  line-height: 1.9;
+}
+
+/* ── STATUS ── a dot and words, so it does not depend on colour */
+.status {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.25rem 0.75rem;
+  border: 1px solid rgb(var(--level-3-rgb) / 0.4);
+  border-radius: 999px;
+  font-size: var(--text-small);
+  line-height: 1.5;
+  color: var(--level-3-ink);
+  background: rgb(var(--level-3-rgb) / 0.08);
+}
+
+.status::before {
+  content: "";
+  flex: none;
+  width: 0.5rem;
+  height: 0.5rem;
+  border: 2px solid currentColor;
+  border-radius: 50%;
+}
+
+.live {
+  border-color: rgb(var(--level-1-rgb) / 0.4);
+  color: var(--level-1-ink);
+  background: rgb(var(--level-1-rgb) / 0.08);
+}
+
+.live::before {
+  background: currentColor;
+}
+
+/* ── DS SIMBOARD ── */
+.intro {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 1rem clamp(2rem, 5vw, 5rem);
+  align-items: start;
+  margin-bottom: clamp(2.5rem, 5vw, 4rem);
+}
+
+.title {
+  max-width: 32rem;
+}
+
+.definition {
+  max-width: 38.75rem;
+  margin: 1rem 0 1.5rem;
+  font-size: 1.08rem;
+  line-height: 1.75;
+  color: var(--ink-muted);
+}
+
+.note {
+  margin-top: 0.85rem;
+  font-size: var(--text-body);
+  line-height: 1.6;
+  color: var(--ink-muted);
+}
+
+.note strong,
+.phoneNote strong {
+  font-weight: 600;
+  color: var(--ink);
+  overflow-wrap: anywhere;
+}
+
+.phoneNote {
+  display: none;
+}
+
+@media (max-width: 640px) {
+  .wideNote {
+    display: none;
+  }
+
+  .phoneNote {
+    display: flex;
+    gap: 0.75rem;
+    margin-top: 1.25rem;
+    padding: 1rem;
+    border: 1px solid rgb(var(--level-3-rgb) / 0.4);
+    border-radius: 0.875rem;
+    line-height: 1.6;
+    color: var(--ink);
+    background: rgb(var(--level-3-rgb) / 0.08);
+  }
+
+  .phoneNote svg {
+    margin-top: 0.15rem;
+    font-size: 1.35rem;
+    color: var(--level-3-ink);
+  }
+}
+
+/* The explanation inside the dark demo panel */
+.how {
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: 1.5rem clamp(1.5rem, 4vw, 3.5rem);
+  align-items: start;
+  margin-top: 2rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--border-hairline);
+}
+
+.how h4 {
+  margin-bottom: 0.6rem;
+  font-size: 1.1rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.how p {
+  max-width: 38rem;
+  line-height: 1.75;
+  color: var(--ink-muted);
+}
+
+.how table {
+  width: 100%;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.how th,
+.how td {
+  padding: 0.5rem 0.75rem 0.5rem 0;
+  border-bottom: 1px solid var(--border-hairline);
+  font-weight: 400;
+  color: var(--ink-muted);
+}
+
+.how thead th {
+  font-size: var(--text-small);
+}
+
+.how tbody th,
+.how tbody td:nth-child(2) {
+  font-family: var(--font-mono), monospace;
+  white-space: nowrap;
+  color: var(--ink);
+}
+
+/* Screenshots of the simulator */
+.picture {
+  margin: 0;
+}
+
+.picture img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border-radius: 1rem;
+  box-shadow: 0 0 0 1px var(--border-hairline), 0 1.5rem 3.5rem rgb(var(--shadow-rgb) / calc(0.35 * var(--shadow)));
+}
+
+.picture figcaption {
+  padding-top: 1.25rem;
+}
+
+.picture h3 {
+  margin-bottom: 0.5rem;
+  font-size: clamp(1.2rem, 2vw, 1.5rem);
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.picture p {
+  max-width: 34rem;
+  line-height: 1.7;
+  color: var(--ink-muted);
+}
+
+.pictureWide {
+  display: grid;
+  grid-template-columns: minmax(0, 2.6fr) minmax(0, 1fr);
+  gap: clamp(1.5rem, 4vw, 3rem);
+  align-items: center;
+  margin-top: clamp(3rem, 7vw, 5.5rem);
+}
+
+.pictureWide figcaption {
+  padding: 0;
+}
+
+.pair {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(2rem, 4vw, 3.5rem);
+  margin-top: clamp(2.5rem, 6vw, 4.5rem);
+}
+
+.points {
+  display: grid;
+  gap: 0.75rem;
+  padding: 0;
+  list-style: none;
+}
+
+.points li {
+  display: flex;
+  gap: 0.75rem;
+  line-height: 1.6;
+  color: var(--ink);
+}
+
+.points svg {
+  margin-top: 0.2rem;
+  font-size: 1.15rem;
+  color: var(--accent);
+}
+
+.picture .pointsTitle {
+  margin: 2rem 0 1rem;
+}
+
+/* What the pilot version cannot do yet, said openly */
+.honest {
+  display: grid;
+  grid-template-columns: minmax(0, 1.4fr) minmax(0, 1fr);
+  gap: 1rem clamp(2rem, 5vw, 5rem);
+  align-items: center;
+  margin-top: clamp(3rem, 6vw, 4.5rem);
+  padding-left: 1.5rem;
+  border-left: 2px solid rgb(var(--level-3-rgb) / 0.6);
+}
+
+.honest h3 {
+  margin-bottom: 0.6rem;
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.honest p {
+  max-width: 38rem;
+  line-height: 1.7;
+  color: var(--ink-muted);
+}
+
+.honest ul {
+  padding: 0;
+  list-style: none;
+}
+
+.honest a,
+.courseLink a,
+.schools > a {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: var(--tap);
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+/* ── DS BLOCK CODE ── */
+.blockCode {
+  background: linear-gradient(180deg, transparent, rgb(var(--violet-rgb) / 0.09) 18%, rgb(var(--violet-rgb) / 0.09) 82%, transparent);
+}
+
+.blockGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: clamp(2rem, 6vw, 5rem);
+  align-items: center;
+}
+
+.blockCode .points {
+  margin-bottom: 1.75rem;
+}
+
+.blockCode .points svg {
+  color: var(--level-sports-ink);
+}
+
+.courseLink {
+  margin-top: 0.75rem;
+}
+
+/* ── WHICH ONE FIRST ── */
+.compare {
+  width: 100%;
+  margin-top: 0.5rem;
+  border-collapse: collapse;
+  text-align: left;
+}
+
+.compare th,
+.compare td {
+  width: 38%;
+  padding: 1.1rem 1.5rem 1.1rem 0;
+  border-bottom: 1px solid var(--border-hairline);
+  vertical-align: top;
+  line-height: 1.6;
+  color: var(--ink);
+}
+
+.compare thead th {
+  font-family: var(--font-display), sans-serif;
+  font-size: 1.3rem;
+  font-weight: 600;
+}
+
+.compare tbody th,
+.compare thead td {
+  width: 24%;
+  font-weight: 400;
+  color: var(--ink-muted);
+}
+
+.schools {
+  display: grid;
+  grid-template-columns: auto minmax(0, 1fr) auto;
+  gap: 1rem 1.5rem;
+  align-items: center;
+  margin-top: clamp(2.5rem, 6vw, 4.5rem);
+  font-size: 1.02rem;
+}
+
+.schools > svg {
+  font-size: 2.25rem;
+}
+
+.schools h2 {
+  margin-bottom: 0.25rem;
+  font-size: 1.35rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.schools p {
+  max-width: 40rem;
+  line-height: 1.65;
+  color: var(--ink-muted);
+}
+
+/* ── SMALLER SCREENS ── */
+@media (max-width: 1023px) {
+  .pictureWide {
+    display: block;
+  }
+
+  .pictureWide figcaption {
+    padding: 1.25rem 0 0;
+  }
+}
+
+@media (max-width: 860px) {
+  .intro,
+  .how,
+  .pair,
+  .honest,
+  .blockGrid {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .schools {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0.5rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .bridge ol {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.75rem;
+  }
+
+  .bridge li > div {
+    padding: 0 0 0 4.5rem;
+  }
+
+  .bridge li:not(:last-child)::before {
+    top: 3.25rem;
+    left: 1.625rem;
+    width: 2px;
+    height: calc(100% - 1.5rem);
+    background: rgb(var(--accent-rgb) / 0.4);
+  }
+
+  /* Each row: the question over its two answers. The roles in the HTML keep it a table. */
+  .compare tr {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0.4rem 1rem;
+    padding: 1rem 0;
+    border-bottom: 1px solid var(--border-hairline);
+  }
+
+  .compare thead td {
+    display: none;
+  }
+
+  .compare th,
+  .compare td,
+  .compare tbody th {
+    width: auto;
+    padding: 0;
+    border: 0;
+  }
+
+  .compare tbody th {
+    grid-column: 1 / -1;
+    font-size: var(--text-small);
+  }
+
+  .compare thead th {
+    font-size: 1.1rem;
+  }
+}
