@@ -24,6 +24,8 @@ const PAGES = [
   "/courses/robotics-sports-training",
   "/services",
   "/services/robotics-lab-setup",
+  "/products",
+  "/success-stories",
   "/careers",
   "/contact",
   "/privacy-policy",
@@ -38,6 +40,7 @@ const SIZES = {
   "tablets and small laptops": [
     [640, 900], [641, 900], [744, 1133], [768, 1024], [820, 1180], [860, 900], [861, 900],
     [960, 540], [961, 800], [1024, 768], [1024, 1366], [1025, 768],
+    [1099, 800], [1100, 800], [1199, 800], [1200, 800],
   ],
   "laptops, monitors and TVs": [
     [1280, 720], [1366, 768], [1440, 900], [1499, 800], [1500, 800], [1536, 864],
@@ -314,7 +317,7 @@ test("the logo is part of the page: no file to wait for, right size, right name"
   expect(html.match(/<nav[\s\S]*?<\/nav>/)[0]).toContain('id="ds-logo"');
   const logoFiles = [];
   page.on("request", (r) => /logo/i.test(r.url()) && logoFiles.push(r.url()));
-  for (const width of [320, 390, 960, 1440]) {
+  for (const width of [320, 390, 960, 1099, 1100, 1440]) {
     await page.setViewportSize({ width, height: 800 });
     await page.goto("/about");
     for (const [area, height] of [["nav", 46], ["footer", 64]]) {
@@ -325,7 +328,7 @@ test("the logo is part of the page: no file to wait for, right size, right name"
     }
     // The bar is as high as it was with the old, smaller logo.
     const bar = await page.locator("[class*=navInner]").first().boundingBox();
-    expect(bar.height, `bar at ${width}px`).toBeLessThanOrEqual(width > 960 ? 64 : 56);
+    expect(bar.height, `bar at ${width}px`).toBeLessThanOrEqual(width >= 1100 ? 64 : 56);
   }
   expect(logoFiles).toEqual([]);
 });

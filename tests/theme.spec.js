@@ -6,7 +6,7 @@ import { test, expect } from "@playwright/test";
 const DARK = "rgb(5, 10, 24)";
 const LIGHT = "rgb(245, 248, 253)";
 const PAGES = ["/", "/courses", "/courses/basic-electronics", "/courses/robotics-sports-training", "/services",
-  "/services/robotics-lab-setup", "/about", "/careers", "/contact", "/terms"];
+  "/services/robotics-lab-setup", "/products", "/success-stories", "/about", "/careers", "/contact", "/terms"];
 
 const background = (page) => page.evaluate(() => getComputedStyle(document.body).backgroundColor);
 const toggle = (page) => page.getByRole("button", { name: /Switch to (light|dark) mode/ });
@@ -223,7 +223,7 @@ test("the Home hero stays dark, the rest of the page follows the theme", async (
   expect(await background(page)).toBe(LIGHT);
 });
 
-for (const width of [320, 344, 360, 375, 390, 768, 861, 960, 961, 1024, 1280, 1440, 1920]) {
+for (const width of [320, 344, 360, 375, 390, 768, 861, 960, 961, 1024, 1099, 1100, 1199, 1200, 1280, 1440, 1920]) {
   test(`the header fits at ${width}px`, async ({ page }) => {
     await page.setViewportSize({ width, height: 800 });
     await page.goto("/about");
@@ -248,9 +248,9 @@ for (const width of [320, 344, 360, 375, 390, 768, 861, 960, 961, 1024, 1280, 14
     });
     expect(problems).toEqual([]);
     await expect(page.getByRole("link", { name: "DS Inventek", exact: true }).first()).toBeVisible();
-    // The full menu is there from 961px, the menu button below that. Asked from
+    // The full menu is there from 1100px, the menu button below that. Asked from
     // the browser: WebKit does not count its scroll bar.
-    const full = await page.evaluate(() => matchMedia("(min-width: 961px)").matches);
+    const full = await page.evaluate(() => matchMedia("(min-width: 1100px)").matches);
     await expect(page.locator("nav").first().getByRole("link", { name: "Careers", exact: true })).toBeVisible({ visible: full });
   });
 }

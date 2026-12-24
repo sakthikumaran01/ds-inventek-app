@@ -17,6 +17,8 @@ describe("page metadata", () => {
       import("../courses/robotics-sports-training/page.jsx"),
       import("../careers/page.jsx"),
       import("../contact/page.jsx"),
+      import("../products/page.jsx"),
+      import("../success-stories/page.jsx"),
     ];
 
     for (const modPromise of staticPages) {
@@ -53,6 +55,8 @@ describe("page metadata", () => {
       import("../courses/robotics-sports-training/page.jsx"),
       import("../careers/page.jsx"),
       import("../contact/page.jsx"),
+      import("../products/page.jsx"),
+      import("../success-stories/page.jsx"),
     ];
 
     for (const modPromise of staticPages) {

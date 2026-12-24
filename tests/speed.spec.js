@@ -53,7 +53,7 @@ test.describe("the 3D robot", () => {
 
 test("nothing on the first screen waits for scripts, and parts below slide in", async ({ browser }) => {
   const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
-  for (const path of ["/", "/courses", "/about", "/contact"]) {
+  for (const path of ["/", "/courses", "/about", "/contact", "/success-stories"]) {
     await page.goto(path, { waitUntil: "load" });
     // Until the observer has looked at every marked part, nothing may be hidden on screen.
     await page.waitForFunction(() => document.querySelector('[data-reveal-state="wait"]'));
@@ -71,7 +71,7 @@ test("nothing on the first screen waits for scripts, and parts below slide in", 
 });
 
 test("only one picture per page is fetched ahead of the rest", async ({ request }) => {
-  for (const path of ["/", "/courses", "/about", "/services", "/courses/basic-electronics"]) {
+  for (const path of ["/", "/courses", "/about", "/services", "/courses/basic-electronics", "/products", "/success-stories"]) {
     const html = await (await request.get(path)).text();
     expect((html.match(/<link rel="preload" as="image"/g) || []).length, path).toBeLessThanOrEqual(1);
   }
