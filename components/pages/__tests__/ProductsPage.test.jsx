@@ -16,7 +16,7 @@ describe("DS Block Code on /products", () => {
     expect(blockLinks(container)).toEqual([]);
     expect(container.textContent).toContain("blockcode.dsinventek.com");
     expect(within(container.querySelector("#block-code")).getByText("Coming soon")).toBeInTheDocument();
-    const button = screen.getByRole("link", { name: "Tell me when it opens" });
+    const button = within(container.querySelector("#block-code")).getByRole("link", { name: "Tell me when it opens" });
     expect(button.href).toMatch(/^https:\/\/wa\.me\/\d+\?text=.*DS%20Block%20Code/);
   });
 

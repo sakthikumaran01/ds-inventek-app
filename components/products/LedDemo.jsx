@@ -173,10 +173,11 @@ export default function LedDemo({ text, children }) {
           <p className={styles.message} data-led={saved ? "saved" : state} role="status">{message}</p>
 
           <div>
-            <label htmlFor="led-voltage" className={styles.label}>
-              <span>{text.slider}</span>
+            {/* The value stands outside the label, so the slider is called "Voltage" and not "Voltage 3.0 V". */}
+            <div className={styles.label}>
+              <label htmlFor="led-voltage">{text.slider}</label>
               <strong>{volts.toFixed(1)} V</strong>
-            </label>
+            </div>
             <input
               id="led-voltage"
               type="range"

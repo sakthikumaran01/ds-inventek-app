@@ -2033,25 +2033,25 @@
           "war": "Damage"
         },
         "end": {
-          "soccer": [
-            "No goal this time. Get behind the ball and push it.",
-            "One goal!",
-            "{n} goals. Great driving!"
-          ],
-          "race": [
-            "{n} of {all} gates. Turn early, before the gate.",
-            "All gates in {time} seconds!"
-          ],
-          "sumo": [
-            "Out of the ring! Stay near the middle and push from the side.",
-            "You pushed your rival out of the ring!",
-            "Time is up, and both robots are still in the ring."
-          ],
-          "war": [
-            "Your robot has stopped. Hit from the side, and drive away.",
-            "Knock-out! Your rival has stopped.",
-            "Time is up. Damage to your rival: {n} %."
-          ]
+          "soccer": {
+            "none": "No goal this time. Get behind the ball and push it.",
+            "one": "One goal!",
+            "many": ["", " goals. Great driving!"]
+          },
+          "race": {
+            "some": ["", " of ", " gates. Turn early, before the gate."],
+            "won": ["All gates in ", " seconds!"]
+          },
+          "sumo": {
+            "lost": "Out of the ring! Stay near the middle and push from the side.",
+            "won": "You pushed your rival out of the ring!",
+            "time": "Time is up, and both robots are still in the ring."
+          },
+          "war": {
+            "lost": "Your robot has stopped. Hit from the side, and drive away.",
+            "won": "Knock-out! Your rival has stopped.",
+            "time": ["Time is up. Damage to your rival: ", " %."]
+          }
         }
       }
     }
