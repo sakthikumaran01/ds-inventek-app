@@ -166,8 +166,17 @@ export default function SportsGame({ text, still }) {
 
       <div ref={field} className={styles.field} data-busy={busy || undefined}>
         <div ref={arena} className={styles.arena} data-scene={state} data-phase={phase} tabIndex={-1} role="group" aria-label={`${text.title}: ${name}`}>
-          <canvas ref={canvasRef} className={styles.canvas} role="img" aria-label={text.alt} />
-          {state === "still" && <div className={`${styles.still} ${still}`} role="img" aria-label={text.alt} />}
+          <canvas ref={canvasRef} className={styles.canvas} role="img" aria-label={text.alt} aria-hidden={state === "still" || undefined} />
+          {state === "still" && (
+            <>
+              <div className={`${styles.still} ${still}`} role="img" aria-label={text.alt} />
+              {/* No game here: the events can still be read, and nothing looks like a button that starts one. */}
+              <div className={styles.middle}>
+                <p className={styles.say} role="status">{goal}</p>
+                <p className={styles.sorry}>{text.noGraphics}</p>
+              </div>
+            </>
+          )}
           {state !== "still" && (
             <>
               <div className={styles.board}>

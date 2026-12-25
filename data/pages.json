@@ -81,7 +81,7 @@
     "title": "Quad Bot: C++ Robot Coding Course for Students | DS Inventek",
     "description": "Stage 2 Builder: a {stage2Hour} robot coding course for school students. Your child writes C++ so the four-wheel Quad Bot senses, decides and moves on its own.",
     "intro": "A robot coding class for kids and teens in {gradesLong}, after Stage 1.",
-    "updated": "2026-12-23",
+    "updated": "2026-12-25",
     "quote": "Anitha",
     "questions": {
       "title": "Questions parents ask about coding robots",
@@ -120,7 +120,7 @@
     "title": "AI & Robotics Course for School Students | DS Inventek",
     "description": "Stage 3 Advanced Robotics: a {stage3Hour} AI and robotics course for school students. Computer vision, robot control, and a self-balancing robot or a drone.",
     "intro": "An AI and robotics course for {gradesLong}, after Stage 2.",
-    "updated": "2026-12-23",
+    "updated": "2026-12-25",
     "quote": "Arun Prakash",
     "questions": {
       "title": "Questions parents ask about AI, drones and advanced robots",
@@ -274,7 +274,7 @@
     "name": "Services",
     "title": "Robotics Labs & Curriculum for Schools | DS Inventek",
     "description": "Robotics lab setup, a Grade 6–12 robotics curriculum and teacher training for schools and colleges, plus robotics experience zones for public venues.",
-    "updated": "2026-12-23"
+    "updated": "2026-12-25"
   },
   "/services/edutech-curriculum": {
     "title": "Robotics Curriculum for Schools, Grades 6–12 | DS Inventek",
@@ -505,7 +505,7 @@
     "name": "About",
     "title": "About DS Inventek & Team DS Robotics, World Champions",
     "description": "DS Inventek is a robotics and AI education company in Pondicherry. Its founders compete as Team DS Robotics, winners of the Battle of Robots, Kazan 2024.",
-    "updated": "2026-12-23",
+    "updated": "2026-12-25",
     "questions": {
       "eyebrow": "Who we are",
       "title": "DS Inventek and Team DS Robotics",

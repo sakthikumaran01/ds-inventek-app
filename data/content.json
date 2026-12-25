@@ -123,7 +123,7 @@
     },
     "featuredCourses": {
       "eyebrow": "Hands-On Learning",
-      "title": "Build Real Robots.\nNot Simulations.",
+      "title": "Build Real Robots.\nNot Just Simulations.",
       "subtitle": "Three stages, each with its own robotics kit. Your child keeps all three."
     },
     "featuredServices": {
@@ -343,7 +343,7 @@
       },
       {
         "icon": "landmark",
-        "title": "Government Recognized",
+        "title": "Government Recognised",
         "desc": "DS Inventek is a DPIIT-recognised startup registered under Startup India."
       }
     ],
@@ -385,7 +385,7 @@
         },
         {
           "icon": "landmark",
-          "title": "Government Recognized",
+          "title": "Government Recognised",
           "desc": "DS Inventek is DPIIT-recognised and registered under Startup India."
         },
         {
@@ -1421,15 +1421,15 @@
   "testimonials": [
     {
       "approved": true,
-      "quote": "I’ve spent years building ways for people to learn tech in their own language. At DS Inventek, my child doesn’t just watch or memorise. He builds, breaks, fixes and builds again. That hands-on, problem-solving mindset is what the future needs, and he’s learning it from people who have competed at the world level.",
+      "quote": "When you always play with your seniors, your exposure gets multiplied. If you want to master something, go and play with the masters. … They will not spoon-feed you. They push you, and push you. … In my opinion, Russia is one of the defining moments in his life.",
       "name": "Arun Prakash",
-      "meta": "Parent · Founder, HCL GUVI"
+      "meta": "Parent · Founder & CEO, HCL GUVI"
     },
     {
       "approved": true,
-      "quote": "What I love most is how my child’s curiosity has grown. She doesn’t stop at ‘how does this work?’ anymore. She takes it apart, builds it herself and finds her own way to solve it. At DS Inventek, learning is hands-on, and it’s real engineering, not theory. As a woman in tech, I’d tell every parent, especially parents of girls: robotics isn’t just for boys. Start early.",
+      "quote": "Win or lose, it doesn't matter. Exposure is what counts. Exposure at an early age makes them confident later in life. … They saw the potential, and trained the kids in a very systematic way. … And DS is very good at their job. I would vouch for it.",
       "name": "Anitha",
-      "meta": "Parent · Chief Growth Officer, Aha Guru Technology"
+      "meta": "Parent · Chief Growth Officer, AhaGuru Technologies"
     },
     {
       "approved": true,
@@ -2017,6 +2017,7 @@
         "again": "Play again",
         "stop": "Stop",
         "loading": "Getting the arena ready",
+        "noGraphics": "This device cannot show the preview.",
         "you": "You",
         "rival": "Rival",
         "seconds": "seconds left",
