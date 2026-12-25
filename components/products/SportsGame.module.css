@@ -203,6 +203,14 @@
   color: var(--ink-strong);
 }
 
+/* Without a graphics chip: why the picture does not move. */
+.sorry {
+  max-width: 34rem;
+  line-height: 1.5;
+  text-wrap: balance;
+  color: var(--ink);
+}
+
 .start {
   display: inline-flex;
   align-items: center;

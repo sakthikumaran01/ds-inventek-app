@@ -1,8 +1,13 @@
 import { test, expect } from "@playwright/test";
+import { allowSoftwareDrawing } from "./graphics";
 
 // The demos on /products (WebKit and Firefox draw only a few pictures a second in tests, so give them time): the LED knob, the blocks that drive a robot, and "Take the
-// controls". The rules themselves are tested in lib/__tests__. A browser without 3D
-// graphics shows pictures instead; the tests then check those.
+// controls". The rules themselves are tested in lib/__tests__. The scenes are only for
+// computers with a graphics chip; here a test computer without one may draw them too.
+// Where that is too slow, the page shows pictures instead; the tests then check those.
+// The state without a graphics chip has its own tests: no-graphics-chip.spec.js.
+
+test.beforeEach(({ page }) => allowSoftwareDrawing(page));
 
 const LED = "[aria-labelledby=led-demo-title]", BLOCKS = "[aria-labelledby=block-demo-title]", SPORTS = "[aria-labelledby=sports-preview-title]";
 
@@ -13,7 +18,9 @@ function collectErrors(page) {
   return errors;
 }
 
-/** Scrolls to a demo and waits until it is there. Gives back "on" or, without 3D graphics, "still". */
+const TOO_SLOW = "this computer draws the scenes too slowly, so the page shows its pictures";
+
+/** Scrolls to a demo and waits until it is there. Gives back "on" or, where the scene cannot be drawn, "still". */
 async function open(page, demo) {
   await page.goto("/products");
   await page.locator(demo).evaluate((el) => el.scrollIntoView({ block: "start", behavior: "instant" }));
@@ -108,7 +115,7 @@ test("Take the controls: every event starts, counts, and comes to an end with a 
 });
 
 test("Take the controls: the keys belong to the game only while it runs", async ({ page }) => {
-  if (await open(page, SPORTS) === "still") return;
+  test.skip(await open(page, SPORTS) === "still", TOO_SLOW);
   const demo = page.locator(SPORTS), arena = demo.locator("[data-phase]"), pad = page.getByTestId("stick").locator("..");
   const scrolled = () => page.evaluate(() => Math.round(window.scrollY));
   await demo.getByRole("button", { name: "Race", exact: true }).click();
@@ -135,7 +142,7 @@ test("Take the controls: the keys belong to the game only while it runs", async 
 
 test("Take the controls: a finger or the mouse on the drawn stick, and the Boost button", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 800 });
-  if (await open(page, SPORTS) === "still") return;
+  test.skip(await open(page, SPORTS) === "still", TOO_SLOW);
   const demo = page.locator(SPORTS), stick = page.getByTestId("stick"), pad = stick.locator("..");
   await demo.getByRole("button", { name: "Start" }).click();
   await expect(demo.locator("[data-phase]")).toHaveAttribute("data-phase", "play", { timeout: 20000 });
@@ -163,7 +170,7 @@ test("Take the controls: a real game controller drives, boosts and starts", asyn
     window.testPad = pad;
     navigator.getGamepads = () => [window.testPadOn ? pad : null, null, null, null];
   });
-  if (await open(page, SPORTS) === "still") return;
+  test.skip(await open(page, SPORTS) === "still", TOO_SLOW);
   const demo = page.locator(SPORTS), arena = demo.locator("[data-phase]"), pad = page.getByTestId("stick").locator("..");
   await expect(demo.getByText(/Game controller connected/)).toHaveCount(0);
   await page.evaluate(() => { window.testPadOn = true; window.dispatchEvent(new Event("gamepadconnected")); });
@@ -187,25 +194,5 @@ test("less motion: pictures and single steps instead of films, and nothing is mi
   const demo = page.locator(BLOCKS);
   await demo.getByRole("button", { name: "Run" }).click();
   await expect(demo.locator("p[role=status]")).toHaveText("Target reached. Well done!", { timeout: 60000 });
-  expect(errors).toEqual([]);
-});
-
-test("without 3D graphics the page shows its pictures, and the blocks still work", async ({ page }) => {
-  await page.addInitScript(() => {
-    const get = HTMLCanvasElement.prototype.getContext;
-    HTMLCanvasElement.prototype.getContext = function (kind, ...rest) { return /webgl/.test(kind) ? null : get.call(this, kind, ...rest); };
-  });
-  const errors = collectErrors(page);
-  expect(await open(page, BLOCKS)).toBe("still");
-  const demo = page.locator(BLOCKS);
-  await expect(demo.getByTestId("robot")).toBeVisible();
-  await demo.getByRole("button", { name: "Run" }).click();
-  await expect(demo.locator("p[role=status]")).toHaveText("Target reached. Well done!", { timeout: 60000 });
-  await page.locator(SPORTS).evaluate((el) => el.scrollIntoView({ behavior: "instant" }));
-  await expect(page.locator(`${SPORTS} [data-scene=still]`)).toBeVisible({ timeout: 30000 });
-  await expect(page.locator(SPORTS).getByRole("button", { name: "Start" })).toHaveCount(0); // no button that does nothing
-  await page.locator(LED).evaluate((el) => el.scrollIntoView({ behavior: "instant" }));
-  await page.getByRole("slider", { name: "Voltage", exact: true }).fill("3.5");
-  await expect(page.getByTestId("led-current")).toHaveText("15 mA");
   expect(errors).toEqual([]);
 });
