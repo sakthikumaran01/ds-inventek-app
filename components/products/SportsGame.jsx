@@ -121,7 +121,7 @@ export default function SportsGame({ text, still }) {
       if (controls.key(e.code, isDown)) e.preventDefault();
     };
     const down = drive(true), up = drive(false);
-    const seen = new IntersectionObserver(([entry]) => { if (!entry.isIntersecting) leave(); });
+    const seen = new IntersectionObserver((changes) => { if (!changes.at(-1).isIntersecting) leave(); });
     window.addEventListener("keydown", down);
     window.addEventListener("keyup", up);
     window.addEventListener("blur", controls.clear);

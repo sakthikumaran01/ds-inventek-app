@@ -135,7 +135,7 @@ export default function BlockStudio({ text }) {
   const { canvasRef, scene, state: view } = useScene(load, { options: { get calm() { return calmNow(); } } });
 
   useEffect(() => {
-    const watch = new IntersectionObserver(([entry]) => { seen.current = entry.isIntersecting; });
+    const watch = new IntersectionObserver((changes) => { seen.current = changes.at(-1).isIntersecting; });
     watch.observe(stage.current);
     return () => watch.disconnect();
   }, []);

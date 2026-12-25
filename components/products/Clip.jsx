@@ -19,9 +19,10 @@ export default function Clip({ src, play, pause }) {
   useEffect(() => {
     if (window.matchMedia("(max-width: 860px), (prefers-reduced-motion: reduce)").matches || navigator.connection?.saveData) return undefined;
     // It also rests while nobody can see it.
-    const watch = new IntersectionObserver(([entry]) => {
-      if (entry.isIntersecting) setNear(true);
-      if (entry.isIntersecting && !film.current?.dataset.held) film.current?.play().catch(() => {});
+    const watch = new IntersectionObserver((changes) => {
+      const { isIntersecting } = changes.at(-1);
+      if (isIntersecting) setNear(true);
+      if (isIntersecting && !film.current?.dataset.held) film.current?.play().catch(() => {});
       else film.current?.pause();
     }, { rootMargin: "200px 0px" });
     watch.observe(holder.current);

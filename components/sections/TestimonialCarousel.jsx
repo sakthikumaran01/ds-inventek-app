@@ -63,7 +63,7 @@ export default function TestimonialCarousel({ testimonials, title }) {
     const el = trackRef.current;
     if (!auto || !el || typeof IntersectionObserver === "undefined") return undefined;
     let visible = false;
-    const io = new IntersectionObserver(([e]) => { visible = e.isIntersecting; }, { threshold: 0.3 });
+    const io = new IntersectionObserver((changes) => { visible = changes.at(-1).isIntersecting; }, { threshold: 0.3 });
     io.observe(el);
     const id = window.setInterval(() => {
       if (pausedRef.current || !visible || document.hidden) return;
