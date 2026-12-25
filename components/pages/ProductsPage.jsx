@@ -82,7 +82,7 @@ export default function ProductsPage({ content, breadcrumbs, questions }) {
   ];
 
   return (
-    <div>
+    <div className={styles.page}>
       <PageHero
         section="products"
         title={hero.title}

@@ -28,7 +28,7 @@ export default function SuccessStoriesPage({ content, breadcrumbs }) {
   const { hero, journey, robot, award, wall, parents, cta } = content;
 
   return (
-    <div>
+    <div className={styles.page}>
       {/* 1. Opening: the words first, then the photo with nothing on it */}
       <section className={styles.hero}>
         <div className={`container ${styles.heroGrid}`}>

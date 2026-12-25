@@ -368,6 +368,7 @@
   max-width: 44rem;
   margin: 0.75rem auto 0;
   text-align: center;
+  text-wrap: balance;
   line-height: 1.6;
   color: var(--ink-muted);
 }

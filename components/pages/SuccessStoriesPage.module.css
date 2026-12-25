@@ -1,3 +1,8 @@
+/* No single word alone on the last line of a paragraph, where the browser knows how. */
+.page {
+  text-wrap: pretty;
+}
+
 /* Every photo on this page: same corner and hairline, space kept before it loads. */
 .frame {
   position: relative;

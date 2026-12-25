@@ -1,3 +1,8 @@
+/* No single word alone on the last line of a paragraph, where the browser knows how. */
+.page {
+  text-wrap: pretty;
+}
+
 /* ── THE BRIDGE ── four stops on one line, right under the opening */
 .bridge {
   position: relative;
