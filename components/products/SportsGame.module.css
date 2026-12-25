@@ -265,13 +265,24 @@
   -webkit-user-select: none;
 }
 
-.shell {
+/* The shadow is a plain picture. As a filter it was drawn again for every picture of the arena. */
+.pad::before {
+  content: "";
+  position: absolute;
+  inset: 18% -4% -22%;
+  background:
+    radial-gradient(closest-side, rgb(var(--shadow-rgb) / 0.75), transparent) 0 0 / 52% 100%,
+    radial-gradient(closest-side, rgb(var(--shadow-rgb) / 0.75), transparent) 100% 0 / 52% 100%;
+  background-repeat: no-repeat;
+}
+
+.shell,
+.eyes {
   position: absolute;
   inset: 0;
   width: 100%;
   height: 100%;
   overflow: visible;
-  filter: drop-shadow(0 1.1rem 1.4rem rgb(var(--shadow-rgb) / 0.6));
 }
 
 .back { fill: color-mix(in srgb, var(--ink) 55%, rgb(var(--panel-rgb))); }
@@ -280,7 +291,7 @@
 
 .eyes {
   fill: var(--accent);
-  transform: translate(calc(var(--x) * 9px), calc(var(--y) * 6px));
+  transform: translate(calc(var(--x) * 1.9%), calc(var(--y) * 2.6%));
 }
 
 .lines {

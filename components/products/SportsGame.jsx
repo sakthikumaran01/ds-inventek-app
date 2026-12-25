@@ -39,9 +39,9 @@ function Controller({ text, controls, view, playing }) {
         <path className={styles.back} d="M132 26c26-9 50-4 66 6h84c16-10 40-15 66-6 58 18 104 108 104 158 0 28-16 42-38 40-30-3-48-44-86-44H152c-38 0-56 41-86 44-22 2-38-12-38-40 0-50 46-140 104-158Z" />
         <path className={styles.front} d="M132 18c26-9 50-4 66 6h84c16-10 40-15 66-6 58 18 104 108 104 158 0 28-16 42-38 40-30-3-48-44-86-44H152c-38 0-56 41-86 44-22 2-38-12-38-40 0-50 46-140 104-158Z" />
         <rect className={styles.face} x="203" y="52" width="74" height="44" rx="12" />
-        <g className={styles.eyes}><rect x="219" y="66" width="15" height="16" rx="5" /><rect x="246" y="66" width="15" height="16" rx="5" /></g>
         <path className={styles.lines} d="M210 122h60M218 134h44" />
       </svg>
+      <svg viewBox="0 0 480 230" className={styles.eyes} aria-hidden="true" focusable="false"><path d="M219 71a5 5 0 0 1 5-5h5a5 5 0 0 1 5 5v6a5 5 0 0 1-5 5h-5a5 5 0 0 1-5-5zM246 71a5 5 0 0 1 5-5h5a5 5 0 0 1 5 5v6a5 5 0 0 1-5 5h-5a5 5 0 0 1-5-5z" /></svg>
       <div
         className={styles.zone}
         onPointerDown={(e) => { if (e.button) return; e.currentTarget.setPointerCapture?.(e.pointerId); hold(e); }}
