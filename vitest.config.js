@@ -10,6 +10,8 @@ export default defineConfig({
     setupFiles: "./vitest.setup.js",
     css: true,
     exclude: ["node_modules/**", "tests/**"],
+    // One worker for each core left some waiting so long, on a busy PC, that they never started.
+    maxWorkers: "50%",
   },
   resolve: {
     alias: {

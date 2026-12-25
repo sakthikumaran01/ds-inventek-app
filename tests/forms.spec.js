@@ -189,6 +189,7 @@ test("the content security policy blocks nothing the site needs", async ({ page 
 });
 
 test("when the internet drops, nothing typed is lost and there are two ways on", async ({ page, context }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" }); // no gliding to the next field while the test clicks
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/careers");
   await page.getByLabel(/full name/i).fill("Test Person");
@@ -223,12 +224,18 @@ test("without JavaScript the forms say so and never put text in the address", as
 });
 
 /** Lets the page's scripts through, with one piece of code replaced. */
-const breakScript = (page, from, to) =>
-  page.route("**/_next/static/**/*.js*", async (route) => {
+// Gives back a function that ends the damage. The route itself stays, so no request
+// that is still under way loses it.
+const breakScript = async (page, from, to) => {
+  let broken = true;
+  await page.route("**/_next/static/**/*.js*", async (route) => {
     const response = await route.fetch();
     const headers = { ...response.headers(), "cache-control": "no-store" }; // or "Try again" gets it back
-    await route.fulfill({ response, headers, body: (await response.text()).replaceAll(from, to) });
+    const body = await response.text();
+    await route.fulfill({ response, headers, body: broken ? body.replaceAll(from, to) : body });
   });
+  return () => { broken = false; };
+};
 
 test("a form whose scripts never arrive points to WhatsApp", async ({ page }) => {
   await page.route("**/_next/static/**/*.js*", (route) => route.abort());
@@ -241,7 +248,7 @@ test("a form whose scripts never arrive points to WhatsApp", async ({ page }) =>
 
 for (const [what, from] of [["page", '"/api/contact"'], ["whole site", '"Toggle menu"']]) {
   test(`when the ${what} breaks, the visitor gets simple words and ways on`, async ({ page }) => {
-    await breakScript(page, from, '(()=>{throw new Error("secret detail")})()');
+    const mend = await breakScript(page, from, '(()=>{throw new Error("secret detail")})()');
     await page.goto("/contact");
     const problem = page.getByRole("alert").filter({ hasText: "did not load properly" });
     await expect(problem).toBeVisible();
@@ -249,9 +256,10 @@ for (const [what, from] of [["page", '"/api/contact"'], ["whole site", '"Toggle 
     await expect(problem.getByRole("link", { name: "Home" })).toHaveAttribute("href", "/");
     await expect(problem.getByRole("link", { name: "WhatsApp" })).toHaveAttribute("href", /^https:\/\/wa\.me\/919894664933\?/);
     await page.screenshot({ path: test.info().outputPath("problem.png") });
-    await page.unrouteAll({ behavior: "wait" });
+    mend();
     await problem.getByRole("button", { name: "Try again" }).click();
     await expect(page.getByLabel(/full name/i)).toBeEnabled();
     await expect(page.getByRole("heading", { level: 1 })).toHaveText("Talk to DS Inventek");
+    await page.unrouteAll({ behavior: "ignoreErrors" }); // everything is checked: drop what still loads
   });
 }

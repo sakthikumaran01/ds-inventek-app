@@ -42,7 +42,7 @@ export default function CourseCard({
               src={image}
               alt={imageAlt || name}
               fill
-              sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 26rem"
+              sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, max(26rem, 6.5rem + 17.5vw)"
               className={styles.courseCardImage}
             />
           )}

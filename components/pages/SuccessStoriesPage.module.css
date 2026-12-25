@@ -1,0 +1,428 @@
+/* No single word alone on the last line of a paragraph, where the browser knows how. */
+.page {
+  text-wrap: pretty;
+}
+
+/* Every photo on this page: same corner and hairline, space kept before it loads. */
+.frame {
+  position: relative;
+  overflow: hidden;
+  border-radius: 1rem;
+  background: var(--holo);
+  box-shadow: 0 0 0 1px var(--border-hairline);
+}
+
+.frame img {
+  object-fit: cover;
+}
+
+.title {
+  max-width: 50rem;
+}
+
+.lead {
+  max-width: 38.75rem;
+  font-size: 1.08rem;
+  line-height: 1.75;
+  color: var(--ink-muted);
+}
+
+.quietLink {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  min-height: var(--tap);
+  font-weight: 600;
+  line-height: 1.5;
+  color: var(--accent);
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+/* ── OPENING ── same sizes as components/ui/PageHero.module.css */
+.hero {
+  position: relative;
+  z-index: 1;
+  padding: 9rem 0 clamp(2.75rem, 5vw, 4rem);
+}
+
+.heroGrid {
+  display: grid;
+  grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr);
+  gap: 2.5rem clamp(2rem, 5vw, 5rem);
+  align-items: end;
+}
+
+.heroTitle {
+  font-family: var(--font-display), sans-serif;
+  font-size: clamp(2.1rem, 5vw, 3.6rem);
+  font-weight: 700;
+  line-height: 1.05;
+  color: var(--ink);
+}
+
+.heroText p {
+  font-size: 1.08rem;
+  line-height: 1.75;
+  color: var(--ink-muted);
+}
+
+.heroCtas {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.9rem;
+  margin-top: 1.5rem;
+}
+
+/* The whole photo, uncut (1600 × 705). */
+.heroPhoto {
+  grid-column: 1 / -1;
+  aspect-ratio: 1600 / 705;
+}
+
+@media (max-width: 1024px) {
+  .hero {
+    padding-top: 7.5rem;
+  }
+
+  .heroGrid {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.75rem;
+  }
+
+  /* The photo comes before the text; it holds no control, so the Tab order is right. */
+  .heroPhoto {
+    order: 1;
+  }
+
+  .heroText {
+    order: 2;
+    max-width: 44rem;
+  }
+}
+
+@media (max-width: 640px) {
+  .hero {
+    padding-top: 6.5rem;
+  }
+
+  /* Only the empty right side is cut: all five faces and the flag stay. */
+  .heroPhoto {
+    aspect-ratio: 7 / 4;
+  }
+
+  .heroPhoto img {
+    object-position: 22% 50%;
+  }
+}
+
+/* ── THE JOURNEY ── one level colour per step, as on the Home learning path */
+.steps {
+  --gap: clamp(2.5rem, 6vw, 6rem);
+  position: relative;
+  display: grid;
+  gap: clamp(2.5rem, 7vw, 5rem);
+  margin-top: 2.5rem;
+  padding: 0;
+  list-style: none;
+}
+
+.step {
+  --step-ink: var(--level-1-ink);
+  --step-rgb: var(--level-1-rgb);
+  display: grid;
+  grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+  gap: var(--gap);
+  align-items: center;
+}
+
+.step:nth-child(2) { --step-ink: var(--level-2-ink); --step-rgb: var(--level-2-rgb); }
+.step:nth-child(3) { --step-ink: var(--level-3-ink); --step-rgb: var(--level-3-rgb); }
+.step:nth-child(4) { --step-ink: var(--level-sports-ink); --step-rgb: var(--level-sports-rgb); }
+
+.stepPhoto {
+  aspect-ratio: 3 / 2;
+}
+
+.stepText {
+  position: relative;
+}
+
+.stepNumber {
+  font-family: var(--font-mono), monospace;
+  font-size: 1rem;
+  letter-spacing: 0.12em;
+  color: var(--step-ink);
+}
+
+.stepText h3 {
+  margin: 0.35rem 0 0.85rem;
+  font-size: clamp(1.75rem, 3.6vw, 2.9rem);
+  font-weight: 700;
+  line-height: 1.1;
+  color: var(--ink);
+}
+
+.stepText p {
+  max-width: 30rem;
+  margin-bottom: 0.75rem;
+  font-size: 1.08rem;
+  line-height: 1.75;
+  color: var(--ink-muted);
+}
+
+/* Wide screens: photos in one column where each one stays and is covered by the
+   next. The photos hold no links, so the keyboard never lands behind one. */
+@media (min-width: 1024px) and (min-height: 600px) and (prefers-reduced-motion: no-preference) {
+  .steps {
+    --photo: min(68vh, 28rem, 37vw);
+    grid-template-columns: minmax(0, 1.35fr) minmax(0, 1fr);
+    gap: 24vh var(--gap);
+  }
+
+  .step {
+    display: contents;
+  }
+
+  .stepPhoto {
+    grid-column: 1;
+    grid-row: var(--row) / 5;
+    position: sticky;
+    top: calc((100vh + var(--header-h) - var(--photo)) / 2);
+    align-self: start;
+    height: var(--photo);
+    aspect-ratio: auto;
+    box-shadow: 0 0 0 1px var(--border-hairline), 0 -1.5rem 3rem rgb(var(--shadow-rgb) / calc(0.4 * var(--shadow)));
+  }
+
+  .stepText {
+    grid-column: 2;
+    grid-row: var(--row);
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    justify-content: center;
+    min-height: var(--photo);
+  }
+
+  /* The path between the steps, and one stop for each. */
+  .steps::before {
+    content: "";
+    grid-column: 2;
+    grid-row: 1 / 5;
+    width: 2px;
+    margin: calc(var(--photo) / 2) 0 calc(var(--photo) / 2) calc(var(--gap) / -2);
+    background: linear-gradient(180deg, var(--level-1-ink), var(--level-2-ink), var(--level-3-ink), var(--level-sports-ink));
+    opacity: 0.55;
+  }
+
+  .stepText::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: calc(var(--gap) / -2 - 0.5rem);
+    width: calc(1rem + 2px);
+    height: calc(1rem + 2px);
+    margin-top: -0.5rem;
+    border-radius: 50%;
+    border: 2px solid var(--step-ink);
+    background: var(--bg-page);
+    box-shadow: 0 0 1rem rgb(var(--step-rgb) / calc(0.6 * var(--glow)));
+  }
+}
+
+@media (max-width: 859px) {
+  .step {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+  }
+
+  .stepText p {
+    max-width: 38rem;
+  }
+}
+
+/* ── THE ROBOT ── */
+.robot,
+.award {
+  display: grid;
+  gap: clamp(2rem, 6vw, 5rem);
+  align-items: center;
+}
+
+.robot {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+}
+
+.robotFigure {
+  margin: 0;
+}
+
+.robotPhoto {
+  aspect-ratio: 1;
+}
+
+.robotFigure figcaption {
+  margin-top: 0.85rem;
+  font-size: var(--text-small);
+  color: var(--ink-muted);
+}
+
+.facts {
+  margin: 2rem 0;
+  border-top: 1px solid var(--border-hairline);
+}
+
+.facts > div {
+  display: grid;
+  grid-template-columns: minmax(0, 0.8fr) minmax(0, 1fr);
+  gap: 0.25rem 1.5rem;
+  align-items: baseline;
+  padding: 0.9rem 0;
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.facts dt {
+  font-size: var(--text-small);
+  color: var(--ink-muted);
+}
+
+.facts dd {
+  font-family: var(--font-display), sans-serif;
+  font-size: 1.25rem;
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.videosTitle {
+  font-size: var(--text-body);
+  color: var(--ink-muted);
+}
+
+.videos {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 2rem;
+  padding: 0;
+  list-style: none;
+}
+
+/* ── THE AWARD ── */
+.award {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.1fr);
+}
+
+/* Square, like the photo: all seven students and the whole board stay in it. */
+.awardPhoto {
+  width: 100%;
+  max-width: 44rem;
+  justify-self: center;
+  aspect-ratio: 1;
+}
+
+.awardName {
+  margin-bottom: 1.25rem;
+  font-family: var(--font-display), sans-serif;
+  font-size: clamp(1.4rem, 2.6vw, 1.9rem);
+  font-weight: 600;
+  line-height: 1.25;
+}
+
+@media (max-width: 859px) {
+  .robot,
+  .award {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}
+
+/* Tablets: the robot fills most of a square photo, so its empty top and floor go. */
+@media (min-width: 481px) and (max-width: 859px) {
+  .robotPhoto {
+    aspect-ratio: 4 / 3;
+  }
+}
+
+/* ── PHOTOS ── */
+.wallText {
+  margin-bottom: 2rem;
+  color: var(--ink-muted);
+}
+
+/* ── PARENTS ── */
+.parents {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: clamp(2.5rem, 7vw, 6rem);
+  margin-top: 2.5rem;
+}
+
+.parent {
+  display: grid;
+  grid-template-columns: minmax(0, 17.5rem) minmax(0, 1fr);
+  gap: 1.75rem 1.5rem;
+  align-content: start;
+  margin: 0;
+}
+
+.portrait {
+  aspect-ratio: 4 / 5;
+}
+
+.parentName {
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  gap: 0.35rem;
+  color: var(--ink-muted);
+  font-size: var(--text-body);
+  line-height: 1.5;
+}
+
+.parentName strong {
+  font-family: var(--font-display), sans-serif;
+  font-size: clamp(1.35rem, 2.2vw, 1.75rem);
+  font-weight: 700;
+  line-height: 1.15;
+  color: var(--ink);
+}
+
+.parentWords {
+  grid-column: 1 / -1;
+}
+
+.parent blockquote {
+  margin: 0;
+  font-size: 1.12rem;
+  line-height: 1.75;
+  color: var(--ink);
+}
+
+.parent blockquote p + p {
+  margin-top: 1rem;
+}
+
+.parent blockquote p:first-child::before {
+  content: "\201C";
+}
+
+.parent blockquote p:last-child::after {
+  content: "\201D";
+}
+
+.parentWords > a {
+  margin-top: 0.75rem;
+}
+
+@media (max-width: 860px) {
+  .parents {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 3.5rem;
+  }
+}
+
+@media (max-width: 480px) {
+  .parent {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 1.25rem;
+  }
+}

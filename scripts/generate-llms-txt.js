@@ -15,6 +15,7 @@ async function main() {
     JSON.parse(fs.readFileSync(path.join(__dirname, "..", "data", "content.json"), "utf8"))
   );
   const { programme, company } = content;
+  const { simboard, blockCode, sports } = content.products;
 
   // The browser's own copy of these facts must be the same.
   const typed = await import("../lib/browserFacts.mjs");
@@ -65,6 +66,11 @@ ${courseLines("specialist")}
 All services: ${SITE_URL}/services
 
 ${serviceLines}
+
+## Learning tools and student stories
+
+- [Products](${SITE_URL}/products): Robotics learning software for students. ${simboard.definition} ${simboard.status}: ${simboard.url}. ${blockCode.definition} ${blockCode.live ? `${blockCode.whenLive.status}: ${blockCode.url}` : blockCode.whenNotLive.status}. ${sports.definition} ${sports.status}.
+- [Success Stories](${SITE_URL}/success-stories): Students of ${company.name} built their own 1.5 kg robot and took it to Bitva Robotov, the International Robot Battle Championship, in Russia. Photos, the 2025 award and what parents say.
 
 ## Company
 

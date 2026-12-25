@@ -139,6 +139,7 @@ test("each form is counted once, without personal details", async ({ page }) => 
 });
 
 test("WhatsApp and phone presses are counted once, and never hold typed text", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" }); // no gliding to the footer while the test clicks
   await open(page, "/contact");
   await page.evaluate(() => document.addEventListener("click", (e) => e.target.closest("a[href^='tel:'], a[href*='wa.me']") && e.preventDefault()));
   await page.locator("header, nav").first().getByRole("link", { name: /whatsapp/i }).click();
@@ -174,7 +175,9 @@ test("real speed is sent once, for the page that was loaded", async ({ page }) =
   for (const [, , params] of speed) expect(params.value).toEqual(expect.any(Number));
   // Newer Chrome versions measure a page opened from the menu too, under its own address.
   const sent = speed.map(([, name, { page: path }]) => `${name} ${path}`);
-  expect(sent).toEqual(expect.arrayContaining(["LCP /courses", "CLS /courses"]));
+  // Firefox and Safari cannot measure how much a page jumps.
+  const jumps = await page.evaluate(() => PerformanceObserver.supportedEntryTypes.includes("layout-shift"));
+  expect(sent).toEqual(expect.arrayContaining(["LCP /courses", ...(jumps ? ["CLS /courses"] : [])]));
   expect(new Set(sent).size).toBe(sent.length);
   expect(sent.filter((x) => !/ \/(courses|contact)$/.test(x))).toEqual([]);
 });

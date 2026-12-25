@@ -38,6 +38,18 @@
   border-color: var(--border-strong);
 }
 
+/* The speech bubble is the button itself, as large as the circles beside it. */
+.whatsapp svg {
+  width: 100%;
+  height: 100%;
+  filter: var(--whatsapp-shadow);
+  transition: transform 0.25s ease;
+}
+
+.whatsapp:hover svg {
+  transform: scale(1.05);
+}
+
 @media (max-width: 480px) {
   .socialIcons {
     flex-wrap: wrap;

@@ -3,7 +3,7 @@
     "name": "Home",
     "title": "Robotics Classes in Pondicherry & Online | DS Inventek",
     "description": "Robotics and AI classes for {grades} in Pondicherry and live online, from the team that won the Battle of Robots at Games of the Future 2024.",
-    "updated": "2026-12-23",
+    "updated": "2026-12-25",
     "questions": {
       "eyebrow": "For parents",
       "title": "Robotics classes in Pondicherry, and live online",
@@ -31,7 +31,13 @@
     "name": "Courses",
     "title": "Robotics Courses for Kids, {grades} | DS Inventek",
     "description": "A {totalHour} robotics and AI course for {grades} in three stages. Three kits your child keeps, a dedicated mentor, live online and in-person classes.",
-    "updated": "2026-12-23"
+    "updated": "2026-12-25",
+    "related": [
+      {
+        "text": "Success stories: our students in Russia",
+        "href": "/success-stories"
+      }
+    ]
   },
   "/courses/basic-electronics": {
     "title": "Beginner Robotics & Electronics Course for Kids | DS Inventek",
@@ -227,7 +233,7 @@
   "/courses/robotics-sports-training": {
     "title": "Robotics Competition Training for Students | DS Inventek",
     "description": "Robotics competition training for school students after Stage 1: rules, robot building and timed team runs, with the 2024 Battle of Robots world champions.",
-    "updated": "2026-12-23",
+    "updated": "2026-12-25",
     "questions": {
       "title": "Questions parents ask about competitions",
       "items": [
@@ -251,6 +257,10 @@
     },
     "related": [
       {
+        "text": "Success stories: our students in Russia",
+        "href": "/success-stories"
+      },
+      {
         "text": "Our competition record",
         "href": "/about"
       },
@@ -269,7 +279,7 @@
   "/services/edutech-curriculum": {
     "title": "Robotics Curriculum for Schools, Grades 6–12 | DS Inventek",
     "description": "A Grade 6–12 robotics curriculum aligned with NEP 2020 and mapped to CBSE, ICSE and State Board, with textbooks, lab kits and teacher training.",
-    "updated": "2026-12-23",
+    "updated": "2026-12-25",
     "questions": {
       "title": "Questions schools ask about the curriculum",
       "items": [
@@ -293,6 +303,10 @@
     },
     "related": [
       {
+        "text": "Our learning software: circuit simulator and block coding",
+        "href": "/products"
+      },
+      {
         "text": "Robotics lab setup",
         "href": "/services/robotics-lab-setup"
       },
@@ -305,7 +319,7 @@
   "/services/robotics-lab-setup": {
     "title": "Robotics Lab Setup for Schools & Colleges | DS Inventek",
     "description": "Turnkey robotics lab setup for schools and colleges in Tamil Nadu and Pondicherry: layout, equipment, installation and teacher training, in about 30 days.",
-    "updated": "2026-12-23",
+    "updated": "2026-12-25",
     "questions": {
       "title": "Questions schools ask about a robotics lab",
       "items": [
@@ -328,6 +342,10 @@
       ]
     },
     "related": [
+      {
+        "text": "Our learning software: circuit simulator and block coding",
+        "href": "/products"
+      },
       {
         "text": "Robotics curriculum for schools",
         "href": "/services/edutech-curriculum"
@@ -433,6 +451,55 @@
         "href": "/courses#fees"
       }
     ]
+  },
+  "/products": {
+    "name": "Products",
+    "title": "Robotics Learning Software for Students | DS Inventek",
+    "description": "Robotics learning software for students: a circuit simulator, block coding for robots, and a robotic sports simulator that is on its way. Made in India.",
+    "updated": "2026-12-25",
+    "questions": {
+      "title": "Questions about our learning software",
+      "items": [
+        {
+          "q": "Can I run my own Arduino code in DS SimBoard?",
+          "a": "Not yet. Today, ready Arduino programs run on a simulated board. Running your own code online is coming."
+        },
+        {
+          "q": "Do I need an account, and where is my work saved?",
+          "a": "You need no account and install nothing. Your work is saved on your own device, so open it again on the same computer or tablet."
+        },
+        {
+          "q": "How does block coding lead to Python and Arduino?",
+          "a": "DS Block Code shows the real Python and Arduino code of the same blocks. Students first see what a program does, and then how it is written."
+        },
+        {
+          "q": "When will the Robotic Sports Simulator open?",
+          "a": "We are building it now, and there is no date yet. Ask us on WhatsApp, and we will tell you when it opens."
+        },
+        {
+          "q": "Can a simulator replace real parts?",
+          "a": "No. It is a good place to try an idea and to make mistakes, but it is not exactly the same as real parts. In our courses students build with a real robotics kit.",
+          "link": {
+            "text": "See the courses and the kits",
+            "href": "/courses"
+          }
+        },
+        {
+          "q": "What do the tools cost for a school?",
+          "a": "Ask us. Tell us about your school and your students, and we will talk about what you need.",
+          "link": {
+            "text": "Ask us about your school",
+            "href": "/contact?subject=talk"
+          }
+        }
+      ]
+    }
+  },
+  "/success-stories": {
+    "name": "Success Stories",
+    "title": "Robotics Students' Success Stories in Russia | DS Inventek",
+    "description": "See how school students from India built a 1.5 kg robot, took it to Bitva Robotov in Russia and received an award in 2025. With photos and parents' words.",
+    "updated": "2026-12-25"
   },
   "/about": {
     "name": "About",

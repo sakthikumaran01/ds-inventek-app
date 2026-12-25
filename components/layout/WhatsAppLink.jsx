@@ -20,7 +20,7 @@ export default function WhatsAppLink({ chat, className, location, children }) {
       aria-label="Chat with us on WhatsApp"
       data-location={location}
     >
-      <WhatsAppIcon width="1.6em" height="1.6em" />
+      <WhatsAppIcon />
       {children}
     </a>
   );

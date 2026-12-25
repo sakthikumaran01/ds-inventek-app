@@ -1,5 +1,6 @@
 import Link from "next/link";
 import Icon from "@/components/ui/Icon";
+import WhatsAppIcon from "@/components/ui/WhatsAppIcon";
 import { getFact, siteContent } from "@/lib/programme";
 import { whatsappHref } from "@/lib/whatsapp";
 import styles from "@/app/courses/courses.module.css";
@@ -52,7 +53,7 @@ export default function FeesAndFit() {
             rel="noopener noreferrer"
             data-location="fees"
           >
-            <Icon name="message-circle" tone="inherit" /> Ask for the fee on WhatsApp
+            <WhatsAppIcon sign /> Ask for the fee on WhatsApp
           </a>
         </div>
       </section>

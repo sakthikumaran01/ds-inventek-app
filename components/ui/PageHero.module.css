@@ -20,6 +20,23 @@
   display: block;
 }
 
+/* Beside the text, and a little into the margin */
+.withArt {
+  display: grid;
+  gap: 2rem;
+}
+
+@media (min-width: 1024px) {
+  .withArt {
+    grid-template-columns: minmax(0, 0.92fr) minmax(0, 1.08fr);
+    gap: clamp(1.5rem, 3vw, 3.5rem);
+    align-items: center;
+  }
+
+  .withArt > :last-child {
+    margin: -3.5rem calc(var(--gutter) * -0.6) -2rem 0;
+  }
+}
 
 .text {
   max-width: 47.5rem;

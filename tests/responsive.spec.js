@@ -24,6 +24,8 @@ const PAGES = [
   "/courses/robotics-sports-training",
   "/services",
   "/services/robotics-lab-setup",
+  "/products",
+  "/success-stories",
   "/careers",
   "/contact",
   "/privacy-policy",
@@ -38,6 +40,7 @@ const SIZES = {
   "tablets and small laptops": [
     [640, 900], [641, 900], [744, 1133], [768, 1024], [820, 1180], [860, 900], [861, 900],
     [960, 540], [961, 800], [1024, 768], [1024, 1366], [1025, 768],
+    [1099, 800], [1100, 800], [1199, 800], [1200, 800],
   ],
   "laptops, monitors and TVs": [
     [1280, 720], [1366, 768], [1440, 900], [1499, 800], [1500, 800], [1536, 864],
@@ -172,6 +175,7 @@ for (const [width, height] of [[390, 844], [667, 375], [320, 568]]) {
 }
 
 test("the menu left open with the Back button stays closed", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" }); // no gliding to the footer while the test clicks
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/");
   await page.getByRole("contentinfo").getByRole("link", { name: "About Us" }).click();
@@ -288,6 +292,46 @@ test("WhatsApp button steps aside while a field is in use", async ({ page }) => 
   await expect(button).toBeHidden();
 });
 
+test("the WhatsApp speech bubble is the button itself, and every one opens our chat", async ({ page, context }) => {
+  await context.route("https://wa.me/**", (route) => route.fulfill({ contentType: "text/html", body: "chat" }));
+  const plain = (link) => link.evaluate((el) => {
+    const s = getComputedStyle(el);
+    return [s.backgroundColor, s.backgroundImage, s.borderTopWidth, s.boxShadow].join(" ");
+  });
+  for (const [width, location, min, max] of [[360, "header", 38, 40], [1100, "header", 38, 40], [1920, "floating_button", 56, 64]]) {
+    await page.setViewportSize({ width, height: 900 });
+    await page.goto("/contact");
+    const link = page.locator(`[data-location=${location}]:visible`);
+    await expect(link).toHaveCount(1);
+    await expect(link).toHaveAccessibleName("Chat with us on WhatsApp");
+    expect(await plain(link), `nothing behind it at ${width}px`).toBe("rgba(0, 0, 0, 0) none 0px none");
+    const [area, bubble] = [await link.boundingBox(), await link.locator("[data-whatsapp=bubble]").boundingBox()];
+    expect(Math.min(area.width, area.height), `area to tap at ${width}px`).toBeGreaterThanOrEqual(43.5);
+    expect(bubble.width).toBeGreaterThanOrEqual(min);
+    expect(bubble.width).toBeLessThanOrEqual(max);
+    for (const [side, size] of [["x", "width"], ["y", "height"]]) {
+      expect(bubble[side] + bubble[size] / 2, `in the middle at ${width}px`).toBeCloseTo(area[side] + area[size] / 2, 0);
+    }
+    // In the footer and on the page: as large as the circles beside it.
+    for (const row of await page.locator("[class*=socialIcons]").all()) {
+      const sizes = await row.locator("a").evaluateAll((all) => all.map((el) => Math.round(el.getBoundingClientRect().width)));
+      expect(new Set(sizes).size, `social icons at ${width}px`).toBe(1);
+      expect(Math.round((await row.locator("[data-whatsapp=bubble]").boundingBox()).width)).toBe(sizes[0]);
+    }
+    const chat = context.waitForEvent("page");
+    await link.click();
+    const opened = await chat;
+    await opened.waitForURL(/^https:\/\/wa\.me\/919894664933\?text=/);
+    await opened.close();
+  }
+  for (const path of ["/courses", "/courses/basic-electronics", "/courses/robotics-sports-training", "/products", "/contact"]) {
+    await page.goto(path);
+    const links = await page.locator("a").evaluateAll((all) => all.filter((el) => el.querySelector("[data-whatsapp]") || /whatsapp/i.test(el.textContent + (el.ariaLabel || ""))).map((el) => el.href));
+    expect(links.length, path).toBeGreaterThan(1);
+    for (const href of links) expect(href, path).toMatch(/^https:\/\/wa\.me\/919894664933(\?|$)/);
+  }
+});
+
 test("the page does not jump when the label font arrives late", async ({ page, browserName }) => {
   test.skip(browserName !== "chromium", "only Chrome reports layout shifts");
   test.slow();
@@ -314,7 +358,7 @@ test("the logo is part of the page: no file to wait for, right size, right name"
   expect(html.match(/<nav[\s\S]*?<\/nav>/)[0]).toContain('id="ds-logo"');
   const logoFiles = [];
   page.on("request", (r) => /logo/i.test(r.url()) && logoFiles.push(r.url()));
-  for (const width of [320, 390, 960, 1440]) {
+  for (const width of [320, 390, 960, 1099, 1100, 1440]) {
     await page.setViewportSize({ width, height: 800 });
     await page.goto("/about");
     for (const [area, height] of [["nav", 46], ["footer", 64]]) {
@@ -325,7 +369,7 @@ test("the logo is part of the page: no file to wait for, right size, right name"
     }
     // The bar is as high as it was with the old, smaller logo.
     const bar = await page.locator("[class*=navInner]").first().boundingBox();
-    expect(bar.height, `bar at ${width}px`).toBeLessThanOrEqual(width > 960 ? 64 : 56);
+    expect(bar.height, `bar at ${width}px`).toBeLessThanOrEqual(width >= 1100 ? 64 : 56);
   }
   expect(logoFiles).toEqual([]);
 });

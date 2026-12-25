@@ -64,6 +64,17 @@
   --brand-orange-ink: #FF8A4C;
   --violet-rgb: 139 92 246;
   --gold-rgb: 255 215 0;
+  --led-rgb: 255 64 48;     /* the red LED of the demo on /products, dark in both themes */
+  --resistor: #E3C59A;
+  /* The blocks of DS Block Code, as in the app: white text on them in both themes */
+  --block-start: #7A44DF;
+  --block-move: #1062BB;
+  --block-light: #9E1895;
+  --block-control: #228519;
+  --block-run-rgb: 255 122 51;
+  --on-block: #FFFFFF;
+  --block-field: #FFFFFF;
+  --on-block-field: #061846;
 
   /* Buttons: main action, the orange call to action, and the button on panels */
   --action: linear-gradient(135deg, #22D3EE, #38BDF8);
@@ -76,6 +87,7 @@
   --on-action-invert: #06102A;
   --whatsapp: #0E8244;      /* white on it reaches 4.9:1 */
   --on-whatsapp: #FFFFFF;
+  --whatsapp-shadow: drop-shadow(0 1px 2px rgb(var(--shadow-rgb) / calc(0.25 + 0.3 * var(--shadow))));
 
   /* Course levels: one colour per step of the learning path */
   --level-1-rgb: 74 222 128;

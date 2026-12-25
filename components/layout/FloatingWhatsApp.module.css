@@ -1,54 +1,51 @@
+/* The speech bubble is the button itself. The words appear beside it, not behind it. */
 .floatingBtn {
   position: fixed;
   bottom: calc(2rem + env(safe-area-inset-bottom));
   right: calc(2rem + env(safe-area-inset-right));
   z-index: 999;
-  display: flex;
-  align-items: center;
-  gap: 0.5rem;
+  display: block;
+  width: 3.5rem;
   height: 3.5rem;
-  background: var(--whatsapp);
-  border-radius: 6.25rem;
-  padding: 0 1.25rem;
-  box-shadow: 0 4px 14px rgb(var(--shadow-rgb) / calc(0.18 * var(--shadow)));
-  color: var(--on-whatsapp);
+  border-radius: 50%;
   text-decoration: none;
-  font-family: var(--font-inter), sans-serif;
-  font-weight: 600;
-  font-size: var(--text-small);
-  transition: all 0.3s cubic-bezier(0.25, 1, 0.22, 1);
-  overflow: hidden;
-  max-width: 3.5rem;
-}
-
-.label {
-  white-space: nowrap;
-  opacity: 0;
-  transition: opacity 0.2s ease, transform 0.2s ease;
-  transform: translateX(10px);
-}
-
-.floatingBtn:hover {
-  max-width: 12.5rem;
-  box-shadow: 0 6px 18px rgb(var(--shadow-rgb) / calc(0.24 * var(--shadow)));
-}
-
-.floatingBtn:hover .label {
-  opacity: 1;
-  transform: translateX(0);
-}
-
-.floatingBtn:focus-visible {
-  max-width: 12.5rem;
-}
-
-.floatingBtn:focus-visible .label {
-  opacity: 1;
-  transform: none;
 }
 
 .floatingBtn > svg {
-  flex-shrink: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  filter: var(--whatsapp-shadow);
+  transition: transform 0.25s ease;
+}
+
+.floatingBtn:hover > svg {
+  transform: scale(1.05);
+}
+
+.label {
+  position: absolute;
+  top: 50%;
+  right: calc(100% + 0.6rem);
+  padding: 0.4rem 0.85rem;
+  border: 1px solid var(--border-hairline);
+  border-radius: 0.75rem;
+  font-family: var(--font-inter), sans-serif;
+  font-size: var(--text-small);
+  font-weight: 600;
+  white-space: nowrap;
+  color: var(--ink);
+  background: rgb(var(--panel-rgb));
+  opacity: 0;
+  pointer-events: none;
+  transform: translate(8px, -50%);
+  transition: opacity 0.2s ease, transform 0.2s ease;
+}
+
+.floatingBtn:hover .label,
+.floatingBtn:focus-visible .label {
+  opacity: 1;
+  transform: translate(0, -50%);
 }
 
 /* Below this width there is no empty margin beside the content: the header

@@ -1,0 +1,358 @@
+/* An instrument panel, dark in both themes: only then does the LED seem to glow. */
+.demo {
+  position: relative;
+  overflow: hidden;
+  padding: clamp(1.25rem, 3.4vw, 2.75rem);
+  border-radius: 1.75rem;
+  border: 1px solid rgb(var(--accent-rgb) / 0.3);
+  background: radial-gradient(ellipse at 30% 0%, rgb(var(--accent-rgb) / 0.07), transparent 60%), var(--console);
+  box-shadow: 0 30px 80px rgb(var(--shadow-rgb) / calc(0.35 * var(--shadow)));
+}
+
+.head {
+  position: relative;
+  z-index: 1;
+  max-width: 40rem;
+}
+
+.tag {
+  display: inline-block;
+  margin-bottom: 1rem;
+  padding: 0.3rem 0.8rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 999px;
+  font-family: var(--font-mono), monospace;
+  font-size: var(--text-label);
+  letter-spacing: 0.08em;
+  color: var(--accent);
+}
+
+.title {
+  font-size: clamp(1.4rem, 3vw, 2.1rem);
+  font-weight: 700;
+  color: var(--ink-strong);
+}
+
+.text {
+  margin-top: 0.6rem;
+  line-height: 1.7;
+  color: var(--ink-muted);
+}
+
+.stage {
+  display: grid;
+  grid-template-columns: minmax(0, 1.62fr) minmax(19rem, 1fr);
+  grid-template-rows: auto 1fr;
+  gap: 0 clamp(1.25rem, 2.4vw, 2.5rem);
+}
+
+/* ── THE BENCH ── it reaches into the margin of the panel, without a frame */
+.scene {
+  position: relative;
+  aspect-ratio: 1.42;
+  margin: -2.5rem -1.5rem -1.25rem calc(clamp(1.25rem, 3.4vw, 2.75rem) * -1);
+}
+
+/* The table melts into the panel at its open sides. */
+.view {
+  -webkit-mask: linear-gradient(90deg, #000 84%, transparent) intersect, linear-gradient(0deg, transparent, #000 16%);
+  mask: linear-gradient(90deg, #000 84%, transparent) intersect, linear-gradient(0deg, transparent, #000 16%);
+}
+
+.view,
+.canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.canvas {
+  opacity: 0;
+  transition: opacity 0.6s ease;
+}
+
+.scene[data-scene="on"] .canvas {
+  opacity: 1;
+}
+
+.scene[data-scene="still"] .view {
+  background: url("/images/products/scene-led-on.webp") center / contain no-repeat;
+}
+
+.scene[data-scene="still"][data-led="off"] .view {
+  background-image: url("/images/products/scene-led-off.webp");
+}
+
+.scene[data-scene="still"][data-led="burnt"] .view {
+  background-image: url("/images/products/scene-led-burnt.webp");
+}
+
+/* Lies over the drawn knob. The scene moves it to the exact place. */
+.knob {
+  position: absolute;
+  left: 11.5%;
+  top: 55%;
+  width: 11%;
+  min-width: var(--tap);
+  aspect-ratio: 1;
+  translate: -50% -50%;
+  border-radius: 50%;
+  cursor: grab;
+  touch-action: none;
+}
+
+.knob:active {
+  cursor: grabbing;
+}
+
+/* ── THE INSTRUMENT ── */
+.controls {
+  position: relative;
+  display: grid;
+  grid-area: 1 / 2 / span 2 / auto;
+  align-content: center;
+  gap: 1.1rem;
+}
+
+.controls > button {
+  justify-self: start;
+}
+
+.top {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+  gap: 0.75rem;
+  align-items: end;
+}
+
+.current span {
+  display: block;
+  font-size: var(--text-small);
+  color: var(--ink-muted);
+}
+
+.current strong {
+  display: block;
+  font-family: var(--font-mono), monospace;
+  font-size: clamp(2.2rem, 3.4vw, 3.1rem);
+  font-weight: 400;
+  line-height: 1.15;
+  white-space: nowrap;
+  color: var(--ink-strong);
+}
+
+.current[data-led="limit"] strong { color: rgb(var(--gold-rgb)); }
+.current[data-led="burnt"] strong { color: var(--error); }
+
+.meter {
+  display: block;
+  width: 100%;
+  max-width: 16rem;
+  overflow: visible;
+}
+
+.zoneSafe,
+.zoneDanger {
+  fill: none;
+  stroke-width: 13;
+}
+
+.zoneSafe { stroke: rgb(var(--level-1-rgb) / 0.75); }
+.zoneDanger { stroke: rgb(var(--led-rgb) / 0.8); }
+.tick { stroke: var(--ink-faint); stroke-width: 1.5; }
+.limit { stroke: var(--ink-strong); stroke-width: 2.5; }
+
+.zoneText {
+  font-family: var(--font-inter), sans-serif;
+  font-size: 14px;
+  text-anchor: middle;
+  fill: var(--ink-muted);
+}
+
+.needle {
+  transform-origin: 100px 100px;
+  transition: transform 0.18s ease-out;
+}
+
+.needle path { fill: none; stroke: var(--ink-strong); stroke-width: 3.5; stroke-linecap: round; }
+.hub { fill: var(--ink-strong); }
+.peak { stroke: rgb(var(--led-rgb)); stroke-width: 5; stroke-linecap: round; }
+
+/* Room for the longest message, so that nothing below it jumps. */
+.message {
+  min-height: 3.6rem;
+  padding-left: 0.9rem;
+  border-left: 3px solid rgb(var(--level-1-rgb) / 0.8);
+  font-size: var(--text-body);
+  line-height: 1.6;
+  color: var(--ink);
+}
+
+.message[data-led="off"] { border-color: var(--border-input); }
+.message[data-led="limit"] { border-color: rgb(var(--gold-rgb)); }
+.message[data-led="burnt"] { border-color: rgb(var(--led-rgb)); color: var(--error); }
+
+.label {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  width: 100%;
+  font-size: var(--text-small);
+  color: var(--ink-muted);
+}
+
+.label strong {
+  font-family: var(--font-mono), monospace;
+  font-size: 1.35rem;
+  font-weight: 400;
+  color: var(--ink-strong);
+}
+
+.slider {
+  --track: linear-gradient(90deg, var(--accent) calc(var(--at) * 100%), rgb(var(--fill-rgb) / 0.18) 0);
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: var(--tap);
+  margin: 0;
+  font-size: 1rem;
+  border-radius: 999px;
+  background: transparent;
+  cursor: pointer;
+  touch-action: pan-y;
+}
+
+.slider::-webkit-slider-runnable-track {
+  height: 0.6rem;
+  border-radius: 999px;
+  background: var(--track);
+}
+
+.slider::-moz-range-track {
+  height: 0.6rem;
+  border-radius: 999px;
+  background: var(--track);
+}
+
+.slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  width: 1.9rem;
+  height: 1.9rem;
+  margin-top: -0.65rem;
+  border: 0.25rem solid var(--bg-deep);
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent);
+}
+
+.slider::-moz-range-thumb {
+  box-sizing: border-box;
+  width: 1.9rem;
+  height: 1.9rem;
+  border: 0.25rem solid var(--bg-deep);
+  border-radius: 50%;
+  background: var(--accent);
+  box-shadow: 0 0 0 2px var(--accent);
+}
+
+/* The lesson of the demo: three resistors, one tap each */
+.resistors {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.6rem;
+  min-width: 0;
+  padding: 0;
+  border: 0;
+}
+
+.resistors legend {
+  margin-bottom: 0.5rem;
+}
+
+.resistors > label {
+  position: relative;
+  display: grid;
+  justify-items: center;
+  gap: 0.35rem;
+  padding: 0.7rem 0.3rem 0.55rem;
+  border: 1px solid var(--border-input);
+  border-radius: 0.875rem;
+  font-family: var(--font-mono), monospace;
+  font-size: 1.1rem;
+  color: var(--ink);
+  cursor: pointer;
+  transition: border-color 0.2s ease, background-color 0.2s ease;
+}
+
+.resistors > label:hover {
+  background: rgb(var(--fill-rgb) / 0.06);
+}
+
+.resistors > label:has(:checked) {
+  border-color: var(--accent);
+  background: rgb(var(--accent-rgb) / 0.14);
+  box-shadow: inset 0 0 0 1px var(--accent);
+}
+
+.resistors > label:has(:focus-visible) {
+  outline: max(3px, 0.1875rem) solid var(--accent);
+  outline-offset: 3px;
+}
+
+.resistors input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  font-size: 1rem;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.resistors svg {
+  width: 3.4rem;
+}
+
+.resistors svg path { fill: none; stroke: var(--ink-faint); stroke-width: 2.5; }
+.resistors svg rect { fill: var(--resistor); }
+.resistors svg path:not(:first-child) { stroke-width: 4; }
+
+.resistors p {
+  grid-column: 1 / -1;
+  font-size: var(--text-small);
+  line-height: 1.5;
+  color: var(--ink-muted);
+}
+
+@media (max-width: 1023px) {
+  .demo {
+    border-radius: 1.25rem;
+  }
+
+  .stage {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .controls {
+    grid-area: auto;
+  }
+
+  .view {
+    -webkit-mask: linear-gradient(0deg, transparent, #000 16%);
+    mask: linear-gradient(0deg, transparent, #000 16%);
+  }
+
+  .scene {
+    margin-right: calc(clamp(1.25rem, 3.4vw, 2.75rem) * -1);
+    margin-top: -0.5rem;
+    margin-bottom: 0;
+  }
+}
+
+@media (max-width: 480px) {
+  .controls > button {
+    width: 100%;
+  }
+}

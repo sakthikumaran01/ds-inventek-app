@@ -65,6 +65,12 @@
   100% { transform: translate(-3vw, 6vh) scale(0.95); }
 }
 
+/* While somebody plays in the arena on /products, the glow behind it stands still. Nobody
+   sees it there, and drawing it took time from the game. */
+:global(html:has([data-busy])) .glow {
+  animation-play-state: paused;
+}
+
 /* Subtle film grain so large dark areas don't band */
 .noise {
   position: absolute;

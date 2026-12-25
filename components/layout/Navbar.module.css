@@ -116,9 +116,18 @@
   width: var(--tap);
   height: var(--tap);
   border-radius: 50%;
-  font-size: 0.95rem;
-  color: var(--on-whatsapp);
-  background: var(--whatsapp);
+}
+
+/* The speech bubble is the button itself: nothing behind it. */
+.whatsapp svg {
+  width: 2.45rem;
+  height: 2.45rem;
+  filter: var(--whatsapp-shadow);
+  transition: transform 0.25s ease;
+}
+
+.whatsapp:hover svg {
+  transform: scale(1.05);
 }
 
 :global(html[data-field-focus]) .whatsapp {
@@ -151,7 +160,7 @@
   z-index: 120;
   flex-direction: column;
   align-items: center;
-  gap: clamp(0.25rem, 2.2vh, 1.25rem);
+  gap: clamp(0.2rem, calc(5vh - 1.6rem), 1.25rem); /* all items fit a 320 × 568 phone */
   padding:
     max(1.25rem, env(safe-area-inset-top)) max(2rem, env(safe-area-inset-right))
     max(1.25rem, env(safe-area-inset-bottom)) max(2rem, env(safe-area-inset-left));
@@ -224,8 +233,8 @@
   font-size: var(--text-small);
 }
 
-/* Tablets in landscape: the full navigation still fits, with less air. */
-@media (max-width: 1024px) {
+/* 1100 to 1199px: the full navigation still fits, with less air. */
+@media (max-width: 74.9375em) {
   .navInner {
     gap: 0.75rem;
   }
@@ -235,7 +244,8 @@
   }
 }
 
-@media (max-width: 960px) {
+/* Below 1100px: the menu button (the same width in globals.css and Navbar.jsx). */
+@media (max-width: 68.6875em) {
   .navbar {
     padding-top: calc(0.5rem + env(safe-area-inset-top));
   }
