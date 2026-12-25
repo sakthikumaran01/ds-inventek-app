@@ -35,6 +35,7 @@ test("first visit follows the device and keeps following it", async ({ page }) =
 
 test("a saved choice wins, stays on every page and never flashes", async ({ page }) => {
   await page.emulateMedia({ colorScheme: "dark" });
+  await page.emulateMedia({ reducedMotion: "reduce" }); // no gliding to the footer while the test clicks
   await page.goto("/about");
   await toggle(page).focus();
   await page.keyboard.press("Enter");
@@ -85,7 +86,7 @@ test("the menu option goes back to the device setting", async ({ page }) => {
 test("a page loaded with a saved choice survives clearing it and following links", async ({ page }) => {
   const errors = collectErrors(page);
   await page.setViewportSize({ width: 360, height: 640 });
-  await page.emulateMedia({ colorScheme: "dark" });
+  await page.emulateMedia({ colorScheme: "dark", reducedMotion: "reduce" }); // no gliding to the footer while the test clicks
   await page.addInitScript(() => sessionStorage.seeded || localStorage.setItem("theme", sessionStorage.seeded = "light"));
   await page.goto("/about");
   await page.waitForLoadState("networkidle");

@@ -175,6 +175,7 @@ for (const [width, height] of [[390, 844], [667, 375], [320, 568]]) {
 }
 
 test("the menu left open with the Back button stays closed", async ({ page }) => {
+  await page.emulateMedia({ reducedMotion: "reduce" }); // no gliding to the footer while the test clicks
   await page.setViewportSize({ width: 390, height: 844 });
   await page.goto("/");
   await page.getByRole("contentinfo").getByRole("link", { name: "About Us" }).click();
